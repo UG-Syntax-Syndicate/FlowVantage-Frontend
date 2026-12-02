@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpDown, ChevronDown, MapPin, Package, PackagePlus, Plus, Repeat, TriangleAlert } from 'lucide-react'
+import { ArrowUpDown, ChevronDown, MapPin, Package, PackagePlus, Pencil, Plus, Repeat, TriangleAlert } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { StatCard } from '../../components/dashboard/StatCard'
 import {
@@ -336,8 +336,18 @@ export function InventoryPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      {/* Stops a menu click bubbling up into the row's open-detail handler. */}
-                      <div onClick={(event) => event.stopPropagation()}>
+                      {/* Stops a button/menu click bubbling up into the row's open-detail handler. */}
+                      <div className="flex items-center gap-1" onClick={(event) => event.stopPropagation()}>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          className="h-7 px-2 text-xs text-slate-600 hover:text-slate-900"
+                          onClick={() => setModal({ kind: 'item', item })}
+                        >
+                          <Pencil size={13} strokeWidth={2} />
+                          Edit
+                        </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger className="rounded-lg px-2 py-1 text-xs font-medium text-slate-500 outline-none hover:bg-slate-100">
                             Actions

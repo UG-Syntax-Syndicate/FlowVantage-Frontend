@@ -196,7 +196,7 @@ export function InventoryPage() {
         <StatCard
           icon={Package}
           label="Items in catalogue"
-          value={items.filter((item) => !item.archivedAt).length}
+          value={filtered.filter((item) => !item.archivedAt).length}
           variant="primary"
           shadowClass="shadow-[0px_10px_30px_0px_rgba(236,114,29,0.28)]"
         />

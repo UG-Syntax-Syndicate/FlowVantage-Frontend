@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowUpDown, ChevronDown, MapPin, Package, PackagePlus, Pencil, Plus, Repeat, TriangleAlert } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { StatCard } from '../../components/dashboard/StatCard'
+import { inventoryCardStats } from './inventoryStats'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -94,6 +95,16 @@ export function InventoryPage() {
       return `${item.name} ${item.sku ?? ''} ${item.category ?? ''}`.toLowerCase().includes(query)
     })
   }, [items, categoryFilter, searchQuery])
+
+  // The first two cards follow the category and search filter. The valuation
+  // is a server total for the whole workspace, so its label says so instead.
+  const { isFiltered, itemCount, lowStockCount } = inventoryCardStats(
+    filtered,
+    lowStock,
+    categoryFilter,
+    ALL_CATEGORIES,
+    searchQuery,
+  )
 
   const sorted = useMemo(() => {
     if (!sortField) return filtered
@@ -195,21 +206,21 @@ export function InventoryPage() {
       <div className="flex flex-wrap gap-4">
         <StatCard
           icon={Package}
-          label="Items in catalogue"
-          value={items.filter((item) => !item.archivedAt).length}
+          label={isFiltered ? 'Items matching filter' : 'Items in catalogue'}
+          value={itemCount}
           variant="primary"
           shadowClass="shadow-[0px_10px_30px_0px_rgba(236,114,29,0.28)]"
         />
         <StatCard
           icon={TriangleAlert}
-          label="Items low on stock"
-          value={lowStock.length}
+          label={isFiltered ? 'Matching items low on stock' : 'Items low on stock'}
+          value={lowStockCount}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"
         />
         <StatCard
           icon={PackagePlus}
-          label="Stock on hand, at cost"
+          label={isFiltered ? 'Stock on hand, at cost (all items)' : 'Stock on hand, at cost'}
           value={valuationLabel}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"

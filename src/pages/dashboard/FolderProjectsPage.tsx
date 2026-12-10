@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ChevronRight, FolderMinus, Plus } from 'lucide-react'
+import { ChevronRight, FolderMinus, Plus, Trash2 } from 'lucide-react'
 import { useDetachProjectFromFolder, useFolders } from '../../features/folders/hooks'
 import { useProjects } from '../../features/projects/hooks'
+import { useCanDeleteProject } from '../../features/projects/useCanDeleteProject'
+import { DeleteProjectDialog } from '../../components/projects/DeleteProjectDialog'
+import type { Project } from '../../types/project'
 import { ProjectCard } from '../../components/projects/ProjectCard'
 import { FOLDER_ICONS } from '../../lib/folderIcons'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
@@ -18,6 +21,8 @@ export function FolderProjectsPage() {
   const { data: projects = [], isLoading: projectsLoading } = useProjects()
   const detach = useDetachProjectFromFolder()
   const [adding, setAdding] = useState(false)
+  const [deleting, setDeleting] = useState<Project | null>(null)
+  const canDelete = useCanDeleteProject()
 
   const folder = folders.find((f) => f.id === folderId)
   const folderProjects = projects.filter((p) => folderId && p.folderIds.includes(folderId))
@@ -74,26 +79,34 @@ export function FolderProjectsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {folderProjects.map((project) => (
-            <div key={project.id} className="group/card relative">
-              <ProjectCard project={project} />
-              <button
-                type="button"
-                onClick={() =>
-                  detach.mutate(
-                    { projectId: project.id, folderId: folder.id },
-                    {
-                      onSuccess: () => showToast('success', `${project.name} removed from ${folder.name}`),
-                      onError: () => showToast('error', `Could not remove ${project.name} from this folder`),
-                    },
-                  )
-                }
-                className="absolute right-3 top-3 flex items-center gap-1 rounded-lg bg-white/90 px-2 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur transition hover:bg-white hover:text-rose-600 focus-visible:opacity-100 sm:opacity-0 sm:group-hover/card:opacity-100"
-                aria-label={`Remove ${project.name} from ${folder.name}`}
-              >
-                <FolderMinus size={13} strokeWidth={2} />
-                Remove
-              </button>
-            </div>
+            <ProjectCard
+              key={project.id}
+              project={project}
+              actions={[
+                {
+                  label: 'Remove from folder',
+                  icon: <FolderMinus size={14} strokeWidth={2} />,
+                  onSelect: () =>
+                    detach.mutate(
+                      { projectId: project.id, folderId: folder.id },
+                      {
+                        onSuccess: () => showToast('success', `${project.name} removed from ${folder.name}`),
+                        onError: () => showToast('error', `Could not remove ${project.name} from this folder`),
+                      },
+                    ),
+                },
+                ...(canDelete(project)
+                  ? [
+                      {
+                        label: 'Delete project',
+                        icon: <Trash2 size={14} strokeWidth={2} />,
+                        onSelect: () => setDeleting(project),
+                        danger: true,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
           ))}
           {folderProjects.length === 0 && (
             <div className="col-span-full flex flex-col items-center gap-3 py-10 text-center">
@@ -108,6 +121,7 @@ export function FolderProjectsPage() {
       )}
 
       {adding && <AddProjectsToFolderDialog folder={folder} projects={projects} onClose={() => setAdding(false)} />}
+      <DeleteProjectDialog project={deleting} onClose={() => setDeleting(null)} />
     </div>
   )
 }

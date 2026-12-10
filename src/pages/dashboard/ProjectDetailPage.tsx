@@ -26,7 +26,8 @@ import {
   Settings,
 } from 'lucide-react'
 import { useAttachProjectToFolder, useDetachProjectFromFolder, useFolders } from '../../features/folders/hooks'
-import { useDeleteProject, useMembers, useProjects, useUpdateProjectImage } from '../../features/projects/hooks'
+import { useMembers, useProjects, useUpdateProjectImage } from '../../features/projects/hooks'
+import { DeleteProjectDialog } from '../../components/projects/DeleteProjectDialog'
 import { useMeetings } from '../../features/calendar/hooks'
 import { useTodos } from '../../features/todos/hooks'
 import { useProjectMembers } from '../../hooks/useWorkspacesData'
@@ -53,7 +54,6 @@ import { ProjectSettingsPanel } from '../../components/projects/ProjectSettingsP
 import { ImageCropModal } from '../../components/projects/ImageCropModal'
 import { EditProjectModal } from '../../components/projects/EditProjectModal'
 import { CreateProjectModal } from '../../components/projects/CreateProjectModal'
-import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { AvatarStack } from '../../components/dashboard/AvatarStack'
 import { ProjectStatusBadge, PriorityBadge } from '../../components/projects/StatusBadge'
 import { formatShortDate, formatDuration } from '../../lib/formatDate'
@@ -96,7 +96,6 @@ export function ProjectDetailPage() {
   const updateProjectImage = useUpdateProjectImage()
   const [pendingCoverFile, setPendingCoverFile] = useState<File | null>(null)
   const downloadReport = useDownloadProjectReport()
-  const deleteProject = useDeleteProject()
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [creatingProject, setCreatingProject] = useState(false)
@@ -589,25 +588,11 @@ export function ProjectDetailPage() {
       {editing && <EditProjectModal project={project} onClose={() => setEditing(false)} />}
       {creatingProject && <CreateProjectModal onClose={() => setCreatingProject(false)} />}
 
-      <ConfirmDialog
-        open={confirmingDelete}
-        title="Delete this project?"
-        description={`Deleting "${project.name}" also deletes its tasks, todos, notes and documents. This cannot be undone.`}
-        confirmLabel="Delete project"
-        confirmationPhrase={project.name}
-        danger
-        loading={deleteProject.isPending}
-        onCancel={() => setConfirmingDelete(false)}
-        onConfirm={async () => {
-          try {
-            await deleteProject.mutateAsync(project.id)
-            showToast('success', 'Project deleted')
-            // This page is about to render a project that no longer exists.
-            navigate('/dashboard/projects')
-          } catch (error) {
-            showToast('error', error instanceof Error ? error.message : 'Could not delete this project')
-          }
-        }}
+      <DeleteProjectDialog
+        project={confirmingDelete ? project : null}
+        onClose={() => setConfirmingDelete(false)}
+        // This page is about to render a project that no longer exists.
+        onDeleted={() => navigate('/dashboard/projects')}
       />
     </div>
   )

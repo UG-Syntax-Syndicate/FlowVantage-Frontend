@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, FolderPlus } from 'lucide-react'
+import { Plus, FolderPlus, Trash2 } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { FolderCard } from '../../components/projects/FolderCard'
 import { ProjectCard } from '../../components/projects/ProjectCard'
@@ -9,8 +9,11 @@ import { EmailsPanel } from '../../components/projects/EmailsPanel'
 import { AllTodosModal } from '../../components/projects/AllTodosModal'
 import { CreateProjectModal } from '../../components/projects/CreateProjectModal'
 import { CreateFolderModal } from '../../components/projects/CreateFolderModal'
+import { DeleteProjectDialog } from '../../components/projects/DeleteProjectDialog'
 import { useFolders } from '../../features/folders/hooks'
 import { useProjects } from '../../features/projects/hooks'
+import { useCanDeleteProject } from '../../features/projects/useCanDeleteProject'
+import type { Project } from '../../types/project'
 import { Reveal } from '../../components/motion/Reveal'
 import { staggerDelay } from '../../lib/motion'
 import { CardGridSkeleton } from '../../components/common/skeletons/CardGridSkeleton'
@@ -22,6 +25,8 @@ export function ProjectsPage() {
   const [createProjectOpen, setCreateProjectOpen] = useState(false)
   const [createFolderOpen, setCreateFolderOpen] = useState(false)
   const [allTodosOpen, setAllTodosOpen] = useState(false)
+  const [deleting, setDeleting] = useState<Project | null>(null)
+  const canDelete = useCanDeleteProject()
 
   const visibleProjects = projects.filter((project) =>
     searchQuery.trim()
@@ -80,7 +85,21 @@ export function ProjectsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {visibleProjects.map((project, i) => (
                   <Reveal key={project.id} delay={staggerDelay(i, 0.04, 0.3)}>
-                    <ProjectCard project={project} />
+                    <ProjectCard
+                      project={project}
+                      actions={
+                        canDelete(project)
+                          ? [
+                              {
+                                label: 'Delete project',
+                                icon: <Trash2 size={14} strokeWidth={2} />,
+                                onSelect: () => setDeleting(project),
+                                danger: true,
+                              },
+                            ]
+                          : []
+                      }
+                    />
                   </Reveal>
                 ))}
                 {visibleProjects.length === 0 && (
@@ -101,6 +120,7 @@ export function ProjectsPage() {
       {createProjectOpen && <CreateProjectModal onClose={() => setCreateProjectOpen(false)} />}
       {createFolderOpen && <CreateFolderModal onClose={() => setCreateFolderOpen(false)} />}
       {allTodosOpen && <AllTodosModal onClose={() => setAllTodosOpen(false)} />}
+      <DeleteProjectDialog project={deleting} onClose={() => setDeleting(null)} />
     </div>
   )
 }

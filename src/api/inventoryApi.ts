@@ -10,6 +10,7 @@ import type {
   InventoryLocation,
   InventoryMovement,
   InventoryValuation,
+  ItemCondition,
   LocationInput,
   MovementInput,
   MovementKind,
@@ -18,6 +19,8 @@ import type {
   SupplierInput,
   TransferInput,
 } from '../types/inventory'
+import { ITEM_CONDITIONS } from '../types/inventory'
+import { roundQuantity } from '../lib/quantity'
 
 /**
  * Client for /api/v1/inventory.
@@ -80,6 +83,7 @@ interface ItemRow {
   unit_cost_minor: number
   currency: string
   category: string | null
+  condition?: string | null
   reorder_threshold: string | number | null
   supplier_id: string | null
   archived_at: string | null
@@ -103,6 +107,9 @@ function mapItem(row: ItemRow): InventoryItem {
     unitCostMinor: num(row.unit_cost_minor),
     currency: row.currency,
     category: row.category,
+    condition: (ITEM_CONDITIONS as readonly string[]).includes(row.condition ?? '')
+      ? (row.condition as ItemCondition)
+      : 'new',
     reorderThreshold,
     supplierId: row.supplier_id,
     archivedAt: row.archived_at,
@@ -112,7 +119,9 @@ function mapItem(row: ItemRow): InventoryItem {
     // Derived here rather than server-side: it is a subtraction of two figures
     // the API already returns, and the reservation rule (availability is
     // on-hand minus reserved) is the same one the backend enforces on write.
-    available: onHand - allocated,
+    // Rounded: both are decimal quantities (metres, kilos), and a float
+    // subtraction like 0.3 - 0.1 would otherwise show 0.19999999999999998.
+    available: roundQuantity(onHand - allocated),
     lowStock: reorderThreshold !== null && onHand <= reorderThreshold,
   }
 }
@@ -214,6 +223,7 @@ function itemBody(input: InventoryItemInput) {
     // '' means "stop tracking", which has to reach the API as null rather than 0.
     reorderThreshold: input.reorderThreshold === '' || input.reorderThreshold === undefined ? null : input.reorderThreshold,
     supplierId: input.supplierId || null,
+    condition: input.condition,
   }
 }
 
@@ -232,7 +242,12 @@ export async function fetchInventoryItems(workspaceId: string, includeArchived =
 export async function createInventoryItem(workspaceId: string, input: InventoryItemInput): Promise<InventoryItem> {
   const { data } = await postJsonAuthed<ApiEnvelope<ItemRow>>(
     `/inventory/items${workspaceQuery(workspaceId)}`,
-    itemBody(input),
+    {
+      ...itemBody(input),
+      // Opening stock exists only on create; an edit never changes stock.
+      openingQuantity: input.openingQuantity === '' || input.openingQuantity === undefined ? null : input.openingQuantity,
+      openingLocationId: input.openingLocationId || null,
+    },
     authToken(),
   )
   return mapItem(data)

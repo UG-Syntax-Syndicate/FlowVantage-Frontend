@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Alert } from '../common/Alert'
 import { TransferInputSchema, type InventoryItem, type TransferInput } from '../../types/inventory'
 import { useInventoryLocations, useTransferStock } from '../../hooks/useInventoryData'
+import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
 
 interface TransferStockModalProps {
@@ -106,7 +107,7 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
             {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
-                {selectedItem.onHand} {selectedItem.unit} on hand
+                {formatQuantity(selectedItem.onHand)} {selectedItem.unit} in hand
               </p>
             )}
           </div>

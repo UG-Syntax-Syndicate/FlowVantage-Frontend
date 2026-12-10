@@ -3,7 +3,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
 import { useItemMovements } from '../../hooks/useInventoryData'
-import { MOVEMENT_KIND_LABELS, type InventoryItem } from '../../types/inventory'
+import { ITEM_CONDITION_LABELS, MOVEMENT_KIND_LABELS, type InventoryItem } from '../../types/inventory'
+import { formatQuantity } from '../../lib/quantity'
 import { formatMoneyMinor } from '../../lib/money'
 import { formatDateTime } from '../../lib/formatDate'
 
@@ -41,23 +42,23 @@ export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetail
         <SheetHeader className="border-b border-line px-5 py-4">
           <SheetTitle className="text-base font-semibold text-slate-900">{item.name}</SheetTitle>
           <SheetDescription className="text-xs text-slate-400">
-            {[item.sku, item.category].filter(Boolean).join(' · ') || 'No SKU or category'}
+            {[item.sku, item.category, ITEM_CONDITION_LABELS[item.condition]].filter(Boolean).join(' · ')}
           </SheetDescription>
         </SheetHeader>
 
         <div className="flex flex-col gap-4 px-5 py-4">
           <div className="grid grid-cols-3 gap-2">
-            <Figure label="On hand" value={`${item.onHand}`} hint={item.unit} />
-            <Figure label="Reserved" value={`${item.allocated}`} hint={item.unit} />
-            <Figure label="Available" value={`${item.available}`} hint={item.unit} />
+            <Figure label="In hand" value={formatQuantity(item.onHand)} hint={item.unit} />
+            <Figure label="Reserved" value={formatQuantity(item.allocated)} hint={item.unit} />
+            <Figure label="Available" value={formatQuantity(item.available)} hint={item.unit} />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <Figure label="Unit cost" value={formatMoneyMinor(item.unitCostMinor, item.currency)} />
             <Figure
               label="Stock value"
-              value={formatMoneyMinor(item.onHand * item.unitCostMinor, item.currency)}
-              hint="On hand × unit cost"
+              value={formatMoneyMinor(Math.round(item.onHand * item.unitCostMinor), item.currency)}
+              hint="In hand × unit cost"
             />
           </div>
 
@@ -114,7 +115,7 @@ export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetail
                       <p className="text-sm text-slate-900">
                         <span className="font-medium">
                           {incoming ? '+' : ''}
-                          {movement.quantity} {item.unit}
+                          {formatQuantity(movement.quantity)} {item.unit}
                         </span>
                         <span className="text-slate-500"> · {MOVEMENT_KIND_LABELS[movement.kind]}</span>
                       </p>

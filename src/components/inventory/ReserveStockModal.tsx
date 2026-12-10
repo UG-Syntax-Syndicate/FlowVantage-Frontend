@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { AllocationInputSchema, type AllocationInput, type InventoryItem } from '../../types/inventory'
 import { useCreateAllocation } from '../../hooks/useInventoryData'
 import { useProjects } from '../../features/projects/hooks'
+import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
 
 interface ReserveStockModalProps {
@@ -87,8 +88,8 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
             {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
-                {selectedItem.available} {selectedItem.unit} available ({selectedItem.onHand} on hand,{' '}
-                {selectedItem.allocated} already reserved)
+                {formatQuantity(selectedItem.available)} {selectedItem.unit} available ({formatQuantity(selectedItem.onHand)} in hand,{' '}
+                {formatQuantity(selectedItem.allocated)} already reserved)
               </p>
             )}
           </div>

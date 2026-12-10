@@ -1,5 +1,16 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpDown, ChevronDown, MapPin, Package, PackagePlus, Pencil, Plus, Repeat, TriangleAlert } from 'lucide-react'
+import {
+  ArrowUpDown,
+  ChevronDown,
+  MapPin,
+  Package,
+  PackagePlus,
+  Pencil,
+  Plus,
+  Repeat,
+  Search,
+  TriangleAlert,
+} from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { StatCard } from '../../components/dashboard/StatCard'
 import { inventoryCardStats } from './inventoryStats'
@@ -33,18 +44,30 @@ import {
 } from '../../hooks/useInventoryData'
 import { formatMoneyMinor } from '../../lib/money'
 import { showToast } from '../../lib/toast'
-import type { InventoryItem } from '../../types/inventory'
+import { formatQuantity } from '../../lib/quantity'
+import { ITEM_CONDITIONS, ITEM_CONDITION_LABELS, type InventoryItem, type ItemCondition } from '../../types/inventory'
 
 const ALL_CATEGORIES = 'All categories'
+const ALL_CONDITIONS = 'all'
 
-type SortField = 'name' | 'sku' | 'category' | 'onHand' | 'available' | 'unitCostMinor'
+const CONDITION_STYLES: Record<ItemCondition, string> = {
+  new: 'bg-sky-50 text-sky-700',
+  like_new: 'bg-sky-50 text-sky-700',
+  fairly_used: 'bg-amber-50 text-amber-700',
+  used: 'bg-slate-100 text-slate-600',
+  refurbished: 'bg-violet-50 text-violet-700',
+  damaged: 'bg-rose-50 text-rose-600',
+}
+
+type SortField = 'name' | 'sku' | 'category' | 'condition' | 'onHand' | 'available' | 'unitCostMinor'
 type SortDir = 'asc' | 'desc'
 
 const COLUMNS: { key: SortField; label: string; numeric?: boolean }[] = [
   { key: 'name', label: 'Item' },
   { key: 'sku', label: 'SKU' },
   { key: 'category', label: 'Category' },
-  { key: 'onHand', label: 'On hand', numeric: true },
+  { key: 'condition', label: 'Condition' },
+  { key: 'onHand', label: 'In hand', numeric: true },
   { key: 'available', label: 'Available', numeric: true },
   { key: 'unitCostMinor', label: 'Unit cost', numeric: true },
 ]
@@ -74,6 +97,7 @@ export function InventoryPage() {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState(ALL_CATEGORIES)
+  const [conditionFilter, setConditionFilter] = useState<string>(ALL_CONDITIONS)
   const [sortField, setSortField] = useState<SortField | null>(null)
   const [sortDir, setSortDir] = useState<SortDir>('asc')
   const [pageSize, setPageSize] = useState<PageSize>(25)
@@ -83,7 +107,10 @@ export function InventoryPage() {
   const [archivingItem, setArchivingItem] = useState<InventoryItem | null>(null)
 
   const categories = useMemo(
-    () => [ALL_CATEGORIES, ...Array.from(new Set(items.map((item) => item.category).filter(Boolean) as string[])).sort()],
+    () => [
+      ALL_CATEGORIES,
+      ...Array.from(new Set(items.map((item) => item.category).filter(Boolean) as string[])).sort(),
+    ],
     [items],
   )
 
@@ -91,10 +118,13 @@ export function InventoryPage() {
     const query = searchQuery.trim().toLowerCase()
     return items.filter((item) => {
       if (categoryFilter !== ALL_CATEGORIES && item.category !== categoryFilter) return false
+      if (conditionFilter !== ALL_CONDITIONS && item.condition !== conditionFilter) return false
       if (!query) return true
-      return `${item.name} ${item.sku ?? ''} ${item.category ?? ''}`.toLowerCase().includes(query)
+      return `${item.name} ${item.sku ?? ''} ${item.category ?? ''} ${ITEM_CONDITION_LABELS[item.condition]}`
+        .toLowerCase()
+        .includes(query)
     })
-  }, [items, categoryFilter, searchQuery])
+  }, [items, categoryFilter, conditionFilter, searchQuery])
 
   // The first two cards follow the category and search filter. The valuation
   // is a server total for the whole workspace, so its label says so instead.
@@ -104,6 +134,7 @@ export function InventoryPage() {
     categoryFilter,
     ALL_CATEGORIES,
     searchQuery,
+    conditionFilter !== ALL_CONDITIONS,
   )
 
   const sorted = useMemo(() => {
@@ -162,45 +193,7 @@ export function InventoryPage() {
       <PageHeaderBar
         title="Inventory"
         subtitle="Stock, movements and what each project has consumed."
-        searchPlaceholder="Search items, SKUs, categories..."
-        searchValue={searchQuery}
-        onSearchChange={(value) => updateFilters(() => setSearchQuery(value))}
-        actions={
-          <div className="flex items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" size="sm" variant="outline">
-                  <Plus size={14} strokeWidth={2} />
-                  Record
-                  <ChevronDown size={14} strokeWidth={2} />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
-                <DropdownMenuItem onSelect={() => setModal({ kind: 'movement' })}>
-                  <PackagePlus size={14} strokeWidth={2} />
-                  Stock movement
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setModal({ kind: 'transfer' })}>
-                  <Repeat size={14} strokeWidth={2} />
-                  Transfer between locations
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setModal({ kind: 'reserve' })}>
-                  <Package size={14} strokeWidth={2} />
-                  Reserve for a project
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => setModal({ kind: 'references' })}>
-                  <MapPin size={14} strokeWidth={2} />
-                  Locations &amp; suppliers
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button type="button" size="sm" onClick={() => setModal({ kind: 'item', item: null })}>
-              <Plus size={14} strokeWidth={2} />
-              Add Item
-            </Button>
-          </div>
-        }
+        showSearch={false}
       />
 
       <div className="flex flex-wrap gap-4">
@@ -248,27 +241,106 @@ export function InventoryPage() {
       )}
 
       <div className="rounded-2xl border border-line bg-white shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1.5 text-base font-semibold text-slate-900 outline-none">
-              {categoryFilter}
-              <ChevronDown size={16} strokeWidth={2} className="text-slate-400" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="max-h-72 w-52 overflow-y-auto">
-              <DropdownMenuRadioGroup
-                value={categoryFilter}
-                onValueChange={(value) => updateFilters(() => setCategoryFilter(value))}
-              >
-                {categories.map((category) => (
-                  <DropdownMenuRadioItem key={category} value={category} className="px-2 py-1.5">
-                    {category}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+        <div className="flex flex-col gap-3 border-b border-line px-4 py-4 sm:px-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-slate-100 px-3.5 py-2 text-sm transition focus-within:bg-slate-200/70">
+              <Search size={16} strokeWidth={1.9} className="shrink-0 text-slate-400" />
+              <input
+                type="search"
+                aria-label="Search inventory"
+                placeholder="Search items, SKUs, categories, condition..."
+                value={searchQuery}
+                onChange={(event) => updateFilters(() => setSearchQuery(event.target.value))}
+                className="w-full min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none"
+              />
+            </label>
 
-          <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" size="sm" variant="outline" className="max-w-[12rem]">
+                    <span className="truncate">{categoryFilter}</span>
+                    <ChevronDown size={14} strokeWidth={2} className="shrink-0" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="max-h-72 w-52 overflow-y-auto">
+                  <DropdownMenuRadioGroup
+                    value={categoryFilter}
+                    onValueChange={(value) => updateFilters(() => setCategoryFilter(value))}
+                  >
+                    {categories.map((category) => (
+                      <DropdownMenuRadioItem key={category} value={category} className="px-2 py-1.5">
+                        {category}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" size="sm" variant="outline">
+                    {conditionFilter === ALL_CONDITIONS
+                      ? 'All conditions'
+                      : ITEM_CONDITION_LABELS[conditionFilter as ItemCondition]}
+                    <ChevronDown size={14} strokeWidth={2} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-44">
+                  <DropdownMenuRadioGroup
+                    value={conditionFilter}
+                    onValueChange={(value) => updateFilters(() => setConditionFilter(value))}
+                  >
+                    <DropdownMenuRadioItem value={ALL_CONDITIONS} className="px-2 py-1.5">
+                      All conditions
+                    </DropdownMenuRadioItem>
+                    {ITEM_CONDITIONS.map((condition) => (
+                      <DropdownMenuRadioItem key={condition} value={condition} className="px-2 py-1.5">
+                        {ITEM_CONDITION_LABELS[condition]}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <div className="ml-auto flex items-center gap-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button type="button" size="sm" variant="outline">
+                      Record
+                      <ChevronDown size={14} strokeWidth={2} />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-52">
+                    <DropdownMenuItem onSelect={() => setModal({ kind: 'movement' })}>
+                      <PackagePlus size={14} strokeWidth={2} />
+                      Stock movement
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setModal({ kind: 'transfer' })}>
+                      <Repeat size={14} strokeWidth={2} />
+                      Transfer between locations
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setModal({ kind: 'reserve' })}>
+                      <Package size={14} strokeWidth={2} />
+                      Reserve for a project
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onSelect={() => setModal({ kind: 'references' })}>
+                      <MapPin size={14} strokeWidth={2} />
+                      Locations &amp; suppliers
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <Button type="button" size="sm" onClick={() => setModal({ kind: 'item', item: null })}>
+                  <Plus size={14} strokeWidth={2} />
+                  Add item
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <Switch
                 id="include-archived"
@@ -279,12 +351,14 @@ export function InventoryPage() {
                 Show archived
               </Label>
             </div>
-            <span className="text-xs text-slate-400">{sorted.length} items</span>
+            <span className="text-xs text-slate-400" aria-live="polite">
+              {sorted.length} {sorted.length === 1 ? 'item' : 'items'}
+            </span>
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <Table className="min-w-[880px]">
+          <Table className="min-w-[980px]">
             <TableHeader>
               <TableRow className="border-b border-line text-left text-xs font-medium text-slate-400 hover:bg-transparent">
                 {COLUMNS.map((column) => (
@@ -307,7 +381,7 @@ export function InventoryPage() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRowsSkeleton rows={8} columns={8} />
+                <TableRowsSkeleton rows={8} columns={9} />
               ) : (
                 pageItems.map((item) => (
                   <TableRow
@@ -321,11 +395,22 @@ export function InventoryPage() {
                     </TableCell>
                     <TableCell className="text-slate-500">{item.sku || '—'}</TableCell>
                     <TableCell className="text-slate-500">{item.category || '—'}</TableCell>
-                    <TableCell className="text-right text-slate-900">{item.onHand}</TableCell>
-                    <TableCell className="text-right text-slate-900">
-                      {item.available}
+                    <TableCell>
+                      <span
+                        className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${CONDITION_STYLES[item.condition]}`}
+                      >
+                        {ITEM_CONDITION_LABELS[item.condition]}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums text-slate-900">
+                      {formatQuantity(item.onHand)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums text-slate-900">
+                      {formatQuantity(item.available)}
                       {item.allocated > 0 && (
-                        <span className="block text-xs font-normal text-slate-400">{item.allocated} reserved</span>
+                        <span className="block text-xs font-normal text-slate-400">
+                          {formatQuantity(item.allocated)} reserved
+                        </span>
                       )}
                     </TableCell>
                     <TableCell className="text-right text-slate-500">
@@ -374,7 +459,9 @@ export function InventoryPage() {
                               Transfer
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onSelect={() => setModal({ kind: 'item', item })}>Edit item</DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => setModal({ kind: 'item', item })}>
+                              Edit item
+                            </DropdownMenuItem>
                             {!item.archivedAt && (
                               <DropdownMenuItem onSelect={() => setArchivingItem(item)}>Archive</DropdownMenuItem>
                             )}
@@ -396,8 +483,8 @@ export function InventoryPage() {
               <div>
                 <p className="text-sm font-semibold text-slate-900">No items yet</p>
                 <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
-                  Add what you keep in stock, then record a receipt to put it on hand. Nothing here sets a quantity
-                  directly — every figure comes from a movement.
+                  Add what you keep in stock with the quantity you have now. Later changes are recorded as movements, so
+                  every figure has a history.
                 </p>
               </div>
               <Button type="button" size="sm" onClick={() => setModal({ kind: 'item', item: null })}>

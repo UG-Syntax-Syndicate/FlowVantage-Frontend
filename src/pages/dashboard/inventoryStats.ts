@@ -7,7 +7,7 @@ export interface InventoryCardStats {
 }
 
 /**
- * Figures for the inventory stat cards. With a category or search filter active
+ * Figures for the inventory stat cards. With a category, condition or search filter active
  * they count only the matching, non-archived items; otherwise the item count
  * covers the catalogue and low stock comes from the server's low-stock list.
  */
@@ -17,8 +17,10 @@ export function inventoryCardStats(
   categoryFilter: string,
   allCategories: string,
   searchQuery: string,
+  /** Any other filter in effect, such as condition. */
+  otherFilterActive = false,
 ): InventoryCardStats {
-  const isFiltered = categoryFilter !== allCategories || searchQuery.trim() !== ''
+  const isFiltered = otherFilterActive || categoryFilter !== allCategories || searchQuery.trim() !== ''
   const active = filtered.filter((item) => !item.archivedAt)
   return {
     isFiltered,

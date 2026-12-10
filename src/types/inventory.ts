@@ -39,6 +39,19 @@ export const MOVEMENT_KIND_LABELS: Record<MovementKind, string> = {
 export const AllocationStatusSchema = z.enum(['reserved', 'consumed', 'released'])
 export type AllocationStatus = z.infer<typeof AllocationStatusSchema>
 
+/** The physical condition of a stock item. Kept in step with the backend's CHECK constraint. */
+export const ITEM_CONDITIONS = ['new', 'like_new', 'fairly_used', 'used', 'refurbished', 'damaged'] as const
+export type ItemCondition = (typeof ITEM_CONDITIONS)[number]
+
+export const ITEM_CONDITION_LABELS: Record<ItemCondition, string> = {
+  new: 'New',
+  like_new: 'Like new',
+  fairly_used: 'Fairly used',
+  used: 'Used',
+  refurbished: 'Refurbished',
+  damaged: 'Damaged',
+}
+
 export interface InventoryItem {
   id: string
   workspaceId: string
@@ -49,6 +62,7 @@ export interface InventoryItem {
   unitCostMinor: number
   currency: string
   category: string | null
+  condition: ItemCondition
   reorderThreshold: number | null
   supplierId: string | null
   archivedAt: string | null
@@ -145,8 +159,16 @@ export const InventoryItemInputSchema = z.object({
   unitCost: z.coerce.number().min(0, 'Cost cannot be negative'),
   currency: z.string().trim().length(3, 'Use a 3-letter currency code'),
   // Empty means "do not track", which is distinct from a threshold of zero.
-  reorderThreshold: z.union([z.coerce.number().min(0), z.literal('')]).optional(),
+  // '' is matched first: z.coerce.number() turns '' into 0, so with the
+  // number branch first an empty field was saved as a threshold of 0 and
+  // every untracked item showed as low stock once it ran out.
+  reorderThreshold: z.union([z.literal(''), z.coerce.number().min(0)]).optional(),
   supplierId: z.string().optional(),
+  condition: z.enum(ITEM_CONDITIONS),
+  // Only used when adding an item: recorded as a receipt in the same request,
+  // so the item arrives with stock on hand. Empty means none yet.
+  openingQuantity: z.union([z.literal(''), z.coerce.number().min(0, 'Quantity cannot be negative')]).optional(),
+  openingLocationId: z.string().optional(),
 })
 export type InventoryItemInput = z.infer<typeof InventoryItemInputSchema>
 

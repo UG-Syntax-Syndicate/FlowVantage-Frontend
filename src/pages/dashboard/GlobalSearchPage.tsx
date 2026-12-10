@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CheckSquare, FolderKanban, Loader2, Search, StickyNote, Users } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { EmptyState } from '../../components/common/EmptyState'
@@ -43,7 +43,10 @@ const rowClass =
  * front and matching only what a card shows would quietly miss them.
  */
 export function GlobalSearchPage() {
-  const [query, setQuery] = useState('')
+  // Seeded from ?q= so a search typed into another page's header lands here
+  // already filled in.
+  const [searchParams] = useSearchParams()
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '')
   const trimmed = query.trim()
   const needle = trimmed.toLowerCase()
 

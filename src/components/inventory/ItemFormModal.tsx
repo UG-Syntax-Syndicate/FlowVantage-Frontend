@@ -6,9 +6,22 @@ import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Textarea } from '../ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
-import { InventoryItemInputSchema, type InventoryItem, type InventoryItemInput } from '../../types/inventory'
-import { useCreateInventoryItem, useSuppliers, useUpdateInventoryItem } from '../../hooks/useInventoryData'
+import {
+  ITEM_CONDITIONS,
+  ITEM_CONDITION_LABELS,
+  InventoryItemInputSchema,
+  type InventoryItem,
+  type InventoryItemInput,
+  type ItemCondition,
+} from '../../types/inventory'
+import {
+  useCreateInventoryItem,
+  useInventoryLocations,
+  useSuppliers,
+  useUpdateInventoryItem,
+} from '../../hooks/useInventoryData'
 import { fromMinorUnits } from '../../lib/money'
+import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
 
 interface ItemFormModalProps {
@@ -18,19 +31,23 @@ interface ItemFormModalProps {
 }
 
 const NO_SUPPLIER = 'none'
+const NO_LOCATION = 'none'
 
 /**
  * Add or edit a catalogue item.
  *
- * Quantities are never entered here: stock only changes through the ledger, so
- * this form has no on-hand field at all. That is the whole reason the figures
- * on the inventory page can be trusted - there is no way to set a balance
- * directly, only to record a movement that produces one.
+ * Stock only ever changes through the ledger, which is why the figures on the
+ * inventory page can be trusted. Adding an item may still say how many are
+ * already in hand: that opening quantity is sent with the item and recorded
+ * as a receipt in the same request, so it shows in the item's history like
+ * any other movement. Editing shows the current figures but cannot change
+ * them - a correction is a stock movement.
  */
 export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
   const createItem = useCreateInventoryItem()
   const updateItem = useUpdateInventoryItem()
   const { data: suppliers = [] } = useSuppliers()
+  const { data: locations = [] } = useInventoryLocations()
 
   const {
     register,
@@ -52,11 +69,17 @@ export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
       currency: item?.currency ?? 'EUR',
       reorderThreshold: item?.reorderThreshold ?? '',
       supplierId: item?.supplierId ?? '',
+      condition: item?.condition ?? 'new',
+      openingQuantity: '',
+      openingLocationId: '',
     },
   })
 
   const pending = createItem.isPending || updateItem.isPending
   const selectedSupplier = watch('supplierId')
+  const selectedCondition = watch('condition')
+  const selectedLocation = watch('openingLocationId')
+  const unit = watch('unit')
 
   const onSubmit = handleSubmit(async (values) => {
     try {
@@ -77,7 +100,7 @@ export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{item ? 'Edit item' : 'Add item'}</DialogTitle>
         </DialogHeader>
@@ -89,7 +112,7 @@ export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
             {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <Label>SKU</Label>
               <Input {...register('sku')} className="mt-1" placeholder="SCF-225" />
@@ -101,7 +124,7 @@ export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
               <Label>Unit</Label>
               <Input {...register('unit')} className="mt-1" placeholder="each" />
@@ -112,20 +135,100 @@ export function ItemFormModal({ item, onClose }: ItemFormModalProps) {
               <Input {...register('unitCost')} type="number" step="0.01" min="0" className="mt-1" />
               {errors.unitCost && <p className="mt-1 text-xs text-rose-600">{errors.unitCost.message}</p>}
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <Label>Currency</Label>
               <Input {...register('currency')} className="mt-1" placeholder="EUR" maxLength={3} />
               {errors.currency && <p className="mt-1 text-xs text-rose-600">{errors.currency.message}</p>}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {item ? (
+            <div className="grid grid-cols-1 gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+              <div>
+                <p className="text-xs text-slate-500">Quantity in hand</p>
+                <p className="font-semibold text-slate-900">
+                  {formatQuantity(item.onHand)} {item.unit}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500">Available</p>
+                <p className="font-semibold text-slate-900">
+                  {formatQuantity(item.available)} {item.unit}
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 sm:max-w-[11rem]">
+                To change stock, use <span className="font-medium">Record → Stock movement</span>.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="opening-quantity">Quantity in hand</Label>
+                <Input
+                  id="opening-quantity"
+                  {...register('openingQuantity')}
+                  type="number"
+                  step="any"
+                  min="0"
+                  inputMode="decimal"
+                  className="mt-1"
+                  placeholder="0"
+                />
+                {errors.openingQuantity ? (
+                  <p className="mt-1 text-xs text-rose-600">{errors.openingQuantity.message}</p>
+                ) : (
+                  <p className="mt-1 text-xs text-slate-400">
+                    How many {unit?.trim() || 'units'} you have now. Recorded as a receipt in the item's history.
+                  </p>
+                )}
+              </div>
+              <div>
+                <Label>Stored at</Label>
+                <Select
+                  value={selectedLocation || NO_LOCATION}
+                  onValueChange={(value) => setValue('openingLocationId', value === NO_LOCATION ? '' : value)}
+                >
+                  <SelectTrigger className="mt-1">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={NO_LOCATION}>No specific location</SelectItem>
+                    {locations.map((location) => (
+                      <SelectItem key={location.id} value={location.id}>
+                        {location.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <Label>Condition</Label>
+              <Select
+                value={selectedCondition}
+                onValueChange={(value) => setValue('condition', value as ItemCondition, { shouldDirty: true })}
+              >
+                <SelectTrigger className="mt-1" aria-label="Condition">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {ITEM_CONDITIONS.map((condition) => (
+                    <SelectItem key={condition} value={condition}>
+                      {ITEM_CONDITION_LABELS[condition]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div>
               <Label>Reorder threshold</Label>
               <Input {...register('reorderThreshold')} type="number" step="any" min="0" className="mt-1" placeholder="—" />
               <p className="mt-1 text-xs text-slate-400">Leave empty to not track stock levels for this item.</p>
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <Label>Supplier</Label>
               <Select
                 value={selectedSupplier || NO_SUPPLIER}

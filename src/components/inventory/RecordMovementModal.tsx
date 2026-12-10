@@ -16,6 +16,7 @@ import {
 } from '../../types/inventory'
 import { useInventoryLocations, useRecordMovement } from '../../hooks/useInventoryData'
 import { useProjects } from '../../features/projects/hooks'
+import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
 
 interface RecordMovementModalProps {
@@ -110,7 +111,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
             {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
-                {selectedItem.onHand} {selectedItem.unit} on hand, {selectedItem.available} available
+                {formatQuantity(selectedItem.onHand)} {selectedItem.unit} in hand, {formatQuantity(selectedItem.available)} available
               </p>
             )}
           </div>

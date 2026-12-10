@@ -1,6 +1,10 @@
 import * as React from "react"
 
-const MOBILE_BREAKPOINT = 768
+// Below this width the sidebar is a slide-out drawer opened from the top bar.
+// Matches DashboardLayout's MobileHeader (lg:hidden) and the sidebar's lg:
+// classes: at 768 the sidebar used to pin open while the top bar's menu button
+// still showed, leaving tablets a third of the screen narrower.
+const MOBILE_BREAKPOINT = 1024
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)

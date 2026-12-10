@@ -15,6 +15,7 @@ function item(overrides: Partial<InventoryItem>): InventoryItem {
     unitCostMinor: 100,
     currency: 'GHS',
     category: null,
+    condition: 'new',
     reorderThreshold: null,
     supplierId: null,
     archivedAt: null,
@@ -45,6 +46,14 @@ describe('inventoryCardStats', () => {
 
   it('treats a search query as a filter', () => {
     const stats = inventoryCardStats([pipe], [cable, pipe], ALL, ALL, 'pipe')
+    expect(stats).toEqual({ isFiltered: true, itemCount: 1, lowStockCount: 1 })
+  })
+})
+
+describe('inventoryCardStats with a condition filter', () => {
+  it('counts only matching items when another filter such as condition is active', () => {
+    const used = item({ id: 'u', condition: 'used', lowStock: true })
+    const stats = inventoryCardStats([used], [used, item({ id: 'x', lowStock: true })], ALL, ALL, '', true)
     expect(stats).toEqual({ isFiltered: true, itemCount: 1, lowStockCount: 1 })
   })
 })

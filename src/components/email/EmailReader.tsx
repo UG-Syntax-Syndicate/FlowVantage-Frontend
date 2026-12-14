@@ -1,10 +1,11 @@
-import { ExternalLink, FolderInput, Paperclip, Star, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import { ExternalLink, FolderInput, ImageOff, Paperclip, Star, TriangleAlert } from 'lucide-react'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../ui/sheet'
 import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
 import { Avatar } from '../common/Avatar'
 import { pickAvatar } from '../../lib/avatars'
-import { emailDocument, useEmailContent } from '../../features/email/content'
+import { emailDocument, hasRemoteImages, useEmailContent } from '../../features/email/content'
 import { FileToProjectMenu } from '../../features/integrations/components/FileToProjectMenu'
 import { useFileItems } from '../../features/integrations/hooks'
 import { showToast } from '../../lib/toast'
@@ -27,6 +28,11 @@ function formatSize(bytes: number | null): string {
 /** The full message, opened from a row in the mail list. */
 export function EmailReader({ email, project, onClose, onToggleStar }: EmailReaderProps) {
   const content = useEmailContent(email?.id ?? null)
+  // Remote images are shown per email, on request: keyed by id, so opening
+  // the next email starts blocked again.
+  const [imagesShownFor, setImagesShownFor] = useState<string | null>(null)
+  const showRemoteImages = Boolean(email && imagesShownFor === email.id)
+  const imagesBlocked = Boolean(content.data && !showRemoteImages && hasRemoteImages(content.data.html))
   const fileItems = useFileItems()
 
   function fileTo(projectId: string | null) {
@@ -92,6 +98,20 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
               </div>
             </SheetHeader>
 
+            {imagesBlocked && email && (
+              <div className="flex items-center gap-2 border-b border-line bg-slate-50 px-6 py-2 text-xs text-slate-600">
+                <ImageOff size={14} className="shrink-0 text-slate-400" />
+                <span className="flex-1">Images are hidden so the sender can't tell when you open this email.</span>
+                <button
+                  type="button"
+                  onClick={() => setImagesShownFor(email.id)}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Show images
+                </button>
+              </div>
+            )}
+
             {content.data && !content.data.complete && (
               <div className="flex items-start gap-2 border-b border-amber-200 bg-amber-50 px-6 py-2.5 text-xs text-amber-800">
                 <TriangleAlert size={14} className="mt-0.5 shrink-0" />
@@ -135,7 +155,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
                   // can render but never run code or reach this app.
                   sandbox="allow-popups allow-popups-to-escape-sandbox"
                   referrerPolicy="no-referrer"
-                  srcDoc={emailDocument(content.data)}
+                  srcDoc={emailDocument(content.data, { remoteImages: showRemoteImages })}
                   className="h-full w-full border-0 bg-white"
                 />
               )}

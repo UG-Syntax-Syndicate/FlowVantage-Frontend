@@ -4,7 +4,6 @@ import type { Area, Point } from 'react-easy-crop'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '../ui/dialog'
 import { Button } from '../ui/button'
 
-/** Matches the aspect-[3/1] applied to both ProjectCard's thumbnail and this page's banner. */
 export const PROJECT_COVER_ASPECT_RATIO = 3 / 1
 
 interface ImageCropModalProps {
@@ -22,7 +21,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   })
 }
 
-/** Draws the chosen crop rectangle onto a canvas and returns it as a File, same name/type as the source. */
 async function getCroppedFile(imageSrc: string, area: Area, fileName: string, mimeType: string): Promise<File> {
   const image = await loadImage(imageSrc)
   const canvas = document.createElement('canvas')
@@ -38,33 +36,58 @@ async function getCroppedFile(imageSrc: string, area: Area, fileName: string, mi
   return new File([blob], fileName, { type: mimeType })
 }
 
-/**
- * Lets the user reposition/zoom a picked image before it becomes a project
- * cover, instead of leaving `background-position: center` to silently decide
- * what's visible. The crop output still goes through the existing
- * optimizeImage()/convertImageToWebp() pipeline unchanged - this only adds a
- * step in front of it.
- */
 export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProps) {
-  const [imageUrl] = useState(() => URL.createObjectURL(file))
+  const [imageSrc, setImageSrc] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [crop, setCrop] = useState<Point>({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
   const [saving, setSaving] = useState(false)
 
-  useEffect(() => () => URL.revokeObjectURL(imageUrl), [imageUrl])
+  useEffect(() => {
+    let active = true
+    setImageSrc(null)
+    setLoadError(null)
+    setCroppedAreaPixels(null)
+    setCrop({ x: 0, y: 0 })
+    setZoom(1)
+
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (!active) return
+      if (typeof reader.result === 'string') {
+        // Verify the browser can actually decode it as an image
+        loadImage(reader.result)
+          .then(() => {
+            if (active) setImageSrc(reader.result as string)
+          })
+          .catch(() => {
+            if (active) setLoadError('This image file could not be loaded. Try another PNG or JPG.')
+          })
+      }
+    }
+    reader.onerror = () => {
+      if (active) setLoadError('Failed to read the selected file.')
+    }
+    reader.readAsDataURL(file)
+
+    return () => {
+      active = false
+    }
+  }, [file])
 
   const handleCropComplete = useCallback((_area: Area, areaPixels: Area) => {
     setCroppedAreaPixels(areaPixels)
   }, [])
 
   const handleSave = async () => {
-    if (!croppedAreaPixels) return
+    if (!imageSrc || !croppedAreaPixels) return
     setSaving(true)
     try {
-      const cropped = await getCroppedFile(imageUrl, croppedAreaPixels, file.name, file.type || 'image/jpeg')
+      const cropped = await getCroppedFile(imageSrc, croppedAreaPixels, file.name, file.type || 'image/jpeg')
       onCropped(cropped)
     } catch {
+      setLoadError('Could not crop this image.')
       setSaving(false)
     }
   }
@@ -76,16 +99,22 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
           <DialogTitle>Adjust cover image</DialogTitle>
         </DialogHeader>
 
-        <div className="relative h-72 w-full overflow-hidden rounded-xl bg-slate-900">
-          <Cropper
-            image={imageUrl}
-            crop={crop}
-            zoom={zoom}
-            aspect={PROJECT_COVER_ASPECT_RATIO}
-            onCropChange={setCrop}
-            onZoomChange={setZoom}
-            onCropComplete={handleCropComplete}
-          />
+        <div className="relative flex h-72 w-full items-center justify-center overflow-hidden rounded-xl bg-slate-900">
+          {loadError ? (
+            <p className="px-4 text-center text-sm text-rose-300">{loadError}</p>
+          ) : imageSrc ? (
+            <Cropper
+              image={imageSrc}
+              crop={crop}
+              zoom={zoom}
+              aspect={PROJECT_COVER_ASPECT_RATIO}
+              onCropChange={setCrop}
+              onZoomChange={setZoom}
+              onCropComplete={handleCropComplete}
+            />
+          ) : (
+            <p className="text-sm text-slate-400">Loading image…</p>
+          )}
         </div>
 
         <div className="flex items-center gap-3 px-1">
@@ -99,6 +128,7 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
             onChange={(event) => setZoom(Number(event.target.value))}
             className="h-1.5 flex-1 accent-accent-500"
             aria-label="Zoom"
+            disabled={!imageSrc || Boolean(loadError)}
           />
         </div>
 
@@ -106,7 +136,12 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
           <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
             Cancel
           </Button>
-          <Button type="button" loading={saving} onClick={handleSave} disabled={saving || !croppedAreaPixels}>
+          <Button
+            type="button"
+            loading={saving}
+            onClick={handleSave}
+            disabled={saving || !imageSrc || !croppedAreaPixels || Boolean(loadError)}
+          >
             {saving ? 'Saving…' : 'Save'}
           </Button>
         </DialogFooter>

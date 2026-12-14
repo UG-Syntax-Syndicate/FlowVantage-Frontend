@@ -26,7 +26,7 @@ export function TwoFactorChallengeModal() {
     setSubmitting(true)
     setError('')
     try {
-      const result = await validateTwoFactorLogin(twoFactorChallenge.userId, code)
+      const result = await validateTwoFactorLogin(twoFactorChallenge.userId, code, twoFactorChallenge.challenge)
       if (result.status === 'ok') {
         resolveTwoFactorChallenge(result.sessionToken)
         showToast('success', 'Signed in')

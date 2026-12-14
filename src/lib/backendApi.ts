@@ -171,6 +171,7 @@ interface BackendSessionPayload {
   user?: BackendSessionUser
   requiresTwoFactor?: boolean
   userId?: string
+  challenge?: string
   workspaces?: unknown[]
 }
 
@@ -188,7 +189,7 @@ interface BackendSessionPayload {
  */
 export type BackendSessionResult =
   | { status: 'ok'; sessionToken: string; user: BackendSessionUser; workspaces?: unknown[] }
-  | { status: 'requiresTwoFactor'; userId: string }
+  | { status: 'requiresTwoFactor'; userId: string; challenge: string }
 
 async function sendOnce<T>(
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
@@ -406,7 +407,7 @@ function toSessionResult(payload: BackendSessionPayload): BackendSessionResult {
     if (typeof payload.userId !== 'string' || payload.userId.length === 0) {
       throw new Error('Backend requested 2FA but returned no userId')
     }
-    return { status: 'requiresTwoFactor', userId: payload.userId }
+    return { status: 'requiresTwoFactor', userId: payload.userId, challenge: payload.challenge ?? '' }
   }
 
   const sessionToken = payload.sessionTransport === 'cookie' ? COOKIE_SESSION : payload.sessionToken
@@ -463,8 +464,12 @@ export async function exchangeFirebaseSession(idToken: string): Promise<BackendS
 }
 
 /** Completes a two-step login by validating the TOTP code for a pending 2FA challenge. */
-export async function validateTwoFactorLogin(userId: string, token: string): Promise<BackendSessionResult> {
-  const payload = await postJson<BackendSessionPayload>('/auth/2fa/validate', { userId, token })
+export async function validateTwoFactorLogin(
+  userId: string,
+  token: string,
+  challenge: string,
+): Promise<BackendSessionResult> {
+  const payload = await postJson<BackendSessionPayload>('/auth/2fa/validate', { userId, token, challenge })
   return toSessionResult(payload)
 }
 

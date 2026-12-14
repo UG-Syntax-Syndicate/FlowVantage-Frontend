@@ -46,7 +46,7 @@ test('sign in, create a project, add a task', async ({ page, request }) => {
   await page.goto(`/dashboard/projects/${projectId}`)
   await expect(page.getByText('Website relaunch').first()).toBeVisible()
 
-  await page.getByRole('tab', { name: 'Timeline' }).click()
+  await page.getByRole('tab', { name: 'Tasks' }).click()
   await page.getByRole('button', { name: 'Add Task' }).first().click()
   await page.getByPlaceholder('e.g. Write launch announcement').fill('Draft the homepage copy')
   await page.getByRole('button', { name: 'Add task', exact: true }).click()

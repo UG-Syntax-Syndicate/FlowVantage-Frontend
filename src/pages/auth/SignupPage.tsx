@@ -39,7 +39,7 @@ const schema = z
     email: z.string().min(1, 'Email is required').email('Enter a valid email address'),
     password: z
       .string()
-      .min(8, 'Password must be at least 8 characters')
+      .min(12, 'Password must be at least 12 characters')
       .refine(isPasswordStrong, 'Password does not meet all the requirements below'),
     confirmPassword: z.string().min(1, 'Confirm your password'),
     accountType: z.enum(['personal', 'organization']),
@@ -181,7 +181,7 @@ export function SignupPage() {
             id="password"
             autoComplete="new-password"
             {...register('password')}
-            placeholder="at least 8 characters"
+            placeholder="at least 12 characters"
           />
           {errors.password && <p className="text-sm text-rose-600">{errors.password.message}</p>}
           {/* The meter lists every rule and ticks them off as they are met, so
@@ -203,7 +203,7 @@ export function SignupPage() {
             id="confirmPassword"
             autoComplete="new-password"
             {...register('confirmPassword')}
-            placeholder="at least 8 characters"
+            placeholder="at least 12 characters"
           />
           {errors.confirmPassword && <p className="text-sm text-rose-600">{errors.confirmPassword.message}</p>}
         </div>

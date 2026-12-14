@@ -15,6 +15,8 @@ interface UploadSignature {
   apiKey: string
   cloudName: string
   folder: string
+  /** Signed into the upload for avatars and covers (images only); must be sent back unchanged. */
+  allowedFormats?: string | null
 }
 
 interface ApiEnvelope<T> {
@@ -47,7 +49,7 @@ export async function uploadToCloudinary(
   purpose: UploadPurpose,
   projectId?: string,
 ): Promise<CloudinaryUploadResult> {
-  const { signature, timestamp, apiKey, cloudName, folder } = await getUploadSignature(purpose, projectId)
+  const { signature, timestamp, apiKey, cloudName, folder, allowedFormats } = await getUploadSignature(purpose, projectId)
 
   const formData = new FormData()
   formData.append('file', blob, fileName)
@@ -55,6 +57,7 @@ export async function uploadToCloudinary(
   formData.append('timestamp', String(timestamp))
   formData.append('signature', signature)
   formData.append('folder', folder)
+  if (allowedFormats) formData.append('allowed_formats', allowedFormats)
 
   const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`, {
     method: 'POST',

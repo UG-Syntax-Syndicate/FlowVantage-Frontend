@@ -233,7 +233,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (result.status === 'requiresTwoFactor') {
         clearBackendSessionToken()
         setBackendSessionToken(null)
-        setTwoFactorChallenge({ userId: result.userId })
+        setTwoFactorChallenge({ userId: result.userId, challenge: result.challenge })
         return null
       }
 
@@ -298,7 +298,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (result.status === 'requiresTwoFactor') {
           clearBackendSessionToken()
           setBackendSessionToken(null)
-          setTwoFactorChallenge({ userId: result.userId })
+          setTwoFactorChallenge({ userId: result.userId, challenge: result.challenge })
           return
         }
 

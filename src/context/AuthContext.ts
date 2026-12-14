@@ -4,6 +4,8 @@ import type { UserProfile } from '../types/user'
 
 export interface TwoFactorChallenge {
   userId: string
+  /** Signed proof of the first sign-in step; the backend checks a 2FA code only alongside it (valid 5 minutes). */
+  challenge: string
 }
 
 export interface AuthContextValue {

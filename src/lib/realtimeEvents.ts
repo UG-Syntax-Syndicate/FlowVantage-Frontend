@@ -1,5 +1,4 @@
 import { REALTIME_BASE_URL, fetchRealtimeTicket } from './backendApi'
-import { COOKIE_SESSION } from './backendSession'
 
 /** Kept narrow on purpose — see src/hooks/useRealtimeSync.ts for why. */
 export type RealtimeResourceType =
@@ -47,17 +46,14 @@ export function connectRealtimeEvents(sessionToken: string, onChange: (event: Re
   let stopped = false
 
   /**
-   * The stream URL. A cookie session cannot hand its token to EventSource (the
-   * point of the cookie is that scripts cannot read it), so it fetches a
-   * one-minute ticket first, freshly for every (re)connect. An older Bearer
-   * session still passes its token, as before.
+   * The stream URL, opened with a one-minute ticket fetched freshly for every
+   * (re)connect. EventSource cannot send headers, and the session token
+   * itself never goes in a URL: URLs end up in proxy logs and history. The
+   * backend no longer accepts `?token=`.
    */
   async function streamUrl(): Promise<string> {
-    if (sessionToken === COOKIE_SESSION) {
-      const ticket = await fetchRealtimeTicket(sessionToken)
-      return `${REALTIME_BASE_URL}/realtime/stream?ticket=${encodeURIComponent(ticket)}`
-    }
-    return `${REALTIME_BASE_URL}/realtime/stream?token=${encodeURIComponent(sessionToken)}`
+    const ticket = await fetchRealtimeTicket(sessionToken)
+    return `${REALTIME_BASE_URL}/realtime/stream?ticket=${encodeURIComponent(ticket)}`
   }
 
   function scheduleReconnect() {

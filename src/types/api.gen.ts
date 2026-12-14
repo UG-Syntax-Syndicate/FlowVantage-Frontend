@@ -797,13 +797,13 @@ export interface paths {
         };
         /**
          * Server-Sent Events stream of the caller's own data changes
-         * @description Kept open indefinitely; sends a `data-changed` event whenever a mutating request the caller (or another of their own open tabs/devices) makes succeeds, so the frontend can invalidate its cache without a manual reload. Since EventSource can't set an Authorization header, the session token may be passed as `?token=` instead of a Bearer header for this endpoint only.
+         * @description Kept open indefinitely; sends a `data-changed` event whenever a mutating request the caller (or another of their own open tabs/devices) makes succeeds, so the frontend can invalidate its cache without a manual reload. Since EventSource can't set an Authorization header, it is opened with a one-minute `?ticket=` from POST /realtime/ticket.
          */
         get: {
             parameters: {
                 query?: {
-                    /** @description Session token, when it can't be sent as an Authorization header (EventSource). */
-                    token?: string;
+                    /** @description One-minute ticket from POST /realtime/ticket (EventSource cannot send headers). */
+                    ticket?: string;
                 };
                 header?: never;
                 path?: never;
@@ -823,6 +823,35 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/realtime/ticket": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A one-minute ticket for opening the realtime stream
+         * @description For cookie sessions: EventSource cannot send headers and connects to the API directly, so the page fetches a ticket and opens `/realtime/stream?ticket=...`. The ticket expires after 60 seconds.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: never;
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -1877,6 +1906,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/invitations/{token}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What an invite link is for, before signing in
+         * @description Public: the token is the secret. Returns the invited address, the workspace and project names, who sent it, and its status (pending, accepted, revoked, expired), so the invite page can tell the visitor which account to sign in with.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The invitation summary. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/invitations": {
         parameters: {
             query?: never;
@@ -1885,13 +1954,14 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List a workspace's pending invitations
-         * @description Workspace owner/admin only.
+         * List a workspace's (or one project's) pending invitations
+         * @description Workspace owner/admin for the whole workspace. With projectId, anyone who manages that project may list its invitations.
          */
         get: {
             parameters: {
                 query: {
                     workspaceId: string;
+                    projectId?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1936,10 +2006,10 @@ export interface paths {
                         /** Format: email */
                         email: string;
                         /**
-                         * @default member
+                         * @description Defaults to guest for a project invite, member otherwise
                          * @enum {string}
                          */
-                        workspaceRole?: "owner" | "admin" | "member";
+                        workspaceRole?: "owner" | "admin" | "member" | "guest";
                         /** @enum {string} */
                         projectRole?: "owner" | "contributor" | "viewer";
                     };
@@ -2109,7 +2179,10 @@ export interface paths {
             responses: never;
         };
         put?: never;
-        /** Add an item to the catalogue */
+        /**
+         * Add an item to the catalogue
+         * @description `condition` is one of new, like_new, fairly_used, used, refurbished or damaged (default new). An optional `openingQuantity` (with an optional `openingLocationId`) is recorded as a receipt in the same transaction, so the item arrives with stock on hand and the ledger shows where it came from.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -2134,7 +2207,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update a catalogue item */
+        /**
+         * Update a catalogue item
+         * @description Fields present in the body are written, including null to clear an optional field (SKU, category, supplier, reorder threshold, description); absent fields are left alone. Stock never changes here.
+         */
         put: {
             parameters: {
                 query?: never;
@@ -3906,6 +3982,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/emails/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The full message, for reading
+         * @description Synced mail is stored with a snippet; the first call fetches the full body from Gmail or Outlook with the owner's connection and stores it. `html` is the sender's HTML and must be rendered sandboxed (no scripts, no same-origin). `complete` is false, with `error`, when the provider could not be reached and only the snippet is available.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The message content. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/documents": {
         parameters: {
             query?: never;
@@ -5079,7 +5195,7 @@ export interface paths {
         put?: never;
         /**
          * Log in with a Firebase ID token
-         * @description Same as signup, for returning users. Returns `requiresTwoFactor` true and a `userId` instead of a session token when 2FA is enabled.
+         * @description Same as signup, for returning users. Returns `requiresTwoFactor` true, a `userId` and a 5-minute `challenge` instead of a session token when 2FA is enabled.
          */
         post: {
             parameters: {
@@ -5425,6 +5541,8 @@ export interface paths {
                     "application/json": {
                         /** @description 6-digit TOTP code. */
                         token: string;
+                        /** @description The challenge /auth/login returned with requiresTwoFactor; valid for 5 minutes. */
+                        challenge?: string;
                     };
                 };
             };

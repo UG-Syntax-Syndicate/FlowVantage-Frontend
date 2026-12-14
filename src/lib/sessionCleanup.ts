@@ -11,7 +11,7 @@ import { clearPendingAccountType } from './pendingAccountType'
  * that ordering; Firebase clears its own IndexedDB persistence on sign-out.
  */
 export function clearAllClientSession(): void {
-  clearBackendSessionToken() // localStorage: flowvantage.backendSessionToken
+  clearBackendSessionToken() // sessionStorage: flowvantage.backendSessionToken
   clearActivity() // localStorage: flowvantage.lastActivityAt
   clearPendingAuthRedirect() // in-memory redirect hint
   clearPendingAccountType() // sessionStorage: flowvantage.pendingAccountType

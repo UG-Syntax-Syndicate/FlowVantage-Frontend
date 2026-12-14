@@ -6,6 +6,7 @@ import { auth } from '../lib/firebase'
 import { logAuditEvent } from '../lib/auditLog'
 import {
   exchangeFirebaseSession,
+  ApiError,
   fetchBackendMe,
   logoutBackendSession,
   registerSessionRefresher,
@@ -338,6 +339,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!cancelled && auth.currentUser?.uid === currentUser.uid) {
           clearBackendSessionToken()
           setBackendSessionToken(null)
+          // 401: the backend refused the sign-in itself (too old - see
+          // SESSION_MAX_SIGNIN_AGE_HOURS), so staying signed in to Firebase
+          // would only leave the app half-signed-in. Back to the login page.
+          if (error instanceof ApiError && error.status === 401) {
+            clearAllClientSession()
+            setTwoFactorChallenge(null)
+            setSessionExpired(true)
+            publishAuthEvent('expired')
+            void signOut(auth).catch(() => {})
+          }
         }
       })
 

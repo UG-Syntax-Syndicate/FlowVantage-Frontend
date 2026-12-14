@@ -1,5 +1,12 @@
 import { initializeApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, OAuthProvider } from 'firebase/auth'
+import {
+  browserPopupRedirectResolver,
+  browserSessionPersistence,
+  connectAuthEmulator,
+  GoogleAuthProvider,
+  initializeAuth,
+  OAuthProvider,
+} from 'firebase/auth'
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -12,7 +19,27 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig)
 
-export const auth = getAuth(app)
+/**
+ * Signed-in state lives in sessionStorage, not IndexedDB: closing the tab or
+ * the browser signs you out, and reopening the app the next day asks for a
+ * password again. With Firebase's default (local) persistence a device stayed
+ * signed in indefinitely and the app silently minted a fresh backend session
+ * from it. The backend enforces the same rule independently - it refuses a
+ * Firebase sign-in older than SESSION_MAX_SIGNIN_AGE_HOURS.
+ */
+export const auth = initializeAuth(app, {
+  persistence: browserSessionPersistence,
+  popupRedirectResolver: browserPopupRedirectResolver,
+})
+
+// Earlier builds kept the Firebase user (including its long-lived refresh
+// token) in IndexedDB. Nothing reads it any more; delete it so the credential
+// does not sit on the device.
+try {
+  indexedDB?.deleteDatabase('firebaseLocalStorageDb')
+} catch {
+  // IndexedDB unavailable (private mode) - nothing was stored there.
+}
 
 // Firebase is strictly an auth provider - profile data and audit logs live
 // in the FlowVantage-Backend (Neon/Postgres) instead, and images upload

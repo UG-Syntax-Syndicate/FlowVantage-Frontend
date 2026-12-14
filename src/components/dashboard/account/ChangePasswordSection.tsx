@@ -13,7 +13,7 @@ import { ReauthModal } from './ReauthModal'
 
 const schema = z
   .object({
-    newPassword: z.string().min(8, 'Password must be at least 8 characters'),
+    newPassword: z.string().min(12, 'Password must be at least 12 characters'),
     confirmPassword: z.string().min(1, 'Confirm your new password'),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {

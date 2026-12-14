@@ -5,7 +5,7 @@ const MESSAGES: Record<string, string> = {
   'auth/wrong-password': 'No account found with that email and password.',
   'auth/invalid-credential': 'No account found with that email and password.',
   'auth/email-already-in-use': 'An account with this email already exists.',
-  'auth/weak-password': 'Choose a password with at least 8 characters.',
+  'auth/weak-password': 'Choose a password with at least 12 characters.',
   'auth/popup-blocked': 'Your browser blocked the sign-in popup. Please allow popups and try again.',
   'auth/popup-closed-by-user': '',
   'auth/cancelled-popup-request': '',

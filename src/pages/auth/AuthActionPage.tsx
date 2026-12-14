@@ -13,7 +13,7 @@ import { AuthLoadingOverlay } from '../../components/auth/AuthLoadingOverlay'
 import { Alert } from '../../components/common/Alert'
 
 const resetSchema = z.object({
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z.string().min(12, 'Password must be at least 12 characters'),
   confirmPassword: z.string().min(1, 'Confirm your password'),
 }).refine((data) => data.password === data.confirmPassword, {
   message: 'Passwords do not match',

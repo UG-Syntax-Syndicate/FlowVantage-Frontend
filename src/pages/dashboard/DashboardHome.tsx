@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Layers, CheckCircle2, Clock, AlertTriangle, Plus, UserPlus, TrendingUp } from 'lucide-react'
+import { Layers, CheckCircle2, Clock, AlertTriangle, Plus, UserPlus, TrendingUp, Eye } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useMeetings } from '../../features/calendar/hooks'
 import { useMembers, useProjects } from '../../features/projects/hooks'
@@ -21,7 +21,10 @@ import { BrandedLoadingOverlay } from '../../components/common/BrandedLoadingOve
 import { TASK_STATUS_META } from '../../types/statusMeta'
 import { computeProjectStats } from '../../lib/taskStats'
 import { formatShortDate } from '../../lib/formatDate'
-import { showToast } from '../../lib/toast'
+import { InviteDialog } from '../../components/invitations/InviteDialog'
+import { useWorkspace } from '../../hooks/useWorkspace'
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions'
+import { workspaceLabel } from '../../lib/workspaceDisplay'
 import { ListRowsSkeleton } from '../../components/common/skeletons/ListRowsSkeleton'
 
 const DAY_MS = 86_400_000
@@ -35,6 +38,9 @@ export function DashboardHome() {
   const { data: members = [] } = useMembers()
   const { data: meetings = [] } = useMeetings()
   const [createProjectOpen, setCreateProjectOpen] = useState(false)
+  const [inviteOpen, setInviteOpen] = useState(false)
+  const { activeWorkspace } = useWorkspace()
+  const { isGuest, canCreateProject } = useWorkspacePermissions()
 
   const projectStats = computeProjectStats(projects)
   const memberById = new Map(members.map((m) => [m.id, m]))
@@ -99,24 +105,38 @@ export function DashboardHome() {
             </div>
             <div className="flex items-center gap-3">
               <AvatarStack members={members} size={30} max={4} />
-              <button
-                type="button"
-                onClick={() => showToast('info', 'Invites aren’t wired up yet')}
-                className="flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
-              >
-                <UserPlus size={15} strokeWidth={2} />
-                Invite
-              </button>
-              <button
-                type="button"
-                onClick={() => setCreateProjectOpen(true)}
-                className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95"
-              >
-                <Plus size={16} strokeWidth={2} />
-                Add Project
-              </button>
+              {!isGuest && (
+                <button
+                  type="button"
+                  onClick={() => setInviteOpen(true)}
+                  className="flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                >
+                  <UserPlus size={15} strokeWidth={2} />
+                  Invite
+                </button>
+              )}
+              {canCreateProject && (
+                <button
+                  type="button"
+                  onClick={() => setCreateProjectOpen(true)}
+                  className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95"
+                >
+                  <Plus size={16} strokeWidth={2} />
+                  Add Project
+                </button>
+              )}
             </div>
           </div>
+
+          {isGuest && activeWorkspace && (
+            <div className="flex items-start gap-3 rounded-xl border border-accent-200 bg-accent-50 px-4 py-3 text-sm text-slate-700">
+              <Eye size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-primary" />
+              <p>
+                You're a guest in <span className="font-semibold">{workspaceLabel(activeWorkspace, userProfile?.id)}</span>.
+                You can see and work on the projects you were invited to — nothing else in this workspace is shared with you.
+              </p>
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-5">
             <Reveal delay={0} className="flex flex-1 min-w-[220px]">
@@ -176,14 +196,16 @@ export function DashboardHome() {
                 <Card className="gap-4 overflow-visible rounded-2xl border border-line bg-white p-6 shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)] ring-0">
                   <div className="flex items-center justify-between">
                     <h2 className="text-base font-semibold text-slate-900">Team Collaboration</h2>
+                    {!isGuest && (
                     <button
                       type="button"
-                      onClick={() => showToast('info', 'Adding members isn’t wired up yet')}
+                      onClick={() => setInviteOpen(true)}
                       className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
                     >
                       <UserPlus size={13} strokeWidth={2} />
                       Add Member
                     </button>
+                    )}
                   </div>
 
                   <div className="flex max-h-[280px] flex-col gap-3 overflow-y-auto pr-1">
@@ -248,6 +270,7 @@ export function DashboardHome() {
         </div>
       </div>
 
+      {inviteOpen && <InviteDialog onClose={() => setInviteOpen(false)} />}
       {createProjectOpen && (
         <CreateProjectModal
           onClose={() => setCreateProjectOpen(false)}

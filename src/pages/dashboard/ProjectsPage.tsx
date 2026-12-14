@@ -13,6 +13,7 @@ import { DeleteProjectDialog } from '../../components/projects/DeleteProjectDial
 import { useFolders } from '../../features/folders/hooks'
 import { useProjects } from '../../features/projects/hooks'
 import { useCanDeleteProject } from '../../features/projects/useCanDeleteProject'
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions'
 import type { Project } from '../../types/project'
 import { Reveal } from '../../components/motion/Reveal'
 import { staggerDelay } from '../../lib/motion'
@@ -23,6 +24,7 @@ export function ProjectsPage() {
   const { data: folders = [] } = useFolders()
   const [searchQuery, setSearchQuery] = useState('')
   const [createProjectOpen, setCreateProjectOpen] = useState(false)
+  const { canCreateProject } = useWorkspacePermissions()
   const [createFolderOpen, setCreateFolderOpen] = useState(false)
   const [allTodosOpen, setAllTodosOpen] = useState(false)
   const [deleting, setDeleting] = useState<Project | null>(null)
@@ -43,14 +45,16 @@ export function ProjectsPage() {
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
         actions={
-          <button
-            type="button"
-            onClick={() => setCreateProjectOpen(true)}
-            className="hidden items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95 sm:flex"
-          >
-            <Plus size={16} strokeWidth={2} />
-            Add Project
-          </button>
+          canCreateProject ? (
+            <button
+              type="button"
+              onClick={() => setCreateProjectOpen(true)}
+              className="hidden items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95 sm:flex"
+            >
+              <Plus size={16} strokeWidth={2} />
+              Add Project
+            </button>
+          ) : undefined
         }
       />
 

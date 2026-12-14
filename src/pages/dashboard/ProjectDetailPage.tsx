@@ -24,6 +24,9 @@ import {
   MessageCircle,
   MoreHorizontal,
   Settings,
+  ListChecks,
+  StickyNote,
+  Mail,
 } from 'lucide-react'
 import { useAttachProjectToFolder, useDetachProjectFromFolder, useFolders } from '../../features/folders/hooks'
 import { useMembers, useProjects, useUpdateProjectImage } from '../../features/projects/hooks'
@@ -32,6 +35,7 @@ import { useMeetings } from '../../features/calendar/hooks'
 import { useTodos } from '../../features/todos/hooks'
 import { useProjectMembers } from '../../hooks/useWorkspacesData'
 import { useWorkspaceRole } from '../../hooks/useWorkspace'
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions'
 import { useAuth } from '../../hooks/useAuth'
 import { useUnreadMessageCounts } from '../../hooks/useCollaborationData'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
@@ -69,7 +73,7 @@ import { Skeleton } from '../../components/ui/skeleton'
  * answer to "what is this project"; everything after it is a place you go to
  * do one specific thing.
  */
-const TABS = ['overview', 'timeline', 'team', 'documents', 'chat', 'materials', 'settings'] as const
+const TABS = ['overview', 'tasks', 'timeline', 'team', 'documents', 'notes', 'emails', 'chat', 'materials', 'settings'] as const
 type TabValue = (typeof TABS)[number]
 
 function isTabValue(value: string | null): value is TabValue {
@@ -89,9 +93,9 @@ export function ProjectDetailPage() {
   const { data: unreadCounts = {} } = useUnreadMessageCounts()
   const { userProfile } = useAuth()
   const workspaceRole = useWorkspaceRole()
+  const { canCreateProject } = useWorkspacePermissions()
   const attachFolder = useAttachProjectToFolder()
   const detachFolder = useDetachProjectFromFolder()
-  const [taskExpandSignal, setTaskExpandSignal] = useState(0)
   const coverInputRef = useRef<HTMLInputElement>(null)
   const updateProjectImage = useUpdateProjectImage()
   const [pendingCoverFile, setPendingCoverFile] = useState<File | null>(null)
@@ -176,13 +180,10 @@ export function ProjectDetailPage() {
   const currentProjectId = project.id
   const currentProjectName = project.name
 
-  // "View all" on the todos panel sends you to the tab that holds the full
-  // task list. No scrollIntoView any more: the widget lives in a tab that is
-  // unmounted at the moment this runs, so the ref would be null - switching
-  // to it puts it at the top of the view anyway.
+  // "View all" on the todos panel sends you to the Tasks tab, which already
+  // shows the full task views at page height.
   function handleTodosViewAll() {
-    handleTabChange('timeline')
-    setTaskExpandSignal((signal) => signal + 1)
+    handleTabChange('tasks')
   }
 
   function handleCoverChange(event: ChangeEvent<HTMLInputElement>) {
@@ -274,10 +275,12 @@ export function ProjectDetailPage() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button type="button" onClick={() => setCreatingProject(true)}>
-            <Plus size={15} strokeWidth={2} />
-            Add Project
-          </Button>
+          {canCreateProject && (
+            <Button type="button" onClick={() => setCreatingProject(true)}>
+              <Plus size={15} strokeWidth={2} />
+              Add Project
+            </Button>
+          )}
 
           {canManage && (
             <DropdownMenu>
@@ -327,11 +330,22 @@ export function ProjectDetailPage() {
 
       <Tabs value={activeTab} onValueChange={handleTabChange}>
         {/* Scrolls rather than wraps: a wrapped tab bar changes height as the
-            active tab moves, which shifts the whole page under the cursor. */}
-        <TabsList className="max-w-full justify-start overflow-x-auto">
+            active tab moves, which shifts the whole page under the cursor.
+            overflow-x alone forces overflow-y to auto too (CSS spec), which drew
+            a vertical scroll arrow; y is clipped and the bar itself hidden. */}
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <TabsTrigger value="overview">
             <LayoutDashboard size={14} strokeWidth={2} />
             Overview
+          </TabsTrigger>
+          <TabsTrigger value="tasks">
+            <ListChecks size={14} strokeWidth={2} />
+            Tasks
+            {projectTasks.length > 0 && (
+              <span className="ml-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-slate-500">
+                {projectTasks.length}
+              </span>
+            )}
           </TabsTrigger>
           <TabsTrigger value="timeline">
             <GanttChartSquare size={14} strokeWidth={2} />
@@ -349,6 +363,14 @@ export function ProjectDetailPage() {
           <TabsTrigger value="documents">
             <Files size={14} strokeWidth={2} />
             Documents
+          </TabsTrigger>
+          <TabsTrigger value="notes">
+            <StickyNote size={14} strokeWidth={2} />
+            Notes
+          </TabsTrigger>
+          <TabsTrigger value="emails">
+            <Mail size={14} strokeWidth={2} />
+            Emails
           </TabsTrigger>
           <TabsTrigger value="chat">
             <MessagesSquare size={14} strokeWidth={2} />
@@ -493,13 +515,11 @@ export function ProjectDetailPage() {
               <ProjectSourcesPanel projectId={project.id} canManage={canManage} />
 
               <TodosPanel projectId={project.id} onViewAll={handleTodosViewAll} />
-              <NotesPanel projectId={project.id} />
-              <EmailsPanel projectId={project.id} />
             </div>
           </div>
         </TabsContent>
 
-        <TabsContent value="timeline" className="mt-6 flex flex-col gap-6">
+        <TabsContent value="tasks" className="mt-6">
           <ProjectTaskWidget
             projectId={project.id}
             members={widgetMembers}
@@ -507,8 +527,11 @@ export function ProjectDetailPage() {
             todos={projectTodos}
             meetings={projectMeetings}
             project={project}
-            expandSignal={taskExpandSignal}
+            fill
           />
+        </TabsContent>
+
+        <TabsContent value="timeline" className="mt-6 flex flex-col gap-6">
           <ProjectTimelinePanel tasks={projectTasks} />
         </TabsContent>
 
@@ -530,6 +553,14 @@ export function ProjectDetailPage() {
           <div className="rounded-2xl border border-line bg-white p-6 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]">
             <DocumentsSection projectId={project.id} />
           </div>
+        </TabsContent>
+
+        <TabsContent value="notes" className="mt-6">
+          <NotesPanel projectId={project.id} variant="full" />
+        </TabsContent>
+
+        <TabsContent value="emails" className="mt-6">
+          <EmailsPanel projectId={project.id} variant="full" />
         </TabsContent>
 
         <TabsContent value="chat" className="mt-6 flex flex-col gap-6">

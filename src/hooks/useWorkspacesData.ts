@@ -135,8 +135,9 @@ export function useAcceptInvite() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (token: string) => workspacesApi.acceptInvite(token),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.workspaces })
-    },
+    // Returned so mutateAsync waits for the refetch: the caller switches to
+    // the new workspace next, and WorkspaceProvider ignores an id that is not
+    // in the list yet.
+    onSuccess: () => queryClient.refetchQueries({ queryKey: queryKeys.workspaces }),
   })
 }

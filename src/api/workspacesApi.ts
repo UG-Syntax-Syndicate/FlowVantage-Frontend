@@ -31,6 +31,9 @@ export interface WorkspaceRow {
   created_at: string
   member_role?: WorkspaceRole
   memberRole?: WorkspaceRole
+  owner_id?: string | null
+  owner_name?: string | null
+  owner_avatar_url?: string | null
 }
 
 export function mapWorkspace(row: WorkspaceRow): Workspace {
@@ -39,6 +42,9 @@ export function mapWorkspace(row: WorkspaceRow): Workspace {
     name: row.name,
     isPersonal: row.is_personal,
     memberRole: row.memberRole ?? row.member_role ?? 'member',
+    ownerId: row.owner_id ?? null,
+    ownerName: row.owner_name ?? null,
+    ownerPhotoURL: row.owner_avatar_url ?? null,
     createdAt: row.created_at,
   }
 }
@@ -48,7 +54,8 @@ interface WorkspaceMemberRow {
   user_id: string
   role: WorkspaceRole
   display_name: string
-  email: string
+  /** Null when a guest lists the team: they only get their own address. */
+  email: string | null
   avatar_url: string | null
   joined_at: string
 }
@@ -59,7 +66,7 @@ function mapWorkspaceMember(row: WorkspaceMemberRow): WorkspaceMember {
     userId: row.user_id,
     role: row.role,
     name: row.display_name,
-    email: row.email,
+    email: row.email ?? '',
     photoURL: row.avatar_url || pickAvatar(row.email || row.user_id),
     joinedAt: row.joined_at,
   }
@@ -206,6 +213,10 @@ export interface InvitePreview {
   status: 'pending' | 'accepted' | 'revoked' | 'expired'
   expiresAt: string
   workspaceName: string | null
+  /** Who owns the workspace - shown so it is clear whose workspace this is. */
+  workspaceOwnerName?: string | null
+  workspaceId?: string
+  projectId?: string | null
   projectName: string | null
   inviterName: string | null
 }

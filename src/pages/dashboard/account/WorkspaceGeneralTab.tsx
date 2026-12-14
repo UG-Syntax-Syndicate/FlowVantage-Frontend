@@ -1,9 +1,12 @@
 import { Building2, User } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card'
 import { useWorkspace } from '../../../hooks/useWorkspace'
+import { useAuth } from '../../../hooks/useAuth'
+import { isSharedWithMe, workspaceLabel, workspaceSubtitle } from '../../../lib/workspaceDisplay'
 
 export function WorkspaceGeneralTab() {
   const { activeWorkspace, workspaces } = useWorkspace()
+  const myId = useAuth().userProfile?.id
 
   return (
     <div className="flex flex-col gap-6">
@@ -18,13 +21,13 @@ export function WorkspaceGeneralTab() {
                 {activeWorkspace.isPersonal ? <User size={18} strokeWidth={2} /> : <Building2 size={18} strokeWidth={2} />}
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-800">
-                  {activeWorkspace.isPersonal ? 'Personal' : activeWorkspace.name}
-                </p>
+                <p className="text-sm font-medium text-slate-800">{workspaceLabel(activeWorkspace, myId)}</p>
                 <p className="text-sm text-slate-500">
-                  {activeWorkspace.isPersonal
-                    ? 'Private to you — nobody else can ever be added to this workspace.'
-                    : `Organization · your role is ${activeWorkspace.memberRole}`}
+                  {isSharedWithMe(activeWorkspace, myId)
+                    ? `${workspaceSubtitle(activeWorkspace, myId)}${activeWorkspace.memberRole === 'guest' ? ' — you can see only the projects you were invited to.' : ''}`
+                    : activeWorkspace.isPersonal
+                      ? 'Your own workspace.'
+                      : `Organization · your role is ${activeWorkspace.memberRole}`}
                 </p>
               </div>
             </div>
@@ -45,10 +48,10 @@ export function WorkspaceGeneralTab() {
                 {workspace.isPersonal ? <User size={15} strokeWidth={2} /> : <Building2 size={15} strokeWidth={2} />}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-slate-800">
-                  {workspace.isPersonal ? 'Personal' : workspace.name}
+                <p className="truncate text-sm font-medium text-slate-800">{workspaceLabel(workspace, myId)}</p>
+                <p className="text-xs text-slate-400">
+                  {workspaceSubtitle(workspace, myId) ?? <span className="capitalize">{workspace.memberRole}</span>}
                 </p>
-                <p className="text-xs text-slate-400 capitalize">{workspace.memberRole}</p>
               </div>
               {workspace.id === activeWorkspace?.id && (
                 <span className="text-xs font-medium text-primary">Current</span>

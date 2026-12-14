@@ -9,9 +9,11 @@ import { Card } from '../ui/card'
 
 interface NotesPanelProps {
   projectId?: string
+  /** `full` drops the height cap so the list can fill a tab of its own. */
+  variant?: 'card' | 'full'
 }
 
-export function NotesPanel({ projectId }: NotesPanelProps) {
+export function NotesPanel({ projectId, variant = 'card' }: NotesPanelProps) {
   const { data: notes = [] } = useNotes()
   const { data: projects = [] } = useProjects()
   const [viewingNote, setViewingNote] = useState<Note | null>(null)
@@ -33,7 +35,7 @@ export function NotesPanel({ projectId }: NotesPanelProps) {
           View all
         </Link>
       </div>
-      <div className="flex max-h-[360px] flex-col gap-2.5 overflow-y-auto pr-1">
+      <div className={variant === 'full' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3' : 'flex max-h-[360px] flex-col gap-2.5 overflow-y-auto pr-1'}>
         {visibleNotes.map((note) => {
           const project = note.projectId ? projectById.get(note.projectId) : undefined
           return (
@@ -61,7 +63,7 @@ export function NotesPanel({ projectId }: NotesPanelProps) {
             </button>
           )
         })}
-        {visibleNotes.length === 0 && <p className="py-4 text-center text-xs text-slate-400">No notes yet.</p>}
+        {visibleNotes.length === 0 && <p className="col-span-full py-4 text-center text-xs text-slate-400">No notes yet.</p>}
       </div>
 
       {viewingNote && (

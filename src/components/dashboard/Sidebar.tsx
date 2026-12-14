@@ -6,6 +6,7 @@ import { useProjects } from '../../features/projects/hooks'
 import { useUnreadMessageCounts } from '../../hooks/useCollaborationData'
 import { UserMenu } from './UserMenu'
 import { WorkspaceSwitcher } from './WorkspaceSwitcher'
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions'
 import { Avatar } from '../common/Avatar'
 import { getUserAvatarUrl } from '../../lib/avatars'
 import {
@@ -32,6 +33,7 @@ export function Sidebar() {
   // One request for every project's count, so the badges cost nothing per row.
   const { data: unreadCounts = {} } = useUnreadMessageCounts()
   const { pathname } = useLocation()
+  const { isGuest } = useWorkspacePermissions()
   const topProjects = projects.slice(0, 4)
 
   return (
@@ -60,7 +62,7 @@ export function Sidebar() {
                 soon" tooltip is gone - both have full backends and pages, and
                 a dead feature flag is how the stale "no backend endpoint yet"
                 comment survived as long as it did. */}
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => !(isGuest && item.staffOnly)).map((item) => (
               <SidebarMenuItem key={item.to}>
                 <SidebarMenuButton
                   asChild
@@ -83,7 +85,7 @@ export function Sidebar() {
         <SidebarGroup className="mt-6 border-t border-[#333c4e] px-[8px] pt-4">
           <SidebarGroupLabel className="h-auto justify-between px-0 pb-2 text-xs font-medium tracking-wide text-[#d3d2dc] uppercase">
             Projects
-            <Plus size={14} className="text-[#d3d2dc]" />
+            {!isGuest && <Plus size={14} className="text-[#d3d2dc]" />}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-2.5">

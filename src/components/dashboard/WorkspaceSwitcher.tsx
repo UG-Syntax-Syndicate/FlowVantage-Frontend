@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, Building2, ChevronsUpDown, Plus, RefreshCw, User } from 'lucide-react'
+import { AlertTriangle, Building2, ChevronsUpDown, Plus, RefreshCw, User, Users } from 'lucide-react'
 import { useWorkspace } from '../../hooks/useWorkspace'
+import { useAuth } from '../../hooks/useAuth'
+import { isSharedWithMe, workspaceLabel, workspaceSubtitle } from '../../lib/workspaceDisplay'
 import { useCreateOrganization } from '../../hooks/useWorkspacesData'
 import { showToast } from '../../lib/toast'
 import {
@@ -16,10 +18,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
+import type { Workspace } from '../../types/workspace'
 
 export function WorkspaceSwitcher() {
   const { workspaces, activeWorkspace, setActiveWorkspaceId, isLoading, isError, retry } = useWorkspace()
   const [creatingOrg, setCreatingOrg] = useState(false)
+  const { userProfile } = useAuth()
+  const myId = userProfile?.id
 
   // Only a genuine in-flight load shows the shimmer now. This component used to
   // render it for *any* falsy activeWorkspace, which meant a failed load and an
@@ -77,18 +82,17 @@ export function WorkspaceSwitcher() {
             type="button"
             className="flex w-full items-center gap-2 rounded-[10px] border border-white/10 bg-white/5 px-2.5 py-2 text-left transition hover:bg-white/10"
           >
-            {activeWorkspace.isPersonal ? (
-              <User size={16} strokeWidth={2} className="shrink-0 text-[#a0a0a3]" />
-            ) : (
-              <Building2 size={16} strokeWidth={2} className="shrink-0 text-[#a0a0a3]" />
-            )}
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">
-              {activeWorkspace.isPersonal ? 'Personal' : activeWorkspace.name}
+            <WorkspaceIcon workspace={activeWorkspace} myId={myId} size={16} className="shrink-0 text-[#a0a0a3]" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-sm font-medium text-white">{workspaceLabel(activeWorkspace, myId)}</span>
+              {workspaceSubtitle(activeWorkspace, myId) && (
+                <span className="truncate text-[11px] text-[#a0a0a3]">{workspaceSubtitle(activeWorkspace, myId)}</span>
+              )}
             </span>
             <ChevronsUpDown size={14} strokeWidth={2} className="shrink-0 text-[#a0a0a3]" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
+        <DropdownMenuContent align="start" className="w-64">
           <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
           {workspaces.map((workspace) => (
             <DropdownMenuItem
@@ -96,17 +100,18 @@ export function WorkspaceSwitcher() {
               onSelect={() => setActiveWorkspaceId(workspace.id)}
               className="gap-2"
             >
-              {workspace.isPersonal ? (
-                <User size={15} strokeWidth={2} className="text-slate-400" />
-              ) : (
-                <Building2 size={15} strokeWidth={2} className="text-slate-400" />
-              )}
-              <span className="min-w-0 flex-1 truncate">{workspace.isPersonal ? 'Personal' : workspace.name}</span>
+              <WorkspaceIcon workspace={workspace} myId={myId} size={15} className="text-slate-400" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{workspaceLabel(workspace, myId)}</span>
+                {workspaceSubtitle(workspace, myId) && (
+                  <span className="truncate text-[11px] text-slate-400">{workspaceSubtitle(workspace, myId)}</span>
+                )}
+              </span>
               {workspace.id === activeWorkspace.id && <span className="text-xs text-primary">Current</span>}
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />
-          {!activeWorkspace.isPersonal && (
+          {!activeWorkspace.isPersonal && activeWorkspace.memberRole !== 'guest' && (
             <DropdownMenuItem asChild>
               <Link to="/dashboard/account/workspace/members">Manage members</Link>
             </DropdownMenuItem>
@@ -126,6 +131,22 @@ export function WorkspaceSwitcher() {
       )}
     </>
   )
+}
+
+/** Your own personal workspace, an organization, or someone else's space you were invited into. */
+function WorkspaceIcon({
+  workspace,
+  myId,
+  size,
+  className,
+}: {
+  workspace: Workspace
+  myId: string | undefined
+  size: number
+  className: string
+}) {
+  const Icon = isSharedWithMe(workspace, myId) && workspace.isPersonal ? Users : workspace.isPersonal ? User : Building2
+  return <Icon size={size} strokeWidth={2} className={className} />
 }
 
 function CreateOrganizationModal({

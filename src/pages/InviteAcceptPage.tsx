@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Mail, TriangleAlert, XCircle } from 'lucide-reac
 import { Card, CardContent } from '../components/ui/card'
 import { Button } from '../components/ui/button'
 import { useAcceptInvite } from '../hooks/useWorkspacesData'
+import { useWorkspace } from '../hooks/useWorkspace'
 import { useAuth } from '../hooks/useAuth'
 import { useLogout } from '../hooks/useLogout'
 import { fetchInvitePreview } from '../api/workspacesApi'
@@ -23,6 +24,8 @@ export function InviteAcceptPage() {
   const { currentUser, loading } = useAuth()
   const logout = useLogout()
   const acceptInvite = useAcceptInvite()
+  const { setActiveWorkspaceId } = useWorkspace()
+  const [acceptedProjectId, setAcceptedProjectId] = useState<string | null>(null)
   const [result, setResult] = useState<'accepted' | 'error' | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -52,7 +55,11 @@ export function InviteAcceptPage() {
 
   async function handleAccept() {
     try {
-      await acceptInvite.mutateAsync(token)
+      const accepted = await acceptInvite.mutateAsync(token)
+      // Straight into the workspace they were invited to, rather than leaving
+      // them in their own and wondering where the project went.
+      if (accepted.workspaceId) setActiveWorkspaceId(accepted.workspaceId)
+      setAcceptedProjectId(accepted.projectId ?? null)
       setResult('accepted')
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Could not accept this invite')
@@ -76,11 +83,15 @@ export function InviteAcceptPage() {
         <div>
           <p className="text-sm font-medium text-slate-800">You're in</p>
           <p className="mt-1 text-sm text-slate-500">
-            You joined {target}. It now shows up in your workspace switcher.
+            You joined {target}. It now shows up in your workspace switcher
+            {invite?.workspaceOwnerName ? ` as ${invite.workspaceName}` : ''}.
           </p>
         </div>
-        <Button type="button" onClick={() => navigate('/dashboard')}>
-          Go to dashboard
+        <Button
+          type="button"
+          onClick={() => navigate(acceptedProjectId ? `/dashboard/projects/${acceptedProjectId}` : '/dashboard')}
+        >
+          {acceptedProjectId ? 'Open the project' : 'Go to dashboard'}
         </Button>
       </>
     )
@@ -122,6 +133,11 @@ export function InviteAcceptPage() {
           <p className="text-sm font-medium text-slate-800">
             {invite?.inviterName ? `${invite.inviterName} invited you` : "You've been invited"} to join {target}
           </p>
+          {invite?.workspaceOwnerName && (
+            <p className="mt-1 text-sm text-slate-500">
+              Workspace owner: <span className="font-medium text-slate-700">{invite.workspaceOwnerName}</span>
+            </p>
+          )}
           {invite?.email && (
             <p className="mt-1 text-sm text-slate-500">
               This invitation is for <span className="font-medium text-slate-700">{invite.email}</span>.

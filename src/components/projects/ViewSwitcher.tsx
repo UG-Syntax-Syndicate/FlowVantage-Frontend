@@ -22,7 +22,7 @@ interface ViewSwitcherProps {
 export function ViewSwitcher({ viewMode, onChangeView, isExpanded, onToggleExpand, compact }: ViewSwitcherProps) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <Tabs value={viewMode} onValueChange={(value) => onChangeView(value as ProjectViewMode)} className="min-w-0 overflow-x-auto">
+      <Tabs value={viewMode} onValueChange={(value) => onChangeView(value as ProjectViewMode)} className="min-w-0 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <TabsList className="h-auto gap-1 rounded-xl border border-line bg-white p-1 shadow-sm">
           {VIEW_OPTIONS.map(({ mode, label, icon: Icon }) => (
             <TabsTrigger

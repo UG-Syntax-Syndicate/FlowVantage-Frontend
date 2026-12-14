@@ -4,6 +4,7 @@ import { Menu } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useSessionTimeout } from '../../hooks/useSessionTimeout'
 import { useRealtimeSync } from '../../hooks/useRealtimeSync'
+import { useNotificationToasts } from '../../hooks/useNotificationToasts'
 import { readPendingInvite } from '../../lib/pendingInvite'
 import { Sidebar } from './Sidebar'
 import { EmailVerificationGateModal } from './EmailVerificationGateModal'
@@ -44,6 +45,7 @@ export function DashboardLayout() {
   const { phase, secondsRemaining, stayActive } = useSessionTimeout()
   const { twoFactorChallenge, sessionExpired } = useAuth()
   useRealtimeSync()
+  useNotificationToasts()
   useResumePendingInvite()
 
   let gateModal: React.ReactNode = <EmailVerificationGateModal />

@@ -12,9 +12,11 @@ import type { Email } from '../../types/project'
 
 interface EmailsPanelProps {
   projectId?: string
+  /** `full` drops the height cap so the list can fill a tab of its own. */
+  variant?: 'card' | 'full'
 }
 
-export function EmailsPanel({ projectId }: EmailsPanelProps) {
+export function EmailsPanel({ projectId, variant = 'card' }: EmailsPanelProps) {
   const { data: emails = [] } = useEmails()
   const { data: projects = [] } = useProjects()
   const toggleStar = useToggleEmailStar()
@@ -38,7 +40,7 @@ export function EmailsPanel({ projectId }: EmailsPanelProps) {
           View all
         </Link>
       </div>
-      <div className="flex max-h-[360px] flex-col gap-1 overflow-y-auto pr-1">
+      <div className={variant === 'full' ? 'flex flex-col gap-1' : 'flex max-h-[360px] flex-col gap-1 overflow-y-auto pr-1'}>
         {visibleEmails.map((email: Email) => {
           const project = email.projectId ? projectById.get(email.projectId) : undefined
           return (

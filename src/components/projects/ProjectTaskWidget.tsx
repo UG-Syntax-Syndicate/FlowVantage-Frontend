@@ -23,11 +23,14 @@ interface ProjectTaskWidgetProps {
   project?: Project
   /** Bump this (e.g. with a counter) to force the widget open from outside, such as a sidebar "View all". */
   expandSignal?: number
+  /** Give the views the full page height (the project's Tasks tab) instead of the compact card height. */
+  fill?: boolean
 }
 
 const COMPACT_HEIGHT = 'h-[380px]'
+const FILL_HEIGHT = 'h-[calc(100vh-17rem)] min-h-[520px]'
 
-export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, project, expandSignal }: ProjectTaskWidgetProps) {
+export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, project, expandSignal, fill = false }: ProjectTaskWidgetProps) {
   const [viewMode, setViewMode] = useState<ProjectViewMode>('list')
   const [isExpanded, setExpanded] = useState(false)
   const [addTaskOpen, setAddTaskOpen] = useState(false)
@@ -63,7 +66,7 @@ export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, 
     ) : viewMode === 'gantt' ? (
       <GanttView tasks={tasks} />
     ) : (
-      <CalendarBoard events={calendarEvents} allowedViewModes={isExpanded ? ['month', 'week', 'day'] : ['month']} />
+      <CalendarBoard events={calendarEvents} allowedViewModes={isExpanded || fill ? ['month', 'week', 'day'] : ['month']} />
     )
 
   const animatedView = (
@@ -128,12 +131,12 @@ export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, 
             onChangeView={setViewMode}
             isExpanded={isExpanded}
             onToggleExpand={() => setExpanded(true)}
-            compact
+            compact={!fill}
           />
         </div>
         {addTaskButton}
       </div>
-      <div className={`${COMPACT_HEIGHT} overflow-hidden`}>{animatedView}</div>
+      <div className={`${fill ? FILL_HEIGHT : COMPACT_HEIGHT} overflow-hidden`}>{animatedView}</div>
       {modal}
     </div>
   )

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const WorkspaceRoleSchema = z.enum(['owner', 'admin', 'member'])
+export const WorkspaceRoleSchema = z.enum(['owner', 'admin', 'member', 'guest'])
 export type WorkspaceRole = z.infer<typeof WorkspaceRoleSchema>
 
 export const ProjectRoleSchema = z.enum(['owner', 'contributor', 'viewer'])
@@ -11,6 +11,10 @@ export const WorkspaceSchema = z.object({
   name: z.string(),
   isPersonal: z.boolean(),
   memberRole: WorkspaceRoleSchema,
+  /** Who owns the workspace - shown on workspaces you were invited into, so they read as someone else's. */
+  ownerId: z.string().nullable(),
+  ownerName: z.string().nullable(),
+  ownerPhotoURL: z.string().nullable(),
   createdAt: z.string(),
 })
 export type Workspace = z.infer<typeof WorkspaceSchema>
@@ -70,7 +74,8 @@ export const CreateInviteInputSchema = z.object({
   workspaceId: z.string(),
   projectId: z.string().nullable().optional(),
   email: z.string().email(),
-  workspaceRole: WorkspaceRoleSchema.default('member'),
+  /** Omit for a project invite: the backend then makes the invitee a workspace guest. */
+  workspaceRole: WorkspaceRoleSchema.optional(),
   projectRole: ProjectRoleSchema.optional(),
 })
 export type CreateInviteInput = z.infer<typeof CreateInviteInputSchema>

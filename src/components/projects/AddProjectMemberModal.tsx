@@ -73,7 +73,6 @@ export function AddProjectMemberModal({
         workspaceId,
         projectId,
         email: trimmed,
-        workspaceRole: 'member',
         projectRole: inviteRole,
       })
       // Stays open to show the link either way: an email can be filtered or

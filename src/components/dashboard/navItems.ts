@@ -19,6 +19,8 @@ export interface NavItem {
   end?: boolean
   /** Stable selector for the onboarding product tour to anchor a step to. */
   tourId?: string
+  /** Hidden from workspace guests: a workspace-wide page with nothing in it for them. */
+  staffOnly?: boolean
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -30,6 +32,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/email', label: 'Email', icon: Mail, tourId: 'nav-email' },
   { to: '/dashboard/notes', label: 'Notes', icon: StickyNote, tourId: 'nav-notes' },
   { to: '/dashboard/ai-assistant', label: 'Venon AI', icon: Sparkles, tourId: 'nav-ai' },
-  { to: '/dashboard/inventory', label: 'Inventory', icon: Package, tourId: 'nav-inventory' },
+  { to: '/dashboard/inventory', label: 'Inventory', icon: Package, tourId: 'nav-inventory', staffOnly: true },
   { to: '/dashboard/reporting', label: 'Reporting', icon: BarChart3, tourId: 'nav-reporting' },
 ]

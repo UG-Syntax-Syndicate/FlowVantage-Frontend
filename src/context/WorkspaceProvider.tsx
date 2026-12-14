@@ -27,7 +27,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const activeWorkspace = useMemo(() => {
     const stored = workspaces.find((workspace) => workspace.id === activeWorkspaceId)
     if (stored) return stored
-    return workspaces.find((workspace) => workspace.isPersonal) ?? workspaces[0]
+    // Your own personal workspace, not one you were invited into as a guest.
+    return (
+      workspaces.find((workspace) => workspace.isPersonal && workspace.memberRole === 'owner') ??
+      workspaces.find((workspace) => workspace.isPersonal) ??
+      workspaces[0]
+    )
   }, [workspaces, activeWorkspaceId])
 
   useEffect(() => {

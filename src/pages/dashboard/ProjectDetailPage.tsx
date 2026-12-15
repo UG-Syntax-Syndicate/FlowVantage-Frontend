@@ -69,9 +69,9 @@ import type { Member } from '../../types/project'
 import { Skeleton } from '../../components/ui/skeleton'
 
 /**
- * The tabs, in the order they appear. `Overview` first because it is the
- * answer to "what is this project"; everything after it is a place you go to
- * do one specific thing.
+- The tabs, in the order they appear. `Overview` first because it is the
+- answer to "what is this project"; everything after it is a place you go to
+- do one specific thing.
  */
 const TABS = ['overview', 'tasks', 'timeline', 'team', 'documents', 'notes', 'emails', 'chat', 'materials', 'settings'] as const
 type TabValue = (typeof TABS)[number]
@@ -128,10 +128,10 @@ export function ProjectDetailPage() {
   )
 
   /**
-   * Who may change the team and the project itself: a workspace owner/admin,
-   * the project's creator, or whoever holds the `owner` role on the project.
-   * Mirrors the backend's canManageProject, so the UI does not offer actions
-   * the API will refuse.
+- Who may change the team and the project itself: a workspace owner/admin,
+- the project's creator, or whoever holds the `owner` role on the project.
+- Mirrors the backend's canManageProject, so the UI does not offer actions
+- the API will refuse.
    */
   const canManage =
     workspaceRole === 'owner' ||
@@ -594,6 +594,9 @@ export function ProjectDetailPage() {
             isMember={projectMembers.some((member) => member.userId === userProfile?.id)}
             onEdit={() => setEditing(true)}
             onDelete={() => setConfirmingDelete(true)}
+            onEditCover={() => coverInputRef.current?.click()}
+            onRemoveCover={handleRemoveCover}
+            isUpdatingCover={updateProjectImage.isPending}
           />
         </TabsContent>
       </Tabs>

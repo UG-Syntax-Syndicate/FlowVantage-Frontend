@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, Pencil, Trash2 } from 'lucide-react'
+import { ImagePlus, Loader2, LogOut, Pencil, Trash2, X } from 'lucide-react'
 import { Button } from '../ui/button'
 import { ConfirmDialog } from '../common/ConfirmDialog'
 import { ProjectTeamTable } from './ProjectTeamTable'
@@ -12,11 +12,6 @@ import type { Project, Task } from '../../types/project'
 
 const CARD = 'rounded-2xl border border-line bg-white p-6 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]'
 
-/**
- * Whether the signed-in user may leave this project: they are on it and did
- * not create it. The creator is the project's anchor (the backend refuses to
- * remove them); they delete the project instead.
- */
 export function canLeaveProject({
   currentUserId,
   ownerId,
@@ -37,6 +32,9 @@ interface ProjectSettingsPanelProps {
   isMember: boolean
   onEdit: () => void
   onDelete: () => void
+  onEditCover: () => void
+  onRemoveCover: () => void
+  isUpdatingCover?: boolean
 }
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
@@ -48,11 +46,6 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
   )
 }
 
-/**
- * One place for everything about the project itself rather than its work:
- * its details, who is on it, and deleting it. Managers can change all of it;
- * everyone else can read it and leave.
- */
 export function ProjectSettingsPanel({
   project,
   tasks,
@@ -61,6 +54,9 @@ export function ProjectSettingsPanel({
   isMember,
   onEdit,
   onDelete,
+  onEditCover,
+  onRemoveCover,
+  isUpdatingCover = false,
 }: ProjectSettingsPanelProps) {
   const navigate = useNavigate()
   const removeMember = useRemoveProjectMember(project.id)
@@ -106,6 +102,55 @@ export function ProjectSettingsPanel({
             </div>
           )}
         </dl>
+      </section>
+
+      <section className={CARD} aria-labelledby="project-settings-cover">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 id="project-settings-cover" className="text-base font-semibold text-slate-900">
+              Project flyer / cover image
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Displayed on the project card across the projects list.
+            </p>
+          </div>
+          {canManage && (
+            <div className="flex items-center gap-2">
+              <Button type="button" variant="outline" onClick={onEditCover} disabled={isUpdatingCover}>
+                {isUpdatingCover ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : project.image ? (
+                  <Pencil size={14} strokeWidth={2} />
+                ) : (
+                  <ImagePlus size={14} strokeWidth={2} />
+                )}
+                {project.image ? 'Edit flyer' : 'Add flyer'}
+              </Button>
+              {project.image && (
+                <Button type="button" variant="outline" onClick={onRemoveCover} disabled={isUpdatingCover}>
+                  <X size={14} strokeWidth={2} />
+                  Remove
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {project.image ? (
+          <div className="overflow-hidden rounded-xl border border-line bg-slate-50 sm:max-w-md">
+            <img
+              src={project.image}
+              alt={`${project.name} flyer`}
+              className="h-48 w-full object-cover"
+            />
+          </div>
+        ) : (
+          <div className="flex h-36 w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-center sm:max-w-md">
+            <ImagePlus size={20} className="mb-1.5 text-slate-400" />
+            <p className="text-sm font-medium text-slate-600">No flyer added yet</p>
+            <p className="mt-0.5 text-xs text-slate-400">PNG, JPEG, WebP or GIF</p>
+          </div>
+        )}
       </section>
 
       <section className={CARD} aria-labelledby="project-settings-members">

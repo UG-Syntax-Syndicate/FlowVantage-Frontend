@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Plus } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { NAV_ITEMS } from './navItems'
 import { useAuth } from '../../hooks/useAuth'
 import { useProjects } from '../../features/projects/hooks'
@@ -28,6 +29,7 @@ function isNavItemActive(pathname: string, to: string, end?: boolean) {
 }
 
 export function Sidebar() {
+  const { t } = useTranslation()
   const { userProfile, currentUser } = useAuth()
   const { data: projects = [] } = useProjects()
   // One request for every project's count, so the badges cost nothing per row.
@@ -74,7 +76,7 @@ export function Sidebar() {
                       reorder. */}
                   <Link to={item.to} data-tour={item.tourId}>
                     <item.icon size={19} strokeWidth={1.9} />
-                    {item.label}
+                    {t(item.labelKey)}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -84,7 +86,7 @@ export function Sidebar() {
 
         <SidebarGroup className="mt-6 border-t border-[#333c4e] px-[8px] pt-4">
           <SidebarGroupLabel className="h-auto justify-between px-0 pb-2 text-xs font-medium tracking-wide text-[#d3d2dc] uppercase">
-            Projects
+            {t('nav.projectsSection')}
             {!isGuest && <Plus size={14} className="text-[#d3d2dc]" />}
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -133,7 +135,7 @@ export function Sidebar() {
           />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-white">
-              {userProfile?.name ?? currentUser?.displayName ?? 'Account'}
+              {userProfile?.name ?? currentUser?.displayName ?? t('settingsNav.account')}
             </p>
             <p className="truncate text-xs text-[#a0a0a3]">Free Account</p>
           </div>

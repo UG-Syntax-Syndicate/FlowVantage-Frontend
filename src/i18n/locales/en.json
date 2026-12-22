@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "search": "Search",
+    "projects": "Projects",
+    "contacts": "Contacts",
+    "calendar": "Calendar",
+    "email": "Email",
+    "notes": "Notes",
+    "aiAssistant": "Venon AI",
+    "inventory": "Inventory",
+    "reporting": "Reporting",
+    "projectsSection": "Projects"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "remove": "Remove",
+    "delete": "Delete",
+    "add": "Add",
+    "loading": "Loading…",
+    "language": "Language"
+  },
+  "settingsNav": {
+    "generalSettings": "General settings",
+    "integrations": "Integrations",
+    "account": "Account",
+    "notifications": "Notification",
+    "languageAndRegion": "Language & Region",
+    "workspaceSettings": "Workspace settings",
+    "general": "General",
+    "members": "Members",
+    "billing": "Billing"
+  },
+  "account": {
+    "myProfile": "My Profile",
+    "fullName": "Full name",
+    "nameRequired": "Name is required",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "profileUpdated": "Profile updated.",
+    "timeoutError": "This is taking too long. Check your connection and try again.",
+    "updateNameError": "Could not update your name. Please try again.",
+    "accountSecurity": "Account Security",
+    "email": "Email",
+    "changeEmail": "Change email",
+    "password": "Password",
+    "changePassword": "Change password",
+    "supportAccessTitle": "Support Access",
+    "supportAccess": "Support access",
+    "supportAccessDesc": "Let the Flow Vantage support team into your account to help troubleshoot issues. Coming soon.",
+    "logOutAll": "Log out of all devices",
+    "logOutAllDesc": "Sign out everywhere you're currently signed in. Coming soon.",
+    "logOut": "Log out",
+    "comingSoon": "Coming soon"
+  },
+  "avatar": {
+    "changeImage": "+ Change Image",
+    "uploading": "Uploading…",
+    "removeImage": "Remove Image",
+    "removing": "Removing…",
+    "hint": "PNG, JPEG, GIF or WEBP under 2MB — we compress it automatically",
+    "invalidType": "Please choose a PNG, JPEG, GIF, or WEBP image.",
+    "fileTooLarge": "Image must be smaller than 2MB.",
+    "updateError": "Could not update your photo. Please try again."
+  },
+  "twoFactor": {
+    "title": "2-Step Verifications",
+    "description": "Add an additional layer of security to your account during login.",
+    "toggleAria": "Toggle two-factor authentication",
+    "setupTitle": "Setup Authenticator App",
+    "enabledToast": "Two-factor authentication enabled",
+    "disabledToast": "Two-factor authentication turned off",
+    "disableTitle": "Turn off two-factor authentication",
+    "disableDesc": "Enter a current code from your authenticator app to confirm.",
+    "invalidCode": "That code didn’t work. Check your authenticator app and try again.",
+    "turnOff": "Turn off",
+    "turningOff": "Turning off…"
+  },
+  "deleteAccount": {
+    "title": "Delete my account",
+    "heading": "Delete account",
+    "buttonCompact": "Delete Account",
+    "compactDesc": "Permanently delete your account and all associated data.",
+    "fullDesc": "Permanently delete your Flow Vantage account and all associated data. This cannot be undone.",
+    "confirmTitle": "Delete your account?",
+    "confirmDesc": "This permanently deletes your profile, photo, and access to Flow Vantage. Type your email to confirm.",
+    "confirmLabel": "Delete account",
+    "deletedToast": "Your account has been deleted."
+  }
+}

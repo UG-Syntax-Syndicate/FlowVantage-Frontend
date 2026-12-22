@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "search": "Rechercher",
+    "projects": "Projets",
+    "contacts": "Contacts",
+    "calendar": "Calendrier",
+    "email": "E-mail",
+    "notes": "Notes",
+    "aiAssistant": "Venon AI",
+    "inventory": "Inventaire",
+    "reporting": "Rapports",
+    "projectsSection": "Projets"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "loading": "Chargement…",
+    "language": "Langue"
+  },
+  "settingsNav": {
+    "generalSettings": "Paramètres généraux",
+    "integrations": "Intégrations",
+    "account": "Compte",
+    "notifications": "Notifications",
+    "languageAndRegion": "Langue et région",
+    "workspaceSettings": "Paramètres de l'espace de travail",
+    "general": "Général",
+    "members": "Membres",
+    "billing": "Facturation"
+  },
+  "account": {
+    "myProfile": "Mon profil",
+    "fullName": "Nom complet",
+    "nameRequired": "Le nom est requis",
+    "saveChanges": "Enregistrer les modifications",
+    "saving": "Enregistrement…",
+    "profileUpdated": "Profil mis à jour.",
+    "timeoutError": "Cela prend trop de temps. Vérifiez votre connexion et réessayez.",
+    "updateNameError": "Impossible de mettre à jour votre nom. Veuillez réessayer.",
+    "accountSecurity": "Sécurité du compte",
+    "email": "E-mail",
+    "changeEmail": "Modifier l'e-mail",
+    "password": "Mot de passe",
+    "changePassword": "Modifier le mot de passe",
+    "supportAccessTitle": "Accès au support",
+    "supportAccess": "Accès au support",
+    "supportAccessDesc": "Autorisez l'équipe d'assistance Flow Vantage à accéder à votre compte pour résoudre les problèmes. Bientôt disponible.",
+    "logOutAll": "Se déconnecter de tous les appareils",
+    "logOutAllDesc": "Déconnectez-vous partout où vous êtes actuellement connecté. Bientôt disponible.",
+    "logOut": "Se déconnecter",
+    "comingSoon": "Bientôt disponible"
+  },
+  "avatar": {
+    "changeImage": "+ Changer l'image",
+    "uploading": "Téléversement…",
+    "removeImage": "Supprimer l'image",
+    "removing": "Suppression…",
+    "hint": "PNG, JPEG, GIF ou WEBP de moins de 2 Mo — compression automatique",
+    "invalidType": "Veuillez choisir une image PNG, JPEG, GIF ou WEBP.",
+    "fileTooLarge": "L'image doit faire moins de 2 Mo.",
+    "updateError": "Impossible de mettre à jour votre photo. Veuillez réessayer."
+  },
+  "twoFactor": {
+    "title": "Vérification en 2 étapes",
+    "description": "Ajoutez une couche de sécurité supplémentaire à votre compte lors de la connexion.",
+    "toggleAria": "Activer ou désactiver l'authentification à deux facteurs",
+    "setupTitle": "Configurer l'application d'authentification",
+    "enabledToast": "Authentification à deux facteurs activée",
+    "disabledToast": "Authentification à deux facteurs désactivée",
+    "disableTitle": "Désactiver l'authentification à deux facteurs",
+    "disableDesc": "Saisissez un code actuel de votre application d'authentification pour confirmer.",
+    "invalidCode": "Ce code n'a pas fonctionné. Vérifiez votre application d'authentification et réessayez.",
+    "turnOff": "Désactiver",
+    "turningOff": "Désactivation…"
+  },
+  "deleteAccount": {
+    "title": "Supprimer mon compte",
+    "heading": "Supprimer le compte",
+    "buttonCompact": "Supprimer le compte",
+    "compactDesc": "Supprimez définitivement votre compte et toutes les données associées.",
+    "fullDesc": "Supprimez définitivement votre compte Flow Vantage et toutes les données associées. Cette action est irréversible.",
+    "confirmTitle": "Supprimer votre compte ?",
+    "confirmDesc": "Cela supprime définitivement votre profil, votre photo et l'accès à Flow Vantage. Saisissez votre e-mail pour confirmer.",
+    "confirmLabel": "Supprimer le compte",
+    "deletedToast": "Votre compte a été supprimé."
+  }
+}

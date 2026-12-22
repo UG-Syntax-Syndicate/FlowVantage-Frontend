@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "search": "Zoeken",
+    "projects": "Projecten",
+    "contacts": "Contacten",
+    "calendar": "Agenda",
+    "email": "E-mail",
+    "notes": "Notities",
+    "aiAssistant": "Venon AI",
+    "inventory": "Voorraad",
+    "reporting": "Rapportage",
+    "projectsSection": "Projecten"
+  },
+  "common": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "Bewerken",
+    "remove": "Verwijderen",
+    "delete": "Verwijderen",
+    "add": "Toevoegen",
+    "loading": "Laden…",
+    "language": "Taal"
+  },
+  "settingsNav": {
+    "generalSettings": "Algemene instellingen",
+    "integrations": "Integraties",
+    "account": "Account",
+    "notifications": "Meldingen",
+    "languageAndRegion": "Taal en regio",
+    "workspaceSettings": "Werkruimte-instellingen",
+    "general": "Algemeen",
+    "members": "Leden",
+    "billing": "Facturering"
+  },
+  "account": {
+    "myProfile": "Mijn profiel",
+    "fullName": "Volledige naam",
+    "nameRequired": "Naam is verplicht",
+    "saveChanges": "Wijzigingen opslaan",
+    "saving": "Opslaan…",
+    "profileUpdated": "Profiel bijgewerkt.",
+    "timeoutError": "Dit duurt te lang. Controleer je verbinding en probeer het opnieuw.",
+    "updateNameError": "Kan je naam niet bijwerken. Probeer het opnieuw.",
+    "accountSecurity": "Accountbeveiliging",
+    "email": "E-mail",
+    "changeEmail": "E-mail wijzigen",
+    "password": "Wachtwoord",
+    "changePassword": "Wachtwoord wijzigen",
+    "supportAccessTitle": "Ondersteuningstoegang",
+    "supportAccess": "Ondersteuningstoegang",
+    "supportAccessDesc": "Geef het Flow Vantage-ondersteuningsteam toegang tot je account om problemen op te lossen. Binnenkort beschikbaar.",
+    "logOutAll": "Uitloggen op alle apparaten",
+    "logOutAllDesc": "Log overal uit waar je momenteel bent ingelogd. Binnenkort beschikbaar.",
+    "logOut": "Uitloggen",
+    "comingSoon": "Binnenkort beschikbaar"
+  },
+  "avatar": {
+    "changeImage": "+ Afbeelding wijzigen",
+    "uploading": "Uploaden…",
+    "removeImage": "Afbeelding verwijderen",
+    "removing": "Verwijderen…",
+    "hint": "PNG, JPEG, GIF of WEBP onder 2 MB — we comprimeren het automatisch",
+    "invalidType": "Kies een PNG-, JPEG-, GIF- of WEBP-afbeelding.",
+    "fileTooLarge": "De afbeelding moet kleiner zijn dan 2 MB.",
+    "updateError": "Kan je foto niet bijwerken. Probeer het opnieuw."
+  },
+  "twoFactor": {
+    "title": "Tweestapsverificatie",
+    "description": "Voeg een extra beveiligingslaag toe aan je account tijdens het inloggen.",
+    "toggleAria": "Tweefactorauthenticatie in- of uitschakelen",
+    "setupTitle": "Authenticator-app instellen",
+    "enabledToast": "Tweefactorauthenticatie ingeschakeld",
+    "disabledToast": "Tweefactorauthenticatie uitgeschakeld",
+    "disableTitle": "Tweefactorauthenticatie uitschakelen",
+    "disableDesc": "Voer een huidige code uit je authenticator-app in om te bevestigen.",
+    "invalidCode": "Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.",
+    "turnOff": "Uitschakelen",
+    "turningOff": "Uitschakelen…"
+  },
+  "deleteAccount": {
+    "title": "Mijn account verwijderen",
+    "heading": "Account verwijderen",
+    "buttonCompact": "Account verwijderen",
+    "compactDesc": "Verwijder je account en alle bijbehorende gegevens permanent.",
+    "fullDesc": "Verwijder je Flow Vantage-account en alle bijbehorende gegevens permanent. Dit kan niet ongedaan worden gemaakt.",
+    "confirmTitle": "Je account verwijderen?",
+    "confirmDesc": "Dit verwijdert je profiel, foto en toegang tot Flow Vantage permanent. Typ je e-mailadres om te bevestigen.",
+    "confirmLabel": "Account verwijderen",
+    "deletedToast": "Je account is verwijderd."
+  }
+}

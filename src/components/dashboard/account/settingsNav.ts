@@ -2,32 +2,32 @@ import { Grid2x2, UserRound, Bell, Globe, Settings, Users, CreditCard } from 'lu
 
 export interface SettingsNavItem {
   to: string
-  label: string
+  labelKey: string
   icon: typeof Grid2x2
   end?: boolean
 }
 
 export interface SettingsNavGroup {
-  label: string
+  labelKey: string
   items: SettingsNavItem[]
 }
 
 export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
   {
-    label: 'General settings',
+    labelKey: 'settingsNav.generalSettings',
     items: [
-      { to: '/dashboard/account/integrations', label: 'Integrations', icon: Grid2x2 },
-      { to: '/dashboard/account', label: 'Account', icon: UserRound, end: true },
-      { to: '/dashboard/account/notifications', label: 'Notification', icon: Bell },
-      { to: '/dashboard/account/language', label: 'Language & Region', icon: Globe },
+      { to: '/dashboard/account/integrations', labelKey: 'settingsNav.integrations', icon: Grid2x2 },
+      { to: '/dashboard/account', labelKey: 'settingsNav.account', icon: UserRound, end: true },
+      { to: '/dashboard/account/notifications', labelKey: 'settingsNav.notifications', icon: Bell },
+      { to: '/dashboard/account/language', labelKey: 'settingsNav.languageAndRegion', icon: Globe },
     ],
   },
   {
-    label: 'Workspace settings',
+    labelKey: 'settingsNav.workspaceSettings',
     items: [
-      { to: '/dashboard/account/workspace/general', label: 'General', icon: Settings },
-      { to: '/dashboard/account/workspace/members', label: 'Members', icon: Users },
-      { to: '/dashboard/account/workspace/billing', label: 'Billing', icon: CreditCard },
+      { to: '/dashboard/account/workspace/general', labelKey: 'settingsNav.general', icon: Settings },
+      { to: '/dashboard/account/workspace/members', labelKey: 'settingsNav.members', icon: Users },
+      { to: '/dashboard/account/workspace/billing', labelKey: 'settingsNav.billing', icon: CreditCard },
     ],
   },
 ]

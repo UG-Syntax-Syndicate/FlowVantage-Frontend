@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "dashboard": "Panel",
+    "search": "Buscar",
+    "projects": "Proyectos",
+    "contacts": "Contactos",
+    "calendar": "Calendario",
+    "email": "Correo",
+    "notes": "Notas",
+    "aiAssistant": "Venon AI",
+    "inventory": "Inventario",
+    "reporting": "Informes",
+    "projectsSection": "Proyectos"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "remove": "Quitar",
+    "delete": "Eliminar",
+    "add": "Añadir",
+    "loading": "Cargando…",
+    "language": "Idioma"
+  },
+  "settingsNav": {
+    "generalSettings": "Configuración general",
+    "integrations": "Integraciones",
+    "account": "Cuenta",
+    "notifications": "Notificaciones",
+    "languageAndRegion": "Idioma y región",
+    "workspaceSettings": "Configuración del espacio de trabajo",
+    "general": "General",
+    "members": "Miembros",
+    "billing": "Facturación"
+  },
+  "account": {
+    "myProfile": "Mi perfil",
+    "fullName": "Nombre completo",
+    "nameRequired": "El nombre es obligatorio",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando…",
+    "profileUpdated": "Perfil actualizado.",
+    "timeoutError": "Esto está tardando demasiado. Comprueba tu conexión e inténtalo de nuevo.",
+    "updateNameError": "No se pudo actualizar tu nombre. Inténtalo de nuevo.",
+    "accountSecurity": "Seguridad de la cuenta",
+    "email": "Correo electrónico",
+    "changeEmail": "Cambiar correo",
+    "password": "Contraseña",
+    "changePassword": "Cambiar contraseña",
+    "supportAccessTitle": "Acceso de soporte",
+    "supportAccess": "Acceso de soporte",
+    "supportAccessDesc": "Permite que el equipo de soporte de Flow Vantage acceda a tu cuenta para resolver problemas. Próximamente.",
+    "logOutAll": "Cerrar sesión en todos los dispositivos",
+    "logOutAllDesc": "Cierra sesión en todos los lugares donde la tengas iniciada. Próximamente.",
+    "logOut": "Cerrar sesión",
+    "comingSoon": "Próximamente"
+  },
+  "avatar": {
+    "changeImage": "+ Cambiar imagen",
+    "uploading": "Subiendo…",
+    "removeImage": "Eliminar imagen",
+    "removing": "Eliminando…",
+    "hint": "PNG, JPEG, GIF o WEBP de menos de 2 MB — la comprimimos automáticamente",
+    "invalidType": "Elige una imagen PNG, JPEG, GIF o WEBP.",
+    "fileTooLarge": "La imagen debe pesar menos de 2 MB.",
+    "updateError": "No se pudo actualizar tu foto. Inténtalo de nuevo."
+  },
+  "twoFactor": {
+    "title": "Verificación en 2 pasos",
+    "description": "Añade una capa adicional de seguridad a tu cuenta al iniciar sesión.",
+    "toggleAria": "Activar o desactivar la autenticación en dos factores",
+    "setupTitle": "Configurar aplicación de autenticación",
+    "enabledToast": "Autenticación en dos factores activada",
+    "disabledToast": "Autenticación en dos factores desactivada",
+    "disableTitle": "Desactivar la autenticación en dos factores",
+    "disableDesc": "Introduce un código actual de tu aplicación de autenticación para confirmar.",
+    "invalidCode": "Ese código no funcionó. Revisa tu aplicación de autenticación e inténtalo de nuevo.",
+    "turnOff": "Desactivar",
+    "turningOff": "Desactivando…"
+  },
+  "deleteAccount": {
+    "title": "Eliminar mi cuenta",
+    "heading": "Eliminar cuenta",
+    "buttonCompact": "Eliminar cuenta",
+    "compactDesc": "Elimina de forma permanente tu cuenta y todos los datos asociados.",
+    "fullDesc": "Elimina de forma permanente tu cuenta de Flow Vantage y todos los datos asociados. Esto no se puede deshacer.",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmDesc": "Esto elimina permanentemente tu perfil, foto y acceso a Flow Vantage. Escribe tu correo para confirmar.",
+    "confirmLabel": "Eliminar cuenta",
+    "deletedToast": "Tu cuenta se ha eliminado."
+  }
+}

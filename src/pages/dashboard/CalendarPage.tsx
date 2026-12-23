@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { CalendarBoard } from '../../components/calendar/CalendarBoard'
 import { CalendarFilterBar, ALL_PROJECTS } from '../../components/calendar/CalendarFilterBar'
@@ -15,6 +16,7 @@ import { useWorkspace } from '../../hooks/useWorkspace'
 import type { CalendarEvent } from '../../types/calendarEvent'
 
 export function CalendarPage() {
+  const { t } = useTranslation()
   const { activeWorkspaceId } = useWorkspace()
   const { data: workspaceMembers = [] } = useWorkspaceMembers(activeWorkspaceId ?? undefined)
   const { tasks, isLoading: tasksLoading } = useEnrichedTasks()
@@ -53,7 +55,7 @@ export function CalendarPage() {
 
   return (
     <div className="flex h-full flex-col gap-4 p-6 sm:p-8">
-      <PageHeaderBar title="Calendar" subtitle="Tasks, todos, meetings, and project deadlines at a glance." />
+      <PageHeaderBar title={t('calendar.title')} subtitle={t('calendar.subtitle')} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <CalendarFilterBar
@@ -67,7 +69,7 @@ export function CalendarPage() {
         <div className="flex items-center gap-2">
           <Button type="button" size="sm" variant="outline" onClick={() => setAddingEvent(true)}>
             <CalendarPlus size={14} strokeWidth={2} />
-            Add event
+            {t('calendar.addEvent')}
           </Button>
           <AddTaskFlow projects={allProjects} />
         </div>

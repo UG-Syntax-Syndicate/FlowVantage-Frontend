@@ -10,7 +10,8 @@
     "aiAssistant": "Venon AI",
     "inventory": "Voorraad",
     "reporting": "Rapportage",
-    "projectsSection": "Projecten"
+    "projectsSection": "Projecten",
+    "openMenu": "Menu openen"
   },
   "common": {
     "save": "Opslaan",
@@ -88,5 +89,496 @@
     "confirmDesc": "Dit verwijdert je profiel, foto en toegang tot Flow Vantage permanent. Typ je e-mailadres om te bevestigen.",
     "confirmLabel": "Account verwijderen",
     "deletedToast": "Je account is verwijderd."
+  },
+  "dashboard": {
+    "loadingProjects": "Je projecten laden…",
+    "greetingName": "Hoi {{name}}!",
+    "greetingDefault": "Hoi daar!",
+    "subtitle": "Een snel overzicht van je taken en teamupdates.",
+    "invite": "Uitnodigen",
+    "addProject": "Project toevoegen",
+    "guestNoticePrefix": "Je bent gast in",
+    "guestNoticeSuffix": ". Je kunt de projecten zien en bewerken waarvoor je bent uitgenodigd — niets anders in deze werkruimte wordt met je gedeeld.",
+    "totalProjects": "Totaal projecten",
+    "completedProjects": "Voltooide projecten",
+    "pendingProjects": "Openstaande projecten",
+    "overdueProjects": "Achterstallige projecten",
+    "projectDeliveries": "Projectopleveringen",
+    "last6Weeks": "Laatste 6 weken",
+    "teamCollaboration": "Teamsamenwerking",
+    "addMember": "Lid toevoegen",
+    "nothingInProgress": "Er is nu niets in uitvoering.",
+    "projectAnalytics": "Projectanalyses"
+  },
+  "header": {
+    "searchDefaultPlaceholder": "Overal naar zoeken...",
+    "searchWorkspaceAria": "Zoek in de werkruimte",
+    "searchGlobalPlaceholder": "Zoek in projecten, taken, contacten...",
+    "accountFallback": "Account",
+    "memberRole": "Lid"
+  },
+  "search": {
+    "subtitle": "Projecten, taken, contacten en notities, allemaal tegelijk.",
+    "placeholder": "Overal naar zoeken…",
+    "emptyTitle": "Zoek in je werkruimte",
+    "emptyDescription": "Begin met typen om projecten, taken, contacten en notities te vinden — inclusief notitie-inhoud en tags.",
+    "noMatchesTitle": "Niets komt overeen met “{{query}}”",
+    "noMatchesDescription": "Probeer een korter woord of controleer in welke werkruimte je zit.",
+    "searchingNotes": "Notities doorzoeken…",
+    "tasksGroup": "Taken",
+    "untitledNote": "Naamloze notitie"
+  },
+  "projects": {
+    "subtitle": "Volg projecten, taken en tijdlijnen op één plek.",
+    "searchPlaceholder": "Zoek op projecten of tags...",
+    "folders": "Mappen",
+    "addFolder": "Map toevoegen",
+    "latestProjects": "Nieuwste projecten",
+    "deleteProject": "Project verwijderen",
+    "noMatches": "Geen overeenkomende projecten."
+  },
+  "projectDetail": {
+    "heading": "Project",
+    "folder": "Map",
+    "you": "Jij",
+    "unassigned": "Niet toegewezen",
+    "export": "Exporteren",
+    "exportPdf": "Rapport exporteren (PDF)",
+    "exportDocx": "Rapport exporteren (DOCX)",
+    "moreOptionsAria": "Meer opties",
+    "changeCover": "Omslagafbeelding wijzigen",
+    "addCover": "Omslagafbeelding toevoegen",
+    "removeCover": "Omslagafbeelding verwijderen",
+    "projectSettings": "Projectinstellingen",
+    "coverUpdatedToast": "Omslagafbeelding bijgewerkt",
+    "coverUpdateErrorToast": "Kan omslagafbeelding niet bijwerken",
+    "coverRemovedToast": "Omslagafbeelding verwijderd",
+    "coverRemoveErrorToast": "Kan omslagafbeelding niet verwijderen",
+    "reportDownloadedToast": "{{format}}-rapport gedownload",
+    "reportErrorToast": "Kan dit rapport niet genereren",
+    "tabs": {
+      "overview": "Overzicht",
+      "tasks": "Taken",
+      "timeline": "Tijdlijn",
+      "team": "Team",
+      "documents": "Documenten",
+      "notes": "Notities",
+      "emails": "E-mails",
+      "chat": "Chat",
+      "materials": "Materialen",
+      "settings": "Instellingen"
+    },
+    "details": "Details",
+    "createdAt": "Aangemaakt op",
+    "tags": "Tags",
+    "none": "Geen",
+    "assign": "Toewijzen",
+    "removeFromFolderAria": "Verwijderen uit {{folder}}",
+    "addToFolderAria": "Toevoegen aan een map",
+    "noMoreFolders": "Geen mappen meer",
+    "priority": "Prioriteit",
+    "status": "Status",
+    "tracked": "Geregistreerd",
+    "whatsapp": "WhatsApp"
+  },
+  "projectSettings": {
+    "notSet": "Niet ingesteld",
+    "general": {
+      "title": "Algemeen",
+      "description": "De naam, status en planning van het project.",
+      "editDetails": "Details bewerken"
+    },
+    "fields": {
+      "name": "Naam",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "visibility": "Zichtbaarheid",
+      "startDate": "Startdatum",
+      "dueDate": "Einddatum",
+      "description": "Beschrijving"
+    },
+    "visibility": {
+      "workspace": "Iedereen in de werkruimte",
+      "membersOnly": "Alleen projectleden"
+    },
+    "cover": {
+      "title": "Projectflyer / omslagafbeelding",
+      "description": "Wordt weergegeven op de projectkaart in de projectenlijst.",
+      "edit": "Flyer bewerken",
+      "add": "Flyer toevoegen",
+      "alt": "Flyer van {{name}}",
+      "empty": "Nog geen flyer toegevoegd",
+      "formats": "PNG, JPEG, WebP of GIF"
+    },
+    "members": {
+      "title": "Leden",
+      "manageDescription": "Nodig mensen uit, wijzig wat ze kunnen doen of verwijder ze uit het project.",
+      "viewDescription": "Wie er aan dit project werkt."
+    },
+    "danger": {
+      "title": "Gevarenzone",
+      "deleteTitle": "Dit project verwijderen",
+      "deleteDescription": "Verwijdert het project met bijbehorende taken, to-do's, notities, documenten en chat voor iedereen erop. Leden krijgen een melding. Dit kan niet ongedaan worden gemaakt."
+    },
+    "leave": {
+      "action": "Project verlaten",
+      "confirmTitle": "Dit project verlaten?",
+      "confirmDescription": "Je verliest toegang tot \"{{name}}\" totdat iemand je opnieuw toevoegt.",
+      "successToast": "Je hebt {{name}} verlaten",
+      "errorToast": "Kan dit project niet verlaten"
+    }
+  },
+  "projectTeam": {
+    "heading": "Teamleden en medewerkers",
+    "sortAria": "Teamleden sorteren",
+    "sortBy": "Sorteren op",
+    "filterAria": "Teamleden filteren",
+    "show": "Weergeven",
+    "onlyWithTasks": "Alleen mensen met taken",
+    "addMember": "Lid toevoegen",
+    "exportAria": "De teamlijst downloaden als CSV",
+    "exportTitle": "Downloaden als CSV",
+    "loading": "Team laden…",
+    "emptyNone": "Er zit nog niemand op dit project",
+    "emptyFilter": "Niemand komt overeen met dat filter",
+    "addFirstMember": "Eerste lid toevoegen",
+    "columns": {
+      "name": "Naam",
+      "email": "E-mail",
+      "progress": "Voortgang",
+      "role": "Rol"
+    },
+    "csv": {
+      "tasksAssigned": "Toegewezen taken",
+      "tasksCompleted": "Voltooide taken"
+    },
+    "projectOwner": "Projecteigenaar",
+    "progressAria": "Voortgang van {{name}}",
+    "noTasks": "Geen taken",
+    "roles": {
+      "owner": "eigenaar",
+      "contributor": "medewerker",
+      "viewer": "kijker"
+    },
+    "roleErrorToast": "Kan de rol niet wijzigen",
+    "removeMemberAria": "{{name}} verwijderen",
+    "invitedPending": "Uitgenodigd, nog niet geaccepteerd",
+    "pending": "in afwachting",
+    "inviteRevokedToast": "Uitnodiging ingetrokken",
+    "inviteRevokeErrorToast": "Kan de uitnodiging niet intrekken",
+    "revokeInviteTitle": "Uitnodiging intrekken",
+    "revokeInviteAria": "Uitnodiging voor {{email}} intrekken",
+    "removeConfirmTitle": "Verwijderen uit dit project?",
+    "removeConfirmDescription": "{{name}} verliest toegang tot dit project. Hun taken blijven behouden, maar zijn niet meer aan iemand in het team toegewezen.",
+    "removedToast": "{{name}} verwijderd uit het project",
+    "removeErrorToast": "Kan deze persoon niet verwijderen"
+  },
+  "projectInventory": {
+    "heading": "Materialen",
+    "consumedSummary": "{{amount}} tot nu toe verbruikt",
+    "nothingConsumedYet": "Nog niets verbruikt.",
+    "reserveStock": "Voorraad reserveren",
+    "reservedHeading": "Gereserveerd",
+    "reservedEmpty": "Niets gereserveerd. Door te reserveren leg je voorraad vast zodat een ander project het niet kan inplannen.",
+    "issue": "Uitgeven",
+    "release": "Vrijgeven",
+    "issuedToast": "{{label}} uitgegeven aan dit project",
+    "issueErrorToast": "Kan deze voorraad niet uitgeven",
+    "releasedToast": "{{label}} teruggezet op voorraad",
+    "releaseErrorToast": "Kan deze reservering niet vrijgeven",
+    "consumedHeading": "Verbruikt",
+    "consumedEmpty": "Geef een reservering uit of registreer een uitgifte op dit project, dan verschijnt het hier — en in het projectrapport.",
+    "columns": {
+      "item": "Item",
+      "quantity": "Aantal",
+      "cost": "Kosten"
+    },
+    "valuationNote": "Gewaar­deerd tegen de kosten die bij elke beweging zijn vastgelegd, niet de prijs van vandaag."
+  },
+  "projectMessages": {
+    "heading": "Projectchat",
+    "subtitle": "Iedereen in dit project",
+    "loadError": "Kan dit gesprek niet laden",
+    "empty": "Nog geen berichten. Zeg iets — iedereen in dit project kan het zien.",
+    "deleted": "Bericht verwijderd",
+    "edited": "bewerkt",
+    "placeholder": "Stuur een bericht naar het projectteam…",
+    "charactersLeft": "Nog {{count}} tekens over",
+    "hint": "Enter om te verzenden · Shift+Enter voor een nieuwe regel",
+    "send": "Verzenden",
+    "sendErrorToast": "Kan dat bericht niet verzenden",
+    "editErrorToast": "Kan die bewerking niet opslaan",
+    "deleteErrorToast": "Kan dat bericht niet verwijderen"
+  },
+  "projectTaskWidget": {
+    "addTask": "Taak toevoegen"
+  },
+  "contacts": {
+    "title": "Contacten",
+    "subtitle": "Elke klant, leverancier en partner op één plek.",
+    "searchPlaceholder": "Zoek naar een contact...",
+    "addContact": "Contact toevoegen",
+    "importContacts": "Contacten importeren",
+    "allNiches": "Alle niches",
+    "allProjects": "Alle projecten",
+    "count": "{{count}} contacten",
+    "singular": "contact",
+    "plural": "contacten",
+    "selectAllAria": "Alles selecteren",
+    "noMatches": "Geen contacten komen overeen met je filters.",
+    "columns": {
+      "company": "Bedrijf",
+      "name": "Naam",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "status": "Status",
+      "niche": "Niche",
+      "tags": "Tags",
+      "actions": "Acties"
+    },
+    "statuses": {
+      "newClient": "Nieuwe klant"
+    },
+    "tags": {
+      "inProgress": "In uitvoering"
+    },
+    "pageSize": "{{count}} rijen",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "selection": {
+      "selected": "{{count}} geselecteerd",
+      "deleteOne": "Contact verwijderen",
+      "deleteMany": "{{count}} contacten verwijderen",
+      "clear": "Selectie wissen"
+    },
+    "bulkDelete": {
+      "titleOne": "1 contact verwijderen?",
+      "titleMany": "{{count}} contacten verwijderen?",
+      "descOne": "Dit contact wordt uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "descMany": "Deze contacten worden uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "deletedToast": "{{count}} {{noun}} verwijderd",
+      "skippedToast": "{{count}} konden niet worden verwijderd — ze zijn mogelijk al verwijderd.",
+      "errorToast": "Kan deze {{noun}} niet verwijderen"
+    },
+    "singleDelete": {
+      "title": "Dit contact verwijderen?",
+      "description": "{{name}} wordt uit je contacten verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "confirmLabel": "Contact verwijderen",
+      "deletedToast": "Contact verwijderd",
+      "errorToast": "Kan dit contact niet verwijderen"
+    },
+    "errors": {
+      "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
+      "notFound": "De server herkende dit verzoek niet. Mogelijk draait er een oudere versie dan deze app.",
+      "unauthorized": "Je sessie is mogelijk verlopen. Probeer opnieuw in te loggen."
+    }
+  },
+  "calendar": {
+    "title": "Agenda",
+    "subtitle": "Taken, to-do's, vergaderingen en projectdeadlines in één oogopslag.",
+    "allProjects": "Alle projecten",
+    "allMembers": "Alle leden",
+    "addEvent": "Gebeurtenis toevoegen",
+    "addTask": "Taak toevoegen"
+  },
+  "email": {
+    "welcomeBanner": "Welkom terug!",
+    "welcomeUser": "Welkom terug, {{name}}!",
+    "disconnectedNoticePrefix": "Er is geen mailbox gekoppeld, dus berichten worden hier opgeslagen in plaats van verzonden. Koppel Gmail of Outlook onder",
+    "disconnectedNoticeLink": "Instellingen → Integraties",
+    "disconnectedNoticeSuffix": "om echt te verzenden en te ontvangen.",
+    "heading": "Mail",
+    "labelsHeading": "Labels",
+    "searchPlaceholder": "E-mails zoeken",
+    "newMail": "Nieuwe e-mail",
+    "folders": {
+      "inbox": "Postvak IN",
+      "pendingEmails": "Wachtende e-mails",
+      "drafts": "Concepten",
+      "sent": "Verzonden",
+      "spamming": "Spam",
+      "trash": "Prullenbak",
+      "settings": "Instellingen"
+    },
+    "actions": {
+      "selectAll": "Alles selecteren",
+      "forward": "Doorsturen",
+      "spam": "Spam",
+      "read": "Gelezen",
+      "label": "Label",
+      "folder": "Map"
+    },
+    "notices": {
+      "selectOneFirst": "Selecteer eerst minstens één e-mail",
+      "settingsNotWired": "Instellingen zijn nog niet gekoppeld",
+      "forwardNotWired": "Doorsturen is nog niet gekoppeld",
+      "labelNotWired": "Labels toewijzen is nog niet gekoppeld",
+      "folderNotWired": "Mappen verplaatsen is nog niet gekoppeld"
+    },
+    "empty": "Geen e-mails hier.",
+    "range": "{{start}} – {{end}} van {{total}}"
+  },
+  "notes": {
+    "title": "Notities",
+    "allNotes": "Alle notities",
+    "allProjects": "Alle projecten",
+    "addNote": "Notitie toevoegen",
+    "searchPlaceholder": "Notities zoeken...",
+    "empty": "Nog geen notities — voeg je eerste toe.",
+    "noMatches": "Geen notities komen overeen met je filters.",
+    "deletedToast": "Notitie verwijderd",
+    "deleteErrorToast": "Kan deze notitie niet verwijderen"
+  },
+  "inventory": {
+    "title": "Voorraad",
+    "subtitle": "Voorraad, bewegingen en wat elk project heeft verbruikt.",
+    "searchAriaLabel": "Voorraad zoeken",
+    "perUnit": "per {{unit}}",
+    "reserved": "{{quantity}} gereserveerd",
+    "noMatches": "Geen items komen overeen met je filters.",
+    "kpi": {
+      "itemsInCatalogue": "Items in catalogus",
+      "itemsLowOnStock": "Items met lage voorraad",
+      "stockOnHandAtCost": "Voorraad aanwezig, tegen kostprijs",
+      "matchingItems": "Items die aan het filter voldoen",
+      "inCatalogue": "Items in catalogus",
+      "matchingLowStock": "Overeenkomende items met lage voorraad",
+      "lowStock": "Items met lage voorraad",
+      "stockOnHandFiltered": "Voorraad tegen kostprijs (alle items)",
+      "stockOnHand": "Voorraad aanwezig, tegen kostprijs"
+    },
+    "lowStock": {
+      "single": "{{name}} zit op of onder de besteldrempel.",
+      "many": "{{count}} items zitten op of onder de besteldrempel:",
+      "andMore": "en nog {{count}}"
+    },
+    "searchPlaceholder": "Zoek op items, SKU's, categorieën, staat...",
+    "allCategories": "Alle categorieën",
+    "allConditions": "Alle toestanden",
+    "record": "Registreren",
+    "menu": {
+      "stockMovement": "Voorraadmutatie",
+      "transferLocations": "Overplaatsen tussen locaties",
+      "reserveProject": "Reserveren voor een project",
+      "locationsSuppliers": "Locaties & leveranciers"
+    },
+    "addItem": "Item toevoegen",
+    "showArchived": "Gearchiveerde tonen",
+    "count": "{{count}} items",
+    "columns": {
+      "item": "Item",
+      "sku": "SKU",
+      "category": "Categorie",
+      "condition": "Staat",
+      "inHand": "Aanwezig",
+      "available": "Beschikbaar",
+      "unitCost": "Kostprijs",
+      "status": "Status",
+      "actions": "Acties"
+    },
+    "status": {
+      "archived": "Gearchiveerd",
+      "lowStock": "Lage voorraad",
+      "inStock": "Op voorraad"
+    },
+    "rowActions": {
+      "edit": "Bewerken",
+      "transfer": "Overplaatsen",
+      "editItem": "Item bewerken",
+      "archive": "Archiveren"
+    },
+    "empty": {
+      "title": "Nog geen items",
+      "description": "Voeg toe wat je op voorraad hebt met het huidige aantal. Latere wijzigingen worden als mutaties vastgelegd, zodat elk cijfer een historie heeft.",
+      "cta": "Voeg je eerste item toe"
+    },
+    "archive": {
+      "title": "“{{name}}” archiveren?",
+      "description": "Gearchiveerde items blijven uit de catalogus maar behouden hun mutatiehistorie, zodat eerdere projectrapporten reproduceerbaar blijven. Je kunt ze weer tonen met de schakelaar “Gearchiveerde tonen”.",
+      "archivedToast": "“{{name}}” gearchiveerd",
+      "errorToast": "Kon dit item niet archiveren"
+    }
+  },
+  "reporting": {
+    "title": "Rapportage",
+    "subtitle": "Portfolio-analyses en een professioneel rapport voor elk project.",
+    "searchPlaceholder": "Rapporten zoeken...",
+    "kpi": {
+      "activeProjects": "Actieve projecten",
+      "tasksCompleted": "Voltooide taken",
+      "overdueTasks": "Achterstallige taken"
+    },
+    "tabs": {
+      "portfolio": "Portfolio",
+      "projectReport": "Projectrapport"
+    },
+    "projectsByStatus": {
+      "title": "Projecten op status",
+      "subtitle": "In de actieve werkruimte.",
+      "planning": "Planning",
+      "empty": "Nog geen projecten.",
+      "statuses": {
+        "planning": "Planning",
+        "in_progress": "In uitvoering",
+        "on_hold": "In de wacht",
+        "completed": "Voltooid"
+      }
+    },
+    "openWorkload": {
+      "title": "Openstaande werklast per toegewezene",
+      "subtitle": "Nog niet voltooide taken. Een gedeelde taak telt voor iedereen erop.",
+      "empty": "Niets openstaands.",
+      "openTasks": "Openstaande taken",
+      "unknownAssignee": "Onbekend",
+      "unassigned": "Niet toegewezen"
+    },
+    "taskCompletion": {
+      "title": "Taakvoltooiing per project",
+      "subtitle": "De acht drukste projecten. Achterstallig is apart gezet van openstaand, omdat dat het deel is dat aandacht vraagt.",
+      "empty": "Nog geen taken.",
+      "done": "Voltooid",
+      "open": "Open",
+      "overdue": "Achterstallig"
+    },
+    "report": {
+      "pickProject": "Kies een project",
+      "docx": "DOCX",
+      "pdf": "PDF",
+      "downloadedToast": "{{format}}-rapport gedownload",
+      "errorToast": "Kan dit rapport niet genereren",
+      "noProjects": "Maak eerst een project aan — een rapport wordt gegenereerd uit de taken, materialen en tijdlijn van één project.",
+      "loadError": "Kan de rapportgegevens van dit project niet laden. Het is mogelijk verwijderd of je bent geen lid meer."
+    },
+    "preview": {
+      "generatedMeta": "Gegenereerd op {{date}} ? {{count}} {{memberLabel}}",
+      "memberSingular": "lid",
+      "memberPlural": "leden",
+      "rows": {
+        "status": "Status",
+        "client": "Klant",
+        "startDate": "Startdatum",
+        "dueDate": "Einddatum",
+        "tasks": "Taken",
+        "checklist": "Checklist",
+        "overdueTasks": "Achterstallige taken",
+        "trackedTime": "Geregistreerde tijd",
+        "documents": "Documenten",
+        "notes": "Notities",
+        "materialsConsumed": "Verbruikte materialen"
+      },
+      "sections": {
+        "materialsConsumed": "Verbruikte materialen",
+        "stillReserved": "Nog gereserveerd",
+        "tasks": "Taken",
+        "timeline": "Tijdlijn"
+      },
+      "table": {
+        "item": "Item",
+        "quantity": "Aantal",
+        "cost": "Kosten"
+      },
+      "truncatedTasks": "De download bevat alle {{count}}; dit voorbeeld toont de eerste 12.",
+      "footerNote": "Het gedownloade document bevat ook de activiteitenlog, notities, documenten en de vermelding ?Powered by FlowVantage?."
+    }
   }
 }

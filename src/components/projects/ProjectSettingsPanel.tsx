@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { ImagePlus, Loader2, LogOut, Pencil, Trash2, X } from 'lucide-react'
 import { Button } from '../ui/button'
 import { ConfirmDialog } from '../common/ConfirmDialog'
@@ -58,6 +59,7 @@ export function ProjectSettingsPanel({
   onRemoveCover,
   isUpdatingCover = false,
 }: ProjectSettingsPanelProps) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const removeMember = useRemoveProjectMember(project.id)
   const [confirmingLeave, setConfirmingLeave] = useState(false)
@@ -69,34 +71,42 @@ export function ProjectSettingsPanel({
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 id="project-settings-general" className="text-base font-semibold text-slate-900">
-              General
+              {t('projectSettings.general.title')}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">The project's name, status and schedule.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              {t('projectSettings.general.description')}
+            </p>
           </div>
           {canManage && (
             <Button type="button" variant="outline" onClick={onEdit}>
               <Pencil size={14} strokeWidth={2} />
-              Edit details
+              {t('projectSettings.general.editDetails')}
             </Button>
           )}
         </div>
 
         <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Detail label="Name">{project.name}</Detail>
-          <Detail label="Status">
+          <Detail label={t('projectSettings.fields.name')}>{project.name}</Detail>
+          <Detail label={t('projectSettings.fields.status')}>
             <ProjectStatusBadge status={project.status} />
           </Detail>
-          <Detail label="Priority">
+          <Detail label={t('projectSettings.fields.priority')}>
             <PriorityBadge priority={project.priority} />
           </Detail>
-          <Detail label="Visibility">
-            {project.visibility === 'workspace' ? 'Everyone in the workspace' : 'Project members only'}
+          <Detail label={t('projectSettings.fields.visibility')}>
+            {project.visibility === 'workspace'
+              ? t('projectSettings.visibility.workspace')
+              : t('projectSettings.visibility.membersOnly')}
           </Detail>
-          <Detail label="Start date">{project.startDate ? formatShortDate(project.startDate) : 'Not set'}</Detail>
-          <Detail label="Due date">{project.dueDate ? formatShortDate(project.dueDate) : 'Not set'}</Detail>
+          <Detail label={t('projectSettings.fields.startDate')}>
+            {project.startDate ? formatShortDate(project.startDate) : t('projectSettings.notSet')}
+          </Detail>
+          <Detail label={t('projectSettings.fields.dueDate')}>
+            {project.dueDate ? formatShortDate(project.dueDate) : t('projectSettings.notSet')}
+          </Detail>
           {project.description && (
             <div className="sm:col-span-2 lg:col-span-3">
-              <Detail label="Description">
+              <Detail label={t('projectSettings.fields.description')}>
                 <span className="whitespace-pre-line">{project.description}</span>
               </Detail>
             </div>
@@ -108,10 +118,10 @@ export function ProjectSettingsPanel({
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 id="project-settings-cover" className="text-base font-semibold text-slate-900">
-              Project flyer / cover image
+              {t('projectSettings.cover.title')}
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Displayed on the project card across the projects list.
+              {t('projectSettings.cover.description')}
             </p>
           </div>
           {canManage && (
@@ -124,12 +134,12 @@ export function ProjectSettingsPanel({
                 ) : (
                   <ImagePlus size={14} strokeWidth={2} />
                 )}
-                {project.image ? 'Edit flyer' : 'Add flyer'}
+                {project.image ? t('projectSettings.cover.edit') : t('projectSettings.cover.add')}
               </Button>
               {project.image && (
                 <Button type="button" variant="outline" onClick={onRemoveCover} disabled={isUpdatingCover}>
                   <X size={14} strokeWidth={2} />
-                  Remove
+                  {t('common.remove')}
                 </Button>
               )}
             </div>
@@ -140,15 +150,15 @@ export function ProjectSettingsPanel({
           <div className="overflow-hidden rounded-xl border border-line bg-slate-50 sm:max-w-md">
             <img
               src={project.image}
-              alt={`${project.name} flyer`}
+              alt={t('projectSettings.cover.alt', { name: project.name })}
               className="h-48 w-full object-cover"
             />
           </div>
         ) : (
           <div className="flex h-36 w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-center sm:max-w-md">
             <ImagePlus size={20} className="mb-1.5 text-slate-400" />
-            <p className="text-sm font-medium text-slate-600">No flyer added yet</p>
-            <p className="mt-0.5 text-xs text-slate-400">PNG, JPEG, WebP or GIF</p>
+            <p className="text-sm font-medium text-slate-600">{t('projectSettings.cover.empty')}</p>
+            <p className="mt-0.5 text-xs text-slate-400">{t('projectSettings.cover.formats')}</p>
           </div>
         )}
       </section>
@@ -157,18 +167,18 @@ export function ProjectSettingsPanel({
         <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 id="project-settings-members" className="text-base font-semibold text-slate-900">
-              Members
+              {t('projectSettings.members.title')}
             </h2>
             <p className="mt-1 text-sm text-slate-500">
               {canManage
-                ? 'Invite people, change what they can do, or take them off the project.'
-                : 'Who is on this project.'}
+                ? t('projectSettings.members.manageDescription')
+                : t('projectSettings.members.viewDescription')}
             </p>
           </div>
           {showLeave && (
             <Button type="button" variant="outline" onClick={() => setConfirmingLeave(true)}>
               <LogOut size={14} strokeWidth={2} />
-              Leave project
+              {t('projectSettings.leave.action')}
             </Button>
           )}
         </div>
@@ -186,19 +196,20 @@ export function ProjectSettingsPanel({
       {canManage && (
         <section className={`${CARD} border-rose-200`} aria-labelledby="project-settings-danger">
           <h2 id="project-settings-danger" className="text-base font-semibold text-rose-700">
-            Danger zone
+            {t('projectSettings.danger.title')}
           </h2>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-xl">
-              <p className="text-sm font-medium text-slate-800">Delete this project</p>
+              <p className="text-sm font-medium text-slate-800">
+                {t('projectSettings.danger.deleteTitle')}
+              </p>
               <p className="mt-1 text-sm text-slate-500">
-                Removes the project with its tasks, todos, notes, documents and chat for everyone on it. Members are
-                notified. This cannot be undone.
+                {t('projectSettings.danger.deleteDescription')}
               </p>
             </div>
             <Button type="button" variant="destructive" onClick={onDelete}>
               <Trash2 size={14} strokeWidth={2} />
-              Delete project
+              {t('projects.deleteProject')}
             </Button>
           </div>
         </section>
@@ -206,9 +217,9 @@ export function ProjectSettingsPanel({
 
       <ConfirmDialog
         open={confirmingLeave}
-        title="Leave this project?"
-        description={`You will lose access to "${project.name}" until someone adds you again.`}
-        confirmLabel="Leave project"
+        title={t('projectSettings.leave.confirmTitle')}
+        description={t('projectSettings.leave.confirmDescription', { name: project.name })}
+        confirmLabel={t('projectSettings.leave.action')}
         danger
         loading={removeMember.isPending}
         onCancel={() => setConfirmingLeave(false)}
@@ -216,10 +227,13 @@ export function ProjectSettingsPanel({
           if (!currentUserId) return
           try {
             await removeMember.mutateAsync(currentUserId)
-            showToast('success', `You left ${project.name}`)
+            showToast('success', t('projectSettings.leave.successToast', { name: project.name }))
             navigate('/dashboard/projects')
           } catch (error) {
-            showToast('error', error instanceof Error ? error.message : 'Could not leave this project')
+            showToast(
+              'error',
+              error instanceof Error ? error.message : t('projectSettings.leave.errorToast'),
+            )
           }
         }}
       />

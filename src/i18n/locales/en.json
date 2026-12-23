@@ -10,7 +10,8 @@
     "aiAssistant": "Venon AI",
     "inventory": "Inventory",
     "reporting": "Reporting",
-    "projectsSection": "Projects"
+    "projectsSection": "Projects",
+    "openMenu": "Open menu"
   },
   "common": {
     "save": "Save",
@@ -88,5 +89,496 @@
     "confirmDesc": "This permanently deletes your profile, photo, and access to Flow Vantage. Type your email to confirm.",
     "confirmLabel": "Delete account",
     "deletedToast": "Your account has been deleted."
+  },
+  "dashboard": {
+    "loadingProjects": "Loading your projects…",
+    "greetingName": "Hi {{name}}!",
+    "greetingDefault": "Hi there!",
+    "subtitle": "A quick view of your tasks and team updates.",
+    "invite": "Invite",
+    "addProject": "Add Project",
+    "guestNoticePrefix": "You're a guest in",
+    "guestNoticeSuffix": ". You can see and work on the projects you were invited to — nothing else in this workspace is shared with you.",
+    "totalProjects": "Total Projects",
+    "completedProjects": "Completed Projects",
+    "pendingProjects": "Pending Projects",
+    "overdueProjects": "Overdue Projects",
+    "projectDeliveries": "Project Deliveries",
+    "last6Weeks": "Last 6 weeks",
+    "teamCollaboration": "Team Collaboration",
+    "addMember": "Add Member",
+    "nothingInProgress": "Nothing in progress right now.",
+    "projectAnalytics": "Project Analytics"
+  },
+  "header": {
+    "searchDefaultPlaceholder": "Search for anything...",
+    "searchWorkspaceAria": "Search the workspace",
+    "searchGlobalPlaceholder": "Search projects, tasks, contacts...",
+    "accountFallback": "Account",
+    "memberRole": "Member"
+  },
+  "search": {
+    "subtitle": "Projects, tasks, contacts and notes, all at once.",
+    "placeholder": "Search everything…",
+    "emptyTitle": "Search across your workspace",
+    "emptyDescription": "Start typing to find projects, tasks, contacts and notes — including note content and tags.",
+    "noMatchesTitle": "Nothing matches “{{query}}”",
+    "noMatchesDescription": "Try a shorter word, or check which workspace you are in.",
+    "searchingNotes": "Searching notes…",
+    "tasksGroup": "Tasks",
+    "untitledNote": "Untitled note"
+  },
+  "projects": {
+    "subtitle": "Track projects, tasks, and timelines in one place.",
+    "searchPlaceholder": "Search projects or tags...",
+    "folders": "Folders",
+    "addFolder": "Add Folder",
+    "latestProjects": "Latest Projects",
+    "deleteProject": "Delete project",
+    "noMatches": "No projects match."
+  },
+  "projectDetail": {
+    "heading": "Project",
+    "folder": "Folder",
+    "you": "You",
+    "unassigned": "Unassigned",
+    "export": "Export",
+    "exportPdf": "Export report (PDF)",
+    "exportDocx": "Export report (DOCX)",
+    "moreOptionsAria": "More options",
+    "changeCover": "Change cover image",
+    "addCover": "Add a cover image",
+    "removeCover": "Remove cover image",
+    "projectSettings": "Project settings",
+    "coverUpdatedToast": "Cover image updated",
+    "coverUpdateErrorToast": "Could not update cover image",
+    "coverRemovedToast": "Cover image removed",
+    "coverRemoveErrorToast": "Could not remove cover image",
+    "reportDownloadedToast": "{{format}} report downloaded",
+    "reportErrorToast": "Could not generate this report",
+    "tabs": {
+      "overview": "Overview",
+      "tasks": "Tasks",
+      "timeline": "Timeline",
+      "team": "Team",
+      "documents": "Documents",
+      "notes": "Notes",
+      "emails": "Emails",
+      "chat": "Chat",
+      "materials": "Materials",
+      "settings": "Settings"
+    },
+    "details": "Details",
+    "createdAt": "Created At",
+    "tags": "Tags",
+    "none": "None",
+    "assign": "Assign",
+    "removeFromFolderAria": "Remove from {{folder}}",
+    "addToFolderAria": "Add to a folder",
+    "noMoreFolders": "No more folders",
+    "priority": "Priority",
+    "status": "Status",
+    "tracked": "Tracked",
+    "whatsapp": "WhatsApp"
+  },
+  "projectSettings": {
+    "notSet": "Not set",
+    "general": {
+      "title": "General",
+      "description": "The project's name, status and schedule.",
+      "editDetails": "Edit details"
+    },
+    "fields": {
+      "name": "Name",
+      "status": "Status",
+      "priority": "Priority",
+      "visibility": "Visibility",
+      "startDate": "Start date",
+      "dueDate": "Due date",
+      "description": "Description"
+    },
+    "visibility": {
+      "workspace": "Everyone in the workspace",
+      "membersOnly": "Project members only"
+    },
+    "cover": {
+      "title": "Project flyer / cover image",
+      "description": "Displayed on the project card across the projects list.",
+      "edit": "Edit flyer",
+      "add": "Add flyer",
+      "alt": "{{name}} flyer",
+      "empty": "No flyer added yet",
+      "formats": "PNG, JPEG, WebP or GIF"
+    },
+    "members": {
+      "title": "Members",
+      "manageDescription": "Invite people, change what they can do, or take them off the project.",
+      "viewDescription": "Who is on this project."
+    },
+    "danger": {
+      "title": "Danger zone",
+      "deleteTitle": "Delete this project",
+      "deleteDescription": "Removes the project with its tasks, todos, notes, documents and chat for everyone on it. Members are notified. This cannot be undone."
+    },
+    "leave": {
+      "action": "Leave project",
+      "confirmTitle": "Leave this project?",
+      "confirmDescription": "You will lose access to \"{{name}}\" until someone adds you again.",
+      "successToast": "You left {{name}}",
+      "errorToast": "Could not leave this project"
+    }
+  },
+  "projectTeam": {
+    "heading": "Team Members and Collaborators",
+    "sortAria": "Sort team members",
+    "sortBy": "Sort by",
+    "filterAria": "Filter team members",
+    "show": "Show",
+    "onlyWithTasks": "Only people with tasks",
+    "addMember": "Add member",
+    "exportAria": "Download the team list as CSV",
+    "exportTitle": "Download as CSV",
+    "loading": "Loading the team…",
+    "emptyNone": "Nobody is on this project yet",
+    "emptyFilter": "Nobody matches that filter",
+    "addFirstMember": "Add the first member",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "progress": "Progress",
+      "role": "Role"
+    },
+    "csv": {
+      "tasksAssigned": "Tasks assigned",
+      "tasksCompleted": "Tasks completed"
+    },
+    "projectOwner": "Project owner",
+    "progressAria": "{{name}}'s progress",
+    "noTasks": "No tasks",
+    "roles": {
+      "owner": "owner",
+      "contributor": "contributor",
+      "viewer": "viewer"
+    },
+    "roleErrorToast": "Could not change the role",
+    "removeMemberAria": "Remove {{name}}",
+    "invitedPending": "Invited, not yet accepted",
+    "pending": "pending",
+    "inviteRevokedToast": "Invite revoked",
+    "inviteRevokeErrorToast": "Could not revoke the invite",
+    "revokeInviteTitle": "Revoke invite",
+    "revokeInviteAria": "Revoke the invite to {{email}}",
+    "removeConfirmTitle": "Remove from this project?",
+    "removeConfirmDescription": "{{name}} will lose access to this project. Their tasks stay, but unassigned to anyone on the team.",
+    "removedToast": "{{name}} removed from the project",
+    "removeErrorToast": "Could not remove them"
+  },
+  "projectInventory": {
+    "heading": "Materials",
+    "consumedSummary": "{{amount}} consumed so far",
+    "nothingConsumedYet": "Nothing consumed yet.",
+    "reserveStock": "Reserve stock",
+    "reservedHeading": "Reserved",
+    "reservedEmpty": "Nothing reserved. Reserving earmarks stock so another project cannot plan to use the same of it.",
+    "issue": "Issue",
+    "release": "Release",
+    "issuedToast": "{{label}} issued to this project",
+    "issueErrorToast": "Could not issue this stock",
+    "releasedToast": "{{label}} released back to stock",
+    "releaseErrorToast": "Could not release this reservation",
+    "consumedHeading": "Consumed",
+    "consumedEmpty": "Issue a reservation, or record an issue movement against this project, and it appears here — and in the project report.",
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantity",
+      "cost": "Cost"
+    },
+    "valuationNote": "Valued at the cost recorded on each movement, not today's price."
+  },
+  "projectMessages": {
+    "heading": "Project chat",
+    "subtitle": "Everyone on this project",
+    "loadError": "Could not load this conversation",
+    "empty": "No messages yet. Say something — everyone on this project will see it.",
+    "deleted": "Message deleted",
+    "edited": "edited",
+    "placeholder": "Message the project team…",
+    "charactersLeft": "{{count}} characters left",
+    "hint": "Enter to send · Shift+Enter for a new line",
+    "send": "Send",
+    "sendErrorToast": "Could not send that message",
+    "editErrorToast": "Could not save that edit",
+    "deleteErrorToast": "Could not delete that message"
+  },
+  "projectTaskWidget": {
+    "addTask": "Add Task"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "subtitle": "Every client, vendor, and partner in one place.",
+    "searchPlaceholder": "Search for a contact...",
+    "addContact": "Add Contact",
+    "importContacts": "Import Contacts",
+    "allNiches": "All niches",
+    "allProjects": "All projects",
+    "count": "{{count}} contacts",
+    "singular": "contact",
+    "plural": "contacts",
+    "selectAllAria": "Select all",
+    "noMatches": "No contacts match your filters.",
+    "columns": {
+      "company": "Company",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "status": "Status",
+      "niche": "Niche",
+      "tags": "Tags",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "newClient": "New client"
+    },
+    "tags": {
+      "inProgress": "In progress"
+    },
+    "pageSize": "{{count}} rows",
+    "previous": "Previous",
+    "next": "Next",
+    "selection": {
+      "selected": "{{count}} selected",
+      "deleteOne": "Delete contact",
+      "deleteMany": "Delete {{count}} contacts",
+      "clear": "Clear selection"
+    },
+    "bulkDelete": {
+      "titleOne": "Delete 1 contact?",
+      "titleMany": "Delete {{count}} contacts?",
+      "descOne": "This contact will be removed from your workspace. This cannot be undone.",
+      "descMany": "These contacts will be removed from your workspace. This cannot be undone.",
+      "deletedToast": "{{count}} {{noun}} deleted",
+      "skippedToast": "{{count}} could not be deleted — they may have been removed already.",
+      "errorToast": "Could not delete these {{noun}}"
+    },
+    "singleDelete": {
+      "title": "Delete this contact?",
+      "description": "{{name}} will be removed from your contacts. This cannot be undone.",
+      "confirmLabel": "Delete contact",
+      "deletedToast": "Contact deleted",
+      "errorToast": "Could not delete this contact"
+    },
+    "errors": {
+      "checkConnection": "Check your connection and try again.",
+      "notFound": "The server did not recognise this request. It may be running an older version than this app.",
+      "unauthorized": "Your session may have expired. Try signing in again."
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Tasks, todos, meetings, and project deadlines at a glance.",
+    "allProjects": "All projects",
+    "allMembers": "All members",
+    "addEvent": "Add event",
+    "addTask": "Add task"
+  },
+  "email": {
+    "welcomeBanner": "Welcome Back, there!",
+    "welcomeUser": "Welcome Back, {{name}}!",
+    "disconnectedNoticePrefix": "No mailbox is connected, so messages are stored here rather than sent. Connect Gmail or Outlook under",
+    "disconnectedNoticeLink": "Settings → Integrations",
+    "disconnectedNoticeSuffix": "to send and receive for real.",
+    "heading": "Mail",
+    "labelsHeading": "Labels",
+    "searchPlaceholder": "Search mails",
+    "newMail": "New Mail",
+    "folders": {
+      "inbox": "Inbox",
+      "pendingEmails": "Pending Emails",
+      "drafts": "Drafts",
+      "sent": "Sent",
+      "spamming": "Spamming",
+      "trash": "Trash",
+      "settings": "Settings"
+    },
+    "actions": {
+      "selectAll": "Select All",
+      "forward": "Forward",
+      "spam": "Spam",
+      "read": "Read",
+      "label": "Label",
+      "folder": "Folder"
+    },
+    "notices": {
+      "selectOneFirst": "Select at least one email first",
+      "settingsNotWired": "Settings aren’t wired up yet",
+      "forwardNotWired": "Forwarding isn’t wired up yet",
+      "labelNotWired": "Labeling isn’t wired up yet",
+      "folderNotWired": "Moving folders isn’t wired up yet"
+    },
+    "empty": "No mail here.",
+    "range": "{{start}} – {{end}} of {{total}}"
+  },
+  "notes": {
+    "title": "Notes",
+    "allNotes": "All Notes",
+    "allProjects": "All projects",
+    "addNote": "Add Note",
+    "searchPlaceholder": "Search notes...",
+    "empty": "No notes yet — add your first one.",
+    "noMatches": "No notes match your filters.",
+    "deletedToast": "Note deleted",
+    "deleteErrorToast": "Could not delete this note"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Stock, movements and what each project has consumed.",
+    "searchAriaLabel": "Search inventory",
+    "perUnit": "per {{unit}}",
+    "reserved": "{{quantity}} reserved",
+    "noMatches": "No items match your filters.",
+    "kpi": {
+      "itemsInCatalogue": "Items in catalogue",
+      "itemsLowOnStock": "Items low on stock",
+      "stockOnHandAtCost": "Stock on hand, at cost",
+      "matchingItems": "Items matching filter",
+      "inCatalogue": "Items in catalogue",
+      "matchingLowStock": "Matching items low on stock",
+      "lowStock": "Items low on stock",
+      "stockOnHandFiltered": "Stock on hand, at cost (all items)",
+      "stockOnHand": "Stock on hand, at cost"
+    },
+    "lowStock": {
+      "single": "{{name}} is at or below its reorder threshold.",
+      "many": "{{count}} items are at or below their reorder threshold:",
+      "andMore": "and {{count}} more"
+    },
+    "searchPlaceholder": "Search items, SKUs, categories, condition...",
+    "allCategories": "All categories",
+    "allConditions": "All conditions",
+    "record": "Record",
+    "menu": {
+      "stockMovement": "Stock movement",
+      "transferLocations": "Transfer between locations",
+      "reserveProject": "Reserve for a project",
+      "locationsSuppliers": "Locations & suppliers"
+    },
+    "addItem": "Add item",
+    "showArchived": "Show archived",
+    "count": "{{count}} items",
+    "columns": {
+      "item": "Item",
+      "sku": "SKU",
+      "category": "Category",
+      "condition": "Condition",
+      "inHand": "In hand",
+      "available": "Available",
+      "unitCost": "Unit cost",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "archived": "Archived",
+      "lowStock": "Low stock",
+      "inStock": "In stock"
+    },
+    "rowActions": {
+      "edit": "Edit",
+      "transfer": "Transfer",
+      "editItem": "Edit item",
+      "archive": "Archive"
+    },
+    "empty": {
+      "title": "No items yet",
+      "description": "Add what you keep in stock with the quantity you have now. Later changes are recorded as movements, so every figure has a history.",
+      "cta": "Add your first item"
+    },
+    "archive": {
+      "title": "Archive “{{name}}”?",
+      "description": "Archived items stay out of the catalogue but keep their movement history, so past project reports stay reproducible. You can show them again with the “Show archived” toggle.",
+      "archivedToast": "“{{name}}” archived",
+      "errorToast": "Could not archive this item"
+    }
+  },
+  "reporting": {
+    "title": "Reporting",
+    "subtitle": "Portfolio analytics, and a professional report for any project.",
+    "searchPlaceholder": "Search reports...",
+    "kpi": {
+      "activeProjects": "Active projects",
+      "tasksCompleted": "Tasks completed",
+      "overdueTasks": "Overdue tasks"
+    },
+    "tabs": {
+      "portfolio": "Portfolio",
+      "projectReport": "Project report"
+    },
+    "projectsByStatus": {
+      "title": "Projects by status",
+      "subtitle": "Across the active workspace.",
+      "planning": "Planning",
+      "empty": "No projects yet.",
+      "statuses": {
+        "planning": "Planning",
+        "in_progress": "In progress",
+        "on_hold": "On hold",
+        "completed": "Completed"
+      }
+    },
+    "openWorkload": {
+      "title": "Open workload by assignee",
+      "subtitle": "Tasks not yet done. A shared task counts for everyone on it.",
+      "empty": "Nothing outstanding.",
+      "openTasks": "Open tasks",
+      "unknownAssignee": "Unknown",
+      "unassigned": "Unassigned"
+    },
+    "taskCompletion": {
+      "title": "Task completion by project",
+      "subtitle": "The eight busiest projects. Overdue is split out of open, since it is the half that needs attention.",
+      "empty": "No tasks yet.",
+      "done": "Done",
+      "open": "Open",
+      "overdue": "Overdue"
+    },
+    "report": {
+      "pickProject": "Pick a project",
+      "docx": "DOCX",
+      "pdf": "PDF",
+      "downloadedToast": "{{format}} report downloaded",
+      "errorToast": "Could not generate this report",
+      "noProjects": "Create a project first — a report is generated from one project's tasks, materials and timeline.",
+      "loadError": "Could not load this project's report data. It may have been deleted, or you may no longer be a member of it."
+    },
+    "preview": {
+      "generatedMeta": "Generated {{date}} ? {{count}} {{memberLabel}}",
+      "memberSingular": "member",
+      "memberPlural": "members",
+      "rows": {
+        "status": "Status",
+        "client": "Client",
+        "startDate": "Start date",
+        "dueDate": "Due date",
+        "tasks": "Tasks",
+        "checklist": "Checklist",
+        "overdueTasks": "Overdue tasks",
+        "trackedTime": "Tracked time",
+        "documents": "Documents",
+        "notes": "Notes",
+        "materialsConsumed": "Materials consumed"
+      },
+      "sections": {
+        "materialsConsumed": "Materials consumed",
+        "stillReserved": "Still reserved",
+        "tasks": "Tasks",
+        "timeline": "Timeline"
+      },
+      "table": {
+        "item": "Item",
+        "quantity": "Quantity",
+        "cost": "Cost"
+      },
+      "truncatedTasks": "The download lists all {{count}}; this preview shows the first 12.",
+      "footerNote": "The downloaded document also carries the activity trail, notes, documents and the ?Powered by FlowVantage? attribution."
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { ViewSwitcher, type ProjectViewMode } from './ViewSwitcher'
@@ -31,6 +32,7 @@ const COMPACT_HEIGHT = 'h-[380px]'
 const FILL_HEIGHT = 'h-[calc(100vh-17rem)] min-h-[520px]'
 
 export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, project, expandSignal, fill = false }: ProjectTaskWidgetProps) {
+  const { t } = useTranslation()
   const [viewMode, setViewMode] = useState<ProjectViewMode>('list')
   const [isExpanded, setExpanded] = useState(false)
   const [addTaskOpen, setAddTaskOpen] = useState(false)
@@ -91,7 +93,7 @@ export function ProjectTaskWidget({ projectId, members, tasks, todos, meetings, 
       className="flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white hover:brightness-95"
     >
       <Plus size={14} strokeWidth={2} />
-      Add Task
+      {t('projectTaskWidget.addTask')}
     </button>
   )
 

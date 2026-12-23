@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Layers, CheckCircle2, Clock, AlertTriangle, Plus, UserPlus, TrendingUp, Eye } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useMeetings } from '../../features/calendar/hooks'
@@ -31,6 +32,7 @@ const DAY_MS = 86_400_000
 const WEEK_MS = 7 * DAY_MS
 
 export function DashboardHome() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { userProfile } = useAuth()
   const { data: tasks = [], isLoading: tasksLoading } = useTasks()
@@ -90,18 +92,22 @@ export function DashboardHome() {
   )
 
   const initialLoading = projectsLoading || tasksLoading
+  const firstName = userProfile?.name?.split(' ')[0]
 
   return (
     <div className="relative flex flex-col gap-6 p-6 sm:p-8">
-      {initialLoading && <BrandedLoadingOverlay message="Loading your projects…" />}
-      <PageHeaderBar title={`Hi ${userProfile?.name?.split(' ')[0] ?? 'there'}!`} showUserMeta />
+      {initialLoading && <BrandedLoadingOverlay message={t('dashboard.loadingProjects')} />}
+      <PageHeaderBar
+        title={firstName ? t('dashboard.greetingName', { name: firstName }) : t('dashboard.greetingDefault')}
+        showUserMeta
+      />
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
-              <p className="text-sm text-slate-400">A quick view of your tasks and team updates.</p>
+              <h1 className="text-xl font-semibold text-slate-900">{t('nav.dashboard')}</h1>
+              <p className="text-sm text-slate-400">{t('dashboard.subtitle')}</p>
             </div>
             <div className="flex items-center gap-3">
               <AvatarStack members={members} size={30} max={4} />
@@ -112,7 +118,7 @@ export function DashboardHome() {
                   className="flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
                 >
                   <UserPlus size={15} strokeWidth={2} />
-                  Invite
+                  {t('dashboard.invite')}
                 </button>
               )}
               {canCreateProject && (
@@ -122,7 +128,7 @@ export function DashboardHome() {
                   className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95"
                 >
                   <Plus size={16} strokeWidth={2} />
-                  Add Project
+                  {t('dashboard.addProject')}
                 </button>
               )}
             </div>
@@ -132,8 +138,9 @@ export function DashboardHome() {
             <div className="flex items-start gap-3 rounded-xl border border-accent-200 bg-accent-50 px-4 py-3 text-sm text-slate-700">
               <Eye size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-primary" />
               <p>
-                You're a guest in <span className="font-semibold">{workspaceLabel(activeWorkspace, userProfile?.id)}</span>.
-                You can see and work on the projects you were invited to — nothing else in this workspace is shared with you.
+                {t('dashboard.guestNoticePrefix')}{' '}
+                <span className="font-semibold">{workspaceLabel(activeWorkspace, userProfile?.id)}</span>
+                {t('dashboard.guestNoticeSuffix')}
               </p>
             </div>
           )}
@@ -142,7 +149,7 @@ export function DashboardHome() {
             <Reveal delay={0} className="flex flex-1 min-w-[220px]">
               <StatCard
                 icon={Layers}
-                label="Total Projects"
+                label={t('dashboard.totalProjects')}
                 value={projectStats.total}
                 variant="primary"
                 shadowClass="shadow-[0px_16px_40px_20px_rgba(236,114,29,0.18)]"
@@ -151,7 +158,7 @@ export function DashboardHome() {
             <Reveal delay={0.05} className="flex flex-1 min-w-[220px]">
               <StatCard
                 icon={CheckCircle2}
-                label="Completed Projects"
+                label={t('dashboard.completedProjects')}
                 value={projectStats.completed}
                 variant="default"
                 shadowClass="shadow-[0px_10px_32px_4px_rgba(148,163,184,0.35)]"
@@ -160,7 +167,7 @@ export function DashboardHome() {
             <Reveal delay={0.1} className="flex flex-1 min-w-[220px]">
               <StatCard
                 icon={Clock}
-                label="Pending Projects"
+                label={t('dashboard.pendingProjects')}
                 value={projectStats.pending}
                 variant="default"
                 shadowClass="shadow-[0px_10px_40px_4px_rgba(148,163,184,0.3)]"
@@ -169,7 +176,7 @@ export function DashboardHome() {
             <Reveal delay={0.15} className="flex flex-1 min-w-[220px]">
               <StatCard
                 icon={AlertTriangle}
-                label="Overdue Projects"
+                label={t('dashboard.overdueProjects')}
                 value={projectStats.overdue}
                 variant="default"
                 shadowClass="shadow-[0px_10px_40px_16px_rgba(152,150,163,0.2)]"
@@ -184,9 +191,9 @@ export function DashboardHome() {
                   <div className="flex items-center justify-between">
                     <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
                       <TrendingUp size={18} strokeWidth={1.9} className="text-primary" />
-                      Project Deliveries
+                      {t('dashboard.projectDeliveries')}
                     </h2>
-                    <span className="text-xs text-slate-400">Last 6 weeks</span>
+                    <span className="text-xs text-slate-400">{t('dashboard.last6Weeks')}</span>
                   </div>
                   <DeliveriesChart data={weekBuckets} />
                 </Card>
@@ -195,45 +202,46 @@ export function DashboardHome() {
               <Reveal delay={0.25}>
                 <Card className="gap-4 overflow-visible rounded-2xl border border-line bg-white p-6 shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)] ring-0">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-base font-semibold text-slate-900">Team Collaboration</h2>
+                    <h2 className="text-base font-semibold text-slate-900">{t('dashboard.teamCollaboration')}</h2>
                     {!isGuest && (
-                    <button
-                      type="button"
-                      onClick={() => setInviteOpen(true)}
-                      className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
-                    >
-                      <UserPlus size={13} strokeWidth={2} />
-                      Add Member
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setInviteOpen(true)}
+                        className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                      >
+                        <UserPlus size={13} strokeWidth={2} />
+                        {t('dashboard.addMember')}
+                      </button>
                     )}
                   </div>
 
                   <div className="flex max-h-[280px] flex-col gap-3 overflow-y-auto pr-1">
                     {tasksLoading && <ListRowsSkeleton count={2} />}
-                    {!tasksLoading && inProgressTasks.map((task) => {
-                      const meta = TASK_STATUS_META[task.status]
-                      const project = projectById.get(task.projectId)
-                      const assignees = task.assigneeIds
-                        .map((id) => memberById.get(id))
-                        .filter((m): m is NonNullable<typeof m> => Boolean(m))
+                    {!tasksLoading &&
+                      inProgressTasks.map((task) => {
+                        const meta = TASK_STATUS_META[task.status]
+                        const project = projectById.get(task.projectId)
+                        const assignees = task.assigneeIds
+                          .map((id) => memberById.get(id))
+                          .filter((m): m is NonNullable<typeof m> => Boolean(m))
 
-                      return (
-                        <div key={task.id} className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
-                            <p className="truncate text-xs text-slate-400">{project?.name}</p>
+                        return (
+                          <div key={task.id} className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
+                              <p className="truncate text-xs text-slate-400">{project?.name}</p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-3">
+                              <AvatarStack members={assignees} size={26} />
+                              <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${meta.badgeClass}`}>
+                                {meta.label}
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex shrink-0 items-center gap-3">
-                            <AvatarStack members={assignees} size={26} />
-                            <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${meta.badgeClass}`}>
-                              {meta.label}
-                            </span>
-                          </div>
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
                     {!tasksLoading && inProgressTasks.length === 0 && (
-                      <p className="py-6 text-center text-sm text-slate-400">Nothing in progress right now.</p>
+                      <p className="py-6 text-center text-sm text-slate-400">{t('dashboard.nothingInProgress')}</p>
                     )}
                   </div>
                 </Card>
@@ -247,7 +255,7 @@ export function DashboardHome() {
 
               <Reveal delay={0.25}>
                 <Card className="items-center gap-2 overflow-visible rounded-2xl border border-line bg-white p-6 shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)] ring-0">
-                  <h2 className="self-start text-base font-semibold text-slate-900">Project Analytics</h2>
+                  <h2 className="self-start text-base font-semibold text-slate-900">{t('dashboard.projectAnalytics')}</h2>
                   <ProjectAnalyticsGauge {...gaugeCounts} />
                 </Card>
               </Reveal>

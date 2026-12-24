@@ -529,7 +529,24 @@
       "errorToast": "Could not archive this item"
     },
     "count_one": "{{count}} item",
-    "count_other": "{{count}} items"
+    "count_other": "{{count}} items",
+    "movementKinds": {
+      "receipt": "Received",
+      "issue": "Issued",
+      "return": "Returned",
+      "adjustment": "Adjusted",
+      "write_off": "Written off",
+      "transfer_out": "Transferred out",
+      "transfer_in": "Transferred in"
+    },
+    "conditions": {
+      "new": "New",
+      "like_new": "Like new",
+      "fairly_used": "Fairly used",
+      "used": "Used",
+      "refurbished": "Refurbished",
+      "damaged": "Damaged"
+    }
   },
   "reporting": {
     "title": "Reporting",
@@ -1691,5 +1708,76 @@
   },
   "projectCard": {
     "actions": "Actions for {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Item updated",
+    "added": "Item added to the catalogue",
+    "saveFailed": "Could not save this item",
+    "unit": "Unit",
+    "units": "units",
+    "currency": "Currency",
+    "quantityInHand": "Quantity in hand",
+    "changeStock": "To change stock, use <strong>Record → Stock movement</strong>.",
+    "openingHint": "How many {{unit}} you have now. Recorded as a receipt in the item's history.",
+    "storedAt": "Stored at",
+    "noLocation": "No specific location",
+    "reorderThreshold": "Reorder threshold",
+    "supplier": "Supplier",
+    "noSupplier": "No supplier",
+    "kindHelp": {
+      "receipt": "Stock arriving from a supplier.",
+      "issue": "Stock taken out, usually for a project.",
+      "return": "Unused stock coming back in.",
+      "adjustment": "A stock-take correction. Enter a negative number to reduce.",
+      "write_off": "Damaged, lost or scrapped."
+    },
+    "recordFailed": "Could not record this movement",
+    "recordTitle": "Record stock movement",
+    "movement": "Movement",
+    "quantity": "Quantity",
+    "unspecified": "Unspecified",
+    "noProject": "No project",
+    "note": "Note",
+    "record": "Record movement",
+    "locationKinds": {
+      "warehouse": "Warehouse",
+      "site": "Site",
+      "vehicle": "Vehicle",
+      "other": "Other"
+    },
+    "locationAdded": "Location added",
+    "locationFailed": "Could not add this location",
+    "supplierAdded": "Supplier added",
+    "supplierFailed": "Could not add this supplier",
+    "locations": "Locations",
+    "locationsHint": "Where stock physically sits — a warehouse, a site, a van. Transfers move stock between them.",
+    "kind": "Kind",
+    "address": "Address",
+    "addLocation": "Add location",
+    "suppliers": "Suppliers",
+    "suppliersHint": "Who stock is bought from. Attach one to an item to keep reordering quick.",
+    "noContact": "No contact details",
+    "phone": "Phone",
+    "addSupplier": "Add supplier",
+    "sheetHint": "Reference lists the rest of inventory picks from.",
+    "transferred": "Stock transferred",
+    "transferFailed": "Could not transfer this stock",
+    "transferTitle": "Transfer stock",
+    "transferNeedsTwo": "A transfer needs at least two locations. Add another under “Locations & suppliers” first.",
+    "from": "From",
+    "fromPlaceholder": "Where it is now",
+    "to": "To",
+    "toPlaceholder": "Where it is going",
+    "reserved": "Stock reserved for the project",
+    "reserveFailed": "Could not reserve this stock",
+    "reserveTitle": "Reserve stock for a project",
+    "reserve": "Reserve",
+    "reservedLabel": "Reserved",
+    "stockValue": "Stock value",
+    "stockValueHint": "In hand × unit cost",
+    "below": "Below {{quantity}} {{unit}}",
+    "reorderAt": "Reorder at {{quantity}} {{unit}}",
+    "history": "Movement history",
+    "noMovements": "No movements yet. Record a receipt to put this item into stock."
   }
 }

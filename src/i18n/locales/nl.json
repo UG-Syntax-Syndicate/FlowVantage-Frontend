@@ -529,7 +529,24 @@
       "errorToast": "Kon dit item niet archiveren"
     },
     "count_one": "{{count}} item",
-    "count_other": "{{count}} items"
+    "count_other": "{{count}} items",
+    "movementKinds": {
+      "receipt": "Ontvangen",
+      "issue": "Uitgegeven",
+      "return": "Teruggebracht",
+      "adjustment": "Aangepast",
+      "write_off": "Afgeschreven",
+      "transfer_out": "Overgeboekt (uit)",
+      "transfer_in": "Overgeboekt (in)"
+    },
+    "conditions": {
+      "new": "Nieuw",
+      "like_new": "Zo goed als nieuw",
+      "fairly_used": "Licht gebruikt",
+      "used": "Gebruikt",
+      "refurbished": "Gereviseerd",
+      "damaged": "Beschadigd"
+    }
   },
   "reporting": {
     "title": "Rapportage",
@@ -1691,5 +1708,76 @@
   },
   "projectCard": {
     "actions": "Acties voor {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Artikel bijgewerkt",
+    "added": "Artikel toegevoegd aan de catalogus",
+    "saveFailed": "Kan dit artikel niet opslaan",
+    "unit": "Eenheid",
+    "units": "eenheden",
+    "currency": "Valuta",
+    "quantityInHand": "Aantal op voorraad",
+    "changeStock": "Gebruik <strong>Registreren → Voorraadmutatie</strong> om de voorraad te wijzigen.",
+    "openingHint": "Hoeveel {{unit}} je nu hebt. Wordt als ontvangst in de historie van het artikel vastgelegd.",
+    "storedAt": "Opgeslagen in",
+    "noLocation": "Geen specifieke locatie",
+    "reorderThreshold": "Besteldrempel",
+    "supplier": "Leverancier",
+    "noSupplier": "Geen leverancier",
+    "kindHelp": {
+      "receipt": "Voorraad die binnenkomt van een leverancier.",
+      "issue": "Voorraad die wordt uitgegeven, meestal voor een project.",
+      "return": "Ongebruikte voorraad die terugkomt.",
+      "adjustment": "Een correctie na telling. Voer een negatief getal in om te verlagen.",
+      "write_off": "Beschadigd, kwijt of afgevoerd."
+    },
+    "recordFailed": "Kan deze mutatie niet registreren",
+    "recordTitle": "Voorraadmutatie registreren",
+    "movement": "Mutatie",
+    "quantity": "Aantal",
+    "unspecified": "Niet opgegeven",
+    "noProject": "Geen project",
+    "note": "Notitie",
+    "record": "Mutatie registreren",
+    "locationKinds": {
+      "warehouse": "Magazijn",
+      "site": "Locatie",
+      "vehicle": "Voertuig",
+      "other": "Overig"
+    },
+    "locationAdded": "Locatie toegevoegd",
+    "locationFailed": "Kan deze locatie niet toevoegen",
+    "supplierAdded": "Leverancier toegevoegd",
+    "supplierFailed": "Kan deze leverancier niet toevoegen",
+    "locations": "Locaties",
+    "locationsHint": "Waar de voorraad fysiek ligt — een magazijn, een locatie, een bus. Overboekingen verplaatsen voorraad daartussen.",
+    "kind": "Soort",
+    "address": "Adres",
+    "addLocation": "Locatie toevoegen",
+    "suppliers": "Leveranciers",
+    "suppliersHint": "Bij wie voorraad wordt ingekocht. Koppel er een aan een artikel om snel na te bestellen.",
+    "noContact": "Geen contactgegevens",
+    "phone": "Telefoon",
+    "addSupplier": "Leverancier toevoegen",
+    "sheetHint": "Referentielijsten waaruit de rest van de voorraad kiest.",
+    "transferred": "Voorraad overgeboekt",
+    "transferFailed": "Kan deze voorraad niet overboeken",
+    "transferTitle": "Voorraad overboeken",
+    "transferNeedsTwo": "Voor een overboeking zijn minstens twee locaties nodig. Voeg er eerst een toe onder “Locaties & leveranciers”.",
+    "from": "Van",
+    "fromPlaceholder": "Waar het nu is",
+    "to": "Naar",
+    "toPlaceholder": "Waar het naartoe gaat",
+    "reserved": "Voorraad gereserveerd voor het project",
+    "reserveFailed": "Kan deze voorraad niet reserveren",
+    "reserveTitle": "Voorraad reserveren voor een project",
+    "reserve": "Reserveren",
+    "reservedLabel": "Gereserveerd",
+    "stockValue": "Voorraadwaarde",
+    "stockValueHint": "Op voorraad × kostprijs",
+    "below": "Onder {{quantity}} {{unit}}",
+    "reorderAt": "Nabestellen bij {{quantity}} {{unit}}",
+    "history": "Mutatiegeschiedenis",
+    "noMovements": "Nog geen mutaties. Registreer een ontvangst om dit artikel op voorraad te zetten."
   }
 }

@@ -11,6 +11,7 @@ import { useCreateAllocation } from '../../hooks/useInventoryData'
 import { useProjects } from '../../features/projects/hooks'
 import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface ReserveStockModalProps {
   items: InventoryItem[]
@@ -28,6 +29,7 @@ interface ReserveStockModalProps {
  * number the server checks against on submit.
  */
 export function ReserveStockModal({ items, initialItemId, initialProjectId, onClose }: ReserveStockModalProps) {
+  const { t } = useTranslation()
   const createAllocation = useCreateAllocation()
   const { data: projects = [] } = useProjects()
 
@@ -53,12 +55,12 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
   const onSubmit = handleSubmit(async (values) => {
     try {
       await createAllocation.mutateAsync(values)
-      showToast('success', 'Stock reserved for the project')
+      showToast('success', t('inventoryForm.reserved'))
       onClose()
     } catch (error) {
       // The backend's message names the available quantity, which is the one
       // thing the user needs to know when this fails.
-      showToast('error', error instanceof Error ? error.message : 'Could not reserve this stock')
+      showToast('error', error instanceof Error ? error.message : t('inventoryForm.reserveFailed'))
     }
   })
 
@@ -66,15 +68,15 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Reserve stock for a project</DialogTitle>
+          <DialogTitle>{t('inventoryForm.reserveTitle')}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Item</Label>
+            <Label>{t('inventory.columns.item')}</Label>
             <Select value={itemId} onValueChange={(value) => setValue('itemId', value)}>
               <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Pick an item" />
+                <SelectValue placeholder={t('validation.pickItem')} />
               </SelectTrigger>
               <SelectContent className="max-h-72">
                 {items.map((item) => (
@@ -85,7 +87,7 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
                 ))}
               </SelectContent>
             </Select>
-            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
+            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{t(errors.itemId.message ?? '')}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
                 {formatQuantity(selectedItem.available)} {selectedItem.unit} available ({formatQuantity(selectedItem.onHand)} in hand,{' '}
@@ -96,10 +98,10 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Project</Label>
+              <Label>{t('taskDetail.project')}</Label>
               <Select value={watch('projectId')} onValueChange={(value) => setValue('projectId', value)}>
                 <SelectTrigger className="mt-1">
-                  <SelectValue placeholder="Pick a project" />
+                  <SelectValue placeholder={t('validation.pickProject')} />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
                   {projects.map((project) => (
@@ -109,26 +111,26 @@ export function ReserveStockModal({ items, initialItemId, initialProjectId, onCl
                   ))}
                 </SelectContent>
               </Select>
-              {errors.projectId && <p className="mt-1 text-xs text-rose-600">{errors.projectId.message}</p>}
+              {errors.projectId && <p className="mt-1 text-xs text-rose-600">{t(errors.projectId.message ?? '')}</p>}
             </div>
             <div>
-              <Label>Quantity</Label>
+              <Label>{t('inventoryForm.quantity')}</Label>
               <Input {...register('quantity')} type="number" step="any" min="0" className="mt-1" />
-              {errors.quantity && <p className="mt-1 text-xs text-rose-600">{errors.quantity.message}</p>}
+              {errors.quantity && <p className="mt-1 text-xs text-rose-600">{t(errors.quantity.message ?? '')}</p>}
             </div>
           </div>
 
           <div>
-            <Label>Note</Label>
+            <Label>{t('inventoryForm.note')}</Label>
             <Textarea {...register('note')} rows={2} className="mt-1 resize-none" placeholder="What it is earmarked for…" />
           </div>
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={createAllocation.isPending} disabled={createAllocation.isPending}>
-              Reserve
+              {t('inventoryForm.reserve')}
             </Button>
           </div>
         </form>

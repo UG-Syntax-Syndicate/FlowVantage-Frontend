@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { translatedRecord } from '../i18n/translatedRecord'
 
 /**
  * Inventory is an append-only movement ledger: nothing updates a stock
@@ -26,15 +27,15 @@ export type MovementKind = z.infer<typeof MovementKindSchema>
 export const RECORDABLE_MOVEMENT_KINDS = ['receipt', 'issue', 'return', 'adjustment', 'write_off'] as const
 export type RecordableMovementKind = (typeof RECORDABLE_MOVEMENT_KINDS)[number]
 
-export const MOVEMENT_KIND_LABELS: Record<MovementKind, string> = {
-  receipt: 'Received',
-  issue: 'Issued',
-  return: 'Returned',
-  adjustment: 'Adjusted',
-  write_off: 'Written off',
-  transfer_out: 'Transferred out',
-  transfer_in: 'Transferred in',
-}
+export const MOVEMENT_KIND_LABELS: Readonly<Record<MovementKind, string>> = translatedRecord({
+  receipt: 'inventory.movementKinds.receipt',
+  issue: 'inventory.movementKinds.issue',
+  return: 'inventory.movementKinds.return',
+  adjustment: 'inventory.movementKinds.adjustment',
+  write_off: 'inventory.movementKinds.write_off',
+  transfer_out: 'inventory.movementKinds.transfer_out',
+  transfer_in: 'inventory.movementKinds.transfer_in',
+})
 
 export const AllocationStatusSchema = z.enum(['reserved', 'consumed', 'released'])
 export type AllocationStatus = z.infer<typeof AllocationStatusSchema>
@@ -43,14 +44,14 @@ export type AllocationStatus = z.infer<typeof AllocationStatusSchema>
 export const ITEM_CONDITIONS = ['new', 'like_new', 'fairly_used', 'used', 'refurbished', 'damaged'] as const
 export type ItemCondition = (typeof ITEM_CONDITIONS)[number]
 
-export const ITEM_CONDITION_LABELS: Record<ItemCondition, string> = {
-  new: 'New',
-  like_new: 'Like new',
-  fairly_used: 'Fairly used',
-  used: 'Used',
-  refurbished: 'Refurbished',
-  damaged: 'Damaged',
-}
+export const ITEM_CONDITION_LABELS: Readonly<Record<ItemCondition, string>> = translatedRecord({
+  new: 'inventory.conditions.new',
+  like_new: 'inventory.conditions.like_new',
+  fairly_used: 'inventory.conditions.fairly_used',
+  used: 'inventory.conditions.used',
+  refurbished: 'inventory.conditions.refurbished',
+  damaged: 'inventory.conditions.damaged',
+})
 
 export interface InventoryItem {
   id: string

@@ -529,7 +529,24 @@
       "errorToast": "No se pudo archivar este artículo"
     },
     "count_one": "{{count}} artículo",
-    "count_other": "{{count}} artículos"
+    "count_other": "{{count}} artículos",
+    "movementKinds": {
+      "receipt": "Recibido",
+      "issue": "Entregado",
+      "return": "Devuelto",
+      "adjustment": "Ajustado",
+      "write_off": "Dado de baja",
+      "transfer_out": "Transferido (salida)",
+      "transfer_in": "Transferido (entrada)"
+    },
+    "conditions": {
+      "new": "Nuevo",
+      "like_new": "Como nuevo",
+      "fairly_used": "Poco usado",
+      "used": "Usado",
+      "refurbished": "Reacondicionado",
+      "damaged": "Dañado"
+    }
   },
   "reporting": {
     "title": "Informes",
@@ -1691,5 +1708,76 @@
   },
   "projectCard": {
     "actions": "Acciones de {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Artículo actualizado",
+    "added": "Artículo añadido al catálogo",
+    "saveFailed": "No se pudo guardar este artículo",
+    "unit": "Unidad",
+    "units": "unidades",
+    "currency": "Moneda",
+    "quantityInHand": "Cantidad disponible",
+    "changeStock": "Para cambiar el stock, usa <strong>Registrar → Movimiento de stock</strong>.",
+    "openingHint": "Cuántas {{unit}} tienes ahora. Se registra como entrada en el historial del artículo.",
+    "storedAt": "Almacenado en",
+    "noLocation": "Sin ubicación concreta",
+    "reorderThreshold": "Umbral de reposición",
+    "supplier": "Proveedor",
+    "noSupplier": "Sin proveedor",
+    "kindHelp": {
+      "receipt": "Stock que llega de un proveedor.",
+      "issue": "Stock que sale, normalmente para un proyecto.",
+      "return": "Stock no usado que vuelve.",
+      "adjustment": "Una corrección de inventario. Introduce un número negativo para reducir.",
+      "write_off": "Dañado, perdido o desechado."
+    },
+    "recordFailed": "No se pudo registrar este movimiento",
+    "recordTitle": "Registrar movimiento de stock",
+    "movement": "Movimiento",
+    "quantity": "Cantidad",
+    "unspecified": "Sin especificar",
+    "noProject": "Sin proyecto",
+    "note": "Nota",
+    "record": "Registrar movimiento",
+    "locationKinds": {
+      "warehouse": "Almacén",
+      "site": "Obra",
+      "vehicle": "Vehículo",
+      "other": "Otro"
+    },
+    "locationAdded": "Ubicación añadida",
+    "locationFailed": "No se pudo añadir esta ubicación",
+    "supplierAdded": "Proveedor añadido",
+    "supplierFailed": "No se pudo añadir este proveedor",
+    "locations": "Ubicaciones",
+    "locationsHint": "Dónde está físicamente el stock: un almacén, una obra, una furgoneta. Las transferencias lo mueven entre ellos.",
+    "kind": "Tipo",
+    "address": "Dirección",
+    "addLocation": "Añadir ubicación",
+    "suppliers": "Proveedores",
+    "suppliersHint": "A quién se compra el stock. Asígnalo a un artículo para reponer más rápido.",
+    "noContact": "Sin datos de contacto",
+    "phone": "Teléfono",
+    "addSupplier": "Añadir proveedor",
+    "sheetHint": "Listas de referencia que usa el resto del inventario.",
+    "transferred": "Stock transferido",
+    "transferFailed": "No se pudo transferir este stock",
+    "transferTitle": "Transferir stock",
+    "transferNeedsTwo": "Una transferencia necesita al menos dos ubicaciones. Añade otra primero en «Ubicaciones y proveedores».",
+    "from": "Desde",
+    "fromPlaceholder": "Dónde está ahora",
+    "to": "Hasta",
+    "toPlaceholder": "Adónde va",
+    "reserved": "Stock reservado para el proyecto",
+    "reserveFailed": "No se pudo reservar este stock",
+    "reserveTitle": "Reservar stock para un proyecto",
+    "reserve": "Reservar",
+    "reservedLabel": "Reservado",
+    "stockValue": "Valor del stock",
+    "stockValueHint": "Disponible × coste unitario",
+    "below": "Por debajo de {{quantity}} {{unit}}",
+    "reorderAt": "Reponer a {{quantity}} {{unit}}",
+    "history": "Historial de movimientos",
+    "noMovements": "Aún no hay movimientos. Registra una entrada para tener este artículo en stock."
   }
 }

@@ -529,7 +529,24 @@
       "errorToast": "Dieser Artikel konnte nicht archiviert werden"
     },
     "count_one": "{{count}} Artikel",
-    "count_other": "{{count}} Artikel"
+    "count_other": "{{count}} Artikel",
+    "movementKinds": {
+      "receipt": "Eingegangen",
+      "issue": "Ausgegeben",
+      "return": "Zurückgegeben",
+      "adjustment": "Korrigiert",
+      "write_off": "Abgeschrieben",
+      "transfer_out": "Umgelagert (ab)",
+      "transfer_in": "Umgelagert (zu)"
+    },
+    "conditions": {
+      "new": "Neu",
+      "like_new": "Wie neu",
+      "fairly_used": "Leicht gebraucht",
+      "used": "Gebraucht",
+      "refurbished": "Generalüberholt",
+      "damaged": "Beschädigt"
+    }
   },
   "reporting": {
     "title": "Berichte",
@@ -1691,5 +1708,76 @@
   },
   "projectCard": {
     "actions": "Aktionen für {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Artikel aktualisiert",
+    "added": "Artikel zum Katalog hinzugefügt",
+    "saveFailed": "Artikel konnte nicht gespeichert werden",
+    "unit": "Einheit",
+    "units": "Einheiten",
+    "currency": "Währung",
+    "quantityInHand": "Bestand vorhanden",
+    "changeStock": "Um den Bestand zu ändern, nutze <strong>Erfassen → Bestandsbewegung</strong>.",
+    "openingHint": "Wie viele {{unit}} du jetzt hast. Wird als Eingang im Verlauf des Artikels erfasst.",
+    "storedAt": "Gelagert in",
+    "noLocation": "Kein bestimmter Lagerort",
+    "reorderThreshold": "Meldebestand",
+    "supplier": "Lieferant",
+    "noSupplier": "Kein Lieferant",
+    "kindHelp": {
+      "receipt": "Bestand, der von einem Lieferanten eingeht.",
+      "issue": "Entnommener Bestand, meist für ein Projekt.",
+      "return": "Ungenutzter Bestand, der zurückkommt.",
+      "adjustment": "Eine Inventurkorrektur. Gib eine negative Zahl ein, um zu verringern.",
+      "write_off": "Beschädigt, verloren oder verschrottet."
+    },
+    "recordFailed": "Bewegung konnte nicht erfasst werden",
+    "recordTitle": "Bestandsbewegung erfassen",
+    "movement": "Bewegung",
+    "quantity": "Menge",
+    "unspecified": "Nicht angegeben",
+    "noProject": "Kein Projekt",
+    "note": "Notiz",
+    "record": "Bewegung erfassen",
+    "locationKinds": {
+      "warehouse": "Lager",
+      "site": "Standort",
+      "vehicle": "Fahrzeug",
+      "other": "Sonstiges"
+    },
+    "locationAdded": "Lagerort hinzugefügt",
+    "locationFailed": "Lagerort konnte nicht hinzugefügt werden",
+    "supplierAdded": "Lieferant hinzugefügt",
+    "supplierFailed": "Lieferant konnte nicht hinzugefügt werden",
+    "locations": "Lagerorte",
+    "locationsHint": "Wo der Bestand physisch liegt – ein Lager, ein Standort, ein Transporter. Umlagerungen bewegen Bestand zwischen ihnen.",
+    "kind": "Art",
+    "address": "Adresse",
+    "addLocation": "Lagerort hinzufügen",
+    "suppliers": "Lieferanten",
+    "suppliersHint": "Bei wem Bestand gekauft wird. Ordne einen einem Artikel zu, um schnell nachzubestellen.",
+    "noContact": "Keine Kontaktdaten",
+    "phone": "Telefon",
+    "addSupplier": "Lieferant hinzufügen",
+    "sheetHint": "Referenzlisten, aus denen der Rest des Inventars wählt.",
+    "transferred": "Bestand umgelagert",
+    "transferFailed": "Bestand konnte nicht umgelagert werden",
+    "transferTitle": "Bestand umlagern",
+    "transferNeedsTwo": "Eine Umlagerung braucht mindestens zwei Lagerorte. Füge zuerst unter „Lagerorte & Lieferanten“ einen weiteren hinzu.",
+    "from": "Von",
+    "fromPlaceholder": "Wo er jetzt ist",
+    "to": "Nach",
+    "toPlaceholder": "Wohin er geht",
+    "reserved": "Bestand für das Projekt reserviert",
+    "reserveFailed": "Bestand konnte nicht reserviert werden",
+    "reserveTitle": "Bestand für ein Projekt reservieren",
+    "reserve": "Reservieren",
+    "reservedLabel": "Reserviert",
+    "stockValue": "Bestandswert",
+    "stockValueHint": "Vorhanden × Stückkosten",
+    "below": "Unter {{quantity}} {{unit}}",
+    "reorderAt": "Nachbestellen bei {{quantity}} {{unit}}",
+    "history": "Bewegungsverlauf",
+    "noMovements": "Noch keine Bewegungen. Erfasse einen Eingang, um diesen Artikel einzulagern."
   }
 }

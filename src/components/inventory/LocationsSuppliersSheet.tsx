@@ -19,19 +19,21 @@ import {
   useSuppliers,
 } from '../../hooks/useInventoryData'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface LocationsSuppliersSheetProps {
   onClose: () => void
 }
 
 const LOCATION_KINDS = [
-  { value: 'warehouse', label: 'Warehouse' },
-  { value: 'site', label: 'Site' },
-  { value: 'vehicle', label: 'Vehicle' },
-  { value: 'other', label: 'Other' },
+  { value: 'warehouse', label: 'inventoryForm.locationKinds.warehouse' },
+  { value: 'site', label: 'inventoryForm.locationKinds.site' },
+  { value: 'vehicle', label: 'inventoryForm.locationKinds.vehicle' },
+  { value: 'other', label: 'inventoryForm.locationKinds.other' },
 ] as const
 
 function LocationsSection() {
+  const { t } = useTranslation()
   const { data: locations = [] } = useInventoryLocations()
   const createLocation = useCreateLocation()
 
@@ -50,10 +52,10 @@ function LocationsSection() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await createLocation.mutateAsync(values)
-      showToast('success', 'Location added')
+      showToast('success', t('inventoryForm.locationAdded'))
       reset({ name: '', kind: values.kind, address: '' })
     } catch {
-      showToast('error', 'Could not add this location')
+      showToast('error', t('inventoryForm.locationFailed'))
     }
   })
 
@@ -61,10 +63,10 @@ function LocationsSection() {
     <section className="flex flex-col gap-3 px-5 py-4">
       <div className="flex items-center gap-2">
         <MapPin size={15} strokeWidth={2} className="text-slate-400" />
-        <h3 className="text-sm font-semibold text-slate-900">Locations</h3>
+        <h3 className="text-sm font-semibold text-slate-900">{t('inventoryForm.locations')}</h3>
       </div>
       <p className="text-xs text-slate-400">
-        Where stock physically sits — a warehouse, a site, a van. Transfers move stock between them.
+        {t('inventoryForm.locationsHint')}
       </p>
 
       {locations.length > 0 && (
@@ -83,12 +85,12 @@ function LocationsSection() {
       <form onSubmit={onSubmit} className="flex flex-col gap-2 rounded-xl bg-slate-50 p-3">
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <Label>Name</Label>
+            <Label>{t('projectForm.name')}</Label>
             <Input {...register('name')} className="mt-1" placeholder="Main warehouse" />
-            {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+            {errors.name && <p className="mt-1 text-xs text-rose-600">{t(errors.name.message ?? '')}</p>}
           </div>
           <div>
-            <Label>Kind</Label>
+            <Label>{t('inventoryForm.kind')}</Label>
             <Select value={watch('kind')} onValueChange={(value) => setValue('kind', value as LocationInput['kind'])}>
               <SelectTrigger className="mt-1">
                 <SelectValue />
@@ -96,7 +98,7 @@ function LocationsSection() {
               <SelectContent>
                 {LOCATION_KINDS.map((kind) => (
                   <SelectItem key={kind.value} value={kind.value}>
-                    {kind.label}
+                    {t(kind.label)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -104,11 +106,11 @@ function LocationsSection() {
           </div>
         </div>
         <div>
-          <Label>Address</Label>
+          <Label>{t('inventoryForm.address')}</Label>
           <Input {...register('address')} className="mt-1" placeholder="Optional" />
         </div>
         <Button type="submit" size="sm" loading={createLocation.isPending} disabled={createLocation.isPending}>
-          Add location
+          {t('inventoryForm.addLocation')}
         </Button>
       </form>
     </section>
@@ -116,6 +118,7 @@ function LocationsSection() {
 }
 
 function SuppliersSection() {
+  const { t } = useTranslation()
   const { data: suppliers = [] } = useSuppliers()
   const createSupplier = useCreateSupplier()
 
@@ -132,10 +135,10 @@ function SuppliersSection() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await createSupplier.mutateAsync(values)
-      showToast('success', 'Supplier added')
+      showToast('success', t('inventoryForm.supplierAdded'))
       reset({ name: '', email: '', phone: '', notes: '' })
     } catch {
-      showToast('error', 'Could not add this supplier')
+      showToast('error', t('inventoryForm.supplierFailed'))
     }
   })
 
@@ -143,9 +146,9 @@ function SuppliersSection() {
     <section className="flex flex-col gap-3 border-t border-line px-5 py-4">
       <div className="flex items-center gap-2">
         <Truck size={15} strokeWidth={2} className="text-slate-400" />
-        <h3 className="text-sm font-semibold text-slate-900">Suppliers</h3>
+        <h3 className="text-sm font-semibold text-slate-900">{t('inventoryForm.suppliers')}</h3>
       </div>
-      <p className="text-xs text-slate-400">Who stock is bought from. Attach one to an item to keep reordering quick.</p>
+      <p className="text-xs text-slate-400">{t('inventoryForm.suppliersHint')}</p>
 
       {suppliers.length > 0 && (
         <ul className="flex flex-col gap-1.5">
@@ -153,7 +156,7 @@ function SuppliersSection() {
             <li key={supplier.id} className="rounded-xl border border-line px-3 py-2">
               <p className="text-sm text-slate-900">{supplier.name}</p>
               <p className="text-xs text-slate-400">
-                {[supplier.email, supplier.phone].filter(Boolean).join(' · ') || 'No contact details'}
+                {[supplier.email, supplier.phone].filter(Boolean).join(' · ') || t('inventoryForm.noContact')}
               </p>
             </li>
           ))}
@@ -162,23 +165,23 @@ function SuppliersSection() {
 
       <form onSubmit={onSubmit} className="flex flex-col gap-2 rounded-xl bg-slate-50 p-3">
         <div>
-          <Label>Name</Label>
+          <Label>{t('projectForm.name')}</Label>
           <Input {...register('name')} className="mt-1" placeholder="Acme Supplies" />
-          {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+          {errors.name && <p className="mt-1 text-xs text-rose-600">{t(errors.name.message ?? '')}</p>}
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <Label>Email</Label>
+            <Label>{t('auth.email')}</Label>
             <Input {...register('email')} type="email" className="mt-1" placeholder="orders@acme.com" />
-            {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
+            {errors.email && <p className="mt-1 text-xs text-rose-600">{t(errors.email.message ?? '')}</p>}
           </div>
           <div>
-            <Label>Phone</Label>
+            <Label>{t('inventoryForm.phone')}</Label>
             <Input {...register('phone')} className="mt-1" placeholder="+31 20 000 0000" />
           </div>
         </div>
         <Button type="submit" size="sm" loading={createSupplier.isPending} disabled={createSupplier.isPending}>
-          Add supplier
+          {t('inventoryForm.addSupplier')}
         </Button>
       </form>
     </section>
@@ -194,13 +197,14 @@ function SuppliersSection() {
  * second location can create it without losing their place.
  */
 export function LocationsSuppliersSheet({ onClose }: LocationsSuppliersSheetProps) {
+  const { t } = useTranslation()
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-md">
         <SheetHeader className="border-b border-line px-5 py-4">
-          <SheetTitle className="text-base font-semibold text-slate-900">Locations &amp; suppliers</SheetTitle>
+          <SheetTitle className="text-base font-semibold text-slate-900">{t('inventory.menu.locationsSuppliers')}</SheetTitle>
           <SheetDescription className="text-xs text-slate-400">
-            Reference lists the rest of inventory picks from.
+            {t('inventoryForm.sheetHint')}
           </SheetDescription>
         </SheetHeader>
 

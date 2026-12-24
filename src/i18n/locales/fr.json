@@ -529,7 +529,24 @@
       "errorToast": "Impossible d'archiver cet article"
     },
     "count_one": "{{count}} article",
-    "count_other": "{{count}} articles"
+    "count_other": "{{count}} articles",
+    "movementKinds": {
+      "receipt": "Reçu",
+      "issue": "Sorti",
+      "return": "Retourné",
+      "adjustment": "Ajusté",
+      "write_off": "Mis au rebut",
+      "transfer_out": "Transféré (sortie)",
+      "transfer_in": "Transféré (entrée)"
+    },
+    "conditions": {
+      "new": "Neuf",
+      "like_new": "Comme neuf",
+      "fairly_used": "Peu utilisé",
+      "used": "Utilisé",
+      "refurbished": "Reconditionné",
+      "damaged": "Endommagé"
+    }
   },
   "reporting": {
     "title": "Rapports",
@@ -1691,5 +1708,76 @@
   },
   "projectCard": {
     "actions": "Actions pour {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Article mis à jour",
+    "added": "Article ajouté au catalogue",
+    "saveFailed": "Impossible d'enregistrer cet article",
+    "unit": "Unité",
+    "units": "unités",
+    "currency": "Devise",
+    "quantityInHand": "Quantité en stock",
+    "changeStock": "Pour modifier le stock, utilisez <strong>Enregistrer → Mouvement de stock</strong>.",
+    "openingHint": "Combien d'{{unit}} vous avez maintenant. Enregistré comme réception dans l'historique de l'article.",
+    "storedAt": "Stocké à",
+    "noLocation": "Aucun emplacement précis",
+    "reorderThreshold": "Seuil de réapprovisionnement",
+    "supplier": "Fournisseur",
+    "noSupplier": "Aucun fournisseur",
+    "kindHelp": {
+      "receipt": "Stock reçu d'un fournisseur.",
+      "issue": "Stock sorti, généralement pour un projet.",
+      "return": "Stock inutilisé qui revient.",
+      "adjustment": "Une correction d'inventaire. Saisissez un nombre négatif pour diminuer.",
+      "write_off": "Endommagé, perdu ou mis au rebut."
+    },
+    "recordFailed": "Impossible d'enregistrer ce mouvement",
+    "recordTitle": "Enregistrer un mouvement de stock",
+    "movement": "Mouvement",
+    "quantity": "Quantité",
+    "unspecified": "Non précisé",
+    "noProject": "Aucun projet",
+    "note": "Note",
+    "record": "Enregistrer le mouvement",
+    "locationKinds": {
+      "warehouse": "Entrepôt",
+      "site": "Site",
+      "vehicle": "Véhicule",
+      "other": "Autre"
+    },
+    "locationAdded": "Emplacement ajouté",
+    "locationFailed": "Impossible d'ajouter cet emplacement",
+    "supplierAdded": "Fournisseur ajouté",
+    "supplierFailed": "Impossible d'ajouter ce fournisseur",
+    "locations": "Emplacements",
+    "locationsHint": "Où se trouve physiquement le stock — un entrepôt, un site, une camionnette. Les transferts déplacent le stock entre eux.",
+    "kind": "Type",
+    "address": "Adresse",
+    "addLocation": "Ajouter un emplacement",
+    "suppliers": "Fournisseurs",
+    "suppliersHint": "Auprès de qui le stock est acheté. Associez-en un à un article pour réapprovisionner rapidement.",
+    "noContact": "Aucune coordonnée",
+    "phone": "Téléphone",
+    "addSupplier": "Ajouter un fournisseur",
+    "sheetHint": "Listes de référence utilisées par le reste de l'inventaire.",
+    "transferred": "Stock transféré",
+    "transferFailed": "Impossible de transférer ce stock",
+    "transferTitle": "Transférer du stock",
+    "transferNeedsTwo": "Un transfert nécessite au moins deux emplacements. Ajoutez-en un d'abord dans « Emplacements et fournisseurs ».",
+    "from": "De",
+    "fromPlaceholder": "Où il se trouve",
+    "to": "Vers",
+    "toPlaceholder": "Où il va",
+    "reserved": "Stock réservé pour le projet",
+    "reserveFailed": "Impossible de réserver ce stock",
+    "reserveTitle": "Réserver du stock pour un projet",
+    "reserve": "Réserver",
+    "reservedLabel": "Réservé",
+    "stockValue": "Valeur du stock",
+    "stockValueHint": "En stock × coût unitaire",
+    "below": "Sous {{quantity}} {{unit}}",
+    "reorderAt": "Réapprovisionner à {{quantity}} {{unit}}",
+    "history": "Historique des mouvements",
+    "noMovements": "Aucun mouvement pour l'instant. Enregistrez une réception pour mettre cet article en stock."
   }
 }

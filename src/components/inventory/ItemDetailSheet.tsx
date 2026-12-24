@@ -7,6 +7,7 @@ import { ITEM_CONDITION_LABELS, MOVEMENT_KIND_LABELS, type InventoryItem } from 
 import { formatQuantity } from '../../lib/quantity'
 import { formatMoneyMinor } from '../../lib/money'
 import { formatDateTime } from '../../lib/formatDate'
+import { useTranslation } from 'react-i18next'
 
 interface ItemDetailSheetProps {
   item: InventoryItem
@@ -34,6 +35,7 @@ function Figure({ label, value, hint }: { label: string; value: string; hint?: s
  * when, what kind of movement it was and which project it was for.
  */
 export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetailSheetProps) {
+  const { t } = useTranslation()
   const { data: movements = [], isLoading } = useItemMovements(item.id)
 
   return (
@@ -48,23 +50,23 @@ export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetail
 
         <div className="flex flex-col gap-4 px-5 py-4">
           <div className="grid grid-cols-3 gap-2">
-            <Figure label="In hand" value={formatQuantity(item.onHand)} hint={item.unit} />
-            <Figure label="Reserved" value={formatQuantity(item.allocated)} hint={item.unit} />
-            <Figure label="Available" value={formatQuantity(item.available)} hint={item.unit} />
+            <Figure label={t('inventory.columns.inHand')} value={formatQuantity(item.onHand)} hint={item.unit} />
+            <Figure label={t('inventoryForm.reservedLabel')} value={formatQuantity(item.allocated)} hint={item.unit} />
+            <Figure label={t('inventory.columns.available')} value={formatQuantity(item.available)} hint={item.unit} />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <Figure label="Unit cost" value={formatMoneyMinor(item.unitCostMinor, item.currency)} />
+            <Figure label={t('inventory.columns.unitCost')} value={formatMoneyMinor(item.unitCostMinor, item.currency)} />
             <Figure
-              label="Stock value"
+              label={t('inventoryForm.stockValue')}
               value={formatMoneyMinor(Math.round(item.onHand * item.unitCostMinor), item.currency)}
-              hint="In hand × unit cost"
+              hint={t('inventoryForm.stockValueHint')}
             />
           </div>
 
           {item.reorderThreshold !== null && (
             <p className={`text-xs ${item.lowStock ? 'text-rose-600' : 'text-slate-400'}`}>
-              {item.lowStock ? 'Below' : 'Reorder at'} {item.reorderThreshold} {item.unit}
+              {t(item.lowStock ? 'inventoryForm.below' : 'inventoryForm.reorderAt', { quantity: item.reorderThreshold, unit: item.unit })}
             </p>
           )}
 
@@ -73,19 +75,19 @@ export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetail
           <div className="flex gap-2">
             <Button type="button" size="sm" variant="outline" onClick={onEdit}>
               <Pencil size={14} strokeWidth={2} />
-              Edit
+              {t('inventory.rowActions.edit')}
             </Button>
             {!item.archivedAt && (
               <Button type="button" size="sm" variant="ghost" onClick={onArchive}>
                 <Archive size={14} strokeWidth={2} />
-                Archive
+                {t('inventory.rowActions.archive')}
               </Button>
             )}
           </div>
         </div>
 
         <div className="border-t border-line px-5 py-4">
-          <p className="mb-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">Movement history</p>
+          <p className="mb-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">{t('inventoryForm.history')}</p>
 
           {isLoading ? (
             <div className="flex flex-col gap-3">
@@ -95,7 +97,7 @@ export function ItemDetailSheet({ item, onClose, onEdit, onArchive }: ItemDetail
             </div>
           ) : movements.length === 0 ? (
             <p className="py-6 text-center text-sm text-slate-400">
-              No movements yet. Record a receipt to put this item into stock.
+              {t('inventoryForm.noMovements')}
             </p>
           ) : (
             <ol className="flex flex-col gap-3">

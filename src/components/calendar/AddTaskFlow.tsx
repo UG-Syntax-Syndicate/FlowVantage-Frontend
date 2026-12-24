@@ -5,6 +5,7 @@ import { Button } from '../ui/button'
 import { CreateTaskModal } from '../projects/CreateTaskModal'
 import { useProjectMembers } from '../../hooks/useWorkspacesData'
 import type { Member, Project } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface AddTaskFlowProps {
   projects: Project[]
@@ -15,6 +16,7 @@ interface AddTaskFlowProps {
  * up front, so this asks which project first, then hands off to it unmodified.
  */
 export function AddTaskFlow({ projects }: AddTaskFlowProps) {
+  const { t } = useTranslation()
   const [pickerOpen, setPickerOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [projectId, setProjectId] = useState<string | null>(null)
@@ -29,13 +31,13 @@ export function AddTaskFlow({ projects }: AddTaskFlowProps) {
     <>
       <Button type="button" size="sm" onClick={() => setPickerOpen(true)}>
         <Plus size={14} strokeWidth={2} />
-        Add task
+        {t('calendar.addTask')}
       </Button>
 
       <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Choose a project</DialogTitle>
+            <DialogTitle>{t('addTaskFlow.choose')}</DialogTitle>
           </DialogHeader>
           <label className="flex items-center gap-2 rounded-lg border border-input px-2.5 py-1.5">
             <Search size={14} className="shrink-0 text-slate-400" />
@@ -43,7 +45,7 @@ export function AddTaskFlow({ projects }: AddTaskFlowProps) {
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects…"
+              placeholder={t('folders.searchPlaceholder')}
               className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-slate-400"
             />
           </label>
@@ -63,7 +65,7 @@ export function AddTaskFlow({ projects }: AddTaskFlowProps) {
                 <span className="truncate font-medium text-slate-800">{project.name}</span>
               </button>
             ))}
-            {filtered.length === 0 && <p className="py-4 text-center text-xs text-slate-400">No projects match.</p>}
+            {filtered.length === 0 && <p className="py-4 text-center text-xs text-slate-400">{t('addTaskFlow.noMatch')}</p>}
           </div>
         </DialogContent>
       </Dialog>

@@ -3,6 +3,7 @@ import type { ErrorInfo, ReactNode } from 'react'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { reportError } from '../../lib/observability'
 import { Button } from '../ui/button'
+import i18n from '../../i18n'
 
 interface Props {
   children: ReactNode
@@ -57,19 +58,18 @@ export class AppErrorBoundary extends Component<Props, State> {
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
         <AlertTriangle size={36} strokeWidth={1.7} className="text-amber-500" />
         <div className="flex flex-col gap-1">
-          <p className="text-base font-medium text-slate-800">Something went wrong</p>
+          <p className="text-base font-medium text-slate-800">{i18n.t('errorBoundary.title')}</p>
           <p className="max-w-sm text-sm text-slate-500">
-            This part of the app failed to load. Trying again often clears it — if it keeps happening, reloading the
-            page will.
+            {i18n.t('errorBoundary.description')}
           </p>
         </div>
         <div className="flex gap-2">
           <Button type="button" onClick={this.reset}>
             <RefreshCw size={15} strokeWidth={2} />
-            Try again
+            {i18n.t('common.tryAgain')}
           </Button>
           <Button type="button" variant="ghost" onClick={() => window.location.reload()}>
-            Reload page
+            {i18n.t('errorBoundary.reloadPage')}
           </Button>
         </div>
         {import.meta.env.DEV && (

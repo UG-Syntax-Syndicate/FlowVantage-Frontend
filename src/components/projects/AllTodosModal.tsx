@@ -10,12 +10,14 @@ import { formatShortDate } from '../../lib/formatDate'
 import { PRIORITY_META, TASK_STATUS_ORDER } from '../../types/statusMeta'
 import { showToast } from '../../lib/toast'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
+import { useTranslation } from 'react-i18next'
 
 interface AllTodosModalProps {
   onClose: () => void
 }
 
 export function AllTodosModal({ onClose }: AllTodosModalProps) {
+  const { t } = useTranslation()
   const { data: todos = [] } = useTodos()
   const { data: projects = [] } = useProjects()
   const { tasks } = useEnrichedTasks()
@@ -31,7 +33,7 @@ export function AllTodosModal({ onClose }: AllTodosModalProps) {
     const nextStatus = TASK_STATUS_ORDER[TASK_STATUS_ORDER.indexOf('todo') + 1]
     updateTaskStatus.mutate(
       { taskId, status: nextStatus },
-      { onSuccess: () => showToast('success', 'Task moved to In Progress') },
+      { onSuccess: () => showToast('success', t('todos.started')) },
     )
   }
 
@@ -41,7 +43,7 @@ export function AllTodosModal({ onClose }: AllTodosModalProps) {
         <DialogHeader className="border-b border-line px-5 py-4">
           <DialogTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
             <ListTodo size={18} strokeWidth={1.9} className="text-primary" />
-            All Todos
+            {t('todos.all')}
           </DialogTitle>
         </DialogHeader>
 
@@ -103,7 +105,7 @@ export function AllTodosModal({ onClose }: AllTodosModalProps) {
                       type="checkbox"
                       checked={false}
                       onChange={() => handleAdvanceTask(task.id)}
-                      title="Mark as started"
+                      title={t('todos.markStarted')}
                       className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/40"
                     />
                     <div className="min-w-0 flex-1">

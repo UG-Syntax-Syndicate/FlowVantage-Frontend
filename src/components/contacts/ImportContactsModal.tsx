@@ -23,6 +23,7 @@ import { useProjects } from '../../features/projects/hooks'
 import { useWorkspace } from '../../hooks/useWorkspace'
 import { ImportProgressRing } from './ImportProgressRing'
 import type { BulkImportContactsResult, ContactInput, ContactVisibility } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface ImportContactsModalProps {
   onClose: () => void
@@ -35,6 +36,7 @@ interface Row extends ParsedContact {
 const ACCEPTED = '.csv,.vcf,text/csv,text/vcard,text/x-vcard'
 
 export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
+  const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
   const { activeWorkspace } = useWorkspace()
   const { data: projects = [] } = useProjects()
@@ -90,12 +92,12 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
       const parsedPerFile = await Promise.all(files.map((file) => parseFileWithAiAssist(file)))
       const parsed = parsedPerFile.flat()
       if (parsed.length === 0) {
-        showToast('error', 'No contacts found in that file')
+        showToast('error', t('contactImport.noneFound'))
         return
       }
       setRows((prev) => [...prev, ...parsed.map((contact) => ({ ...contact, selected: true }))])
     } catch {
-      showToast('error', 'Could not read that file')
+      showToast('error', t('contactImport.readFailed'))
     } finally {
       setParsing(false)
     }
@@ -143,7 +145,7 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
       // full investigation to diagnose - log the real cause so next time it's
       // visible in the console immediately.
       console.error('Contact import failed', err)
-      showToast('error', 'Import failed - please try again')
+      showToast('error', t('contactImport.failed'))
     } finally {
       setProgress(null)
     }
@@ -170,7 +172,7 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Import contacts</DialogTitle>
+          <DialogTitle>{t('contactImport.title')}</DialogTitle>
         </DialogHeader>
 
         {result ? (
@@ -178,11 +180,11 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
             <div className="flex flex-col items-center gap-2 text-center">
               <CheckCircle2 size={36} strokeWidth={1.7} className="text-emerald-500" />
               <p className="text-sm font-medium text-slate-800">
-                Imported {result.createdCount} contact{result.createdCount === 1 ? '' : 's'}
+                {t('contactImport.imported', { count: result.createdCount })}
               </p>
               {result.failedCount > 0 && (
                 <p className="text-sm text-slate-500">
-                  {result.failedCount} couldn&apos;t be imported.
+                  {t('contactImport.failedCount', { count: result.failedCount })}
                 </p>
               )}
             </div>
@@ -190,20 +192,21 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
             {result.duplicateCount > 0 && (
               <div className="flex flex-col gap-2">
                 <p className="text-sm text-slate-600">
-                  {result.duplicateCount} skipped as {result.duplicateCount === 1 ? 'a likely duplicate' : 'likely duplicates'}
-                  :
+                  {t('contactImport.duplicates', { count: result.duplicateCount })}
                 </p>
                 <div className="max-h-40 overflow-y-auto rounded-lg border border-line">
                   {result.duplicates.map((row, index) => (
                     <div key={index} className="border-b border-line px-3 py-2 last:border-b-0">
                       <p className="truncate text-sm font-medium text-slate-800">
-                        {[row.contact.firstName, row.contact.lastName].filter(Boolean).join(' ') || '(no name)'}
+                        {[row.contact.firstName, row.contact.lastName].filter(Boolean).join(' ') || t('contactImport.noName')}
                       </p>
                       <p className="truncate text-xs text-slate-400">
                         {row.existingContact
-                          ? `Matches ${row.existingContact.contactName}${
-                              row.existingContact.email ? ` · ${row.existingContact.email}` : ''
-                            }`
+                          ? t('contactImport.matches', {
+                              name: `${row.existingContact.contactName}${
+                                row.existingContact.email ? ` · ${row.existingContact.email}` : ''
+                              }`,
+                            })
                           : [row.contact.email, row.contact.phone].filter(Boolean).join(' · ') || '—'}
                       </p>
                     </div>
@@ -218,9 +221,9 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
                   {result.failed.map((row, index) => (
                     <div key={index} className="border-b border-line px-3 py-2 last:border-b-0">
                       <p className="truncate text-sm font-medium text-slate-800">
-                        {[row.contact.firstName, row.contact.lastName].filter(Boolean).join(' ') || '(no name)'}
+                        {[row.contact.firstName, row.contact.lastName].filter(Boolean).join(' ') || t('contactImport.noName')}
                       </p>
-                      <p className="truncate text-xs text-rose-500">{row.message || 'Could not be imported'}</p>
+                      <p className="truncate text-xs text-rose-500">{row.message || t('contactImport.rowFailed')}</p>
                     </div>
                   ))}
                 </div>
@@ -230,11 +233,11 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
             <div className="flex justify-end gap-2">
               {result.duplicateCount > 0 && (
                 <Button type="button" variant="ghost" onClick={handleImportDuplicatesAnyway}>
-                  Import {result.duplicateCount} anyway
+                  {t('contactImport.importAnyway', { count: result.duplicateCount })}
                 </Button>
               )}
               <Button type="button" onClick={onClose}>
-                Done
+                {t('contactImport.done')}
               </Button>
             </div>
           </div>
@@ -242,14 +245,14 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
           <div className="flex flex-col items-center gap-3 py-8 text-center">
             <ImportProgressRing progress={progress ? (progress.done / progress.total) * 100 : 0} />
             <p className="text-sm font-medium text-slate-800">
-              Importing {progress?.done ?? 0} of {progress?.total ?? selectedRows.length} contacts…
+              {t('contactImport.importing', { done: progress?.done ?? 0, total: progress?.total ?? selectedRows.length })}
             </p>
-            <p className="text-xs text-slate-400">This can take a moment for larger imports.</p>
+            <p className="text-xs text-slate-400">{t('contactImport.takesAMoment')}</p>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
-              <Label className="text-xs text-slate-500">AI header mapping</Label>
+              <Label className="text-xs text-slate-500">{t('contactImport.aiMapping')}</Label>
               <ProviderSwitcher value={provider} onChange={handleProviderChange} className="h-8 w-32 text-xs" />
             </div>
 
@@ -261,9 +264,9 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
                   <FileUp size={22} strokeWidth={1.7} />
                 )}
                 <span className="text-xs font-medium">
-                  {parsing ? 'Reading file…' : 'Choose CSV or vCard (.vcf) files'}
+                  {parsing ? t('contactImport.reading') : t('contactImport.choose')}
                 </span>
-                <span className="text-xs text-slate-400">Outlook/Google CSV exports and vCard files both work</span>
+                <span className="text-xs text-slate-400">{t('contactImport.formats')}</span>
                 <input ref={inputRef} type="file" accept={ACCEPTED} multiple className="hidden" onChange={handleFiles} />
               </label>
             ) : (
@@ -272,12 +275,12 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
                   <div className="flex items-center gap-2">
                     <Checkbox checked={allSelected} onCheckedChange={(checked) => toggleAll(Boolean(checked))} />
                     <span className="text-sm text-slate-600">
-                      {selectedRows.length} of {rows.length} selected
+                      {t('contactImport.selected', { selected: selectedRows.length, total: rows.length })}
                     </span>
                   </div>
                   <Button type="button" variant="ghost" size="sm" onClick={() => inputRef.current?.click()}>
                     <Upload size={14} strokeWidth={2} />
-                    Add more files
+                    {t('contactImport.addMore')}
                   </Button>
                   <input ref={inputRef} type="file" accept={ACCEPTED} multiple className="hidden" onChange={handleFiles} />
                 </div>
@@ -291,7 +294,7 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
                       <Checkbox checked={row.selected} onCheckedChange={() => toggleRow(index)} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-slate-800">
-                          {[row.firstName, row.lastName].filter(Boolean).join(' ') || '(no name)'}
+                          {[row.firstName, row.lastName].filter(Boolean).join(' ') || t('contactImport.noName')}
                         </p>
                         <p className="truncate text-xs text-slate-400" title={row.notes || undefined}>
                           {[row.email, row.phone, row.company, row.notes].filter(Boolean).join(' · ') || '—'}
@@ -303,13 +306,13 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Tag to project</Label>
+                    <Label>{t('contactForm.tagProject')}</Label>
                     <Select value={projectId} onValueChange={setProjectId}>
                       <SelectTrigger className="mt-1">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="none">No project</SelectItem>
+                        <SelectItem value="none">{t('inventoryForm.noProject')}</SelectItem>
                         {projects.map((project) => (
                           <SelectItem key={project.id} value={project.id}>
                             {project.name}
@@ -320,14 +323,14 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
                   </div>
                   {activeWorkspace && !activeWorkspace.isPersonal && (
                     <div>
-                      <Label>Visibility</Label>
+                      <Label>{t('projectForm.visibility')}</Label>
                       <Select value={visibility} onValueChange={(v) => setVisibility(v as ContactVisibility)}>
                         <SelectTrigger className="mt-1">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="private">Only me</SelectItem>
-                          <SelectItem value="shared">Shared with workspace</SelectItem>
+                          <SelectItem value="private">{t('projectForm.onlyMe')}</SelectItem>
+                          <SelectItem value="shared">{t('contactForm.shared')}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -336,10 +339,10 @@ export function ImportContactsModal({ onClose }: ImportContactsModalProps) {
 
                 <div className="flex justify-end gap-2">
                   <Button type="button" variant="ghost" onClick={onClose}>
-                    Cancel
+                    {t('common.cancel')}
                   </Button>
                   <Button type="button" onClick={handleImport} disabled={selectedRows.length === 0}>
-                    Import {selectedRows.length} contact{selectedRows.length === 1 ? '' : 's'}
+                    {t('contactImport.importCount', { count: selectedRows.length })}
                   </Button>
                 </div>
               </>

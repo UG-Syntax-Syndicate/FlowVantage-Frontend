@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { EASE_PREMIUM } from '../../lib/motion'
 import { LogoBadge } from './LogoBadge'
+import { useTranslation } from 'react-i18next'
 
 /**
  * The slides, with alt text, because this panel is the only image on the
@@ -13,11 +14,11 @@ import { LogoBadge } from './LogoBadge'
  */
 const SLIDES = [
   // The team shot leads: it is the one that says what this is for.
-  { src: '/auth-slides/slide-1.webp', alt: 'A team working together at a shared table in a bright office' },
-  { src: '/auth-slides/slide-2.webp', alt: 'A woman talking through a set of charts with her colleagues' },
-  { src: '/auth-slides/slide-3.webp', alt: 'A team reviewing a board together in a meeting room' },
-  { src: '/auth-slides/slide-4.webp', alt: 'Two teammates discussing work at a monitor' },
-  { src: '/auth-slides/slide-5.webp', alt: 'A room of people following a presentation on screen' },
+  { src: '/auth-slides/slide-1.webp', alt: 'auth.slides.one' },
+  { src: '/auth-slides/slide-2.webp', alt: 'auth.slides.two' },
+  { src: '/auth-slides/slide-3.webp', alt: 'auth.slides.three' },
+  { src: '/auth-slides/slide-4.webp', alt: 'auth.slides.four' },
+  { src: '/auth-slides/slide-5.webp', alt: 'auth.slides.five' },
 ]
 
 /**
@@ -38,6 +39,7 @@ interface AuthHeroPanelProps {
  * own, which is what keeps the two from drifting apart.
  */
 export function AuthHeroPanel({ mobileVisible = false }: AuthHeroPanelProps) {
+  const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
   // Stops the carousel the moment someone takes control of it. An auto-rotate
@@ -69,7 +71,7 @@ export function AuthHeroPanel({ mobileVisible = false }: AuthHeroPanelProps) {
         <motion.img
           key={SLIDES[index].src}
           src={SLIDES[index].src}
-          alt={SLIDES[index].alt}
+          alt={t(SLIDES[index].alt)}
           initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
@@ -106,7 +108,7 @@ export function AuthHeroPanel({ mobileVisible = false }: AuthHeroPanelProps) {
       <div
         className="absolute inset-x-0 bottom-7 flex items-center justify-center gap-1"
         role="group"
-        aria-label="Choose a slide"
+        aria-label={t('auth.slides.choose')}
       >
         {SLIDES.map((slide, slideIndex) => {
           const active = slideIndex === index
@@ -115,7 +117,7 @@ export function AuthHeroPanel({ mobileVisible = false }: AuthHeroPanelProps) {
               key={slide.src}
               type="button"
               onClick={() => go(slideIndex)}
-              aria-label={`Slide ${slideIndex + 1} of ${SLIDES.length}`}
+              aria-label={t('auth.slides.position', { index: slideIndex + 1, total: SLIDES.length })}
               aria-current={active}
               className="group flex h-6 w-6 items-center justify-center rounded-full outline-none"
             >

@@ -10,6 +10,8 @@ import type { CalendarMeetingEvent, CalendarTaskEvent } from '../../types/calend
 import type { TaskStatus } from '../../types/project'
 import { TASK_STATUS_ORDER } from '../../types/statusMeta'
 import { formatShortDate, formatTime } from '../../lib/formatDate'
+import { useTranslation } from 'react-i18next'
+import i18n from '../../i18n'
 
 interface EventDetailSheetProps {
   event: CalendarTaskEvent | CalendarMeetingEvent | null
@@ -25,16 +27,16 @@ interface EventDetailSheetProps {
 function durationLabel(startIso: string, endIso: string): string {
   const minutes = Math.round((new Date(endIso).getTime() - new Date(startIso).getTime()) / 60_000)
   if (minutes <= 0) return ''
-  if (minutes < 60) return `${minutes} min`
+  if (minutes < 60) return i18n.t('eventDetail.minutes', { count: minutes })
   const hours = minutes / 60
-  return hours === 1 ? '1 hour' : `${Number.isInteger(hours) ? hours : hours.toFixed(1)} hours`
+  return i18n.t('eventDetail.hours', { count: hours, formatted: Number.isInteger(hours) ? hours : hours.toFixed(1) })
 }
 
 function namesSummary(names: string[]): string {
   if (names.length === 0) return ''
   if (names.length === 1) return names[0]
-  if (names.length === 2) return `${names[0]} and ${names[1]}`
-  return `${names.slice(0, 2).join(', ')} +${names.length - 2} more`
+  if (names.length === 2) return i18n.t('eventDetail.twoNames', { first: names[0], second: names[1] })
+  return i18n.t('eventDetail.moreNames', { names: names.slice(0, 2).join(', '), count: names.length - 2 })
 }
 
 export function EventDetailSheet({
@@ -46,6 +48,7 @@ export function EventDetailSheet({
   onEditMeeting,
   onDeleteMeeting,
 }: EventDetailSheetProps) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
 
   const accentColor =
@@ -166,14 +169,14 @@ export function EventDetailSheet({
 
                 <div className="flex items-center gap-2 text-sm text-slate-600">
                   <MapPin size={15} className="shrink-0 text-slate-400" />
-                  {event.meeting.location ?? 'No location set'}
+                  {event.meeting.location ?? t('eventDetail.noLocation')}
                 </div>
 
                 {/* Says the event is a copy of one that lives elsewhere, so
                     an edit here is not expected to travel back. */}
                 {event.meeting.source && (
                   <p className="text-xs text-slate-400">
-                    Synced from <span className="capitalize">{event.meeting.source.replace(/_/g, ' ')}</span>
+                    {t('eventDetail.syncedFrom')} <span className="capitalize">{event.meeting.source.replace(/_/g, ' ')}</span>
                   </p>
                 )}
 
@@ -204,12 +207,12 @@ export function EventDetailSheet({
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-medium text-white hover:brightness-95"
                   >
                     <Video size={16} strokeWidth={2} />
-                    Join meeting
+                    {t('eventDetail.join')}
                   </a>
                 ) : (
                   <div className="rounded-lg bg-slate-50 px-3 py-2.5 text-center text-sm text-slate-500">
-                    No meeting link on this event.
-                    {onEditMeeting && ' Add one when you edit it.'}
+                    {t('eventDetail.noLink')}
+                    {onEditMeeting && ` ${t('eventDetail.addLinkHint')}`}
                   </div>
                 )}
 
@@ -222,7 +225,7 @@ export function EventDetailSheet({
                         className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
                       >
                         <Pencil size={14} strokeWidth={2} />
-                        Edit
+                        {t('inventory.rowActions.edit')}
                       </button>
                     )}
                     {onDeleteMeeting && (
@@ -232,7 +235,7 @@ export function EventDetailSheet({
                         className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line py-2 text-sm font-medium text-rose-600 hover:bg-rose-50"
                       >
                         <Trash2 size={14} strokeWidth={2} />
-                        Delete
+                        {t('common.delete')}
                       </button>
                     )}
                   </div>

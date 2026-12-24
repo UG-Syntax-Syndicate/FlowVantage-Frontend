@@ -35,88 +35,76 @@ export const INTEGRATION_PRESENTATION: Record<string, IntegrationPresentation> =
   google: {
     id: 'google',
     icon: 'google',
-    summary: 'One sign-in that covers Calendar, Gmail and Drive.',
-    detail:
-      'Sign in to Google once and approve Calendar, Gmail and Drive together. Google issues a single authorisation, so there is no reason to sign in to the same account three times — connecting here turns all three on.',
+    summary: 'integrations.catalogue.google.summary',
+    detail: 'integrations.catalogue.google.detail',
   },
   whatsapp: {
     id: 'whatsapp',
     icon: 'whatsapp',
-    summary: 'Get task and project notifications on your phone.',
-    detail:
-      'Verify a phone number once, then choose which project events are worth a message. A project can also be linked to a group chat.',
+    summary: 'integrations.catalogue.whatsapp.summary',
+    detail: 'integrations.catalogue.whatsapp.detail',
   },
   google_calendar: {
     id: 'google_calendar',
     icon: 'google-calendar',
-    summary: 'Two-way sync between FlowVantage events and Google Calendar.',
-    detail:
-      'Events you create here are pushed to Google, and changes made in Google are pulled back when you sync. Your existing Google events show up on the FlowVantage calendar.',
+    summary: 'integrations.catalogue.google_calendar.summary',
+    detail: 'integrations.catalogue.google_calendar.detail',
   },
   gmail: {
     id: 'gmail',
     icon: 'gmail',
-    summary: 'Send and receive project email from your Gmail account.',
-    detail:
-      'Connecting lets FlowVantage send mail as you and read replies, so a message composed here actually leaves your mailbox instead of being saved as a draft.',
-    comingSoon:
-      'Connecting stores the authorisation now. Sending through it arrives with the mailbox work - the composer still saves to Drafts until then.',
+    summary: 'integrations.catalogue.gmail.summary',
+    detail: 'integrations.catalogue.gmail.detail',
+    comingSoon: 'integrations.catalogue.gmail.comingSoon',
   },
   outlook: {
     id: 'outlook',
     icon: 'outlook',
-    summary: 'The same mailbox connection for Microsoft 365 and Outlook.com.',
-    detail:
-      'Connecting lets FlowVantage send mail as you and read replies, through Microsoft Graph, for Microsoft 365 and Outlook.com accounts alike.',
-    comingSoon:
-      'Connecting stores the authorisation now. Sending through it arrives with the mailbox work - the composer still saves to Drafts until then.',
+    summary: 'integrations.catalogue.outlook.summary',
+    detail: 'integrations.catalogue.outlook.detail',
+    comingSoon: 'integrations.catalogue.outlook.comingSoon',
   },
   slack: {
     id: 'slack',
     icon: 'slack',
-    summary: 'Post project activity into a Slack channel.',
-    detail:
-      'The same notifications WhatsApp can deliver, posted into a channel instead - useful when the team already lives in Slack.',
-    comingSoon: 'Connecting stores the authorisation now. Choosing a channel to post into arrives with the Slack delivery work.',
+    summary: 'integrations.catalogue.slack.summary',
+    detail: 'integrations.catalogue.slack.detail',
+    comingSoon: 'integrations.catalogue.slack.comingSoon',
   },
   google_drive: {
     id: 'google_drive',
     icon: 'google-drive',
-    summary: 'Attach files straight from Drive instead of re-uploading them.',
-    detail:
-      'Pick a file from your Drive when attaching to a project, rather than downloading it and uploading it again.',
-    comingSoon: 'Connecting stores the authorisation now. The file picker arrives with the Drive attachment work.',
+    summary: 'integrations.catalogue.google_drive.summary',
+    detail: 'integrations.catalogue.google_drive.detail',
+    comingSoon: 'integrations.catalogue.google_drive.comingSoon',
   },
   dropbox: {
     id: 'dropbox',
     icon: 'dropbox',
-    summary: 'The same file picker for teams that keep documents in Dropbox.',
-    detail: 'Pick a file from Dropbox when attaching to a project, rather than downloading and re-uploading it.',
-    comingSoon: 'Connecting stores the authorisation now. The file picker arrives with the Dropbox attachment work.',
+    summary: 'integrations.catalogue.dropbox.summary',
+    detail: 'integrations.catalogue.dropbox.detail',
+    comingSoon: 'integrations.catalogue.dropbox.comingSoon',
   },
   zoom: {
     id: 'zoom',
     icon: 'zoom',
-    summary: 'Generate a meeting link when you schedule an event.',
-    detail:
-      'Scheduling a calendar event can create the Zoom meeting at the same time, so the join link is on the event from the start.',
-    comingSoon: 'Connecting stores the authorisation now. Generating links on events arrives with the Zoom meeting work.',
+    summary: 'integrations.catalogue.zoom.summary',
+    detail: 'integrations.catalogue.zoom.detail',
+    comingSoon: 'integrations.catalogue.zoom.comingSoon',
   },
   yuki: {
     id: 'yuki',
     icon: 'yuki',
-    summary: 'Push invoices and journal entries to Yuki bookkeeping.',
-    detail:
-      'Yuki has no sign-in flow for third-party apps, so this is connected with an API key from your Yuki administration instead. The key is encrypted before it is stored.',
-    comingSoon: 'Your credentials are stored now. Pushing invoices and reading GL accounts arrives with the bookkeeping work.',
+    summary: 'integrations.catalogue.yuki.summary',
+    detail: 'integrations.catalogue.yuki.detail',
+    comingSoon: 'integrations.catalogue.yuki.comingSoon',
   },
   perfectview: {
     id: 'perfectview',
     icon: 'perfectview',
-    summary: 'Sync contacts and companies with PerfectView CRM Online.',
-    detail:
-      'PerfectView authenticates with an API key rather than a sign-in, so it is connected with credentials from your PerfectView account. They are encrypted before they are stored.',
-    comingSoon: 'Your credentials are stored now. Syncing contacts both ways arrives with the CRM work.',
+    summary: 'integrations.catalogue.perfectview.summary',
+    detail: 'integrations.catalogue.perfectview.detail',
+    comingSoon: 'integrations.catalogue.perfectview.comingSoon',
   },
 }
 

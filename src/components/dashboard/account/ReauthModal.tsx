@@ -11,6 +11,7 @@ import { Alert } from '../../common/Alert'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../../ui/dialog'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
+import { useTranslation } from 'react-i18next'
 
 interface ReauthModalProps {
   open: boolean
@@ -19,6 +20,7 @@ interface ReauthModalProps {
 }
 
 export function ReauthModal({ open, onCancel, onSuccess }: ReauthModalProps) {
+  const { t } = useTranslation()
   const { currentUser } = useAuth()
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -62,8 +64,8 @@ export function ReauthModal({ open, onCancel, onSuccess }: ReauthModalProps) {
     <Dialog open={open} onOpenChange={(next) => !next && onCancel()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Confirm it&apos;s you</DialogTitle>
-          <DialogDescription>For your security, please confirm your identity to continue.</DialogDescription>
+          <DialogTitle>{t('reauth.title')}</DialogTitle>
+          <DialogDescription>{t('reauth.description')}</DialogDescription>
         </DialogHeader>
 
         {isPasswordAccount ? (
@@ -72,15 +74,15 @@ export function ReauthModal({ open, onCancel, onSuccess }: ReauthModalProps) {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Current password"
+              placeholder={t('reauth.currentPassword')}
             />
             {error && <Alert variant="error">{error}</Alert>}
             <div className="flex justify-end gap-3">
               <Button type="button" variant="ghost" onClick={onCancel}>
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button type="button" onClick={handlePasswordReauth} disabled={loading || !password}>
-                {loading ? 'Verifying…' : 'Confirm'}
+                {loading ? t('twoFactorChallenge.verifying') : t('common.confirm')}
               </Button>
             </div>
           </div>
@@ -89,10 +91,12 @@ export function ReauthModal({ open, onCancel, onSuccess }: ReauthModalProps) {
             {error && <Alert variant="error">{error}</Alert>}
             <div className="flex justify-end gap-3">
               <Button type="button" variant="ghost" onClick={onCancel}>
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button type="button" onClick={handleProviderReauth} disabled={loading}>
-                {loading ? 'Verifying…' : `Re-authenticate with ${isMicrosoftAccount ? 'Microsoft' : 'Google'}`}
+                {loading
+                  ? t('twoFactorChallenge.verifying')
+                  : t('reauth.withProvider', { provider: isMicrosoftAccount ? 'Microsoft' : 'Google' })}
               </Button>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { Check, Copy, ExternalLink, Info, TriangleAlert } from 'lucide-react'
 import { Alert } from '../../common/Alert'
 import { PROVIDER_SETUP_GUIDES } from './providerSetupGuides'
 import type { IntegrationSetup } from '../../../types/integrations'
+import { useTranslation } from 'react-i18next'
 
 interface ProviderSetupGuideProps {
   providerId: string
@@ -13,6 +14,7 @@ interface ProviderSetupGuideProps {
 
 /** A value an administrator has to paste somewhere, with a copy button. */
 function CopyableValue({ value, label }: { value: string; label: string }) {
+  const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
 
   async function copy() {
@@ -34,7 +36,7 @@ function CopyableValue({ value, label }: { value: string; label: string }) {
         <button
           type="button"
           onClick={copy}
-          aria-label={`Copy ${label}`}
+          aria-label={t('integrations.setup.copy', { label })}
           className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-200 hover:text-slate-700"
         >
           {copied ? <Check size={13} strokeWidth={2.5} className="text-emerald-600" /> : <Copy size={13} strokeWidth={2} />}
@@ -54,13 +56,13 @@ function CopyableValue({ value, label }: { value: string; label: string }) {
  * character for character.
  */
 export function ProviderSetupGuide({ providerId, providerName, setup }: ProviderSetupGuideProps) {
+  const { t } = useTranslation()
   const guide = PROVIDER_SETUP_GUIDES[providerId]
 
   return (
     <div className="flex flex-col gap-4">
       <Alert variant="info">
-        {providerName} is not available on this server yet — it needs {providerName} app credentials before anyone can
-        connect. Here is how to create them.
+        {t('integrations.setup.intro', { name: providerName })}
       </Alert>
 
       {guide && (
@@ -72,7 +74,7 @@ export function ProviderSetupGuide({ providerId, providerName, setup }: Provider
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white hover:brightness-95"
             >
-              Open the {guide.console}
+              {t('integrations.setup.open', { console: guide.console })}
               <ExternalLink size={13} strokeWidth={2} />
             </a>
           </div>
@@ -81,7 +83,7 @@ export function ProviderSetupGuide({ providerId, providerName, setup }: Provider
             <p className="flex gap-2 rounded-lg bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
               <TriangleAlert size={14} strokeWidth={2} className="mt-0.5 shrink-0" />
               <span>
-                <strong className="font-semibold">Switch on first:</strong> {guide.enableFirst}
+                <strong className="font-semibold">{t('integrations.setup.enableFirst')}</strong> {guide.enableFirst}
               </span>
             </p>
           )}
@@ -101,18 +103,18 @@ export function ProviderSetupGuide({ providerId, providerName, setup }: Provider
 
       {setup && (
         <div className="flex flex-col gap-3 rounded-xl border border-line p-3.5">
-          <h4 className="text-sm font-semibold text-slate-900">Values for this server</h4>
+          <h4 className="text-sm font-semibold text-slate-900">{t('integrations.setup.values')}</h4>
 
           {setup.redirectUri && (
-            <CopyableValue label="Authorised redirect URI — paste this into the vendor's console" value={setup.redirectUri} />
+            <CopyableValue label={t('integrations.setup.redirectUri')} value={setup.redirectUri} />
           )}
 
           <CopyableValue
-            label="Environment variables to set on the API, then restart it"
+            label={t('integrations.setup.envVars')}
             value={setup.envVars.join('\n')}
           />
 
-          {setup.scopes?.length > 0 && <CopyableValue label="Scopes requested" value={setup.scopes.join(' ')} />}
+          {setup.scopes?.length > 0 && <CopyableValue label={t('integrations.setup.scopes')} value={setup.scopes.join(' ')} />}
         </div>
       )}
 

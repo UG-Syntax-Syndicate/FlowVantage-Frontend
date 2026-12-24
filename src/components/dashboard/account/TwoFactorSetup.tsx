@@ -6,6 +6,7 @@ import { Button } from '../../ui/button'
 import { OtpInput } from '../../ui/otp-input'
 import { Alert } from '../../common/Alert'
 import { DialogFooter } from '../../ui/dialog'
+import { useTranslation } from 'react-i18next'
 
 interface TwoFactorSetupProps {
   onEnabled: () => void
@@ -29,6 +30,7 @@ function StepBadge({ children }: { children: React.ReactNode }) {
  * post-signup "enable 2FA" screen.
  */
 export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
+  const { t } = useTranslation()
   const { backendSessionToken } = useAuth()
   const [status, setStatus] = useState<Status>('loading')
   const [qrCodeUrl, setQrCodeUrl] = useState('')
@@ -53,7 +55,7 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
       })
       .catch(() => {
         if (cancelled) return
-        setError('Could not start 2FA setup. Please try again.')
+        setError(t('twoFactorSetup.startFailed'))
         setStatus('error')
       })
 
@@ -81,7 +83,7 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
       setStatus('enabled')
       onEnabled()
     } catch {
-      setError('That code didn’t work. Check your authenticator app and try again.')
+      setError(t('twoFactorSetup.codeFailed'))
       setStatus('ready')
     }
   }
@@ -90,7 +92,7 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
     return (
       <div className="flex items-center gap-2 py-6 text-sm text-slate-500">
         <Loader2 size={16} className="animate-spin" />
-        Setting up your secure session…
+        {t('twoFactorSetup.preparing')}
       </div>
     )
   }
@@ -99,7 +101,7 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
     return (
       <div className="flex items-center gap-2 py-6 text-sm text-slate-500">
         <Loader2 size={16} className="animate-spin" />
-        Generating your setup key…
+        {t('twoFactorSetup.generating')}
       </div>
     )
   }
@@ -109,7 +111,7 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
       <div className="space-y-3">
         <Alert variant="error">{error}</Alert>
         <Button type="button" variant="outline" onClick={() => setStatus('loading')}>
-          Try again
+          {t('common.tryAgain')}
         </Button>
       </div>
     )
@@ -121,8 +123,8 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <ShieldCheck size={24} />
         </div>
-        <p className="text-sm font-medium text-slate-900">Two-factor authentication is on</p>
-        <p className="text-sm text-slate-500">Your account now requires a code from your authenticator app to sign in.</p>
+        <p className="text-sm font-medium text-slate-900">{t('twoFactorSetup.onTitle')}</p>
+        <p className="text-sm text-slate-500">{t('twoFactorSetup.onBody')}</p>
       </div>
     )
   }
@@ -132,39 +134,38 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
   return (
     <div className="min-w-0 space-y-5">
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Setup Authenticator App</h2>
+        <h2 className="text-base font-semibold text-slate-900">{t('twoFactorSetup.title')}</h2>
         <p className="mt-1 text-sm text-slate-500">
-          Each time you log in, in addition to your password, you&apos;ll use an authenticator app to generate a
-          one-time code.
+          {t('twoFactorSetup.description')}
         </p>
       </div>
 
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <StepBadge>Step 1</StepBadge>
-          <span className="text-sm font-medium text-slate-900">Scan QR code</span>
+          <StepBadge>{t('twoFactorSetup.step', { number: 1 })}</StepBadge>
+          <span className="text-sm font-medium text-slate-900">{t('twoFactorSetup.scanTitle')}</span>
         </div>
         <p className="text-sm text-slate-500">
-          Scan the QR code below or manually enter the secret key into your authenticator app.
+          {t('twoFactorSetup.scanBody')}
         </p>
 
         <div className="flex flex-col gap-4 rounded-lg bg-slate-50 p-4 sm:flex-row sm:items-start">
           {qrCodeUrl && (
             <img
               src={qrCodeUrl}
-              alt="Two-factor authentication QR code"
+              alt={t('twoFactorSetup.qrAlt')}
               className="h-28 w-28 shrink-0 self-center rounded-md border border-slate-200 bg-white p-1.5 sm:self-start"
             />
           )}
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="text-sm font-medium text-slate-800">Can&apos;t scan QR code?</p>
-            <p className="text-xs text-slate-500">Enter this secret instead:</p>
+            <p className="text-sm font-medium text-slate-800">{t('twoFactorSetup.cantScan')}</p>
+            <p className="text-xs text-slate-500">{t('twoFactorSetup.enterSecret')}</p>
             <code className="block truncate rounded-md bg-slate-200/70 px-2 py-1.5 font-mono text-xs text-slate-700">
               {secret}
             </code>
             <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
               {copied ? <Check size={13} /> : <Copy size={13} />}
-              {copied ? 'Copied' : 'Copy code'}
+              {copied ? t('common.copiedShort') : t('twoFactorSetup.copyCode')}
             </Button>
           </div>
         </div>
@@ -172,13 +173,13 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
 
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <StepBadge>Step 2</StepBadge>
-          <span className="text-sm font-medium text-slate-900">Get verification code</span>
+          <StepBadge>{t('twoFactorSetup.step', { number: 2 })}</StepBadge>
+          <span className="text-sm font-medium text-slate-900">{t('twoFactorSetup.codeTitle')}</span>
         </div>
-        <p className="text-sm text-slate-500">Enter the 6-digit code you see in your authenticator app.</p>
+        <p className="text-sm text-slate-500">{t('twoFactorSetup.codeBody')}</p>
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Enter verification code</label>
+          <label className="text-sm font-medium text-slate-700">{t('twoFactorSetup.codeLabel')}</label>
           <OtpInput value={code} onChange={setCode} autoFocus />
         </div>
       </div>
@@ -188,15 +189,15 @@ export function TwoFactorSetup({ onEnabled, onCancel }: TwoFactorSetupProps) {
       {onCancel ? (
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button type="button" onClick={handleVerify} disabled={!canSubmit}>
-            {status === 'verifying' ? 'Verifying…' : 'Confirm'}
+            {status === 'verifying' ? t('twoFactorChallenge.verifying') : t('common.confirm')}
           </Button>
         </DialogFooter>
       ) : (
         <Button type="button" onClick={handleVerify} disabled={!canSubmit} className="w-full">
-          {status === 'verifying' ? 'Verifying…' : 'Verify & enable'}
+          {status === 'verifying' ? t('twoFactorChallenge.verifying') : t('twoFactorSetup.verifyEnable')}
         </Button>
       )}
     </div>

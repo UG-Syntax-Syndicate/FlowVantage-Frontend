@@ -11,6 +11,7 @@ import { TransferInputSchema, type InventoryItem, type TransferInput } from '../
 import { useInventoryLocations, useTransferStock } from '../../hooks/useInventoryData'
 import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface TransferStockModalProps {
   items: InventoryItem[]
@@ -26,6 +27,7 @@ interface TransferStockModalProps {
  * movements the client fires in sequence.
  */
 export function TransferStockModal({ items, initialItemId, onClose }: TransferStockModalProps) {
+  const { t } = useTranslation()
   const transferStock = useTransferStock()
   const { data: locations = [] } = useInventoryLocations()
 
@@ -52,10 +54,10 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
   const onSubmit = handleSubmit(async (values) => {
     try {
       await transferStock.mutateAsync(values)
-      showToast('success', 'Stock transferred')
+      showToast('success', t('inventoryForm.transferred'))
       onClose()
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not transfer this stock')
+      showToast('error', error instanceof Error ? error.message : t('inventoryForm.transferFailed'))
     }
   })
 
@@ -66,14 +68,14 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
       <Dialog open onOpenChange={(open) => !open && onClose()}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Transfer stock</DialogTitle>
+            <DialogTitle>{t('inventoryForm.transferTitle')}</DialogTitle>
           </DialogHeader>
           <Alert variant="info">
-            A transfer needs at least two locations. Add another under “Locations &amp; suppliers” first.
+            {t('inventoryForm.transferNeedsTwo')}
           </Alert>
           <div className="flex justify-end">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Close
+              {t('common.close')}
             </Button>
           </div>
         </DialogContent>
@@ -85,15 +87,15 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Transfer stock</DialogTitle>
+          <DialogTitle>{t('inventoryForm.transferTitle')}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Item</Label>
+            <Label>{t('inventory.columns.item')}</Label>
             <Select value={itemId} onValueChange={(value) => setValue('itemId', value)}>
               <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Pick an item" />
+                <SelectValue placeholder={t('validation.pickItem')} />
               </SelectTrigger>
               <SelectContent className="max-h-72">
                 {items.map((item) => (
@@ -104,7 +106,7 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
                 ))}
               </SelectContent>
             </Select>
-            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
+            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{t(errors.itemId.message ?? '')}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
                 {formatQuantity(selectedItem.onHand)} {selectedItem.unit} in hand
@@ -114,10 +116,10 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>From</Label>
+              <Label>{t('inventoryForm.from')}</Label>
               <Select value={watch('fromLocationId')} onValueChange={(value) => setValue('fromLocationId', value)}>
                 <SelectTrigger className="mt-1">
-                  <SelectValue placeholder="Where it is now" />
+                  <SelectValue placeholder={t('inventoryForm.fromPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {locations.map((location) => (
@@ -127,13 +129,13 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
                   ))}
                 </SelectContent>
               </Select>
-              {errors.fromLocationId && <p className="mt-1 text-xs text-rose-600">{errors.fromLocationId.message}</p>}
+              {errors.fromLocationId && <p className="mt-1 text-xs text-rose-600">{t(errors.fromLocationId.message ?? '')}</p>}
             </div>
             <div>
-              <Label>To</Label>
+              <Label>{t('inventoryForm.to')}</Label>
               <Select value={watch('toLocationId')} onValueChange={(value) => setValue('toLocationId', value)}>
                 <SelectTrigger className="mt-1">
-                  <SelectValue placeholder="Where it is going" />
+                  <SelectValue placeholder={t('inventoryForm.toPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {locations.map((location) => (
@@ -143,27 +145,27 @@ export function TransferStockModal({ items, initialItemId, onClose }: TransferSt
                   ))}
                 </SelectContent>
               </Select>
-              {errors.toLocationId && <p className="mt-1 text-xs text-rose-600">{errors.toLocationId.message}</p>}
+              {errors.toLocationId && <p className="mt-1 text-xs text-rose-600">{t(errors.toLocationId.message ?? '')}</p>}
             </div>
           </div>
 
           <div>
-            <Label>Quantity</Label>
+            <Label>{t('inventoryForm.quantity')}</Label>
             <Input {...register('quantity')} type="number" step="any" min="0" className="mt-1" />
-            {errors.quantity && <p className="mt-1 text-xs text-rose-600">{errors.quantity.message}</p>}
+            {errors.quantity && <p className="mt-1 text-xs text-rose-600">{t(errors.quantity.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Note</Label>
+            <Label>{t('inventoryForm.note')}</Label>
             <Textarea {...register('note')} rows={2} className="mt-1 resize-none" placeholder="Who moved it, and why…" />
           </div>
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={transferStock.isPending} disabled={transferStock.isPending}>
-              Transfer
+              {t('inventory.rowActions.transfer')}
             </Button>
           </div>
         </form>

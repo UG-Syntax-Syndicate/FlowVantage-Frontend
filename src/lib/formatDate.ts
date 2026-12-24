@@ -1,12 +1,16 @@
-const relativeFormatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+import i18n, { currentLocale } from '../i18n'
+
 const DAY_MS = 86_400_000
 
+// Every formatter reads the UI locale at call time, so a language switch is
+// picked up on the next render rather than frozen at module load.
+
 export function formatShortDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return new Date(iso).toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric' })
 }
 
 export function formatTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+  return new Date(iso).toLocaleTimeString(currentLocale(), { hour: 'numeric', minute: '2-digit' })
 }
 
 export function formatInboxTimestamp(iso: string, now: Date = new Date()): string {
@@ -17,12 +21,11 @@ export function formatInboxTimestamp(iso: string, now: Date = new Date()): strin
 }
 
 export function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString('en-US', {
+  return new Date(iso).toLocaleString(currentLocale(), {
     month: 'short',
     day: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
-    hour12: true,
   })
 }
 
@@ -34,10 +37,11 @@ export function formatDuration(totalSeconds: number): string {
 
 export function formatRelativeToNow(iso: string, now: Date = new Date()): string {
   const diffDays = Math.round((new Date(iso).getTime() - now.getTime()) / DAY_MS)
-  if (diffDays === 0) return 'Today'
-  if (Math.abs(diffDays) < 7) return relativeFormatter.format(diffDays, 'day')
+  if (diffDays === 0) return i18n.t('time.today')
+  const formatter = new Intl.RelativeTimeFormat(currentLocale(), { numeric: 'auto' })
+  if (Math.abs(diffDays) < 7) return formatter.format(diffDays, 'day')
   const diffWeeks = Math.round(diffDays / 7)
-  return relativeFormatter.format(diffWeeks, 'week')
+  return formatter.format(diffWeeks, 'week')
 }
 
 /**
@@ -49,14 +53,14 @@ export function formatRelativeToNow(iso: string, now: Date = new Date()): string
  */
 export function formatCompactAgo(iso: string, now: Date = new Date()): string {
   const seconds = Math.max(0, Math.round((now.getTime() - new Date(iso).getTime()) / 1000))
-  if (seconds < 45) return 'now'
+  if (seconds < 45) return i18n.t('time.now')
   const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `${minutes}m`
+  if (minutes < 60) return i18n.t('time.compactMinutes', { count: minutes })
   const hours = Math.round(minutes / 60)
-  if (hours < 24) return `${hours}h`
+  if (hours < 24) return i18n.t('time.compactHours', { count: hours })
   const days = Math.round(hours / 24)
-  if (days < 7) return `${days}d`
+  if (days < 7) return i18n.t('time.compactDays', { count: days })
   const weeks = Math.round(days / 7)
-  if (weeks < 53) return `${weeks}w`
-  return `${Math.round(weeks / 52)}y`
+  if (weeks < 53) return i18n.t('time.compactWeeks', { count: weeks })
+  return i18n.t('time.compactYears', { count: Math.round(weeks / 52) })
 }

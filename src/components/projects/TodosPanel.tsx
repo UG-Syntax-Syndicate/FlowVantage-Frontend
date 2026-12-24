@@ -10,6 +10,7 @@ import { formatShortDate } from '../../lib/formatDate'
 import { PRIORITY_META, TASK_STATUS_ORDER } from '../../types/statusMeta'
 import { showToast } from '../../lib/toast'
 import { Card } from '../ui/card'
+import { useTranslation } from 'react-i18next'
 
 interface TodosPanelProps {
   projectId?: string
@@ -17,6 +18,7 @@ interface TodosPanelProps {
 }
 
 export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
+  const { t } = useTranslation()
   const { data: todos = [] } = useTodos()
   const { data: projects = [] } = useProjects()
   const { tasks } = useEnrichedTasks()
@@ -39,7 +41,7 @@ export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
       await createTodo.mutateAsync({ projectId, title })
       setNewTodoTitle('')
     } catch {
-      showToast('error', 'Could not add this todo')
+      showToast('error', t('todos.addFailed'))
     }
   }
 
@@ -47,7 +49,7 @@ export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
     const nextStatus = TASK_STATUS_ORDER[TASK_STATUS_ORDER.indexOf('todo') + 1]
     updateTaskStatus.mutate(
       { taskId, status: nextStatus },
-      { onSuccess: () => showToast('success', 'Task moved to In Progress') },
+      { onSuccess: () => showToast('success', t('todos.started')) },
     )
   }
 
@@ -60,7 +62,7 @@ export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
         </div>
         {onViewAll && (
           <button type="button" onClick={onViewAll} className="text-xs font-medium text-primary hover:underline">
-            View all
+            {t('common.viewAll')}
           </button>
         )}
       </div>
@@ -114,7 +116,7 @@ export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
                 type="checkbox"
                 checked={false}
                 onChange={() => handleAdvanceTask(task.id)}
-                title="Mark as started"
+                title={t('todos.markStarted')}
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/40"
               />
               <div className="min-w-0 flex-1">
@@ -152,14 +154,14 @@ export function TodosPanel({ projectId, onViewAll }: TodosPanelProps) {
                 void handleAddTodo()
               }
             }}
-            placeholder="Add a todo…"
+            placeholder={t('todos.addPlaceholder')}
             className="min-w-0 flex-1 rounded-lg border border-input px-2.5 py-1.5 text-sm outline-none placeholder:text-slate-400"
           />
           <button
             type="button"
             onClick={() => void handleAddTodo()}
             disabled={!newTodoTitle.trim() || createTodo.isPending}
-            aria-label="Add todo"
+            aria-label={t('todos.add')}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white hover:brightness-95 disabled:opacity-40"
           >
             <Plus size={15} strokeWidth={2} />

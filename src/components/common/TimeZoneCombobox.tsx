@@ -5,6 +5,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Button } from '../ui/button'
 import { cn } from 'cn'
 import { listIanaTimeZones } from '../../lib/timezone'
+import { useTranslation } from 'react-i18next'
 
 interface TimeZoneComboboxProps {
   value: string
@@ -14,6 +15,7 @@ interface TimeZoneComboboxProps {
 
 /** Searchable ~400-entry IANA timezone picker. Client-side only - nothing here is persisted, it only affects the UTC instant computed from a wall-clock date+time. */
 export function TimeZoneCombobox({ value, onChange, disabled }: TimeZoneComboboxProps) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const zones = listIanaTimeZones()
 
@@ -35,9 +37,9 @@ export function TimeZoneCombobox({ value, onChange, disabled }: TimeZoneCombobox
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
         <Command>
-          <CommandInput placeholder="Search timezone..." />
+          <CommandInput placeholder={t('timezone.search')} />
           <CommandList>
-            <CommandEmpty>No timezone found.</CommandEmpty>
+            <CommandEmpty>{t('timezone.none')}</CommandEmpty>
             <CommandGroup>
               {zones.map((zone) => (
                 <CommandItem

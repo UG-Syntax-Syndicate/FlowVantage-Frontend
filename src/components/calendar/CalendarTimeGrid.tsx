@@ -8,6 +8,8 @@ import { packIntervalsIntoLanes } from './intervalLanes'
 import { colorForTask, type CalendarColorMode } from './taskColor'
 import { formatShortDate, formatTime } from '../../lib/formatDate'
 import { TASK_STATUS_META } from '../../types/statusMeta'
+import { currentLocale } from '../../i18n'
+import { useTranslation } from 'react-i18next'
 
 const PIXELS_PER_HOUR = 56
 const HOURS = Array.from({ length: 24 }, (_, i) => i)
@@ -46,6 +48,7 @@ interface CalendarTimeGridProps {
 }
 
 export function CalendarTimeGrid({ days, events, colorMode, onTaskClick, onTodoClick, onMeetingClick, onDeadlineClick }: CalendarTimeGridProps) {
+  const { t } = useTranslation()
   const scrollRef = useRef<HTMLDivElement>(null)
   const today = new Date()
   const gridTemplateColumns = `${GUTTER_WIDTH}px repeat(${days.length}, 1fr)`
@@ -76,7 +79,7 @@ export function CalendarTimeGrid({ days, events, colorMode, onTaskClick, onTodoC
                         type="button"
                         onClick={() => onDeadlineClick(deadlines[0].project.id)}
                         className="absolute top-1 left-1 h-1.5 w-1.5 rounded-full bg-rose-500"
-                        aria-label="Project deadline"
+                        aria-label={t('calendarGrid.deadline')}
                       />
                     </TooltipTrigger>
                     <TooltipContent>
@@ -89,7 +92,7 @@ export function CalendarTimeGrid({ days, events, colorMode, onTaskClick, onTodoC
                     </TooltipContent>
                   </Tooltip>
                 )}
-                <span className="text-[11px] font-medium text-slate-400">{day.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                <span className="text-[11px] font-medium text-slate-400">{day.toLocaleDateString(currentLocale(), { weekday: 'short' })}</span>
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold ${
                     isSameDay(day, today) ? 'bg-primary text-white' : 'text-slate-700'

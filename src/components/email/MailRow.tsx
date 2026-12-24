@@ -3,6 +3,7 @@ import type { Email, Project } from '../../types/project'
 import { formatInboxTimestamp } from '../../lib/formatDate'
 import { pickAvatar } from '../../lib/avatars'
 import { Avatar } from '../common/Avatar'
+import { useTranslation } from 'react-i18next'
 
 interface MailRowProps {
   email: Email
@@ -15,6 +16,7 @@ interface MailRowProps {
 }
 
 export function MailRow({ email, project, selected, onToggleSelect, onToggleStar, onOpen }: MailRowProps) {
+  const { t } = useTranslation()
   return (
     <div
       role={onOpen ? 'button' : undefined}
@@ -35,7 +37,7 @@ export function MailRow({ email, project, selected, onToggleSelect, onToggleStar
         checked={selected}
         onChange={onToggleSelect}
         onClick={(event) => event.stopPropagation()}
-        aria-label={`Select email from ${email.senderName}`}
+        aria-label={t('mailRow.select', { name: email.senderName })}
         className="h-4 w-4 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/40"
       />
 
@@ -65,7 +67,7 @@ export function MailRow({ email, project, selected, onToggleSelect, onToggleStar
           event.stopPropagation()
           onToggleStar()
         }}
-        aria-label={email.starred ? 'Unstar email' : 'Star email'}
+        aria-label={email.starred ? t('emailSlider.unstar') : t('emailSlider.star')}
         className="shrink-0 text-slate-300 hover:text-amber-400"
       >
         <Star size={15} className={email.starred ? 'fill-amber-400 text-amber-400' : ''} />

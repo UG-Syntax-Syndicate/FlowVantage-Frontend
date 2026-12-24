@@ -11,8 +11,10 @@ import { Avatar } from '../common/Avatar'
 import { Card } from '../ui/card'
 import { Skeleton } from '../ui/skeleton'
 import { EASE_PREMIUM, slideVariants, useCarousel } from '../../lib/motion'
+import { useTranslation } from 'react-i18next'
 
 export function EmailSlider() {
+  const { t } = useTranslation()
   const { data: emails = [], isLoading } = useEmails()
   const { data: projects = [] } = useProjects()
   const toggleStar = useToggleEmailStar()
@@ -40,9 +42,9 @@ export function EmailSlider() {
   return (
     <Card className="gap-3 overflow-visible rounded-2xl border border-line bg-white p-4 shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)] ring-0">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-slate-900">Latest Emails</h2>
+        <h2 className="text-base font-semibold text-slate-900">{t('emailSlider.title')}</h2>
         <Link to="/dashboard/email" className="text-xs font-medium text-primary hover:underline">
-          View all
+          {t('common.viewAll')}
         </Link>
       </div>
 
@@ -56,7 +58,7 @@ export function EmailSlider() {
           </div>
         </div>
       ) : !email ? (
-        <p className="py-6 text-center text-sm text-slate-400">No project emails yet.</p>
+        <p className="py-6 text-center text-sm text-slate-400">{t('emailSlider.empty')}</p>
       ) : (
         <div className="flex flex-col gap-2.5">
           <div className="overflow-hidden">
@@ -90,7 +92,7 @@ export function EmailSlider() {
                   <button
                     type="button"
                     onClick={() => toggleStar.mutate(email.id)}
-                    aria-label={email.starred ? 'Unstar email' : 'Star email'}
+                    aria-label={email.starred ? t('emailSlider.unstar') : t('emailSlider.star')}
                     className="mt-0.5 shrink-0 text-slate-300 hover:text-amber-400"
                   >
                     <Star size={14} className={email.starred ? 'fill-amber-400 text-amber-400' : ''} />
@@ -115,7 +117,7 @@ export function EmailSlider() {
                     key={s.id}
                     type="button"
                     onClick={() => goTo(i)}
-                    aria-label={`Show email ${i + 1}`}
+                    aria-label={t('emailSlider.show', { index: i + 1 })}
                     className={`h-1.5 rounded-full transition-all ${
                       i === index ? 'w-5 bg-primary' : 'w-1.5 bg-slate-200 hover:bg-slate-300'
                     }`}
@@ -126,7 +128,7 @@ export function EmailSlider() {
                 <button
                   type="button"
                   onClick={() => goBy(-1)}
-                  aria-label="Previous email"
+                  aria-label={t('emailSlider.previous')}
                   className="flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100"
                 >
                   <ChevronLeft size={14} />
@@ -134,7 +136,7 @@ export function EmailSlider() {
                 <button
                   type="button"
                   onClick={() => goBy(1)}
-                  aria-label="Next email"
+                  aria-label={t('emailSlider.next')}
                   className="flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100"
                 >
                   <ChevronRight size={14} />

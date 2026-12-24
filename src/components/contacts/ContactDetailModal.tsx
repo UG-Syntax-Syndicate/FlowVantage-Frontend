@@ -4,6 +4,7 @@ import { CONTACT_STAGE_META, CONTACT_STATUS_META } from '../../types/statusMeta'
 import { formatShortDate } from '../../lib/formatDate'
 import { Avatar } from '../common/Avatar'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
+import { useTranslation } from 'react-i18next'
 
 interface ContactDetailModalProps {
   contact: Contact
@@ -14,6 +15,7 @@ interface ContactDetailModalProps {
 }
 
 export function ContactDetailModal({ contact, onClose, onEdit, onDelete, onEmail }: ContactDetailModalProps) {
+  const { t } = useTranslation()
   const statusMeta = CONTACT_STATUS_META[contact.status]
   const stageMeta = CONTACT_STAGE_META[contact.stage]
 
@@ -42,25 +44,25 @@ export function ContactDetailModal({ contact, onClose, onEdit, onDelete, onEmail
 
         <div className="flex flex-col gap-3 border-t border-line pt-4 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Email</span>
+            <span className="text-slate-400">{t('auth.email')}</span>
             <a href={`mailto:${contact.email}`} className="font-medium text-primary hover:underline">
               {contact.email}
             </a>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Phone</span>
+            <span className="text-slate-400">{t('inventoryForm.phone')}</span>
             <span className="font-medium text-slate-700">{contact.phone || '—'}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Company</span>
+            <span className="text-slate-400">{t('contactForm.company')}</span>
             <span className="font-medium text-slate-700">{contact.company}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Role</span>
+            <span className="text-slate-400">{t('members.role')}</span>
             <span className="font-medium text-slate-700">{contact.role}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Added</span>
+            <span className="text-slate-400">{t('contactForm.addedOn')}</span>
             <span className="font-medium text-slate-700">{formatShortDate(contact.createdAt)}</span>
           </div>
         </div>
@@ -75,13 +77,13 @@ export function ContactDetailModal({ contact, onClose, onEdit, onDelete, onEmail
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-3.5 py-2.5 text-sm font-medium text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Mail size={15} strokeWidth={2} />
-            {contact.email ? `Email ${contact.contactName.split(' ')[0]}` : 'No email address'}
+            {contact.email ? t('contactForm.emailName', { name: contact.contactName.split(' ')[0] }) : t('contactForm.noEmail')}
           </button>
           <button
             type="button"
             onClick={onEdit}
-            aria-label="Edit contact"
-            title="Edit contact"
+            aria-label={t('contactForm.editTitle')}
+            title={t('contactForm.editTitle')}
             className="flex items-center justify-center rounded-lg border border-line px-3 py-2.5 text-slate-600 hover:bg-slate-50"
           >
             <Pencil size={15} strokeWidth={2} />
@@ -89,8 +91,8 @@ export function ContactDetailModal({ contact, onClose, onEdit, onDelete, onEmail
           <button
             type="button"
             onClick={onDelete}
-            aria-label="Delete contact"
-            title="Delete contact"
+            aria-label={t('contactForm.delete')}
+            title={t('contactForm.delete')}
             className="flex items-center justify-center rounded-lg border border-line px-3 py-2.5 text-rose-600 hover:bg-rose-50"
           >
             <Trash2 size={15} strokeWidth={2} />

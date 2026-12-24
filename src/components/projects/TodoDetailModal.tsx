@@ -7,6 +7,7 @@ import { Input } from '../ui/input'
 import { useDeleteTodo, useUpdateTodo } from '../../features/todos/hooks'
 import { ConfirmDialog } from '../common/ConfirmDialog'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface TodoDetailModalProps {
   todo: Todo
@@ -16,6 +17,7 @@ interface TodoDetailModalProps {
 }
 
 export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: TodoDetailModalProps) {
+  const { t } = useTranslation()
   const updateTodo = useUpdateTodo()
   const deleteTodo = useDeleteTodo()
   const [titleDraft, setTitleDraft] = useState<string | null>(null)
@@ -31,17 +33,17 @@ export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: To
       await updateTodo.mutateAsync({ todoId: todo.id, input: { title } })
       setTitleDraft(null)
     } catch {
-      showToast('error', 'Could not rename this todo')
+      showToast('error', t('todos.renameFailed'))
     }
   }
 
   async function handleDelete() {
     try {
       await deleteTodo.mutateAsync(todo.id)
-      showToast('success', 'Todo deleted')
+      showToast('success', t('todos.deleted'))
       onClose()
     } catch {
-      showToast('error', 'Could not delete this todo')
+      showToast('error', t('todos.deleteFailed'))
     }
   }
 
@@ -88,7 +90,7 @@ export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: To
                       event.preventDefault()
                       void saveTitle()
                     }}
-                    aria-label="Save title"
+                    aria-label={t('todos.saveTitle')}
                     disabled={updateTodo.isPending}
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-emerald-600 hover:bg-emerald-50 disabled:opacity-50"
                   >
@@ -100,7 +102,7 @@ export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: To
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
             >
               <X size={16} />
@@ -134,7 +136,7 @@ export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: To
             className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
           >
             <Pencil size={13} strokeWidth={2} />
-            Rename
+            {t('common.rename')}
           </button>
           <button
             type="button"
@@ -142,15 +144,15 @@ export function TodoDetailModal({ todo, projectName, onClose, onToggleDone }: To
             className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
           >
             <Trash2 size={13} strokeWidth={2} />
-            Delete
+            {t('common.delete')}
           </button>
         </div>
 
         <ConfirmDialog
           open={confirmingDelete}
-          title="Delete this todo?"
-          description={`"${todo.title}" will be removed. This cannot be undone.`}
-          confirmLabel="Delete todo"
+          title={t('todos.deleteTitle')}
+          description={t('todos.deleteDescription', { title: todo.title })}
+          confirmLabel={t('todos.deleteConfirm')}
           danger
           loading={deleteTodo.isPending}
           onCancel={() => setConfirmingDelete(false)}

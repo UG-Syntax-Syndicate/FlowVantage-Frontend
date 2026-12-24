@@ -16,6 +16,7 @@ import { getUserAvatarUrl } from '../../lib/avatars'
 import { formatDateTime } from '../../lib/formatDate'
 import { showToast } from '../../lib/toast'
 import type { TaskComment } from '../../types/collaboration'
+import { useTranslation } from 'react-i18next'
 
 interface TaskCommentThreadProps {
   taskId: string
@@ -35,6 +36,7 @@ interface TaskCommentThreadProps {
  * from a failure instead of from the interface.
  */
 export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps) {
+  const { t } = useTranslation()
   const { currentUser, userProfile } = useAuth()
   const { data: comments = [], isLoading } = useTaskComments(taskId)
   const { data: projectMembers = [] } = useProjectMembers(projectId)
@@ -61,7 +63,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
       await createComment.mutateAsync(body)
       setDraft('')
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not post that comment')
+      showToast('error', error instanceof Error ? error.message : t('comments.postFailed'))
     }
   }
 
@@ -72,7 +74,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
       await updateComment.mutateAsync({ commentId: comment.id, body })
       setEditingId(null)
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not save that edit')
+      showToast('error', error instanceof Error ? error.message : t('comments.editFailed'))
     }
   }
 
@@ -80,7 +82,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
     try {
       await deleteComment.mutateAsync(comment.id)
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not delete that comment')
+      showToast('error', error instanceof Error ? error.message : t('comments.deleteFailed'))
     }
   }
 
@@ -89,7 +91,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
       <div className="flex items-center gap-2">
         <MessageSquare size={14} strokeWidth={2} className="text-slate-400" />
         <h3 className="text-sm font-semibold text-slate-900">
-          Comments
+          {t('comments.title')}
           {comments.length > 0 && <span className="ml-1 font-normal text-slate-400">({comments.length})</span>}
         </h3>
       </div>
@@ -137,10 +139,10 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
                           loading={updateComment.isPending}
                           onClick={() => saveEdit(comment)}
                         >
-                          Save
+                          {t('common.save')}
                         </Button>
                         <Button type="button" size="sm" variant="ghost" onClick={() => setEditingId(null)}>
-                          Cancel
+                          {t('common.cancel')}
                         </Button>
                       </div>
                     </div>
@@ -159,7 +161,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
                               }}
                             >
                               <Pencil size={11} strokeWidth={2} />
-                              Edit
+                              {t('inventory.rowActions.edit')}
                             </button>
                           )}
                           <button
@@ -169,7 +171,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
                             onClick={() => remove(comment)}
                           >
                             <Trash2 size={11} strokeWidth={2} />
-                            Delete
+                            {t('common.delete')}
                           </button>
                         </div>
                       )}
@@ -193,7 +195,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             rows={2}
-            placeholder="Add a comment…"
+            placeholder={t('comments.placeholder')}
             className="resize-none"
             onKeyDown={(event) => {
               // Enter sends, Shift+Enter inserts a newline - the convention
@@ -214,7 +216,7 @@ export function TaskCommentThread({ taskId, projectId }: TaskCommentThreadProps)
               onClick={post}
             >
               <Send size={13} strokeWidth={2} />
-              Comment
+              {t('comments.submit')}
             </Button>
           </div>
         </div>

@@ -14,8 +14,10 @@ import { Skeleton } from '../../components/ui/skeleton'
 import { Button } from '../../components/ui/button'
 import { AddProjectsToFolderDialog } from '../../components/projects/AddProjectsToFolderDialog'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 export function FolderProjectsPage() {
+  const { t } = useTranslation()
   const { folderId } = useParams<{ folderId: string }>()
   const { data: folders = [], isLoading: foldersLoading } = useFolders()
   const { data: projects = [], isLoading: projectsLoading } = useProjects()
@@ -47,7 +49,7 @@ export function FolderProjectsPage() {
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <nav className="flex items-center gap-1.5 text-sm text-slate-500">
         <Link to="/dashboard/projects" className="hover:text-slate-700">
-          Projects
+          {t('nav.projects')}
         </Link>
         <ChevronRight size={14} className="text-slate-300" />
         <span className="font-medium text-slate-900">{folder.name}</span>
@@ -68,7 +70,7 @@ export function FolderProjectsPage() {
             </div>
             <Button type="button" size="sm" onClick={() => setAdding(true)}>
               <Plus size={14} strokeWidth={2} />
-              Add projects
+              {t('folderPage.addProjects')}
             </Button>
           </div>
         }
@@ -84,21 +86,21 @@ export function FolderProjectsPage() {
               project={project}
               actions={[
                 {
-                  label: 'Remove from folder',
+                  label: t('folderPage.remove'),
                   icon: <FolderMinus size={14} strokeWidth={2} />,
                   onSelect: () =>
                     detach.mutate(
                       { projectId: project.id, folderId: folder.id },
                       {
-                        onSuccess: () => showToast('success', `${project.name} removed from ${folder.name}`),
-                        onError: () => showToast('error', `Could not remove ${project.name} from this folder`),
+                        onSuccess: () => showToast('success', t('folderPage.removed', { name: project.name, folder: folder.name })),
+                        onError: () => showToast('error', t('folderPage.removeFailed', { name: project.name })),
                       },
                     ),
                 },
                 ...(canDelete(project)
                   ? [
                       {
-                        label: 'Delete project',
+                        label: t('deleteProject.confirm'),
                         icon: <Trash2 size={14} strokeWidth={2} />,
                         onSelect: () => setDeleting(project),
                         danger: true,
@@ -113,7 +115,7 @@ export function FolderProjectsPage() {
               <p className="text-sm text-slate-500">No projects in this folder yet.</p>
               <Button type="button" size="sm" variant="outline" onClick={() => setAdding(true)}>
                 <Plus size={14} strokeWidth={2} />
-                Add projects
+                {t('folderPage.addProjects')}
               </Button>
             </div>
           )}

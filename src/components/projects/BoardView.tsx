@@ -10,12 +10,14 @@ import { PriorityBadge } from './StatusBadge'
 import { formatShortDate } from '../../lib/formatDate'
 import { EASE_PREMIUM, fadeInUp, staggerDelay } from '../../lib/motion'
 import { TaskDetailModal } from './TaskDetailModal'
+import { useTranslation } from 'react-i18next'
 
 interface BoardViewProps {
   tasks: EnrichedTask[]
 }
 
 export function BoardView({ tasks }: BoardViewProps) {
+  const { t } = useTranslation()
   const updateTaskStatus = useUpdateTaskStatus()
   const [dragOverColumn, setDragOverColumn] = useState<TaskStatus | null>(null)
   const [openTaskId, setOpenTaskId] = useState<string | null>(null)
@@ -101,7 +103,7 @@ export function BoardView({ tasks }: BoardViewProps) {
               ))}
               {columnTasks.length === 0 && (
                 <div className="rounded-xl border border-dashed border-line/80 py-6 text-center text-xs text-slate-400">
-                  Drop a task here
+                  {t('taskViews.dropHere')}
                 </div>
               )}
             </div>

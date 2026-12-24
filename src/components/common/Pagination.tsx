@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100] as const
 export type PageSize = (typeof PAGE_SIZE_OPTIONS)[number]
@@ -42,6 +43,7 @@ interface PaginationProps {
  * when a filter change should reset to page 1.
  */
 export function Pagination({ page, totalPages, pageSize, onPageChange, onPageSizeChange }: PaginationProps) {
+  const { t } = useTranslation()
   const pageList = buildPageList(page, totalPages)
 
   return (
@@ -56,7 +58,7 @@ export function Pagination({ page, totalPages, pageSize, onPageChange, onPageSiz
               pageSize === size ? 'bg-primary text-white' : 'text-slate-500 hover:bg-slate-100'
             }`}
           >
-            {size} rows
+            {t('contacts.pageSize', { count: size })}
           </button>
         ))}
       </div>
@@ -69,7 +71,7 @@ export function Pagination({ page, totalPages, pageSize, onPageChange, onPageSiz
           className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft size={14} />
-          Previous
+          {t('contacts.previous')}
         </button>
         {pageList.map((entry, index) =>
           entry === 'ellipsis' ? (
@@ -96,7 +98,7 @@ export function Pagination({ page, totalPages, pageSize, onPageChange, onPageSiz
           disabled={page === totalPages}
           className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Next
+          {t('contacts.next')}
           <ChevronRight size={14} />
         </button>
       </div>

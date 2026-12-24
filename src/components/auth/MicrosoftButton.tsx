@@ -1,10 +1,12 @@
+import { useTranslation } from 'react-i18next'
 interface OAuthButtonProps {
   onClick: () => void
   disabled?: boolean
   label?: string
 }
 
-export function MicrosoftButton({ onClick, disabled, label = 'Continue with Microsoft' }: OAuthButtonProps) {
+export function MicrosoftButton({ onClick, disabled, label }: OAuthButtonProps) {
+  const { t } = useTranslation()
   return (
     <button
       type="button"
@@ -18,7 +20,7 @@ export function MicrosoftButton({ onClick, disabled, label = 'Continue with Micr
         <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
         <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
       </svg>
-      {label}
+      {label ?? t('auth.continueMicrosoft')}
     </button>
   )
 }

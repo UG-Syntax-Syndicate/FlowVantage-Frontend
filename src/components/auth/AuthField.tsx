@@ -1,4 +1,5 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 /** The auth pages' input style, previously copied verbatim into four files. */
 export const AUTH_INPUT_CLASS =
@@ -33,6 +34,7 @@ export const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(function A
   { label, error, hint, optional, id, className, ...inputProps },
   ref,
 ) {
+  const { t } = useTranslation()
   const fieldId = id ?? inputProps.name
   const hintId = hint ? `${fieldId}-hint` : undefined
   const errorId = error ? `${fieldId}-error` : undefined
@@ -43,7 +45,7 @@ export const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(function A
         <label htmlFor={fieldId} className="text-sm font-medium text-slate-700">
           {label}
         </label>
-        {optional && <span className="text-xs text-slate-400">Optional</span>}
+        {optional && <span className="text-xs text-slate-400">{t('common.optional')}</span>}
       </div>
 
       <input
@@ -88,6 +90,7 @@ export const AuthSelect = forwardRef<HTMLSelectElement, AuthSelectProps>(functio
   { label, error, hint, optional, id, className, children, ...selectProps },
   ref,
 ) {
+  const { t } = useTranslation()
   const fieldId = id ?? selectProps.name
   const hintId = hint ? `${fieldId}-hint` : undefined
   const errorId = error ? `${fieldId}-error` : undefined
@@ -98,7 +101,7 @@ export const AuthSelect = forwardRef<HTMLSelectElement, AuthSelectProps>(functio
         <label htmlFor={fieldId} className="text-sm font-medium text-slate-700">
           {label}
         </label>
-        {optional && <span className="text-xs text-slate-400">Optional</span>}
+        {optional && <span className="text-xs text-slate-400">{t('common.optional')}</span>}
       </div>
 
       <select

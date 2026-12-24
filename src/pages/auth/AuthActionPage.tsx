@@ -11,12 +11,14 @@ import { showToast } from '../../lib/toast'
 import { AuthLayout } from '../../components/auth/AuthLayout'
 import { AuthLoadingOverlay } from '../../components/auth/AuthLoadingOverlay'
 import { Alert } from '../../components/common/Alert'
+import { useTranslation } from 'react-i18next'
+import i18n from '../../i18n'
 
 const resetSchema = z.object({
-  password: z.string().min(12, 'Password must be at least 12 characters'),
-  confirmPassword: z.string().min(1, 'Confirm your password'),
+  password: z.string().min(12, 'auth.validation.passwordLength'),
+  confirmPassword: z.string().min(1, 'auth.validation.confirmRequired'),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: 'Passwords do not match',
+  message: 'auth.validation.mismatch',
   path: ['confirmPassword'],
 })
 
@@ -27,6 +29,7 @@ type Status = 'checking' | 'ready-to-reset' | 'reset-complete' | 'email-verified
 const EMAIL_VERIFIED_REDIRECT_DELAY_MS = 1800
 
 export function AuthActionPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const mode = searchParams.get('mode')
@@ -54,7 +57,7 @@ export function AuthActionPage() {
 
     async function run() {
       if (!oobCode) {
-        setError('This link is missing required information.')
+        setError(i18n.t('auth.action.missingInfo'))
         setStatus('error')
         return
       }
@@ -69,7 +72,7 @@ export function AuthActionPage() {
           await auth.currentUser?.reload()
           setStatus('email-verified')
         } else {
-          setError('This link is not recognized.')
+          setError(i18n.t('auth.action.unrecognized'))
           setStatus('error')
         }
       } catch (caught) {
@@ -83,9 +86,9 @@ export function AuthActionPage() {
 
   useEffect(() => {
     if (status === 'reset-complete') {
-      showToast('success', 'Password updated. You can now sign in.')
+      showToast('success', i18n.t('auth.action.passwordUpdatedToast'))
     } else if (status === 'email-verified') {
-      showToast('success', 'Email verified!')
+      showToast('success', i18n.t('auth.emailVerifiedToast'))
       // Brief delay so the confirmation is actually seen before navigating
       // away, rather than leaving the user to click "Sign in" manually.
       const timer = window.setTimeout(() => {
@@ -114,20 +117,20 @@ export function AuthActionPage() {
     <AuthLayout>
       {status === 'error' && (
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold text-slate-900">This link isn&apos;t valid</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('auth.action.invalidTitle')}</h2>
           <Alert variant="error">{error}</Alert>
           <div className="flex gap-3">
             <Link
               to="/forgot-password"
               className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
-              Request a new link
+              {t('auth.action.requestNew')}
             </Link>
             <Link
               to="/login"
               className="flex-1 rounded-xl bg-rail px-4 py-3 text-center text-sm font-semibold text-white hover:bg-rail-hover"
             >
-              Back to sign in
+              {t('auth.backToSignIn')}
             </Link>
           </div>
         </div>
@@ -135,12 +138,12 @@ export function AuthActionPage() {
 
       {status === 'ready-to-reset' && (
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold text-slate-900">Choose a new password</h2>
-          <p className="text-sm text-slate-500">Resetting the password for {email}</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('auth.action.chooseTitle')}</h2>
+          <p className="text-sm text-slate-500">{t('auth.action.resettingFor', { email })}</p>
           <form onSubmit={handleSubmit(onSubmitReset)} className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="password" className="text-sm font-medium text-slate-700">
-                New password
+                {t('auth.action.newPassword')}
               </label>
               <input
                 id="password"
@@ -149,11 +152,11 @@ export function AuthActionPage() {
                 {...register('password')}
                 className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-100"
               />
-              {errors.password && <p className="text-sm text-rose-600">{errors.password.message}</p>}
+              {errors.password && <p className="text-sm text-rose-600">{t(errors.password.message ?? '')}</p>}
             </div>
             <div className="space-y-2">
               <label htmlFor="confirmPassword" className="text-sm font-medium text-slate-700">
-                Confirm new password
+                {t('auth.action.confirmNewPassword')}
               </label>
               <input
                 id="confirmPassword"
@@ -163,7 +166,7 @@ export function AuthActionPage() {
                 className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-100"
               />
               {errors.confirmPassword && (
-                <p className="text-sm text-rose-600">{errors.confirmPassword.message}</p>
+                <p className="text-sm text-rose-600">{t(errors.confirmPassword.message ?? '')}</p>
               )}
             </div>
             <button
@@ -172,7 +175,7 @@ export function AuthActionPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-rail px-4 py-3 font-semibold text-white transition hover:bg-rail-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting && <Loader2 size={16} className="animate-spin" />}
-              {isSubmitting ? 'Saving…' : 'Save new password'}
+              {isSubmitting ? t('common.saving') : t('auth.action.save')}
             </button>
           </form>
         </div>
@@ -180,13 +183,13 @@ export function AuthActionPage() {
 
       {status === 'reset-complete' && (
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold text-slate-900">Password updated</h2>
-          <Alert variant="success">Your password has been reset. You can now sign in.</Alert>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('auth.action.updatedTitle')}</h2>
+          <Alert variant="success">{t('auth.action.updatedBody')}</Alert>
           <Link
             to="/login"
             className="block w-full rounded-xl bg-rail px-4 py-3 text-center text-sm font-semibold text-white hover:bg-rail-hover"
           >
-            Back to sign in
+            {t('auth.backToSignIn')}
           </Link>
         </div>
       )}
@@ -196,13 +199,13 @@ export function AuthActionPage() {
           <div className="flex justify-center text-slate-900">
             <MailCheck size={40} strokeWidth={1.5} />
           </div>
-          <h2 className="text-2xl font-semibold text-slate-900">Email Verified</h2>
-          <p className="text-sm text-slate-500">Your email address was successfully verified</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('auth.action.verifiedTitle')}</h2>
+          <p className="text-sm text-slate-500">{t('auth.action.verifiedBody')}</p>
           <Link
             to="/login"
             className="block w-full rounded-xl bg-rail px-4 py-3 text-center text-sm font-semibold text-white hover:bg-rail-hover"
           >
-            Sign in
+            {t('auth.login.submit')}
           </Link>
         </div>
       )}

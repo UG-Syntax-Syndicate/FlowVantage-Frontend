@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface ProjectAnalyticsGaugeProps {
   completed: number
@@ -8,12 +9,13 @@ interface ProjectAnalyticsGaugeProps {
 }
 
 const SEGMENTS = [
-  { key: 'completed', label: 'Completed', color: '#ec721d' },
-  { key: 'inProgress', label: 'In Progress', color: '#fbbf24' },
-  { key: 'pending', label: 'Pending', color: '#e2e8f0' },
+  { key: 'completed', label: 'gauge.completed', color: '#ec721d' },
+  { key: 'inProgress', label: 'gauge.inProgress', color: '#fbbf24' },
+  { key: 'pending', label: 'gauge.pending', color: '#e2e8f0' },
 ] as const
 
 export function ProjectAnalyticsGauge({ completed, inProgress, pending, size = 168 }: ProjectAnalyticsGaugeProps) {
+  const { t } = useTranslation()
   const total = completed + inProgress + pending
   const strokeWidth = size * 0.11
   const radius = (size - strokeWidth) / 2
@@ -65,7 +67,7 @@ export function ProjectAnalyticsGauge({ completed, inProgress, pending, size = 1
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <p className="text-3xl font-bold text-slate-900">{completedPercent}%</p>
-          <p className="text-xs text-slate-400">Completed</p>
+          <p className="text-xs text-slate-400">{t('gauge.completed')}</p>
         </div>
       </div>
 
@@ -73,7 +75,7 @@ export function ProjectAnalyticsGauge({ completed, inProgress, pending, size = 1
         {SEGMENTS.map((segment) => (
           <span key={segment.key} className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: segment.color }} />
-            {segment.label}
+            {t(segment.label)}
           </span>
         ))}
       </div>

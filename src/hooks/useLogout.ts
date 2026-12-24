@@ -8,6 +8,7 @@ import { logoutBackendSession } from '../lib/backendApi'
 import { clearAllClientSession } from '../lib/sessionCleanup'
 import { publishAuthEvent } from '../lib/authBroadcast'
 import { showToast } from '../lib/toast'
+import i18n from '../i18n'
 
 interface LogoutOptions {
   redirectTo?: string
@@ -44,11 +45,11 @@ export function useLogout() {
       try {
         await signOut(auth)
       } catch (error) {
-        showToast('error', 'Could not sign out', 'Please try again.')
+        showToast('error', i18n.t('logout.failed'), i18n.t('logout.tryAgain'))
         throw error
       }
 
-      showToast(opts.toastVariant ?? 'success', opts.toastMessage ?? 'Signed out')
+      showToast(opts.toastVariant ?? 'success', opts.toastMessage ?? i18n.t('logout.done'))
       navigate(opts.redirectTo ?? '/login', { replace: true })
     },
     [currentUser, backendSessionToken, navigate],

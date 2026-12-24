@@ -3,6 +3,7 @@ import Cropper from 'react-easy-crop'
 import type { Area, Point } from 'react-easy-crop'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '../ui/dialog'
 import { Button } from '../ui/button'
+import { useTranslation } from 'react-i18next'
 
 export const PROJECT_COVER_ASPECT_RATIO = 3 / 1
 
@@ -37,6 +38,7 @@ async function getCroppedFile(imageSrc: string, area: Area, fileName: string, mi
 }
 
 export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProps) {
+  const { t } = useTranslation()
   const [imageSrc, setImageSrc] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [crop, setCrop] = useState<Point>({ x: 0, y: 0 })
@@ -62,12 +64,12 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
             if (active) setImageSrc(reader.result as string)
           })
           .catch(() => {
-            if (active) setLoadError('This image file could not be loaded. Try another PNG or JPG.')
+            if (active) setLoadError(t('imageCrop.loadFailed'))
           })
       }
     }
     reader.onerror = () => {
-      if (active) setLoadError('Failed to read the selected file.')
+      if (active) setLoadError(t('imageCrop.readFailed'))
     }
     reader.readAsDataURL(file)
 
@@ -87,7 +89,7 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
       const cropped = await getCroppedFile(imageSrc, croppedAreaPixels, file.name, file.type || 'image/jpeg')
       onCropped(cropped)
     } catch {
-      setLoadError('Could not crop this image.')
+      setLoadError(t('imageCrop.cropFailed'))
       setSaving(false)
     }
   }
@@ -96,7 +98,7 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
     <Dialog open onOpenChange={(open) => !open && !saving && onCancel()}>
       <DialogContent className="max-w-lg" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Adjust cover image</DialogTitle>
+          <DialogTitle>{t('imageCrop.title')}</DialogTitle>
         </DialogHeader>
 
         <div className="relative flex h-72 w-full items-center justify-center overflow-hidden rounded-xl bg-slate-900">
@@ -127,14 +129,14 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
             value={zoom}
             onChange={(event) => setZoom(Number(event.target.value))}
             className="h-1.5 flex-1 accent-accent-500"
-            aria-label="Zoom"
+            aria-label={t('imageCrop.zoom')}
             disabled={!imageSrc || Boolean(loadError)}
           />
         </div>
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             type="button"
@@ -142,7 +144,7 @@ export function ImageCropModal({ file, onCancel, onCropped }: ImageCropModalProp
             onClick={handleSave}
             disabled={saving || !imageSrc || !croppedAreaPixels || Boolean(loadError)}
           >
-            {saving ? 'Saving…' : 'Save'}
+            {saving ? t('common.saving') : t('common.save')}
           </Button>
         </DialogFooter>
       </DialogContent>

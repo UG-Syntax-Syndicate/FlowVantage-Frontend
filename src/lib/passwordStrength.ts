@@ -11,10 +11,10 @@ interface RequirementRule {
 }
 
 const REQUIREMENT_RULES: RequirementRule[] = [
-  { label: 'At least 12 characters', test: (p) => p.length >= 12 },
-  { label: 'Upper and lowercase letters', test: (p) => /[a-z]/.test(p) && /[A-Z]/.test(p) },
-  { label: 'At least one number', test: (p) => /\d/.test(p) },
-  { label: 'At least one symbol', test: (p) => /[^A-Za-z0-9]/.test(p) },
+  { label: 'auth.passwordRules.length', test: (p) => p.length >= 12 },
+  { label: 'auth.passwordRules.case', test: (p) => /[a-z]/.test(p) && /[A-Z]/.test(p) },
+  { label: 'auth.passwordRules.number', test: (p) => /\d/.test(p) },
+  { label: 'auth.passwordRules.symbol', test: (p) => /[^A-Za-z0-9]/.test(p) },
 ]
 
 export interface PasswordStrength {

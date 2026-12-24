@@ -1,3 +1,4 @@
+import i18n from '../i18n'
 export const IMAGE_UPLOAD_MAX_BYTES = 5 * 1024 * 1024 // 5MB ceiling on the *input* file
 export const IMAGE_UPLOAD_ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
 
@@ -18,10 +19,10 @@ export function extensionForImageType(type: string): string {
 /** Returns a user-facing error message, or null if the file is acceptable. */
 export function validateImageFile(file: File): string | null {
   if (!IMAGE_UPLOAD_ALLOWED_TYPES.includes(file.type)) {
-    return 'Please choose a PNG, JPEG, GIF, or WEBP image.'
+    return i18n.t('files.imageType')
   }
   if (file.size > IMAGE_UPLOAD_MAX_BYTES) {
-    return 'Image must be smaller than 5MB.'
+    return i18n.t('files.imageSize', { size: 5 })
   }
   return null
 }

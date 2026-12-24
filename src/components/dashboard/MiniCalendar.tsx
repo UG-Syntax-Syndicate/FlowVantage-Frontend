@@ -3,19 +3,22 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Project, Task } from '../../types/project'
 import { Card } from '../ui/card'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../animate-ui/components/animate/tooltip'
+import { currentLocale } from '../../i18n'
+import { weekdayLabels } from '../../i18n/dateLocale'
+import { useTranslation } from 'react-i18next'
 
 interface MiniCalendarProps {
   tasks: Task[]
   projects: Project[]
 }
 
-const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 
 function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
 }
 
 export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
+  const { t } = useTranslation()
   const [cursor, setCursor] = useState(() => new Date())
   const today = new Date()
 
@@ -34,14 +37,14 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
     <Card className="block rounded-2xl border border-line bg-white p-4 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)] ring-0">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-900">
-          {cursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          {cursor.toLocaleDateString(currentLocale(), { month: 'long', year: 'numeric' })}
         </p>
         <div className="flex items-center gap-0.5">
           <button
             type="button"
             onClick={() => setCursor(new Date(year, month - 1, 1))}
             className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100"
-            aria-label="Previous month"
+            aria-label={t('calendar.previousMonth')}
           >
             <ChevronLeft size={13} />
           </button>
@@ -49,7 +52,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
             type="button"
             onClick={() => setCursor(new Date(year, month + 1, 1))}
             className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100"
-            aria-label="Next month"
+            aria-label={t('calendar.nextMonth')}
           >
             <ChevronRight size={13} />
           </button>
@@ -58,7 +61,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
 
       <TooltipProvider openDelay={150}>
         <div className="grid grid-cols-7 gap-y-1.5 text-center text-[11px] text-slate-400">
-          {WEEKDAY_LABELS.map((label, i) => (
+          {weekdayLabels('narrow').map((label, i) => (
             <div key={i}>{label}</div>
           ))}
           {cells.map((date, i) => {

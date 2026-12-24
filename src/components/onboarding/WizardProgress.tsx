@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 interface WizardProgressProps {
   current: number
   total: number
@@ -12,11 +13,12 @@ interface WizardProgressProps {
  * two unrelated inventions.
  */
 export function WizardProgress({ current, total, labels }: WizardProgressProps) {
+  const { t } = useTranslation()
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-xs font-medium tracking-wide text-slate-400 uppercase">
-          Step {current + 1} of {total}
+          {t('onboarding.stepOf', { current: current + 1, total })}
         </p>
         <p className="text-xs text-slate-500">{labels[current]}</p>
       </div>

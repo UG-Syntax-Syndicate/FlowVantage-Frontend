@@ -17,8 +17,10 @@ import { prepareDocumentUpload } from '../../lib/documentUpload'
 import { showToast } from '../../lib/toast'
 import { CardGridSkeleton } from '../../components/common/skeletons/CardGridSkeleton'
 import type { ProjectDocument } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 export function ProjectDocumentsPage() {
+  const { t } = useTranslation()
   const { projectId } = useParams<{ projectId: string }>()
   const { data: projects = [], isLoading: projectsLoading } = useProjects()
   const { data: documents = [], isLoading: documentsLoading } = useDocuments()
@@ -47,29 +49,29 @@ export function ProjectDocumentsPage() {
     }
     try {
       await uploadDocument.mutateAsync(await prepareDocumentUpload(file, projectId))
-      showToast('success', 'Document uploaded')
+      showToast('success', t('documents.uploaded'))
     } catch {
-      showToast('error', 'Could not upload that file')
+      showToast('error', t('documents.uploadFailed'))
     }
   }
 
   async function handleDelete(documentId: string) {
     try {
       await deleteDocument.mutateAsync(documentId)
-      showToast('success', 'Document deleted')
+      showToast('success', t('documents.deleted'))
       setPreviewingDoc(null)
     } catch {
-      showToast('error', 'Could not delete this document')
+      showToast('error', t('documents.deleteFailed'))
     }
   }
 
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
-      <PageHeaderBar title="Documents" />
+      <PageHeaderBar title={t('documentsPage.title')} />
 
       <nav className="flex items-center gap-1.5 text-sm text-slate-500">
         <Link to="/dashboard/projects" className="hover:text-slate-700">
-          Projects
+          {t('nav.projects')}
         </Link>
         <ChevronRight size={14} className="text-slate-300" />
         {project ? (
@@ -77,7 +79,7 @@ export function ProjectDocumentsPage() {
             {project.name}
           </Link>
         ) : (
-          <span>Project</span>
+          <span>{t('taskDetail.project')}</span>
         )}
         <ChevronRight size={14} className="text-slate-300" />
         <span className="font-medium text-slate-900">Documents</span>
@@ -99,7 +101,7 @@ export function ProjectDocumentsPage() {
           ) : (
             <Upload size={15} strokeWidth={2} />
           )}
-          {uploadDocument.isPending ? 'Uploading…' : 'Upload'}
+          {uploadDocument.isPending ? t('avatar.uploading') : t('documents.upload')}
         </button>
         <input
           ref={fileInputRef}

@@ -6,6 +6,7 @@ import { Avatar } from '../components/common/Avatar'
 import { ICON_BY_TYPE } from '../components/notifications/notificationIcons'
 import { useMarkNotificationRead, useNotifications } from './useNotifications'
 import type { Notification } from '../types/notification'
+import i18n from '../i18n'
 
 /** How long a notification toast stays up before it times out. */
 const TOAST_DURATION_MS = 6000
@@ -80,6 +81,6 @@ function showNotificationToast(notification: Notification, onView: () => void) {
     description: notification.body ?? undefined,
     duration: TOAST_DURATION_MS,
     icon,
-    action: notification.link ? { label: 'View', onClick: onView } : undefined,
+    action: notification.link ? { label: i18n.t('notifications.view'), onClick: onView } : undefined,
   })
 }

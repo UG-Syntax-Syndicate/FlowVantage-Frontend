@@ -11,7 +11,10 @@
     "inventory": "Voorraad",
     "reporting": "Rapportage",
     "projectsSection": "Projecten",
-    "openMenu": "Menu openen"
+    "openMenu": "Menu openen",
+    "unreadMessages_one": "{{count}} ongelezen bericht",
+    "unreadMessages_other": "{{count}} ongelezen berichten",
+    "freeAccount": "Gratis account"
   },
   "common": {
     "save": "Opslaan",
@@ -19,9 +22,30 @@
     "edit": "Bewerken",
     "remove": "Verwijderen",
     "delete": "Verwijderen",
-    "add": "Toevoegen",
     "loading": "Laden…",
-    "language": "Taal"
+    "language": "Taal",
+    "optional": "Optioneel",
+    "takingLonger": "Dit duurt langer dan verwacht",
+    "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
+    "reload": "Herladen",
+    "saving": "Opslaan…",
+    "continue": "Doorgaan",
+    "back": "Terug",
+    "goToDashboard": "Naar dashboard",
+    "goToSignIn": "Naar inloggen",
+    "tryAgain": "Opnieuw proberen",
+    "create": "Aanmaken",
+    "viewAll": "Alles bekijken",
+    "comingSoonNamed": "{{name}} komt binnenkort",
+    "copied": "Gekopieerd naar klembord",
+    "confirm": "Bevestigen",
+    "copiedShort": "Gekopieerd",
+    "updating": "Bijwerken…",
+    "saveChanges": "Wijzigingen opslaan",
+    "openNamed": "{{name}} openen",
+    "noSubject": "(geen onderwerp)",
+    "close": "Sluiten",
+    "rename": "Hernoemen"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -64,7 +88,8 @@
     "hint": "PNG, JPEG, GIF of WEBP onder 2 MB — we comprimeren het automatisch",
     "invalidType": "Kies een PNG-, JPEG-, GIF- of WEBP-afbeelding.",
     "fileTooLarge": "De afbeelding moet kleiner zijn dan 2 MB.",
-    "updateError": "Kan je foto niet bijwerken. Probeer het opnieuw."
+    "updateError": "Kan je foto niet bijwerken. Probeer het opnieuw.",
+    "alt": "Gebruikersavatar"
   },
   "twoFactor": {
     "title": "Tweestapsverificatie",
@@ -75,7 +100,7 @@
     "disabledToast": "Tweefactorauthenticatie uitgeschakeld",
     "disableTitle": "Tweefactorauthenticatie uitschakelen",
     "disableDesc": "Voer een huidige code uit je authenticator-app in om te bevestigen.",
-    "invalidCode": "Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.",
+    "invalidCode": "Ongeldige code. Probeer het opnieuw.",
     "turnOff": "Uitschakelen",
     "turningOff": "Uitschakelen…"
   },
@@ -293,7 +318,8 @@
       "quantity": "Aantal",
       "cost": "Kosten"
     },
-    "valuationNote": "Gewaar­deerd tegen de kosten die bij elke beweging zijn vastgelegd, niet de prijs van vandaag."
+    "valuationNote": "Gewaar­deerd tegen de kosten die bij elke beweging zijn vastgelegd, niet de prijs van vandaag.",
+    "allocationLabel": "{{quantity}} {{unit}} {{item}}"
   },
   "projectMessages": {
     "heading": "Projectchat",
@@ -303,12 +329,13 @@
     "deleted": "Bericht verwijderd",
     "edited": "bewerkt",
     "placeholder": "Stuur een bericht naar het projectteam…",
-    "charactersLeft": "Nog {{count}} tekens over",
     "hint": "Enter om te verzenden · Shift+Enter voor een nieuwe regel",
     "send": "Verzenden",
     "sendErrorToast": "Kan dat bericht niet verzenden",
     "editErrorToast": "Kan die bewerking niet opslaan",
-    "deleteErrorToast": "Kan dat bericht niet verwijderen"
+    "deleteErrorToast": "Kan dat bericht niet verwijderen",
+    "charactersLeft_one": "Nog {{count}} teken over",
+    "charactersLeft_other": "Nog {{count}} tekens over"
   },
   "projectTaskWidget": {
     "addTask": "Taak toevoegen"
@@ -321,9 +348,6 @@
     "importContacts": "Contacten importeren",
     "allNiches": "Alle niches",
     "allProjects": "Alle projecten",
-    "count": "{{count}} contacten",
-    "singular": "contact",
-    "plural": "contacten",
     "selectAllAria": "Alles selecteren",
     "noMatches": "Geen contacten komen overeen met je filters.",
     "columns": {
@@ -335,12 +359,6 @@
       "niche": "Niche",
       "tags": "Tags",
       "actions": "Acties"
-    },
-    "statuses": {
-      "newClient": "Nieuwe klant"
-    },
-    "tags": {
-      "inProgress": "In uitvoering"
     },
     "pageSize": "{{count}} rijen",
     "previous": "Vorige",
@@ -356,9 +374,12 @@
       "titleMany": "{{count}} contacten verwijderen?",
       "descOne": "Dit contact wordt uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
       "descMany": "Deze contacten worden uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
-      "deletedToast": "{{count}} {{noun}} verwijderd",
-      "skippedToast": "{{count}} konden niet worden verwijderd — ze zijn mogelijk al verwijderd.",
-      "errorToast": "Kan deze {{noun}} niet verwijderen"
+      "deletedToast_one": "{{count}} contact verwijderd",
+      "deletedToast_other": "{{count}} contacten verwijderd",
+      "skippedToast_one": "{{count}} kon niet worden verwijderd — het is mogelijk al verwijderd.",
+      "skippedToast_other": "{{count}} konden niet worden verwijderd — ze zijn mogelijk al verwijderd.",
+      "errorToast_one": "Kan dit contact niet verwijderen",
+      "errorToast_other": "Kan deze contacten niet verwijderen"
     },
     "singleDelete": {
       "title": "Dit contact verwijderen?",
@@ -371,7 +392,9 @@
       "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
       "notFound": "De server herkende dit verzoek niet. Mogelijk draait er een oudere versie dan deze app.",
       "unauthorized": "Je sessie is mogelijk verlopen. Probeer opnieuw in te loggen."
-    }
+    },
+    "count_one": "{{count}} contact",
+    "count_other": "{{count}} contacten"
   },
   "calendar": {
     "title": "Agenda",
@@ -379,7 +402,9 @@
     "allProjects": "Alle projecten",
     "allMembers": "Alle leden",
     "addEvent": "Gebeurtenis toevoegen",
-    "addTask": "Taak toevoegen"
+    "addTask": "Taak toevoegen",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand"
   },
   "email": {
     "welcomeBanner": "Welkom terug!",
@@ -437,9 +462,6 @@
     "reserved": "{{quantity}} gereserveerd",
     "noMatches": "Geen items komen overeen met je filters.",
     "kpi": {
-      "itemsInCatalogue": "Items in catalogus",
-      "itemsLowOnStock": "Items met lage voorraad",
-      "stockOnHandAtCost": "Voorraad aanwezig, tegen kostprijs",
       "matchingItems": "Items die aan het filter voldoen",
       "inCatalogue": "Items in catalogus",
       "matchingLowStock": "Overeenkomende items met lage voorraad",
@@ -464,7 +486,6 @@
     },
     "addItem": "Item toevoegen",
     "showArchived": "Gearchiveerde tonen",
-    "count": "{{count}} items",
     "columns": {
       "item": "Item",
       "sku": "SKU",
@@ -497,6 +518,25 @@
       "description": "Gearchiveerde items blijven uit de catalogus maar behouden hun mutatiehistorie, zodat eerdere projectrapporten reproduceerbaar blijven. Je kunt ze weer tonen met de schakelaar “Gearchiveerde tonen”.",
       "archivedToast": "“{{name}}” gearchiveerd",
       "errorToast": "Kon dit item niet archiveren"
+    },
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "movementKinds": {
+      "receipt": "Ontvangen",
+      "issue": "Uitgegeven",
+      "return": "Teruggebracht",
+      "adjustment": "Aangepast",
+      "write_off": "Afgeschreven",
+      "transfer_out": "Overgeboekt (uit)",
+      "transfer_in": "Overgeboekt (in)"
+    },
+    "conditions": {
+      "new": "Nieuw",
+      "like_new": "Zo goed als nieuw",
+      "fairly_used": "Licht gebruikt",
+      "used": "Gebruikt",
+      "refurbished": "Gereviseerd",
+      "damaged": "Beschadigd"
     }
   },
   "reporting": {
@@ -515,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projecten op status",
       "subtitle": "In de actieve werkruimte.",
-      "planning": "Planning",
       "empty": "Nog geen projecten.",
       "statuses": {
         "planning": "Planning",
@@ -550,9 +589,6 @@
       "loadError": "Kan de rapportgegevens van dit project niet laden. Het is mogelijk verwijderd of je bent geen lid meer."
     },
     "preview": {
-      "generatedMeta": "Gegenereerd op {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "lid",
-      "memberPlural": "leden",
       "rows": {
         "status": "Status",
         "client": "Klant",
@@ -578,7 +614,1379 @@
         "cost": "Kosten"
       },
       "truncatedTasks": "De download bevat alle {{count}}; dit voorbeeld toont de eerste 12.",
-      "footerNote": "Het gedownloade document bevat ook de activiteitenlog, notities, documenten en de vermelding ?Powered by FlowVantage?."
+      "footerNote": "Het gedownloade document bevat ook de activiteitenlog, notities, documenten en de vermelding “Powered by FlowVantage”.",
+      "generatedMeta_one": "Gegenereerd op {{date}} · {{count}} lid",
+      "generatedMeta_other": "Gegenereerd op {{date}} · {{count}} leden"
     }
+  },
+  "time": {
+    "today": "Vandaag",
+    "now": "nu",
+    "compactMinutes": "{{count}}m",
+    "compactHours": "{{count}}u",
+    "compactDays": "{{count}}d",
+    "compactWeeks": "{{count}}w",
+    "compactYears": "{{count}}j"
+  },
+  "language": {
+    "saveFailed": "Je taal kon niet worden opgeslagen",
+    "saveFailedHint": "Hij is ingesteld op dit apparaat, maar andere apparaten houden de oude."
+  },
+  "languageRegion": {
+    "languageTitle": "Taal",
+    "languageDescription": "De taal waarin Flow Vantage wordt weergegeven. Hij wordt in je account opgeslagen, zodat hij je naar andere apparaten volgt.",
+    "timezoneTitle": "Tijdzone",
+    "timezoneDescription": "Gebruikt voor herinneringen en om tijden te tonen waar jij bent.",
+    "timezoneSaved": "Tijdzone opgeslagen",
+    "timezoneSaveFailed": "Je tijdzone kon niet worden opgeslagen",
+    "formatTitle": "Notaties",
+    "formatDescription": "Datums, tijden en getallen volgen je taal.",
+    "formatDate": "Datum",
+    "formatTime": "Tijd",
+    "formatNumber": "Bedrag"
+  },
+  "userMenu": {
+    "language": "Taal en regio",
+    "account": "Account",
+    "accountMenu": "Accountmenu",
+    "accountSettings": "Accountinstellingen",
+    "loggingOut": "Uitloggen…",
+    "logOut": "Uitloggen"
+  },
+  "authErrors": {
+    "invalidEmail": "Voer een geldig e-mailadres in.",
+    "userDisabled": "Dit account is uitgeschakeld. Neem contact op met support voor hulp.",
+    "badCredentials": "Geen account gevonden met dat e-mailadres en wachtwoord.",
+    "emailInUse": "Er bestaat al een account met dit e-mailadres.",
+    "weakPassword": "Kies een wachtwoord van minstens 12 tekens.",
+    "popupBlocked": "Je browser heeft het aanmeldvenster geblokkeerd. Sta pop-ups toe en probeer het opnieuw.",
+    "differentCredential": "Er bestaat al een account met dit e-mailadres via een andere aanmeldmethode.",
+    "recentLogin": "Log voor je veiligheid opnieuw in om door te gaan.",
+    "invalidActionCode": "Deze link is ongeldig of al gebruikt.",
+    "expiredActionCode": "Deze link is verlopen. Vraag een nieuwe aan.",
+    "tooManyRequests": "Te veel pogingen. Wacht even en probeer het opnieuw.",
+    "network": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
+    "operationNotAllowed": "Deze aanmeldmethode is nog niet ingeschakeld. Neem contact op met support.",
+    "generic": "Er ging iets mis. Probeer het opnieuw."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Minstens 12 tekens",
+      "case": "Hoofdletters en kleine letters",
+      "number": "Minstens één cijfer",
+      "symbol": "Minstens één symbool"
+    },
+    "strength": {
+      "weak": "Zwak",
+      "fair": "Matig",
+      "good": "Goed",
+      "strong": "Sterk"
+    },
+    "continueGoogle": "Doorgaan met Google",
+    "continueMicrosoft": "Doorgaan met Microsoft",
+    "hidePassword": "Wachtwoord verbergen",
+    "showPassword": "Wachtwoord tonen",
+    "copyright": "© 2026 Alle rechten voorbehouden",
+    "slides": {
+      "one": "Een team dat samenwerkt aan een gedeelde tafel in een licht kantoor",
+      "two": "Een vrouw die een reeks grafieken doorneemt met haar collega's",
+      "three": "Een team dat samen een bord bekijkt in een vergaderruimte",
+      "four": "Twee teamgenoten die werk bespreken achter een scherm",
+      "five": "Een zaal vol mensen die een presentatie op een scherm volgen",
+      "choose": "Kies een dia",
+      "position": "Dia {{index}} van {{total}}"
+    },
+    "backToSignIn": "Terug naar inloggen",
+    "validation": {
+      "emailRequired": "E-mailadres is verplicht",
+      "emailInvalid": "Voer een geldig e-mailadres in",
+      "passwordRequired": "Wachtwoord is verplicht",
+      "nameRequired": "Naam is verplicht",
+      "passwordLength": "Wachtwoord moet minstens 12 tekens hebben",
+      "passwordRules": "Wachtwoord voldoet niet aan alle eisen hieronder",
+      "confirmRequired": "Bevestig je wachtwoord",
+      "mismatch": "Wachtwoorden komen niet overeen",
+      "orgNameRequired": "Geef je organisatie een naam - je kunt dit later wijzigen"
+    },
+    "tagline": "Beheer je projecten vanuit één veilige, centrale werkruimte.",
+    "email": "E-mail",
+    "emailPlaceholder": "voorbeeld@email.com",
+    "password": "Wachtwoord",
+    "passwordPlaceholder": "Minstens 12 tekens",
+    "confirmPassword": "Wachtwoord bevestigen",
+    "or": "of",
+    "emailVerifiedToast": "E-mailadres geverifieerd!",
+    "login": {
+      "signedIn": "Ingelogd",
+      "welcomeBack": "Welkom terug.",
+      "title": "Welkom bij Flow Vantage",
+      "forgot": "Wachtwoord vergeten?",
+      "submitting": "Inloggen…",
+      "submit": "Inloggen",
+      "google": "Inloggen met Google",
+      "microsoft": "Inloggen met Microsoft",
+      "noAccount": "Nog geen account?",
+      "signUp": "Registreren"
+    },
+    "signup": {
+      "personal": "Alleen ik",
+      "personalDescription": "Een privéwerkruimte voor je eigen projecten.",
+      "organization": "Mijn organisatie",
+      "organizationDescription": "Een gedeelde werkruimte waar je je team voor kunt uitnodigen.",
+      "created": "Account aangemaakt",
+      "welcome": "Welkom bij Flow Vantage.",
+      "title": "Account aanmaken",
+      "fullName": "Volledige naam",
+      "namePlaceholder": "Jan Jansen",
+      "passwordHint": "12+ tekens, met hoofdletters en kleine letters, een cijfer en een symbool.",
+      "whoFor": "Voor wie is dit?",
+      "orgName": "Naam van de organisatie",
+      "orgPlaceholder": "Acme Bouw",
+      "orgHint": "We maken een gedeelde werkruimte met deze naam zodra je e-mailadres is geverifieerd.",
+      "submitting": "Account aanmaken…",
+      "submit": "Account aanmaken",
+      "google": "Registreren met Google",
+      "microsoft": "Registreren met Microsoft",
+      "haveAccount": "Heb je al een account?"
+    },
+    "forgot": {
+      "sentToast": "Resetlink verstuurd",
+      "sentToastHint": "Kijk in je inbox voor de link om je wachtwoord te resetten.",
+      "title": "Wachtwoord resetten",
+      "description": "Voer je e-mailadres in en we sturen je een link om je wachtwoord te resetten.",
+      "sent": "Als er een account bestaat voor dat e-mailadres, is er een resetlink verstuurd.",
+      "submitting": "Versturen…",
+      "submit": "Resetlink versturen"
+    },
+    "action": {
+      "missingInfo": "Deze link mist vereiste informatie.",
+      "unrecognized": "Deze link wordt niet herkend.",
+      "passwordUpdatedToast": "Wachtwoord bijgewerkt. Je kunt nu inloggen.",
+      "invalidTitle": "Deze link is niet geldig",
+      "requestNew": "Nieuwe link aanvragen",
+      "chooseTitle": "Kies een nieuw wachtwoord",
+      "resettingFor": "Wachtwoord resetten voor {{email}}",
+      "newPassword": "Nieuw wachtwoord",
+      "confirmNewPassword": "Nieuw wachtwoord bevestigen",
+      "save": "Nieuw wachtwoord opslaan",
+      "updatedTitle": "Wachtwoord bijgewerkt",
+      "updatedBody": "Je wachtwoord is gereset. Je kunt nu inloggen.",
+      "verifiedTitle": "E-mailadres geverifieerd",
+      "verifiedBody": "Je e-mailadres is geverifieerd."
+    },
+    "twoFactorSetup": {
+      "title": "Beveilig je account",
+      "description": "Voeg tweestapsverificatie toe voor extra beveiliging bij elke aanmelding. Je kunt het ook later inschakelen via Accountinstellingen.",
+      "enable": "Tweestapsverificatie inschakelen",
+      "skip": "Nu overslaan"
+    },
+    "verify": {
+      "resentToast": "Verificatiemail opnieuw verstuurd.",
+      "sending": "Verificatiemail versturen…",
+      "sent": "Verificatiemail verstuurd",
+      "error": "Kan de verificatiemail niet versturen",
+      "checkEmail": "Kijk in je e-mail voor een link om je adres te verifiëren.",
+      "tryAgain": "Probeer het opnieuw:",
+      "noLink": "Geen link ontvangen?",
+      "resendIn": "Opnieuw versturen ({{seconds}}s)",
+      "resend": "Opnieuw versturen"
+    },
+    "passwordPlaceholderLogin": "Je wachtwoord"
+  },
+  "onboarding": {
+    "steps": {
+      "aboutYou": "Over jou",
+      "where": "Waar je bent",
+      "work": "Je werk",
+      "project": "Je eerste project"
+    },
+    "stepOf": "Stap {{current}} van {{total}}",
+    "validation": {
+      "futureDate": "Die datum ligt in de toekomst",
+      "checkYear": "Controleer het jaar",
+      "phoneFormat": "Gebruik het volledige internationale formaat, beginnend met “+”"
+    },
+    "notSignedIn": "Niet ingelogd",
+    "orgCreated": "{{name}} aangemaakt",
+    "orgCreatedHint": "Je kunt je team uitnodigen via de instellingen.",
+    "saveFailed": "Kan dit niet opslaan. Probeer het opnieuw.",
+    "projectFailed": "Kan dat project niet aanmaken",
+    "projectFailedHint": "Je kunt er een toevoegen vanaf het dashboard.",
+    "title": "Laten we je op weg helpen",
+    "description": "Dit is allemaal optioneel — het laat FlowVantage beter aansluiten op hoe je werkt. Je kunt alles later wijzigen in de instellingen.",
+    "fields": {
+      "dateOfBirth": "Geboortedatum",
+      "dateOfBirthHint": "Gebruikt om standaardinstellingen en datumnotaties af te stemmen. We tonen het nooit aan anderen.",
+      "nationality": "Nationaliteit",
+      "nationalityHint": "Bepaalt je standaardtaal en datumnotatie.",
+      "preferNotToSay": "Zeg ik liever niet",
+      "phone": "Telefoonnummer",
+      "phoneHint": "Alleen gebruikt als je WhatsApp-meldingen inschakelt.",
+      "address": "Adres",
+      "addressPlaceholder": "Hoofdstraat 12",
+      "addressHint": "Verschijnt op facturen en geëxporteerde rapporten.",
+      "address2": "Adresregel 2",
+      "address2Placeholder": "Unit 4",
+      "city": "Plaats",
+      "cityPlaceholder": "Amsterdam",
+      "postalCode": "Postcode",
+      "postalCodePlaceholder": "1012 AB",
+      "country": "Land",
+      "selectCountry": "Kies een land",
+      "timezone": "Tijdzone",
+      "timezoneHint": "Vooraf ingevuld vanuit je browser. Deadlines en herinneringen gebruiken dit.",
+      "jobTitle": "Functie",
+      "jobTitlePlaceholder": "Projectmanager",
+      "company": "Bedrijf",
+      "teamSize": "Teamgrootte",
+      "selectSize": "Kies een grootte",
+      "workspaceFor": "Voor wie is deze werkruimte?",
+      "workspaceForHint": "Een organisatiewerkruimte kun je delen met je team.",
+      "orgHint": "We maken een gedeelde werkruimte met deze naam.",
+      "projectName": "Projectnaam",
+      "projectNamePlaceholder": "Inrichting kantoor Rivierzijde",
+      "projectNameHint": "Zo heb je een startpunt. Je kunt het altijd hernoemen of verwijderen.",
+      "projectAbout": "Waar gaat het over?",
+      "projectAboutPlaceholder": "Fase één van de bouw aan de Rivierzijde"
+    },
+    "tourNotice": "Hierna krijg je een korte rondleiding door het dashboard. Rond je eerste taak af en we maken er een feestje van.",
+    "finish": "Voltooien"
+  },
+  "invite": {
+    "projectIn": "{{project}} in {{workspace}}",
+    "theirWorkspace": "hun werkruimte",
+    "aWorkspace": "een werkruimte",
+    "acceptFailed": "Kan deze uitnodiging niet accepteren",
+    "signedOut": "Uitgelogd",
+    "youreIn": "Je bent erbij",
+    "joined": "Je bent lid geworden van {{target}}. Het staat nu in je werkruimtewisselaar.",
+    "joinedAs": "Je bent lid geworden van {{target}}. Het staat nu in je werkruimtewisselaar als {{name}}.",
+    "openProject": "Project openen",
+    "invalid": "Deze uitnodigingslink is niet geldig. Vraag degene die je uitnodigde om een nieuwe.",
+    "alreadyAccepted": "Deze uitnodiging is al geaccepteerd.",
+    "expired": "Deze uitnodiging is verlopen. Vraag degene die je uitnodigde om een nieuwe.",
+    "withdrawn": "Deze uitnodiging is ingetrokken.",
+    "acceptFailedTitle": "Kan deze uitnodiging niet accepteren",
+    "invitedBy": "{{name}} heeft je uitgenodigd voor {{target}}",
+    "invited": "Je bent uitgenodigd voor {{target}}",
+    "owner": "Eigenaar van de werkruimte:",
+    "forEmail": "Deze uitnodiging is voor <strong>{{email}}</strong>.",
+    "haveAccount": "Ik heb al een account",
+    "useAddress": "Gebruik {{email}}; daarna kom je hier terug.",
+    "invitedAddress": "het uitgenodigde adres",
+    "wrongAccount": "Je bent ingelogd als {{current}}. Log in als {{invited}} om deze uitnodiging te accepteren.",
+    "switchAccount": "Ander account",
+    "accept": "Uitnodiging accepteren",
+    "roles": {
+      "contributor": "Bijdrager — kan werken aan taken, documenten en chat",
+      "viewer": "Kijker — kan alleen meekijken"
+    },
+    "title": "Mensen uitnodigen",
+    "toProject": "Voor een project",
+    "toWorkspace": "Voor de werkruimte",
+    "noProjects": "Er zijn hier nog geen projecten waarvoor je mensen kunt uitnodigen. Maak eerst een project aan.",
+    "guestHint": "Ze doen mee als gast: ze zien alleen dit project, niet je andere projecten, team of voorraad.",
+    "projectRole": "Rol in het project",
+    "memberHint": "Een volwaardige teamgenoot: ziet de gedeelde projecten en het team van de werkruimte en kan zelf projecten starten.",
+    "workspaceRole": "Rol in werkruimte",
+    "adminOption": "Beheerder — kan leden en alle projecten beheren",
+    "linkSent": "Uitnodiging gemaild naar {{email}}. Je kunt ook deze link sturen:",
+    "linkNotSent": "De uitnodiging aan {{email}} kon niet worden verstuurd{{error}}. Stuur deze link zelf:",
+    "copy": "Kopiëren",
+    "copied": "Link gekopieerd",
+    "copyFailed": "Kan de link niet kopiëren"
+  },
+  "notFound": {
+    "home": "FlowVantage-startpagina",
+    "title": "Deze pagina bestaat niet",
+    "description": "De link is misschien kapot, of de pagina is verplaatst. Er is niets verloren gegaan van waar je aan werkte.",
+    "goBack": "Ga terug"
+  },
+  "errorBoundary": {
+    "title": "Er ging iets mis",
+    "description": "Dit deel van de app kon niet laden. Opnieuw proberen helpt vaak — blijft het gebeuren, herlaad dan de pagina.",
+    "reloadPage": "Pagina herladen"
+  },
+  "session": {
+    "stillThere": "Ben je er nog?",
+    "inactiveWarning": "Je bent een tijdje inactief geweest. Voor je veiligheid word je uitgelogd over <strong>{{time}}</strong>.",
+    "staySignedIn": "Ingelogd blijven",
+    "signingOut": "Uitloggen…",
+    "logOutNow": "Nu uitloggen",
+    "expired": "Sessie verlopen",
+    "expiredBody": "Je bent uitgelogd wegens inactiviteit. Log opnieuw in om door te gaan.",
+    "logInAgain": "Opnieuw inloggen",
+    "signOut": "Uitloggen"
+  },
+  "emailGate": {
+    "title": "Je e-mailadres is niet geverifieerd",
+    "body": "We hebben een verificatielink gestuurd naar <strong>{{email}}</strong>. Je moet je e-mailadres verifiëren voordat je Flow Vantage kunt gebruiken — dit wordt automatisch bijgewerkt zodra je dat doet.",
+    "resendIn": "Opnieuw versturen over {{seconds}}s",
+    "resend": "Verificatiemail opnieuw versturen"
+  },
+  "workspace": {
+    "personal": "Persoonlijk",
+    "ownersWorkspace": "Werkruimte van {{name}}",
+    "shared": "Gedeelde werkruimte",
+    "owner": "Eigenaar: {{name}}",
+    "sharedWithYou": "Gedeeld met jou",
+    "guestSuffix": "{{owner}} · Gast",
+    "loadFailed": "Kan werkruimtes niet laden",
+    "createOrg": "Organisatie aanmaken",
+    "workspaces": "Werkruimtes",
+    "current": "Huidig",
+    "manageMembers": "Leden beheren",
+    "orgCreated": "Organisatie aangemaakt",
+    "orgCreateFailed": "Kan organisatie niet aanmaken",
+    "orgPlaceholder": "bijv. Acme bv"
+  },
+  "notifications": {
+    "unread": "Ongelezen",
+    "dismiss": "Melding sluiten",
+    "title": "Meldingen",
+    "ariaUnread_one": "Meldingen, {{count}} ongelezen",
+    "ariaUnread_other": "Meldingen, {{count}} ongelezen",
+    "markAllRead": "Alles als gelezen markeren",
+    "caughtUp": "Je bent helemaal bij",
+    "emptyHint": "Toewijzingen, reacties en uitnodigingen voor je projecten verschijnen hier.",
+    "view": "Bekijken"
+  },
+  "meetingCard": {
+    "nextUpOn": "Volgende bij {{project}}",
+    "nextUp": "Volgende",
+    "none": "Geen vergaderingen gepland",
+    "reminders": "Herinneringen",
+    "clear": "Je agenda is voorlopig leeg.",
+    "notWired": "Vergaderruimtes zijn nog niet gekoppeld",
+    "start": "Vergadering starten"
+  },
+  "emailSlider": {
+    "title": "Laatste e-mails",
+    "empty": "Nog geen projectmails.",
+    "unstar": "Ster verwijderen",
+    "star": "Ster toevoegen",
+    "show": "E-mail {{index}} tonen",
+    "previous": "Vorige e-mail",
+    "next": "Volgende e-mail"
+  },
+  "countdown": {
+    "noProjects": "Nog geen projecten",
+    "title": "Projectdeadline",
+    "previous": "Vorig project",
+    "next": "Volgend project",
+    "passed": "Deadline is verstreken",
+    "days": "dagen",
+    "hours": "uur",
+    "minutes": "min",
+    "seconds": "sec",
+    "show": "{{name}} tonen"
+  },
+  "gauge": {
+    "completed": "Voltooid",
+    "inProgress": "Bezig",
+    "pending": "In afwachting"
+  },
+  "twoFactorChallenge": {
+    "title": "Tweestapsverificatie",
+    "description": "Voer de 6-cijferige code uit je authenticator-app in om het inloggen te voltooien.",
+    "verifying": "Verifiëren…",
+    "verify": "Verifiëren",
+    "cancel": "Annuleren en uitloggen"
+  },
+  "ai": {
+    "composer": {
+      "add": "Toevoegen",
+      "attach": "Bestand bijvoegen",
+      "web": "Zoeken op het web",
+      "voice": "Spraakinvoer",
+      "send": "Bericht versturen"
+    },
+    "quickStart": {
+      "heading": "Snel starten",
+      "status": {
+        "title": "Projectstatus",
+        "description": "Vat de voortgang van al je actieve projecten samen.",
+        "prompt": "Geef me een statusoverzicht van mijn projecten."
+      },
+      "overdue": {
+        "title": "Wat is te laat",
+        "description": "Vind taken die te laat zijn of dreigen uit te lopen.",
+        "prompt": "Welke taken zijn nu te laat of lopen risico?"
+      },
+      "update": {
+        "title": "Update opstellen",
+        "description": "Stel een korte statusupdate op om met je team te delen.",
+        "prompt": "Stel een statusupdate op voor het marketingteam."
+      },
+      "meetings": {
+        "title": "Komende vergaderingen",
+        "description": "Bekijk wat er deze week in je agenda staat.",
+        "prompt": "Wat staat er deze week in mijn agenda?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Samenwerken"
+    },
+    "greeting": {
+      "morning": "Goedemorgen",
+      "afternoon": "Goedemiddag",
+      "evening": "Goedenavond",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI kon de AI-provider niet bereiken. Probeer het opnieuw.",
+    "loadingConversation": "Gesprek laden…",
+    "copy": "Antwoord kopiëren",
+    "feedbackThanks": "Bedankt voor je feedback",
+    "good": "Goed antwoord",
+    "bad": "Slecht antwoord",
+    "regenerate": "Antwoord opnieuw genereren",
+    "thinking": "Aan het nadenken…",
+    "continuePlaceholder": "Ga verder met het gesprek…",
+    "disclaimer": "Venon AI kan fouten maken. Controleer belangrijke informatie.",
+    "intro": "Ik ben Venon AI, je werkruimte-assistent. Vraag me naar je contacten, taken of projecten.",
+    "askPlaceholder": "Vraag Venon AI alles over je werkruimte…"
+  },
+  "twoFactorSetup": {
+    "startFailed": "Kan het instellen van 2FA niet starten. Probeer het opnieuw.",
+    "codeFailed": "Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.",
+    "preparing": "Je beveiligde sessie wordt ingesteld…",
+    "generating": "Je instelsleutel wordt gegenereerd…",
+    "onTitle": "Tweestapsverificatie staat aan",
+    "onBody": "Je account vraagt nu om een code uit je authenticator-app bij het inloggen.",
+    "title": "Authenticator-app instellen",
+    "description": "Bij elke aanmelding gebruik je naast je wachtwoord een authenticator-app om een eenmalige code te maken.",
+    "step": "Stap {{number}}",
+    "scanTitle": "QR-code scannen",
+    "scanBody": "Scan de QR-code hieronder of voer de geheime sleutel handmatig in je authenticator-app in.",
+    "qrAlt": "QR-code voor tweestapsverificatie",
+    "cantScan": "Kun je de QR-code niet scannen?",
+    "enterSecret": "Voer in plaats daarvan deze sleutel in:",
+    "copyCode": "Code kopiëren",
+    "codeTitle": "Verificatiecode ophalen",
+    "codeBody": "Voer de 6-cijferige code uit je authenticator-app in.",
+    "codeLabel": "Voer verificatiecode in",
+    "verifyEnable": "Verifiëren en inschakelen"
+  },
+  "changeEmail": {
+    "sent": "Er is een bevestigingslink gestuurd naar {{email}}. Je e-mailadres verandert pas als je erop klikt.",
+    "title": "E-mailadres",
+    "current": "Huidig e-mailadres:",
+    "newLabel": "Nieuw e-mailadres",
+    "submit": "E-mailadres bijwerken"
+  },
+  "changePassword": {
+    "confirmRequired": "Bevestig je nieuwe wachtwoord",
+    "noPassword": "Je logt in met een Google- of Microsoft-account, dus er is geen Flow Vantage-wachtwoord om te wijzigen.",
+    "updated": "Je wachtwoord is bijgewerkt.",
+    "description": "Kies een sterk wachtwoord dat je nergens anders gebruikt.",
+    "submit": "Wachtwoord bijwerken"
+  },
+  "reauth": {
+    "title": "Bevestig dat jij het bent",
+    "description": "Bevestig voor je veiligheid je identiteit om door te gaan.",
+    "currentPassword": "Huidig wachtwoord",
+    "withProvider": "Opnieuw verifiëren met {{provider}}"
+  },
+  "notificationPrefs": {
+    "assignment": "Taaktoewijzingen",
+    "assignmentDescription": "Mail me als ik aan een taak word toegewezen.",
+    "mention": "Vermeldingen",
+    "mentionDescription": "Mail me als ik word genoemd in een notitie of reactie.",
+    "digest": "Wekelijks overzicht",
+    "digestDescription": "Een wekelijkse samenvatting van de activiteit in je werkruimte.",
+    "product": "Productupdates",
+    "productDescription": "Af en toe e-mails over nieuwe functies van Flow Vantage.",
+    "saved": "Voorkeur opgeslagen.",
+    "saveFailed": "Kan voorkeur niet bijwerken.",
+    "description": "Kies waarover Flow Vantage je mailt."
+  },
+  "integrations": {
+    "catalogue": {
+      "google": {
+        "summary": "Eén aanmelding voor Agenda, Gmail en Drive.",
+        "detail": "Meld je één keer aan bij Google en keur Agenda, Gmail en Drive samen goed. Google geeft één autorisatie uit, dus je hoeft niet drie keer in te loggen op hetzelfde account — hier verbinden schakelt ze alle drie in."
+      },
+      "whatsapp": {
+        "summary": "Ontvang taak- en projectmeldingen op je telefoon.",
+        "detail": "Verifieer één keer een telefoonnummer en kies welke projectgebeurtenissen een bericht waard zijn. Een project kan ook aan een groepschat worden gekoppeld."
+      },
+      "google_calendar": {
+        "summary": "Synchronisatie in twee richtingen tussen FlowVantage-afspraken en Google Agenda.",
+        "detail": "Afspraken die je hier maakt worden naar Google gestuurd, en wijzigingen in Google worden opgehaald als je synchroniseert. Je bestaande Google-afspraken verschijnen in de FlowVantage-agenda."
+      },
+      "gmail": {
+        "summary": "Verstuur en ontvang projectmail vanuit je Gmail-account.",
+        "detail": "Na het verbinden kan FlowVantage mail versturen namens jou en antwoorden lezen, zodat een bericht dat je hier opstelt echt je mailbox verlaat in plaats van als concept te worden opgeslagen.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Versturen via deze verbinding komt met het mailboxwerk - tot dan slaat de editor nog op in Concepten."
+      },
+      "outlook": {
+        "summary": "Dezelfde mailboxverbinding voor Microsoft 365 en Outlook.com.",
+        "detail": "Na het verbinden kan FlowVantage via Microsoft Graph mail versturen namens jou en antwoorden lezen, voor zowel Microsoft 365- als Outlook.com-accounts.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Versturen via deze verbinding komt met het mailboxwerk - tot dan slaat de editor nog op in Concepten."
+      },
+      "slack": {
+        "summary": "Plaats projectactiviteit in een Slack-kanaal.",
+        "detail": "Dezelfde meldingen die WhatsApp kan bezorgen, maar dan in een kanaal - handig als het team al in Slack leeft.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Een kanaal kiezen om in te posten komt met het Slack-bezorgwerk."
+      },
+      "google_drive": {
+        "summary": "Voeg bestanden direct uit Drive toe in plaats van ze opnieuw te uploaden.",
+        "detail": "Kies een bestand uit je Drive bij het toevoegen aan een project, in plaats van het te downloaden en opnieuw te uploaden.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. De bestandskiezer komt met het Drive-bijlagewerk."
+      },
+      "dropbox": {
+        "summary": "Dezelfde bestandskiezer voor teams die documenten in Dropbox bewaren.",
+        "detail": "Kies een bestand uit Dropbox bij het toevoegen aan een project, in plaats van het te downloaden en opnieuw te uploaden.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. De bestandskiezer komt met het Dropbox-bijlagewerk."
+      },
+      "zoom": {
+        "summary": "Maak een vergaderlink aan als je een afspraak plant.",
+        "detail": "Bij het plannen van een agenda-afspraak kan tegelijk de Zoom-vergadering worden aangemaakt, zodat de deelnamelink er vanaf het begin bij staat.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Links genereren bij afspraken komt met het Zoom-vergaderwerk."
+      },
+      "yuki": {
+        "summary": "Stuur facturen en journaalposten naar de Yuki-boekhouding.",
+        "detail": "Yuki heeft geen aanmeldflow voor externe apps, dus dit wordt verbonden met een API-sleutel uit je Yuki-administratie. De sleutel wordt versleuteld voordat hij wordt opgeslagen.",
+        "comingSoon": "Je gegevens worden nu opgeslagen. Facturen versturen en grootboekrekeningen lezen komt met het boekhoudwerk."
+      },
+      "perfectview": {
+        "summary": "Synchroniseer contacten en bedrijven met PerfectView CRM Online.",
+        "detail": "PerfectView werkt met een API-sleutel in plaats van een aanmelding, dus het wordt verbonden met gegevens uit je PerfectView-account. Ze worden versleuteld voordat ze worden opgeslagen.",
+        "comingSoon": "Je gegevens worden nu opgeslagen. Contacten in twee richtingen synchroniseren komt met het CRM-werk."
+      }
+    },
+    "state": {
+      "connected": "Verbonden",
+      "unavailable": "Niet beschikbaar op deze server",
+      "notConnected": "Niet verbonden"
+    },
+    "intro": "Verbind de tools die je al gebruikt. Kies er een om in te stellen —",
+    "checking": "controleren wat er verbonden is…",
+    "connectedCount": "{{count}} verbonden.",
+    "result": {
+      "connected": "Verbonden.",
+      "denied": "Niet verbonden — het toestemmingsverzoek is geweigerd.",
+      "error": "Er ging iets mis bij het verbinden. Probeer het opnieuw."
+    },
+    "notFound": "Deze integratie bestaat niet",
+    "notFoundDescription": "Deze integratie bestaat niet of wordt niet meer aangeboden.",
+    "all": "Alle integraties",
+    "loadFailed": "Deze integratie kon niet worden geladen.",
+    "loadFailedHint": "Blijft dit gebeuren, controleer dan of de FlowVantage-API draait en up-to-date is — integraties vereisen een serverversie met de connections-endpoints.",
+    "capabilities": {
+      "title": "Wat deze verbinding toestaat",
+      "messages": {
+        "read": "Recente berichten lezen",
+        "write": "Berichten versturen"
+      },
+      "channels": {
+        "read": "Kanalen weergeven",
+        "write": "Kanalen aanmaken"
+      },
+      "files": {
+        "read": "Bestanden weergeven",
+        "write": "Bestanden uploaden"
+      },
+      "meetings": {
+        "read": "Komende vergaderingen weergeven",
+        "write": "Vergaderingen aanmaken"
+      },
+      "contacts": {
+        "read": "Contacten lezen",
+        "write": "Contacten aanmaken en bijwerken"
+      },
+      "administrations": {
+        "read": "Administraties weergeven",
+        "write": "Administraties aanmaken"
+      },
+      "glAccounts": {
+        "read": "Rekeningschema lezen",
+        "write": "Grootboekrekeningen schrijven"
+      },
+      "salesInvoices": {
+        "read": "Verkoopfacturen lezen",
+        "write": "Verkoopfacturen versturen"
+      },
+      "genericRead": "{{resource}} lezen",
+      "genericWrite": "{{resource}} schrijven"
+    },
+    "connect": {
+      "startFailed": "Kan het aanmelden bij {{name}} niet starten",
+      "disconnected": "{{name}} ontkoppeld",
+      "disconnectFailed": "Kan {{name}} niet ontkoppelen",
+      "throughAccount": "Verbonden via je {{source}}-account.",
+      "throughAccountLabel": "Verbonden via je {{source}}-account ({{label}}).",
+      "partOf": "{{name}} hoort bij je {{source}}-account. {{source}} één keer verbinden dekt Agenda, Gmail en Drive samen.",
+      "manage": "{{name}} beheren of ontkoppelen",
+      "connectName": "{{name}} verbinden",
+      "connectedAs": "Verbonden als {{label}}.",
+      "reconnect": "Opnieuw verbinden",
+      "updateCredentials": "Gegevens bijwerken",
+      "disconnect": "Ontkoppelen",
+      "disconnectTitle": "{{name}} ontkoppelen?",
+      "disconnectDescription": "FlowVantage vergeet je {{name}}-autorisatie. Wat al geïmporteerd is, wordt niet verwijderd, en je kunt altijd opnieuw verbinden.",
+      "apiKeyIntro": "{{name}} biedt geen aanmelding voor andere apps, dus het wordt verbonden met gegevens uit je {{name}}-account. De volgende stap helpt je ze te vinden.",
+      "oauthIntro": "Je wordt naar {{name}} gestuurd om in te loggen en toegang te geven, en daarna direct teruggebracht. We zien je {{name}}-wachtwoord nooit.",
+      "redirecting": "Je wordt naar {{name}} gebracht…",
+      "connected": "{{name}} verbonden",
+      "credentialsFailed": "Kan deze gegevens niet opslaan",
+      "credentialsNote": "Deze worden versleuteld voordat ze worden opgeslagen en worden nooit meer getoond. Je kunt altijd ontkoppelen, waardoor ze worden verwijderd.",
+      "connecting": "Verbinden…"
+    },
+    "setup": {
+      "copy": "{{label}} kopiëren",
+      "intro": "{{name}} is nog niet beschikbaar op deze server — er zijn eerst {{name}}-appgegevens nodig voordat iemand kan verbinden. Zo maak je ze aan.",
+      "open": "{{console}} openen",
+      "enableFirst": "Eerst inschakelen:",
+      "values": "Waarden voor deze server",
+      "redirectUri": "Geautoriseerde redirect-URI — plak deze in de console van de leverancier",
+      "envVars": "Omgevingsvariabelen om op de API in te stellen, en daarna herstarten",
+      "scopes": "Gevraagde scopes"
+    }
+  },
+  "roles": {
+    "workspace": {
+      "owner": "Eigenaar",
+      "admin": "Beheerder",
+      "member": "Lid",
+      "guest": "Gast"
+    }
+  },
+  "workspaceSettings": {
+    "current": "Huidige werkruimte",
+    "guestNote": "{{subtitle}} — je ziet alleen de projecten waarvoor je bent uitgenodigd.",
+    "own": "Je eigen werkruimte.",
+    "orgRole": "Organisatie · je rol is {{role}}",
+    "all": "Al je werkruimtes"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Wijzigingen in projectstatus",
+        "description": "Wanneer een project naar planning, bezig, gepauzeerd of voltooid gaat."
+      },
+      "task_assigned": {
+        "label": "Taak aan mij toegewezen",
+        "description": "Wanneer iemand je een taak geeft."
+      },
+      "task_completed": {
+        "label": "Taak voltooid",
+        "description": "Wanneer een taak in je projecten als klaar wordt gemarkeerd."
+      },
+      "task_due_soon": {
+        "label": "Taak verloopt binnenkort",
+        "description": "Een seintje vóór een deadline, niet erna."
+      },
+      "document_added": {
+        "label": "Document toegevoegd",
+        "description": "Wanneer een bestand wordt geüpload naar een van je projecten."
+      },
+      "message_posted": {
+        "label": "Nieuw projectbericht",
+        "description": "Wanneer iemand iets plaatst in een projectgesprek."
+      },
+      "inventory_low_stock": {
+        "label": "Voorraad raakt op",
+        "description": "Wanneer een artikel de besteldrempel bereikt."
+      }
+    },
+    "disconnected": "WhatsApp ontkoppeld",
+    "disconnectedHint": "Je nummer is verwijderd.",
+    "disconnectFailed": "Kan WhatsApp niet ontkoppelen",
+    "codeSent": "Verificatiecode verstuurd via WhatsApp",
+    "devCode": "Ontwikkelcode: {{code}}",
+    "codeSendFailed": "Kan geen verificatiecode versturen",
+    "verified": "Nummer geverifieerd. WhatsApp-meldingen staan aan.",
+    "codeWrong": "Die code is niet juist",
+    "on": "WhatsApp-meldingen aan",
+    "off": "WhatsApp-meldingen uit",
+    "saveFailed": "Kan dit niet opslaan",
+    "verifiedBadge": "Geverifieerd",
+    "description": "Ontvang projectupdates via WhatsApp — statuswijzigingen, toewijzingen, deadlines en berichten.",
+    "notConfigured": "Deze installatie heeft geen WhatsApp-gegevens ingesteld, dus er kan nog niets worden bezorgd. Je kunt je voorkeuren wel al instellen — zie <code>docs/deployment.md</code> voor de Meta-app-configuratie die een beheerder moet voltooien.",
+    "changeHint": "Voer hieronder een nieuw nummer in en verifieer het om over te stappen.",
+    "changeNumber": "Nummer wijzigen",
+    "number": "WhatsApp-nummer",
+    "numberHint": "Voeg de landcode toe. Er wordt nooit iets naar een niet-geverifieerd nummer gestuurd.",
+    "sendCode": "Verificatiecode versturen",
+    "sixDigit": "Zescijferige code",
+    "notifications": "WhatsApp-meldingen",
+    "masterSwitch": "De hoofdschakelaar voor alles hieronder.",
+    "verifyFirst": "Verifieer eerst een nummer — zonder nummer kan dit niet aan.",
+    "whichUpdates": "Welke updates",
+    "disconnect": "WhatsApp ontkoppelen",
+    "disconnectTitle": "WhatsApp ontkoppelen?",
+    "disconnectDescription": "Je telefoonnummer, de verificatie en je meldingskeuzes worden verwijderd. Opnieuw verbinden betekent het nummer opnieuw verifiëren.",
+    "groupsUnavailable": "<strong>Projectgroepen zijn nog niet beschikbaar.</strong> Berichten in een WhatsApp-groep vereisen een Official Business Account, beperken een groep tot 8 deelnemers en bieden geen manier om automatisch mensen toe te voegen. Tot die goedkeuring er is, gaan updates rechtstreeks naar elk lid — zo bereik je iedereen, zonder limiet. Je kunt wel al een groep aan een project koppelen, zodat de configuratie klaarstaat."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Agenda verbonden.",
+      "denied": "Google Agenda is niet verbonden — het toestemmingsverzoek is geweigerd.",
+      "error": "Google Agenda kon niet worden verbonden. Probeer het opnieuw."
+    },
+    "upToDate": "Al up-to-date",
+    "synced_one": "{{count}} afspraak gesynchroniseerd",
+    "synced_other": "{{count}} afspraken gesynchroniseerd",
+    "fullResync": "Google vroeg om een volledige hersynchronisatie, dus alles is opnieuw ingelezen.",
+    "syncFailed": "Kan niet synchroniseren met Google Agenda",
+    "description": "Afspraken die je in FlowVantage maakt worden naar Google gestuurd, en wijzigingen in Google worden opgehaald als je synchroniseert.",
+    "lastFailed": "De laatste import uit Google is mislukt: {{error}}",
+    "connected": "Verbonden. Afspraken uit Google worden om de paar minuten geïmporteerd, en afspraken die je hier maakt worden naar Google gestuurd.",
+    "lastImported": "Laatst geïmporteerd op {{date}}.",
+    "firstImport": "De eerste import is onderweg.",
+    "syncing": "Synchroniseren…",
+    "syncNow": "Nu synchroniseren",
+    "redirectNote": "Je wordt naar Google gestuurd om agendatoegang te geven en daarna hier teruggebracht.",
+    "redirecting": "Doorsturen…",
+    "wantMore": "Wil je ook Gmail en Drive?",
+    "connectOnce": "Verbind Google één keer",
+    "allThree": "en ze worden alle drie samen geautoriseerd.",
+    "disconnectDescription": "Al gesynchroniseerde afspraken blijven in beide agenda's staan, maar worden niet meer gesynchroniseerd. Je kunt altijd opnieuw verbinden."
+  },
+  "members": {
+    "inviteSent": "Uitnodiging verstuurd",
+    "inviteSentHint": "{{email}} krijgt een e-mail met een link om lid te worden.",
+    "inviteCreated": "Uitnodiging aangemaakt",
+    "inviteCreatedHint": "De e-mail kon niet worden verstuurd, deel daarom de link hieronder.",
+    "inviteFailed": "Kan uitnodiging niet versturen",
+    "inviteByEmail": "Uitnodigen per e-mail",
+    "emailPlaceholder": "collega@bedrijf.nl",
+    "role": "Rol",
+    "sendInvite": "Uitnodiging versturen",
+    "invitedAs": "Uitgenodigd als {{role}} · in afwachting",
+    "revoked": "Uitnodiging ingetrokken",
+    "revokeFailed": "Kan uitnodiging niet intrekken",
+    "revoke": "Uitnodiging intrekken",
+    "personalTitle": "Persoonlijke werkruimtes zijn alleen voor jou",
+    "personalBody": "Hier kan nooit iemand anders worden toegevoegd. Maak een organisatie aan via de werkruimtewisselaar om teamgenoten uit te nodigen.",
+    "inviteTeammates": "Teamgenoten uitnodigen",
+    "roleFailed": "Kan rol niet wijzigen",
+    "removed": "Lid verwijderd",
+    "removeFailed": "Kan lid niet verwijderen",
+    "remove": "Lid verwijderen"
+  },
+  "sync": {
+    "resources": {
+      "messages": "Mail",
+      "events": "Agenda-afspraken",
+      "meetings": "Vergaderingen",
+      "files": "Bestanden",
+      "contacts": "Contacten",
+      "outstandingInvoices": "Openstaande facturen"
+    },
+    "waiting": "Wacht op start",
+    "importing": "Importeren… {{formatted}} tot nu toe",
+    "justNow": "zojuist",
+    "upToDate_one": "Up-to-date · {{formatted}} item · gecontroleerd {{when}}",
+    "upToDate_other": "Up-to-date · {{formatted}} items · gecontroleerd {{when}}",
+    "started": "Synchronisatie van {{name}} gestart",
+    "startFailed": "Kan synchronisatie van {{name}} niet starten",
+    "title": "Synchronisatie",
+    "openMail": "Mail openen",
+    "stopped": "{{name}} synchroniseert niet meer omdat de toegang is ingetrokken of verlopen."
+  },
+  "fileToProject": {
+    "none": "Nog geen projecten in deze werkruimte",
+    "backToInbox": "Terug naar inbox"
+  },
+  "status": {
+    "task": {
+      "todo": "Te doen",
+      "in_progress": "Bezig",
+      "in_review": "In review",
+      "done": "Klaar"
+    },
+    "project": {
+      "planning": "Planning",
+      "in_progress": "Bezig",
+      "on_hold": "Gepauzeerd",
+      "completed": "Voltooid"
+    },
+    "priority": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "urgent": "Urgent"
+    },
+    "contact": {
+      "new_client": "Nieuwe klant",
+      "potential_client": "Potentiële klant",
+      "old_client": "Oude klant",
+      "blacklist": "Zwarte lijst"
+    },
+    "stage": {
+      "in_progress": "Bezig",
+      "proposal_sent": "Voorstel verstuurd",
+      "completed": "Voltooid",
+      "rejected": "Afgewezen"
+    }
+  },
+  "files": {
+    "imageType": "Kies een PNG-, JPEG-, GIF- of WEBP-afbeelding.",
+    "imageSize": "Afbeelding moet kleiner zijn dan {{size}} MB.",
+    "documentType": "Kies een PDF, Word-document, CSV of afbeelding.",
+    "documentSize": "Bestand moet kleiner zijn dan {{size}} MB."
+  },
+  "validation": {
+    "titleRequired": "Titel is verplicht",
+    "assigneeRequired": "Toegewezen persoon is verplicht",
+    "firstNameRequired": "Voornaam is verplicht",
+    "eventTitleRequired": "Geef de afspraak een titel",
+    "titleTooLong": "Titel is te lang",
+    "startTimeRequired": "Kies een begintijd",
+    "endTimeRequired": "Kies een eindtijd",
+    "locationTooLong": "Locatie is te lang",
+    "descriptionTooLong": "Beschrijving is te lang",
+    "endBeforeStart": "De afspraak kan niet eindigen voordat hij begint",
+    "unitRequired": "Eenheid is verplicht",
+    "costNegative": "Kosten kunnen niet negatief zijn",
+    "currencyCode": "Gebruik een valutacode van 3 letters",
+    "quantityNegative": "Aantal kan niet negatief zijn",
+    "pickItem": "Kies een artikel",
+    "quantityZero": "Aantal mag niet nul zijn",
+    "pickFrom": "Kies waar de voorraad nu is",
+    "pickTo": "Kies waar het naartoe gaat",
+    "differentLocations": "Kies twee verschillende locaties",
+    "pickProject": "Kies een project",
+    "notALink": "Dat lijkt geen link"
+  },
+  "projectForm": {
+    "kickoffDefault": "Kick-off {{name}}",
+    "kickoffMeeting": "Kick-offvergadering",
+    "imageReadFailed": "Kan die afbeelding niet lezen",
+    "created": "Project aangemaakt",
+    "createFailed": "Kan project niet aanmaken",
+    "newTitle": "Nieuw project",
+    "editTitle": "Project bewerken",
+    "name": "Naam",
+    "namePlaceholder": "bijv. Nieuwe website",
+    "description": "Beschrijving",
+    "descriptionPlaceholder": "Waar gaat dit project over?",
+    "priority": "Prioriteit",
+    "client": "Klant",
+    "clientPlaceholder": "bijv. Acme bv",
+    "cover": "Omslagafbeelding",
+    "coverPreview": "Voorbeeld van omslag",
+    "removeImage": "Afbeelding verwijderen",
+    "uploadCover": "Omslagafbeelding uploaden",
+    "coverHint": "PNG, JPEG, GIF of WEBP. Max. 5 MB — omgezet naar WEBP. Geen afbeelding? Dan krijgt het project een standaardverloop.",
+    "folders": "Mappen",
+    "visibility": "Zichtbaarheid",
+    "private": "Privé",
+    "privateHint": "Alleen uitgenodigde leden kunnen het zien",
+    "workspace": "Werkruimte",
+    "workspaceHint": "Iedereen in de werkruimte kan het zien",
+    "startDate": "Startdatum",
+    "dueDate": "Einddatum",
+    "kickoff": "Plan ook een kick-offvergadering",
+    "kickoffHint": "Voegt een afspraak aan de agenda toe, gekoppeld aan dit project.",
+    "meetingTitle": "Titel van de vergadering",
+    "location": "Locatie",
+    "locationPlaceholder": "bijv. Zoom-link of ruimtenaam (optioneel)",
+    "startTime": "Begintijd",
+    "endTime": "Eindtijd",
+    "creating": "Aanmaken…",
+    "create": "Project aanmaken",
+    "updated": "Project bijgewerkt",
+    "saveFailed": "Kan dit project niet opslaan",
+    "tagline": "Slogan",
+    "taglinePlaceholder": "Eén regel die dit project beschrijft",
+    "status": "Status",
+    "category": "Categorie",
+    "categoryPlaceholder": "bijv. Marketing",
+    "tags": "Tags",
+    "removeTag": "Tag {{tag}} verwijderen",
+    "tagsPlaceholder": "bijv. lancering, q4…",
+    "onlyMe": "Alleen ik",
+    "everyone": "Iedereen in deze werkruimte"
+  },
+  "taskForm": {
+    "updated": "Taak bijgewerkt",
+    "added": "Taak toegevoegd",
+    "saveFailed": "Kan deze taak niet opslaan",
+    "addFailed": "Kan taak niet toevoegen",
+    "editTitle": "Taak bewerken",
+    "newTitle": "Nieuwe taak",
+    "title": "Titel",
+    "titlePlaceholder": "bijv. Lanceringsbericht schrijven",
+    "assignee": "Toegewezen aan",
+    "chooseAssignee": "Kies iemand",
+    "tagsHint": "Tags geven deze taak een kleur in de agenda, los van het project of de toegewezen persoon.",
+    "tagsPlaceholder": "bijv. design, lancering…",
+    "scheduleTime": "Op een specifiek tijdstip plannen",
+    "scheduleTimeHint": "Verschijnt in de agenda als een vergadering.",
+    "start": "Start",
+    "due": "Einde",
+    "add": "Taak toevoegen"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Gmail-label",
+      "gmailLabelHint": "Het label-id, dat in de Gmail-URL staat als dat label open is.",
+      "outlookCategory": "Outlook-categorie",
+      "outlookCategoryHint": "De categorienaam, precies zoals die op het bericht staat.",
+      "slackChannel": "Slack-kanaal",
+      "slackChannelHint": "Het kanaal-id, onderaan het detailpaneel van het kanaal.",
+      "zoomAccount": "Zoom-account",
+      "zoomAccountPlaceholder": "je Zoom-account of gebruikers-id",
+      "zoomAccountHint": "Vergaderingen op dit account worden aan dit project gekoppeld.",
+      "dropboxFolder": "Dropbox-map",
+      "dropboxFolderHint": "Het pad van de map, zoals Dropbox het toont."
+    },
+    "linked": "Bron gekoppeld",
+    "linkedHint": "Nieuwe items hieruit worden aan dit project gekoppeld.",
+    "linkFailed": "Kan die bron niet koppelen",
+    "dialogTitle": "Een bron aan dit project koppelen",
+    "dialogDescription": "Alles wat hiervandaan komt, wordt hier opgeslagen. Zonder koppeling komt een item alleen bij een project terecht als iemand die erbij betrokken is contact of lid is van precies één project.",
+    "noProvider": "Er is nog geen provider verbonden die koppelen ondersteunt. Verbind er een via Instellingen → Integraties.",
+    "provider": "Provider",
+    "chooseProvider": "Kies een provider",
+    "nameOptional": "Naam (optioneel)",
+    "namePlaceholder": "bijv. #checkout-redesign",
+    "nameHint": "Alleen hier getoond; koppelen gebeurt altijd op het id.",
+    "link": "Bron koppelen",
+    "linkA": "Een bron koppelen",
+    "syncHint": "Nieuwe items verschijnen zodra ze binnenkomen.",
+    "syncFailed": "Kan die provider niet synchroniseren",
+    "title": "Gekoppelde bronnen",
+    "emptyTitle": "Er is niets aan dit project gekoppeld",
+    "emptyBody": "Mail, vergaderingen en berichten komen nog steeds binnen als iemand die erbij betrokken is contact is van dit project en geen ander. Een mailboxlabel of kanaal koppelen maakt het zeker.",
+    "unlinked": "Bron ontkoppeld",
+    "unlinkFailed": "Kan die bron niet ontkoppelen",
+    "unlinkNamed": "{{name}} ontkoppelen",
+    "unlink": "Ontkoppelen",
+    "syncNowLabel": "Nu synchroniseren:",
+    "synced": "In dit project gesynchroniseerd",
+    "fileMore": "Meer opslaan vanuit E-mail",
+    "syncedEmpty": "Er is hier nog niets uit een verbonden app opgeslagen. Items die bij een gekoppelde bron of projectcontact horen komen vanzelf binnen; de rest kun je vanuit E-mail opslaan.",
+    "skipped": "Kon niet worden opgeslagen ({{count}})",
+    "skippedHint": "Items van een verbonden app die niet konden worden opgeslagen, met de reden. Ze worden {{days}} dagen bewaard."
+  },
+  "timeline": {
+    "completed": "Voltooid",
+    "overdue": "Achterstallig",
+    "inProgress": "Bezig",
+    "notStarted": "Niet gestart",
+    "sort": "Fasen sorteren",
+    "sortBy": "Sorteren op",
+    "progress": "Voortgang",
+    "filter": "Fasen filteren",
+    "show": "Tonen",
+    "hideCompleted": "Voltooide fasen verbergen",
+    "noTasks": "Nog geen taken",
+    "allComplete": "Alle fasen zijn voltooid",
+    "noTasksHint": "Voeg taken toe aan dit project en geef ze tags; elke tag wordt hier een fase.",
+    "allCompleteHint": "Wis het filter om de afgeronde fasen weer te zien.",
+    "phaseProgress": "Voortgang {{name}}",
+    "done": "{{done}} van {{total}} klaar",
+    "ends": "eindigt {{date}}",
+    "untagged": "Zonder tag"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Bezorgd",
+      "pending": "In wachtrij",
+      "failed": "Mislukt",
+      "skipped": "Overgeslagen"
+    },
+    "linked": "WhatsApp-groep gekoppeld",
+    "linkFailed": "Kan deze groep niet koppelen",
+    "group": "WhatsApp-groep",
+    "groupHint": "Optioneel. Elk lid met een geverifieerd nummer krijgt deze updates al rechtstreeks — een groep is voor één gedeeld gesprek erbij.",
+    "groupId": "Groeps-id",
+    "inviteLink": "Uitnodigingslink",
+    "inviteLinkHint": "Leden doen mee via deze link — er is geen API om ze toe te voegen, en daarom is een groep ook beperkt tot 8 personen.",
+    "updateLink": "Link bijwerken",
+    "linkGroup": "Groep koppelen",
+    "updated": "Bijgewerkt {{date}}",
+    "log": "Bezorglogboek",
+    "logEmpty": "Nog niets verstuurd voor dit project. Wijzig de status of plaats een bericht; alles in de wachtrij verschijnt hier, inclusief de reden als het mislukt.",
+    "notification": "Melding",
+    "channelGroup": "groep",
+    "channelDirect": "direct",
+    "attempts_one": "{{count}} poging",
+    "attempts_other": "{{count}} pogingen"
+  },
+  "addMember": {
+    "added": "Toegevoegd aan het project",
+    "addFailed": "Kan deze persoon niet aan het project toevoegen",
+    "title": "Teamlid toevoegen",
+    "description": "Voeg iemand uit deze werkruimte toe of nodig een nieuwe persoon uit per e-mail.",
+    "fromWorkspace": "Uit werkruimte",
+    "everyoneOn": "Iedereen in deze werkruimte zit al in het project. Nodig iemand nieuw uit via het andere tabblad.",
+    "projectRole": "Projectrol",
+    "addToProject": "Aan project toevoegen",
+    "inviteHint": "Na acceptatie worden ze lid van de werkruimte en van dit project met de rol hierboven. De uitnodiging verloopt na zeven dagen."
+  },
+  "taskDetail": {
+    "deleted": "Taak verwijderd",
+    "deleteFailed": "Kan deze taak niet verwijderen",
+    "created": "Aangemaakt {{date}}",
+    "project": "Project",
+    "assignees": "Toegewezen aan",
+    "unassigned": "Niet toegewezen",
+    "deleteTitle": "Deze taak verwijderen?",
+    "deleteDescription": "\"{{title}}\" en de reacties worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "Taak verwijderen"
+  },
+  "imageCrop": {
+    "loadFailed": "Dit afbeeldingsbestand kon niet worden geladen. Probeer een andere PNG of JPG.",
+    "readFailed": "Kan het gekozen bestand niet lezen.",
+    "cropFailed": "Kan deze afbeelding niet bijsnijden.",
+    "title": "Omslagafbeelding aanpassen",
+    "zoom": "Zoomen"
+  },
+  "todos": {
+    "renameFailed": "Kan deze to-do niet hernoemen",
+    "deleted": "To-do verwijderd",
+    "deleteFailed": "Kan deze to-do niet verwijderen",
+    "saveTitle": "Titel opslaan",
+    "deleteTitle": "Deze to-do verwijderen?",
+    "deleteDescription": "\"{{title}}\" wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "To-do verwijderen",
+    "addFailed": "Kan deze to-do niet toevoegen",
+    "started": "Taak verplaatst naar Bezig",
+    "markStarted": "Markeren als gestart",
+    "addPlaceholder": "To-do toevoegen…",
+    "add": "To-do toevoegen",
+    "all": "Alle to-do's"
+  },
+  "overview": {
+    "objectivesSaved": "Doelen opgeslagen",
+    "objectivesFailed": "Kan de doelen niet opslaan",
+    "objectivePlaceholder": "bijv. Verlaten winkelwagens dit kwartaal met 20% verminderen",
+    "removeObjective": "Doel {{number}} verwijderen",
+    "addObjective": "Doel toevoegen",
+    "description": "Beschrijving:",
+    "noDescription": "Nog geen beschrijving.",
+    "addOne": "Toevoegen",
+    "objectives": "Belangrijkste doelen:",
+    "editObjectives": "Belangrijkste doelen bewerken",
+    "noObjectives": "Geen doelen ingesteld.",
+    "addPurpose": "Voeg toe waar dit project voor is"
+  },
+  "folders": {
+    "added_one": "{{count}} project toegevoegd aan {{folder}}",
+    "added_other": "{{count}} projecten toegevoegd aan {{folder}}",
+    "aProject": "een project",
+    "addFailed_one": "Kan {{names}} niet toevoegen. Mogelijk heb je geen toestemming om het te wijzigen.",
+    "addFailed_other": "Kan {{names}} niet toevoegen. Mogelijk heb je geen toestemming om ze te wijzigen.",
+    "addTitle": "Projecten toevoegen aan {{folder}}",
+    "allIn": "Alle projecten staan al in deze map.",
+    "search": "Projecten zoeken",
+    "searchPlaceholder": "Projecten zoeken…",
+    "noMatch": "Geen projecten gevonden voor “{{query}}”.",
+    "selected": "{{count}} geselecteerd",
+    "addCount_one": "{{count}} aan map toevoegen",
+    "addCount_other": "{{count}} aan map toevoegen",
+    "addToFolder": "Aan map toevoegen",
+    "created": "Map aangemaakt",
+    "createFailed": "Kan map niet aanmaken",
+    "newTitle": "Nieuwe map",
+    "icon": "Pictogram",
+    "color": "Kleur",
+    "colorNamed": "Kleur {{color}}",
+    "create": "Map aanmaken",
+    "multiHint": "Een project kan in meerdere mappen staan; als je het hier toevoegt, blijft het ook in de andere."
+  },
+  "taskViews": {
+    "noMatch": "Geen taken gevonden.",
+    "list": "Lijst",
+    "board": "Bord",
+    "gantt": "Gantt",
+    "restore": "Weergave herstellen",
+    "expand": "Weergave vergroten",
+    "dropHere": "Sleep een taak hierheen"
+  },
+  "documents": {
+    "download": "Document downloaden",
+    "delete": "Document verwijderen",
+    "noPreview": "Voor dit bestandstype is geen voorbeeld beschikbaar.",
+    "openNewTab": "Openen in nieuw tabblad",
+    "uploaded": "Document geüpload",
+    "uploadFailed": "Kan dat bestand niet uploaden",
+    "deleted": "Document verwijderd",
+    "deleteFailed": "Kan dit document niet verwijderen",
+    "upload": "Uploaden"
+  },
+  "deleteProject": {
+    "title": "Dit project verwijderen?",
+    "description": "Als je \"{{name}}\" verwijdert, worden ook de taken, to-do's, notities en documenten verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "confirm": "Project verwijderen",
+    "deleted": "{{name}} verwijderd",
+    "failed": "Kan dit project niet verwijderen"
+  },
+  "projectCard": {
+    "actions": "Acties voor {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Artikel bijgewerkt",
+    "added": "Artikel toegevoegd aan de catalogus",
+    "saveFailed": "Kan dit artikel niet opslaan",
+    "unit": "Eenheid",
+    "units": "eenheden",
+    "currency": "Valuta",
+    "quantityInHand": "Aantal op voorraad",
+    "changeStock": "Gebruik <strong>Registreren → Voorraadmutatie</strong> om de voorraad te wijzigen.",
+    "openingHint": "Hoeveel {{unit}} je nu hebt. Wordt als ontvangst in de historie van het artikel vastgelegd.",
+    "storedAt": "Opgeslagen in",
+    "noLocation": "Geen specifieke locatie",
+    "reorderThreshold": "Besteldrempel",
+    "supplier": "Leverancier",
+    "noSupplier": "Geen leverancier",
+    "kindHelp": {
+      "receipt": "Voorraad die binnenkomt van een leverancier.",
+      "issue": "Voorraad die wordt uitgegeven, meestal voor een project.",
+      "return": "Ongebruikte voorraad die terugkomt.",
+      "adjustment": "Een correctie na telling. Voer een negatief getal in om te verlagen.",
+      "write_off": "Beschadigd, kwijt of afgevoerd."
+    },
+    "recordFailed": "Kan deze mutatie niet registreren",
+    "recordTitle": "Voorraadmutatie registreren",
+    "movement": "Mutatie",
+    "quantity": "Aantal",
+    "unspecified": "Niet opgegeven",
+    "noProject": "Geen project",
+    "note": "Notitie",
+    "record": "Mutatie registreren",
+    "locationKinds": {
+      "warehouse": "Magazijn",
+      "site": "Locatie",
+      "vehicle": "Voertuig",
+      "other": "Overig"
+    },
+    "locationAdded": "Locatie toegevoegd",
+    "locationFailed": "Kan deze locatie niet toevoegen",
+    "supplierAdded": "Leverancier toegevoegd",
+    "supplierFailed": "Kan deze leverancier niet toevoegen",
+    "locations": "Locaties",
+    "locationsHint": "Waar de voorraad fysiek ligt — een magazijn, een locatie, een bus. Overboekingen verplaatsen voorraad daartussen.",
+    "kind": "Soort",
+    "address": "Adres",
+    "addLocation": "Locatie toevoegen",
+    "suppliers": "Leveranciers",
+    "suppliersHint": "Bij wie voorraad wordt ingekocht. Koppel er een aan een artikel om snel na te bestellen.",
+    "noContact": "Geen contactgegevens",
+    "phone": "Telefoon",
+    "addSupplier": "Leverancier toevoegen",
+    "sheetHint": "Referentielijsten waaruit de rest van de voorraad kiest.",
+    "transferred": "Voorraad overgeboekt",
+    "transferFailed": "Kan deze voorraad niet overboeken",
+    "transferTitle": "Voorraad overboeken",
+    "transferNeedsTwo": "Voor een overboeking zijn minstens twee locaties nodig. Voeg er eerst een toe onder “Locaties & leveranciers”.",
+    "from": "Van",
+    "fromPlaceholder": "Waar het nu is",
+    "to": "Naar",
+    "toPlaceholder": "Waar het naartoe gaat",
+    "reserved": "Voorraad gereserveerd voor het project",
+    "reserveFailed": "Kan deze voorraad niet reserveren",
+    "reserveTitle": "Voorraad reserveren voor een project",
+    "reserve": "Reserveren",
+    "reservedLabel": "Gereserveerd",
+    "stockValue": "Voorraadwaarde",
+    "stockValueHint": "Op voorraad × kostprijs",
+    "below": "Onder {{quantity}} {{unit}}",
+    "reorderAt": "Nabestellen bij {{quantity}} {{unit}}",
+    "history": "Mutatiegeschiedenis",
+    "noMovements": "Nog geen mutaties. Registreer een ontvangst om dit artikel op voorraad te zetten."
+  },
+  "contactForm": {
+    "updated": "Contact bijgewerkt",
+    "added": "Contact toegevoegd",
+    "saveFailed": "Kan dit contact niet opslaan",
+    "addFailed": "Kan dit contact niet toevoegen",
+    "editTitle": "Contact bewerken",
+    "addTitle": "Contact toevoegen",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "company": "Bedrijf",
+    "tagProject": "Koppelen aan project",
+    "shared": "Gedeeld met werkruimte",
+    "addedOn": "Toegevoegd",
+    "emailName": "{{name}} e-mailen",
+    "noEmail": "Geen e-mailadres",
+    "hasNoEmail": "{{name}} heeft geen e-mailadres",
+    "noEmailOnFile": "Geen e-mailadres bekend",
+    "delete": "Contact verwijderen",
+    "select": "{{name}} selecteren",
+    "editName": "{{name}} bewerken",
+    "deleteName": "{{name}} verwijderen",
+    "viewName": "{{name}} bekijken"
+  },
+  "contactImport": {
+    "noneFound": "Geen contacten gevonden in dat bestand",
+    "readFailed": "Kan dat bestand niet lezen",
+    "failed": "Importeren mislukt - probeer het opnieuw",
+    "title": "Contacten importeren",
+    "imported_one": "{{count}} contact geïmporteerd",
+    "imported_other": "{{count}} contacten geïmporteerd",
+    "failedCount_one": "{{count}} kon niet worden geïmporteerd.",
+    "failedCount_other": "{{count}} konden niet worden geïmporteerd.",
+    "duplicates_one": "{{count}} overgeslagen als waarschijnlijk dubbel:",
+    "duplicates_other": "{{count}} overgeslagen als waarschijnlijk dubbel:",
+    "noName": "(geen naam)",
+    "matches": "Komt overeen met {{name}}",
+    "rowFailed": "Kon niet worden geïmporteerd",
+    "importAnyway": "Toch {{count}} importeren",
+    "done": "Klaar",
+    "importing": "{{done}} van {{total}} contacten importeren…",
+    "takesAMoment": "Bij grotere imports kan dit even duren.",
+    "aiMapping": "Kolommen koppelen met AI",
+    "reading": "Bestand lezen…",
+    "choose": "Kies CSV- of vCard-bestanden (.vcf)",
+    "formats": "CSV-exports van Outlook/Google en vCard-bestanden werken allebei",
+    "selected": "{{selected}} van {{total}} geselecteerd",
+    "addMore": "Meer bestanden toevoegen",
+    "importCount_one": "{{count}} contact importeren",
+    "importCount_other": "{{count}} contacten importeren"
+  },
+  "editor": {
+    "bold": "Vet",
+    "italic": "Cursief",
+    "bulleted": "Opsomming",
+    "numbered": "Genummerde lijst",
+    "link": "Link",
+    "preview": "Voorbeeld"
+  },
+  "noteForm": {
+    "placeholder": "Schrijf je notitie…",
+    "updated": "Notitie bijgewerkt",
+    "added": "Notitie toegevoegd",
+    "saveFailed": "Kan deze notitie niet opslaan",
+    "editTitle": "Notitie bewerken",
+    "newTitle": "Nieuwe notitie",
+    "color": "Kleur van notitie",
+    "add": "Notitie toevoegen",
+    "delete": "Notitie verwijderen",
+    "pin": "Notitie vastzetten",
+    "unpin": "Notitie losmaken"
+  },
+  "eventForm": {
+    "updated": "Afspraak bijgewerkt",
+    "added": "Afspraak toegevoegd",
+    "saveFailed": "Kan deze afspraak niet opslaan",
+    "addFailed": "Kan deze afspraak niet toevoegen",
+    "editTitle": "Afspraak bewerken",
+    "newTitle": "Nieuwe afspraak",
+    "starts": "Begint",
+    "ends": "Eindigt",
+    "link": "Vergaderlink",
+    "descriptionPlaceholder": "Agenda, inbelgegevens, alles wat handig is om bij de hand te hebben…"
+  },
+  "calendarToolbar": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "colorBy": "Taken kleuren op",
+    "byProject": "Kleuren op project",
+    "byAssignee": "Kleuren op persoon",
+    "byTag": "Kleuren op tag"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} leden"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{formatted}} uur",
+    "hours_other": "{{formatted}} uur",
+    "twoNames": "{{first}} en {{second}}",
+    "moreNames": "{{names}} +{{count}} meer",
+    "noLocation": "Geen locatie ingesteld",
+    "syncedFrom": "Gesynchroniseerd vanuit",
+    "join": "Deelnemen aan vergadering",
+    "noLink": "Deze afspraak heeft geen vergaderlink.",
+    "addLinkHint": "Voeg er een toe als je hem bewerkt.",
+    "deleteTitle": "Deze afspraak verwijderen?",
+    "deleteDescription": "\"{{title}}\" wordt uit je agenda verwijderd, en uit Google Agenda als die gekoppeld is.",
+    "deleteConfirm": "Afspraak verwijderen",
+    "deleted": "Afspraak verwijderd",
+    "deleteFailed": "Kan deze afspraak niet verwijderen"
+  },
+  "calendarViews": {
+    "day": "Dag",
+    "week": "Week",
+    "month": "Maand"
+  },
+  "addTaskFlow": {
+    "choose": "Kies een project",
+    "noMatch": "Geen projecten gevonden."
+  },
+  "calendarGrid": {
+    "deadline": "Projectdeadline"
+  },
+  "compose": {
+    "checkingSender": "Controleren vanaf welke mailbox dit wordt verstuurd…",
+    "sendingAs": "Verzenden als <strong>{{address}}</strong> via {{provider}}. Het verschijnt in je eigen map Verzonden.",
+    "viaSmtp": "Er is geen mailbox verbonden, dus dit wordt verstuurd via {{provider}} met jouw adres als Reply-To. Verbind er een via <settings>Instellingen → Integraties</settings> om vanaf je eigen adres te versturen.",
+    "noMailbox": "Er is nog geen mailbox om via te versturen, dus dit kan alleen als concept worden opgeslagen. Verbind er een via <settings>Instellingen → Integraties</settings>.",
+    "sent": "Verzonden",
+    "sendFailed": "Kan deze e-mail niet versturen",
+    "draftSaved": "Opgeslagen in Concepten",
+    "draftFailed": "Kan dit concept niet opslaan",
+    "newTitle": "Nieuwe e-mail",
+    "to": "Aan",
+    "subject": "Onderwerp",
+    "message": "Bericht",
+    "saveDraft": "Concept opslaan",
+    "sending": "Versturen…",
+    "send": "Versturen"
+  },
+  "emailReader": {
+    "filed": "Opgeslagen bij het project",
+    "unfiled": "Verwijderd uit het project",
+    "fileFailed": "Kan deze e-mail niet opslaan",
+    "to": "Aan {{to}}",
+    "starred": "Met ster",
+    "star": "Ster",
+    "fileToProject": "Opslaan bij project",
+    "openIn": "Openen in {{provider}}",
+    "imagesHidden": "Afbeeldingen zijn verborgen zodat de afzender niet ziet wanneer je deze e-mail opent.",
+    "showImages": "Afbeeldingen tonen",
+    "openFailed": "Kan deze e-mail niet openen",
+    "frameTitle": "E-mail: {{subject}}"
+  },
+  "mailRow": {
+    "select": "E-mail van {{name}} selecteren"
+  },
+  "comments": {
+    "postFailed": "Kan die reactie niet plaatsen",
+    "editFailed": "Kan die wijziging niet opslaan",
+    "deleteFailed": "Kan die reactie niet verwijderen",
+    "title": "Reacties",
+    "placeholder": "Reactie toevoegen…",
+    "submit": "Reageren"
+  },
+  "confirm": {
+    "typeToConfirm": "Typ \"{{phrase}}\" om te bevestigen",
+    "wait": "Even geduld…",
+    "confirm": "Bevestigen"
+  },
+  "timezone": {
+    "search": "Tijdzone zoeken…",
+    "none": "Geen tijdzone gevonden."
+  },
+  "datePicker": {
+    "placeholder": "Kies een datum"
+  },
+  "folderPage": {
+    "addProjects": "Projecten toevoegen",
+    "remove": "Uit map verwijderen",
+    "removed": "{{name}} verwijderd uit {{folder}}",
+    "removeFailed": "Kan {{name}} niet uit deze map verwijderen"
+  },
+  "documentsPage": {
+    "title": "Documenten"
+  },
+  "billing": {
+    "title": "Facturatie",
+    "description": "Beheer je abonnement en betaalgegevens. Binnenkort beschikbaar."
+  },
+  "logout": {
+    "failed": "Kan niet uitloggen",
+    "tryAgain": "Probeer het opnieuw.",
+    "done": "Uitgelogd"
   }
 }

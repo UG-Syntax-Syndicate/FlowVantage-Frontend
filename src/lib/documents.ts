@@ -1,5 +1,6 @@
 import { File, FileImage, FileSpreadsheet, FileText } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import i18n from '../i18n'
 
 export const DOCUMENT_ACCEPTED_TYPES =
   'application/pdf,text/csv,.csv,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*'
@@ -27,10 +28,10 @@ export function validateDocumentFile(file: File): string | null {
   const isImage = file.type.startsWith('image/')
   const hasAllowedExtension = ALLOWED_DOCUMENT_EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(ext))
   if (!isImage && !ALLOWED_DOCUMENT_MIME_TYPES.has(file.type) && !hasAllowedExtension) {
-    return 'Please choose a PDF, Word document, CSV, or image file.'
+    return i18n.t('files.documentType')
   }
   if (file.size > DOCUMENT_UPLOAD_MAX_BYTES) {
-    return `File must be smaller than ${Math.round(DOCUMENT_UPLOAD_MAX_BYTES / (1024 * 1024))}MB.`
+    return i18n.t('files.documentSize', { size: Math.round(DOCUMENT_UPLOAD_MAX_BYTES / (1024 * 1024)) })
   }
   return null
 }

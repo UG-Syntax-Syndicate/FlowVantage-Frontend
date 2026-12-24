@@ -4,6 +4,7 @@ import { NOTE_COLORS } from '../../lib/noteColors'
 import { formatDateTime } from '../../lib/formatDate'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import { RichText } from './RichText'
+import { useTranslation } from 'react-i18next'
 
 interface ViewNoteModalProps {
   note: Note
@@ -14,6 +15,7 @@ interface ViewNoteModalProps {
 }
 
 export function ViewNoteModal({ note, projectName, onClose, onEdit, onDelete }: ViewNoteModalProps) {
+  const { t } = useTranslation()
   const meta = NOTE_COLORS[note.color]
 
   return (
@@ -30,7 +32,7 @@ export function ViewNoteModal({ note, projectName, onClose, onEdit, onDelete }: 
                 <button
                   type="button"
                   onClick={onEdit}
-                  aria-label="Edit note"
+                  aria-label={t('noteForm.editTitle')}
                   className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-slate-700"
                 >
                   <Pencil size={15} />
@@ -40,7 +42,7 @@ export function ViewNoteModal({ note, projectName, onClose, onEdit, onDelete }: 
                 <button
                   type="button"
                   onClick={onDelete}
-                  aria-label="Delete note"
+                  aria-label={t('noteForm.delete')}
                   className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-rose-50 hover:text-rose-600"
                 >
                   <Trash2 size={15} />
@@ -49,7 +51,7 @@ export function ViewNoteModal({ note, projectName, onClose, onEdit, onDelete }: 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t('common.close')}
                 className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-slate-700"
               >
                 <X size={16} />

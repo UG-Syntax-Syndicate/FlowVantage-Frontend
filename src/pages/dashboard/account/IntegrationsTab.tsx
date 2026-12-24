@@ -7,6 +7,7 @@ import {
 } from '../../../components/dashboard/account/integrationCatalogue'
 import { useConnections, useGoogleCalendarStatus, useWhatsAppPreferences } from '../../../hooks/useIntegrationsData'
 import { Skeleton } from '../../../components/ui/skeleton'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Account settings → Integrations: the index.
@@ -20,27 +21,29 @@ import { Skeleton } from '../../../components/ui/skeleton'
  * here, so a tile cannot claim something that is not true.
  */
 function StateBadge({ connected, configured }: { connected: boolean; configured: boolean }) {
+  const { t } = useTranslation()
   if (connected) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
         <Check size={11} strokeWidth={2.5} />
-        Connected
+        {t('integrations.state.connected')}
       </span>
     )
   }
   if (!configured) {
     return (
       <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-500">
-        Unavailable on this server
+        {t('integrations.state.unavailable')}
       </span>
     )
   }
   return (
-    <span className="rounded-full bg-accent-50 px-2.5 py-1 text-[11px] font-medium text-accent-700">Not connected</span>
+    <span className="rounded-full bg-accent-50 px-2.5 py-1 text-[11px] font-medium text-accent-700">{t('integrations.state.notConnected')}</span>
   )
 }
 
 export function IntegrationsTab() {
+  const { t } = useTranslation()
   const { data: connections = [], isLoading } = useConnections()
   const { data: googleStatus } = useGoogleCalendarStatus()
   const { data: whatsAppPreferences } = useWhatsAppPreferences()
@@ -77,10 +80,10 @@ export function IntegrationsTab() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Integrations</h2>
+        <h2 className="text-base font-semibold text-slate-900">{t('settingsNav.integrations')}</h2>
         <p className="mt-0.5 text-sm text-slate-500">
-          Connect the tools you already use. Choose one to set it up —{' '}
-          {isLoading ? 'checking what is connected…' : `${connectedCount} connected.`}
+          {t('integrations.intro')}{' '}
+          {isLoading ? t('integrations.checking') : t('integrations.connectedCount', { count: connectedCount })}
         </p>
       </div>
 
@@ -108,7 +111,7 @@ export function IntegrationsTab() {
                   <h3 className="truncate text-sm font-semibold text-slate-900">
                     {INTEGRATION_LABELS[id] ?? id}
                   </h3>
-                  <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-slate-500">{presentation.summary}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-slate-500">{t(presentation.summary)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     <StateBadge connected={state.connected} configured={state.configured} />
                     {state.connected && state.accountLabel && (

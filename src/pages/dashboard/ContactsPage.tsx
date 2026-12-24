@@ -147,7 +147,6 @@ export function ContactsPage() {
   }
 
   const bulkCount = selectedIds.size
-  const bulkNoun = bulkCount === 1 ? t('contacts.singular') : t('contacts.plural')
 
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
@@ -349,10 +348,9 @@ export function ContactsPage() {
             const result = await bulkDeleteContacts.mutateAsync([...selectedIds])
             // The server skips ids that were not the caller's or had already
             // gone, so report what actually happened rather than assuming.
-            const deletedNoun = result.deleted === 1 ? t('contacts.singular') : t('contacts.plural')
             showToast(
               'success',
-              t('contacts.bulkDelete.deletedToast', { count: result.deleted, noun: deletedNoun }),
+              t('contacts.bulkDelete.deletedToast', { count: result.deleted }),
               result.skipped > 0
                 ? t('contacts.bulkDelete.skippedToast', { count: result.skipped })
                 : undefined,
@@ -362,7 +360,7 @@ export function ContactsPage() {
           } catch (error) {
             showToast(
               'error',
-              t('contacts.bulkDelete.errorToast', { noun: bulkNoun }),
+              t('contacts.bulkDelete.errorToast', { count: bulkCount }),
               deleteErrorDescription(error, t),
             )
           }

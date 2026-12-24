@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import { AuthLayout } from '../../components/auth/AuthLayout'
 import { TwoFactorSetup } from '../../components/dashboard/account/TwoFactorSetup'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Shown once, right before a newly-created account first lands in the app —
@@ -12,6 +13,7 @@ import { TwoFactorSetup } from '../../components/dashboard/account/TwoFactorSetu
  * turn on two-factor authentication now or skip it for later.
  */
 export function SetupTwoFactorPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
   const next = (location.state as { next?: string } | null)?.next ?? '/dashboard'
@@ -27,10 +29,9 @@ export function SetupTwoFactorPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-50 text-accent-600">
             <ShieldCheck size={28} strokeWidth={1.75} />
           </div>
-          <h2 className="text-2xl font-semibold text-slate-900">Secure your account</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('auth.twoFactorSetup.title')}</h2>
           <p className="text-sm text-slate-500">
-            Add two-factor authentication for an extra layer of security every time you sign in. You can always turn
-            it on later from Account Settings.
+            {t('auth.twoFactorSetup.description')}
           </p>
 
           <button
@@ -38,14 +39,14 @@ export function SetupTwoFactorPage() {
             onClick={() => setStarted(true)}
             className="w-full rounded-xl bg-rail px-4 py-3 text-sm font-semibold text-white transition hover:bg-rail-hover"
           >
-            Enable two-factor authentication
+            {t('auth.twoFactorSetup.enable')}
           </button>
           <button
             type="button"
             onClick={goNext}
             className="w-full text-sm font-medium text-slate-500 hover:text-slate-700"
           >
-            Skip for now
+            {t('auth.twoFactorSetup.skip')}
           </button>
         </div>
       </AuthLayout>
@@ -63,7 +64,7 @@ export function SetupTwoFactorPage() {
             onClick={goNext}
             className="w-full rounded-xl bg-rail px-4 py-3 text-sm font-semibold text-white transition hover:bg-rail-hover"
           >
-            Continue
+            {t('common.continue')}
           </button>
         ) : (
           <button
@@ -71,7 +72,7 @@ export function SetupTwoFactorPage() {
             onClick={goNext}
             className="w-full text-sm font-medium text-slate-500 hover:text-slate-700"
           >
-            Skip for now
+            {t('auth.twoFactorSetup.skip')}
           </button>
         )}
       </div>

@@ -20,6 +20,7 @@ import { Textarea } from '../ui/textarea'
 import { Label } from '../ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 const STATUS_OPTIONS = Object.keys(PROJECT_STATUS_META) as ProjectStatus[]
 const PRIORITY_OPTIONS = Object.keys(PRIORITY_META) as Priority[]
@@ -36,6 +37,7 @@ interface EditProjectModalProps {
  * than offering a second way to change them.
  */
 export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
+  const { t } = useTranslation()
   const updateProject = useUpdateProject()
   const { activeWorkspace } = useWorkspace()
 
@@ -74,10 +76,10 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await updateProject.mutateAsync({ projectId: project.id, input: values })
-      showToast('success', 'Project updated')
+      showToast('success', t('projectForm.updated'))
       onClose()
     } catch {
-      showToast('error', 'Could not save this project')
+      showToast('error', t('projectForm.saveFailed'))
     }
   })
 
@@ -112,28 +114,28 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit project</DialogTitle>
+          <DialogTitle>{t('projectForm.editTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto">
           <div>
-            <Label>Name</Label>
-            <Input {...register('name')} className="mt-1" placeholder="Project name" />
-            {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+            <Label>{t('projectForm.name')}</Label>
+            <Input {...register('name')} className="mt-1" placeholder={t('onboarding.fields.projectName')} />
+            {errors.name && <p className="mt-1 text-xs text-rose-600">{t(errors.name.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Tagline</Label>
-            <Input {...register('tagline')} className="mt-1" placeholder="One line describing this project" />
+            <Label>{t('projectForm.tagline')}</Label>
+            <Input {...register('tagline')} className="mt-1" placeholder={t('projectForm.taglinePlaceholder')} />
           </div>
 
           <div>
-            <Label>Description</Label>
-            <Textarea {...register('description')} rows={3} className="mt-1 resize-none" placeholder="What is this project for?" />
+            <Label>{t('projectForm.description')}</Label>
+            <Textarea {...register('description')} rows={3} className="mt-1 resize-none" placeholder={t('projectForm.descriptionPlaceholder')} />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Status</Label>
+              <Label>{t('projectForm.status')}</Label>
               <Select value={selectedStatus} onValueChange={(value) => setValue('status', value as ProjectStatus, { shouldDirty: true })}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
@@ -148,7 +150,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
               </Select>
             </div>
             <div>
-              <Label>Priority</Label>
+              <Label>{t('projectForm.priority')}</Label>
               <Select value={selectedPriority} onValueChange={(value) => setValue('priority', value as Priority, { shouldDirty: true })}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
@@ -165,12 +167,12 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
           </div>
 
           <div>
-            <Label>Category</Label>
-            <Input {...register('category')} className="mt-1" placeholder="e.g. Marketing" />
+            <Label>{t('projectForm.category')}</Label>
+            <Input {...register('category')} className="mt-1" placeholder={t('projectForm.categoryPlaceholder')} />
           </div>
 
           <div>
-            <Label>Tags</Label>
+            <Label>{t('projectForm.tags')}</Label>
             <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-input px-2 py-1.5">
               {selectedTags.map((tag) => (
                 <span
@@ -181,7 +183,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
                   <button
                     type="button"
                     onClick={() => removeTag(tag)}
-                    aria-label={`Remove tag ${tag}`}
+                    aria-label={t('projectForm.removeTag', { tag })}
                     className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-primary/10"
                   >
                     <X size={11} />
@@ -193,7 +195,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
                 onChange={(event) => setTagDraft(event.target.value)}
                 onKeyDown={handleTagKeyDown}
                 onBlur={addTag}
-                placeholder={selectedTags.length === 0 ? 'e.g. launch, q4…' : ''}
+                placeholder={selectedTags.length === 0 ? t('projectForm.tagsPlaceholder') : ''}
                 className="min-w-[6rem] flex-1 bg-transparent py-0.5 text-sm outline-none placeholder:text-slate-400"
               />
             </div>
@@ -201,7 +203,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Start date</Label>
+              <Label>{t('projectForm.startDate')}</Label>
               <Input
                 type="date"
                 value={startDateStr}
@@ -215,7 +217,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
               />
             </div>
             <div>
-              <Label>Due date</Label>
+              <Label>{t('projectForm.dueDate')}</Label>
               <Input
                 type="date"
                 value={dueDateStr}
@@ -232,7 +234,7 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
 
           {activeWorkspace && !activeWorkspace.isPersonal && (
             <div>
-              <Label>Visibility</Label>
+              <Label>{t('projectForm.visibility')}</Label>
               <Select
                 value={selectedVisibility ?? 'private'}
                 onValueChange={(value) => setValue('visibility', value as ProjectVisibility, { shouldDirty: true })}
@@ -241,8 +243,8 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="private">Only me</SelectItem>
-                  <SelectItem value="workspace">Everyone in this workspace</SelectItem>
+                  <SelectItem value="private">{t('projectForm.onlyMe')}</SelectItem>
+                  <SelectItem value="workspace">{t('projectForm.everyone')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -250,10 +252,10 @@ export function EditProjectModal({ project, onClose }: EditProjectModalProps) {
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={updateProject.isPending} disabled={updateProject.isPending}>
-              {updateProject.isPending ? 'Saving…' : 'Save Changes'}
+              {updateProject.isPending ? t('common.saving') : t('common.saveChanges')}
             </Button>
           </div>
         </form>

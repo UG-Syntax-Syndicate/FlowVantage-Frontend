@@ -11,14 +11,16 @@ import { showToast } from '../../lib/toast'
 import { AuthLayout } from '../../components/auth/AuthLayout'
 import { AuthField } from '../../components/auth/AuthField'
 import { Alert } from '../../components/common/Alert'
+import { useTranslation } from 'react-i18next'
 
 const schema = z.object({
-  email: z.string().min(1, 'Email is required').email('Enter a valid email address'),
+  email: z.string().min(1, 'auth.validation.emailRequired').email('auth.validation.emailInvalid'),
 })
 
 type FormValues = z.infer<typeof schema>
 
 export function ForgotPasswordPage() {
+  const { t } = useTranslation()
   const [formError, setFormError] = useState('')
   const [sent, setSent] = useState(false)
 
@@ -43,39 +45,39 @@ export function ForgotPasswordPage() {
       }
     }
     // Always show success, even for unregistered emails, to avoid user enumeration.
-    showToast('success', 'Reset link sent', 'Check your inbox for the password reset link.')
+    showToast('success', t('auth.forgot.sentToast'), t('auth.forgot.sentToastHint'))
     setSent(true)
   }
 
   return (
     <AuthLayout>
       <div className="space-y-1.5">
-        <h2 className="text-3xl font-semibold text-slate-900">Reset your password</h2>
+        <h2 className="text-3xl font-semibold text-slate-900">{t('auth.forgot.title')}</h2>
         <p className="text-sm text-slate-500">
-          Enter your email and we&apos;ll send you a link to reset your password.
+          {t('auth.forgot.description')}
         </p>
       </div>
 
       {sent ? (
         <div className="mt-6 space-y-4">
           <Alert variant="success">
-            If an account exists for that email, a reset link has been sent.
+            {t('auth.forgot.sent')}
           </Alert>
           <Link
             to="/login"
             className="block w-full rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-50"
           >
-            Back to sign in
+            {t('auth.backToSignIn')}
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
           <AuthField
-            label="Email"
+            label={t('auth.email')}
             type="email"
             autoComplete="email"
-            placeholder="Example@email.com"
-            error={errors.email?.message}
+            placeholder={t('auth.emailPlaceholder')}
+            error={errors.email?.message && t(errors.email.message)}
             {...register('email')}
           />
 
@@ -87,11 +89,11 @@ export function ForgotPasswordPage() {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-rail px-4 py-3 font-semibold text-white transition hover:bg-rail-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting && <Loader2 size={16} className="animate-spin" />}
-            {isSubmitting ? 'Sending…' : 'Send reset link'}
+            {isSubmitting ? t('auth.forgot.submitting') : t('auth.forgot.submit')}
           </button>
 
           <Link to="/login" className="block text-center text-sm text-accent-600 hover:text-accent-700">
-            Back to sign in
+            {t('auth.backToSignIn')}
           </Link>
         </form>
       )}

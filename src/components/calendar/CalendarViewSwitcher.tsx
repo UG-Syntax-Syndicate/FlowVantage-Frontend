@@ -1,13 +1,14 @@
 import { CalendarDays, CalendarRange, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs'
+import { useTranslation } from 'react-i18next'
 
 export type CalendarViewMode = 'day' | 'week' | 'month'
 
 const VIEW_OPTIONS: { mode: CalendarViewMode; label: string; icon: LucideIcon }[] = [
-  { mode: 'day', label: 'Day', icon: Sun },
-  { mode: 'week', label: 'Week', icon: CalendarRange },
-  { mode: 'month', label: 'Month', icon: CalendarDays },
+  { mode: 'day', label: 'calendarViews.day', icon: Sun },
+  { mode: 'week', label: 'calendarViews.week', icon: CalendarRange },
+  { mode: 'month', label: 'calendarViews.month', icon: CalendarDays },
 ]
 
 interface CalendarViewSwitcherProps {
@@ -19,6 +20,7 @@ interface CalendarViewSwitcherProps {
 
 /** Visual clone of ViewSwitcher.tsx's TabsList styling, so this looks native next to it. */
 export function CalendarViewSwitcher({ viewMode, onChangeView, allowedViewModes, compact }: CalendarViewSwitcherProps) {
+  const { t } = useTranslation()
   const options = VIEW_OPTIONS.filter((o) => allowedViewModes.includes(o.mode))
   if (options.length <= 1) return null
 
@@ -34,7 +36,7 @@ export function CalendarViewSwitcher({ viewMode, onChangeView, allowedViewModes,
             }`}
           >
             <Icon size={compact ? 14 : 16} strokeWidth={1.9} />
-            <span className="hidden sm:inline">{label}</span>
+            <span className="hidden sm:inline">{t(label)}</span>
           </TabsTrigger>
         ))}
       </TabsList>

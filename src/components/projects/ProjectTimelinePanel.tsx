@@ -13,6 +13,8 @@ import {
 import { formatShortDate } from '../../lib/formatDate'
 import { isTaskOverdue } from '../../lib/taskStats'
 import type { Task } from '../../types/project'
+import { useTranslation } from 'react-i18next'
+import i18n from '../../i18n'
 
 type SortKey = 'progress' | 'due' | 'name'
 
@@ -34,7 +36,8 @@ interface Phase {
   overdue: boolean
 }
 
-const UNTAGGED = 'Untagged'
+/** Sentinel for tasks without a tag; translated where it is shown. */
+const UNTAGGED = '__untagged__'
 
 function buildPhases(tasks: Task[]): Phase[] {
   const byTag = new Map<string, Task[]>()
@@ -68,12 +71,12 @@ function buildPhases(tasks: Task[]): Phase[] {
 }
 
 function phaseStatus(phase: Phase): { label: string; className: string } {
-  if (phase.progress === 100) return { label: 'Completed', className: 'bg-emerald-50 text-emerald-700' }
-  if (phase.overdue) return { label: 'Overdue', className: 'bg-rose-50 text-rose-700' }
+  if (phase.progress === 100) return { label: i18n.t('timeline.completed'), className: 'bg-emerald-50 text-emerald-700' }
+  if (phase.overdue) return { label: i18n.t('timeline.overdue'), className: 'bg-rose-50 text-rose-700' }
   if (phase.completed > 0 || phase.tasks.some((task) => task.status !== 'todo')) {
-    return { label: 'In Progress', className: 'bg-accent-100 text-accent-700' }
+    return { label: i18n.t('timeline.inProgress'), className: 'bg-accent-100 text-accent-700' }
   }
-  return { label: 'Not started', className: 'bg-slate-100 text-slate-500' }
+  return { label: i18n.t('timeline.notStarted'), className: 'bg-slate-100 text-slate-500' }
 }
 
 interface ProjectTimelinePanelProps {
@@ -81,6 +84,7 @@ interface ProjectTimelinePanelProps {
 }
 
 export function ProjectTimelinePanel({ tasks }: ProjectTimelinePanelProps) {
+  const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<SortKey>('due')
   const [hideCompleted, setHideCompleted] = useState(false)
 
@@ -107,36 +111,36 @@ export function ProjectTimelinePanel({ tasks }: ProjectTimelinePanelProps) {
         <div className="flex items-center gap-1 text-slate-400">
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Sort phases"
+              aria-label={t('timeline.sort')}
               className="rounded-lg p-1.5 outline-none hover:bg-slate-100 hover:text-slate-600"
             >
               <ArrowDownUp size={15} strokeWidth={2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('timeline.sortBy')}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={sortKey} onValueChange={(value) => setSortKey(value as SortKey)}>
-                <DropdownMenuRadioItem value="due">Due date</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="progress">Progress</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="due">{t('projectForm.dueDate')}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="progress">{t('timeline.progress')}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="name">{t('projectForm.name')}</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Filter phases"
+              aria-label={t('timeline.filter')}
               className="rounded-lg p-1.5 outline-none hover:bg-slate-100 hover:text-slate-600"
             >
               <Filter size={15} strokeWidth={2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Show</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('timeline.show')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuCheckboxItem
                 checked={hideCompleted}
                 onCheckedChange={(checked) => setHideCompleted(Boolean(checked))}
               >
-                Hide completed phases
+                {t('timeline.hideCompleted')}
               </DropdownMenuCheckboxItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -147,25 +151,26 @@ export function ProjectTimelinePanel({ tasks }: ProjectTimelinePanelProps) {
         <div className="flex flex-col items-center gap-2 py-10 text-center">
           <ListTree size={22} strokeWidth={1.8} className="text-slate-300" aria-hidden="true" />
           <p className="text-sm font-medium text-slate-600">
-            {tasks.length === 0 ? 'No tasks yet' : 'Every phase is complete'}
+            {tasks.length === 0 ? t('timeline.noTasks') : t('timeline.allComplete')}
           </p>
           <p className="max-w-[18rem] text-xs text-slate-400">
             {tasks.length === 0
-              ? 'Add tasks to this project and tag them, and each tag becomes a phase here.'
-              : 'Clear the filter to see the finished phases again.'}
+              ? t('timeline.noTasksHint')
+              : t('timeline.allCompleteHint')}
           </p>
         </div>
       ) : (
         <ol className="flex flex-col gap-3">
           {phases.map((phase) => {
             const status = phaseStatus(phase)
+            const phaseName = phase.name === UNTAGGED ? t('timeline.untagged') : phase.name
             return (
               <li
                 key={phase.name}
                 className="rounded-xl border border-line bg-surface/60 px-4 py-3.5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-slate-900">{phase.name}</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">{phaseName}</h3>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${status.className}`}
                   >
@@ -180,7 +185,7 @@ export function ProjectTimelinePanel({ tasks }: ProjectTimelinePanelProps) {
                   aria-valuenow={phase.progress}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-label={`${phase.name} progress`}
+                  aria-label={t('timeline.phaseProgress', { name: phaseName })}
                 >
                   <div
                     className="h-full rounded-full bg-primary transition-[width] duration-500"
@@ -189,8 +194,8 @@ export function ProjectTimelinePanel({ tasks }: ProjectTimelinePanelProps) {
                 </div>
 
                 <p className="mt-1.5 text-[11px] text-slate-400">
-                  {phase.completed} of {phase.tasks.length} done
-                  {phase.endDate && ` · ends ${formatShortDate(phase.endDate)}`}
+                  {t('timeline.done', { done: phase.completed, total: phase.tasks.length })}
+                  {phase.endDate && ` · ${t('timeline.ends', { date: formatShortDate(phase.endDate) })}`}
                 </p>
 
                 <ol className="mt-3 flex list-inside list-decimal flex-col gap-1">

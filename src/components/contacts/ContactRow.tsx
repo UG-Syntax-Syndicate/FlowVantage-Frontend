@@ -4,6 +4,7 @@ import { CONTACT_STAGE_META, CONTACT_STATUS_META } from '../../types/statusMeta'
 import { Avatar } from '../common/Avatar'
 import { TableCell, TableRow } from '../ui/table'
 import { Checkbox } from '../ui/checkbox'
+import { useTranslation } from 'react-i18next'
 
 interface ContactRowProps {
   contact: Contact
@@ -16,13 +17,14 @@ interface ContactRowProps {
 }
 
 export function ContactRow({ contact, selected, onToggleSelect, onView, onEdit, onDelete, onEmail }: ContactRowProps) {
+  const { t } = useTranslation()
   const statusMeta = CONTACT_STATUS_META[contact.status]
   const stageMeta = CONTACT_STAGE_META[contact.stage]
 
   return (
     <TableRow className={selected ? 'bg-accent-50/40' : ''}>
       <TableCell className="w-10 pl-4">
-        <Checkbox checked={selected} onCheckedChange={onToggleSelect} aria-label={`Select ${contact.contactName}`} />
+        <Checkbox checked={selected} onCheckedChange={onToggleSelect} aria-label={t('contactForm.select', { name: contact.contactName })} />
       </TableCell>
       <TableCell className="font-medium text-slate-900">{contact.company}</TableCell>
       <TableCell>
@@ -57,8 +59,8 @@ export function ContactRow({ contact, selected, onToggleSelect, onView, onEdit, 
             onClick={onEmail}
             // A contact with no email address has nothing to send to.
             disabled={!contact.email}
-            aria-label={contact.email ? `Email ${contact.contactName}` : `${contact.contactName} has no email address`}
-            title={contact.email ? `Email ${contact.contactName}` : 'No email address on file'}
+            aria-label={contact.email ? t('contactForm.emailName', { name: contact.contactName }) : t('contactForm.hasNoEmail', { name: contact.contactName })}
+            title={contact.email ? t('contactForm.emailName', { name: contact.contactName }) : t('contactForm.noEmailOnFile')}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
           >
             <Mail size={15} strokeWidth={1.9} />
@@ -66,7 +68,7 @@ export function ContactRow({ contact, selected, onToggleSelect, onView, onEdit, 
           <button
             type="button"
             onClick={onEdit}
-            aria-label={`Edit ${contact.contactName}`}
+            aria-label={t('contactForm.editName', { name: contact.contactName })}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <Pencil size={15} strokeWidth={1.9} />
@@ -74,7 +76,7 @@ export function ContactRow({ contact, selected, onToggleSelect, onView, onEdit, 
           <button
             type="button"
             onClick={onDelete}
-            aria-label={`Delete ${contact.contactName}`}
+            aria-label={t('contactForm.deleteName', { name: contact.contactName })}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"
           >
             <Trash2 size={15} strokeWidth={1.9} />
@@ -82,7 +84,7 @@ export function ContactRow({ contact, selected, onToggleSelect, onView, onEdit, 
           <button
             type="button"
             onClick={onView}
-            aria-label={`View ${contact.contactName}`}
+            aria-label={t('contactForm.viewName', { name: contact.contactName })}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <ChevronRight size={15} strokeWidth={1.9} />

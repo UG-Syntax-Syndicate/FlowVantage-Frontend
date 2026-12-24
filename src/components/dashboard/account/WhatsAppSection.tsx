@@ -20,6 +20,7 @@ import { WHATSAPP_EVENT_LABELS, type WhatsAppEvent } from '../../../types/integr
 import { logAuditEvent } from '../../../lib/auditLog'
 import { useAuth } from '../../../hooks/useAuth'
 import { showToast } from '../../../lib/toast'
+import { Trans, useTranslation } from 'react-i18next'
 
 /** E.164, matching the pattern notifications.service.js validates against, so the client rejects what the server would. */
 const E164 = /^\+[1-9]\d{7,14}$/
@@ -38,6 +39,7 @@ const RESEND_SECONDS = 60
  * fail. Both are honoured.
  */
 export function WhatsAppSection() {
+  const { t } = useTranslation()
   const { currentUser } = useAuth()
   const { data, isLoading } = useWhatsAppPreferences()
   const startVerification = useStartWhatsAppVerification()
@@ -50,9 +52,9 @@ export function WhatsAppSection() {
     try {
       await disconnectWhatsApp.mutateAsync()
       setConfirmingDisconnect(false)
-      showToast('success', 'WhatsApp disconnected', 'Your number has been removed.')
+      showToast('success', t('whatsapp.disconnected'), t('whatsapp.disconnectedHint'))
     } catch {
-      showToast('error', 'Could not disconnect WhatsApp')
+      showToast('error', t('whatsapp.disconnectFailed'))
     }
   }
 
@@ -86,11 +88,11 @@ export function WhatsAppSection() {
       // number can still complete the flow.
       showToast(
         'success',
-        'Verification code sent over WhatsApp',
-        result.code ? `Development code: ${result.code}` : undefined,
+        t('whatsapp.codeSent'),
+        result.code ? t('whatsapp.devCode', { code: result.code }) : undefined,
       )
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not send a verification code')
+      showToast('error', error instanceof Error ? error.message : t('whatsapp.codeSendFailed'))
     }
   }
 
@@ -100,9 +102,9 @@ export function WhatsAppSection() {
       setCode('')
       setCodeSent(false)
       if (currentUser) void logAuditEvent(currentUser.uid, 'whatsapp_number_verified')
-      showToast('success', 'Number verified. WhatsApp notifications are on.')
+      showToast('success', t('whatsapp.verified'))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'That code is not correct')
+      showToast('error', error instanceof Error ? error.message : t('whatsapp.codeWrong'))
     }
   }
 
@@ -111,9 +113,9 @@ export function WhatsAppSection() {
     try {
       await updatePreferences.mutateAsync({ enabled })
       if (currentUser) void logAuditEvent(currentUser.uid, 'whatsapp_notifications_toggled', { enabled })
-      showToast('success', enabled ? 'WhatsApp notifications on' : 'WhatsApp notifications off')
+      showToast('success', enabled ? t('whatsapp.on') : t('whatsapp.off'))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not save that')
+      showToast('error', error instanceof Error ? error.message : t('whatsapp.saveFailed'))
     } finally {
       setSavingEvent(null)
     }
@@ -128,7 +130,7 @@ export function WhatsAppSection() {
     try {
       await updatePreferences.mutateAsync({ events: next })
     } catch {
-      showToast('error', 'Could not save that preference')
+      showToast('error', t('notificationPrefs.saveFailed'))
     } finally {
       setSavingEvent(null)
     }
@@ -146,21 +148,22 @@ export function WhatsAppSection() {
             {preferences.verified && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
                 <BadgeCheck size={12} strokeWidth={2.4} />
-                Verified
+                {t('whatsapp.verifiedBadge')}
               </span>
             )}
           </div>
           <p className="text-sm text-slate-500">
-            Get project updates on WhatsApp — status changes, assignments, deadlines and messages.
+            {t('whatsapp.description')}
           </p>
         </div>
       </div>
 
       {!preferences.whatsappConfigured && (
         <Alert variant="info">
-          This deployment has no WhatsApp credentials configured, so nothing can be delivered yet. You can still set
-          your preferences — see <span className="font-medium">docs/deployment.md</span> for the Meta app setup an
-          administrator needs to complete.
+          <Trans
+            i18nKey="whatsapp.notConfigured"
+            components={{ code: <span className="font-medium" /> }}
+          />
         </Alert>
       )}
 
@@ -181,10 +184,10 @@ export function WhatsAppSection() {
                 setPhone('')
                 // Changing the number voids the old verification server-side,
                 // since consent for one number does not carry to another.
-                showToast('info', 'Enter a new number below and verify it to switch.')
+                showToast('info', t('whatsapp.changeHint'))
               }}
             >
-              Change number
+              {t('whatsapp.changeNumber')}
             </Button>
           </div>
         ) : null}
@@ -192,7 +195,7 @@ export function WhatsAppSection() {
         {!preferences.verified || phone.length > 0 || codeSent ? (
           <>
             <div>
-              <Label htmlFor="whatsapp-phone">WhatsApp number</Label>
+              <Label htmlFor="whatsapp-phone">{t('whatsapp.number')}</Label>
               <Input
                 id="whatsapp-phone"
                 value={phone}
@@ -203,11 +206,11 @@ export function WhatsAppSection() {
                 autoComplete="tel"
               />
               <p className="mt-1 text-xs text-slate-400">
-                Include the country code. Nothing is ever sent to an unverified number.
+                {t('whatsapp.numberHint')}
               </p>
               {phone.length > 0 && !phoneValid && (
                 <p className="mt-1 text-xs text-rose-600">
-                  Use the full international format, starting with “+”.
+                  {t('onboarding.validation.phoneFormat')}
                 </p>
               )}
             </div>
@@ -220,12 +223,12 @@ export function WhatsAppSection() {
                 loading={startVerification.isPending}
                 onClick={sendCode}
               >
-                Send verification code
+                {t('whatsapp.sendCode')}
               </Button>
             ) : (
               <div className="space-y-3">
                 <div>
-                  <Label>Six-digit code</Label>
+                  <Label>{t('whatsapp.sixDigit')}</Label>
                   <div className="mt-1.5">
                     <OtpInput value={code} onChange={setCode} autoFocus disabled={confirmVerification.isPending} />
                   </div>
@@ -238,7 +241,7 @@ export function WhatsAppSection() {
                     loading={confirmVerification.isPending}
                     onClick={confirmCode}
                   >
-                    Verify
+                    {t('twoFactorChallenge.verify')}
                   </Button>
                   <ResendCountdownRing
                     active={!resendReady}
@@ -252,7 +255,7 @@ export function WhatsAppSection() {
                       onClick={sendCode}
                       className="text-xs font-medium text-slate-500 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Resend
+                      {t('auth.verify.resend')}
                     </button>
                   </ResendCountdownRing>
                 </div>
@@ -266,11 +269,11 @@ export function WhatsAppSection() {
       <div className="max-w-md space-y-3">
         <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-100 px-4 py-3">
           <div>
-            <p className="text-sm font-medium text-slate-800">WhatsApp notifications</p>
+            <p className="text-sm font-medium text-slate-800">{t('whatsapp.notifications')}</p>
             <p className="text-xs text-slate-500">
               {preferences.verified
-                ? 'The master switch for everything below.'
-                : 'Verify a number first — this cannot be turned on without one.'}
+                ? t('whatsapp.masterSwitch')
+                : t('whatsapp.verifyFirst')}
             </p>
           </div>
           <Switch
@@ -282,7 +285,7 @@ export function WhatsAppSection() {
 
         <fieldset disabled={!preferences.enabled} className="space-y-2 disabled:opacity-55">
           <legend className="pb-1 text-xs font-semibold tracking-wide text-slate-400 uppercase">
-            Which updates
+            {t('whatsapp.whichUpdates')}
           </legend>
           {preferences.availableEvents.map((event) => {
             const meta = WHATSAPP_EVENT_LABELS[event]
@@ -292,8 +295,8 @@ export function WhatsAppSection() {
                 className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-slate-100 px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-medium text-slate-800">{meta?.label ?? event}</p>
-                  <p className="text-xs text-slate-500">{meta?.description ?? ''}</p>
+                  <p className="text-sm font-medium text-slate-800">{t(`whatsapp.events.${event.replace('.', '_')}.label`, { defaultValue: meta?.label ?? event })}</p>
+                  <p className="text-xs text-slate-500">{t(`whatsapp.events.${event.replace('.', '_')}.description`, { defaultValue: meta?.description ?? '' })}</p>
                 </div>
                 <input
                   type="checkbox"
@@ -320,16 +323,16 @@ export function WhatsAppSection() {
             className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
           >
             <Unlink size={14} strokeWidth={2} />
-            Disconnect WhatsApp
+            {t('whatsapp.disconnect')}
           </Button>
         </div>
       )}
 
       <ConfirmDialog
         open={confirmingDisconnect}
-        title="Disconnect WhatsApp?"
-        description="Your phone number, its verification and your notification choices will be deleted. Reconnecting means verifying the number again."
-        confirmLabel="Disconnect"
+        title={t('whatsapp.disconnectTitle')}
+        description={t('whatsapp.disconnectDescription')}
+        confirmLabel={t('integrations.connect.disconnect')}
         danger
         loading={disconnectWhatsApp.isPending}
         onCancel={() => setConfirmingDisconnect(false)}
@@ -338,10 +341,7 @@ export function WhatsAppSection() {
 
       {!preferences.groupMessagingAvailable && (
         <Alert variant="info">
-          <span className="font-medium">Project groups are not available yet.</span> Posting into a WhatsApp group
-          needs an Official Business Account, caps a group at 8 participants and has no way to add people
-          programmatically. Until that approval lands, updates go to each member directly — which reaches everyone,
-          with no cap. You can still link a group on a project so the configuration is ready.
+          <Trans i18nKey="whatsapp.groupsUnavailable" components={{ strong: <span className="font-medium" /> }} />
         </Alert>
       )}
     </section>

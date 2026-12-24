@@ -17,6 +17,7 @@ import { addDays, startOfWeek, toDateOnly } from '../../lib/calendarDate'
 import type { CalendarEvent, CalendarMeetingEvent, CalendarTaskEvent, CalendarTodoEvent } from '../../types/calendarEvent'
 import type { Meeting } from '../../types/project'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 const DEFAULT_VIEW_MODES: CalendarViewMode[] = ['month', 'week', 'day']
 
@@ -44,6 +45,7 @@ export function CalendarBoard({
   initialViewMode = 'month',
   className = '',
 }: CalendarBoardProps) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [viewMode, setViewMode] = useState<CalendarViewMode>(allowedViewModes.includes(initialViewMode) ? initialViewMode : allowedViewModes[0])
   const [colorMode, setColorMode] = useState<CalendarColorMode>('project')
@@ -134,13 +136,13 @@ export function CalendarBoard({
 
       <ConfirmDialog
         open={Boolean(deletingMeeting)}
-        title="Delete this event?"
+        title={t('eventDetail.deleteTitle')}
         description={
           deletingMeeting
-            ? `"${deletingMeeting.title}" will be removed from your calendar, and from Google Calendar if it is linked.`
+            ? t('eventDetail.deleteDescription', { title: deletingMeeting.title })
             : ''
         }
-        confirmLabel="Delete event"
+        confirmLabel={t('eventDetail.deleteConfirm')}
         danger
         loading={deleteMeeting.isPending}
         onCancel={() => setDeletingMeeting(null)}
@@ -148,10 +150,10 @@ export function CalendarBoard({
           if (!deletingMeeting) return
           try {
             await deleteMeeting.mutateAsync(deletingMeeting.id)
-            showToast('success', 'Event deleted')
+            showToast('success', t('eventDetail.deleted'))
             setDeletingMeeting(null)
           } catch {
-            showToast('error', 'Could not delete this event')
+            showToast('error', t('eventDetail.deleteFailed'))
           }
         }}
       />

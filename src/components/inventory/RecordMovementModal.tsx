@@ -18,6 +18,7 @@ import { useInventoryLocations, useRecordMovement } from '../../hooks/useInvento
 import { useProjects } from '../../features/projects/hooks'
 import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface RecordMovementModalProps {
   items: InventoryItem[]
@@ -30,11 +31,11 @@ const NONE = 'none'
 
 /** Why a movement is being recorded, in the user's terms rather than the ledger's. */
 const KIND_HELP: Record<RecordableMovementKind, string> = {
-  receipt: 'Stock arriving from a supplier.',
-  issue: 'Stock taken out, usually for a project.',
-  return: 'Unused stock coming back in.',
-  adjustment: 'A stock-take correction. Enter a negative number to reduce.',
-  write_off: 'Damaged, lost or scrapped.',
+  receipt: 'inventoryForm.kindHelp.receipt',
+  issue: 'inventoryForm.kindHelp.issue',
+  return: 'inventoryForm.kindHelp.return',
+  adjustment: 'inventoryForm.kindHelp.adjustment',
+  write_off: 'inventoryForm.kindHelp.write_off',
 }
 
 /**
@@ -47,6 +48,7 @@ const KIND_HELP: Record<RecordableMovementKind, string> = {
  * and the help text says so.
  */
 export function RecordMovementModal({ items, initialItemId, onClose }: RecordMovementModalProps) {
+  const { t } = useTranslation()
   const recordMovement = useRecordMovement()
   const { data: locations = [] } = useInventoryLocations()
   const { data: projects = [] } = useProjects()
@@ -81,7 +83,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
     } catch (error) {
       // Worth surfacing verbatim: the backend refuses to take more than is on
       // hand and says exactly how much there is.
-      showToast('error', error instanceof Error ? error.message : 'Could not record this movement')
+      showToast('error', error instanceof Error ? error.message : t('inventoryForm.recordFailed'))
     }
   })
 
@@ -89,15 +91,15 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Record stock movement</DialogTitle>
+          <DialogTitle>{t('inventoryForm.recordTitle')}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Item</Label>
+            <Label>{t('inventory.columns.item')}</Label>
             <Select value={itemId} onValueChange={(value) => setValue('itemId', value)}>
               <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Pick an item" />
+                <SelectValue placeholder={t('validation.pickItem')} />
               </SelectTrigger>
               <SelectContent className="max-h-72">
                 {items.map((item) => (
@@ -108,7 +110,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
                 ))}
               </SelectContent>
             </Select>
-            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{errors.itemId.message}</p>}
+            {errors.itemId && <p className="mt-1 text-xs text-rose-600">{t(errors.itemId.message ?? '')}</p>}
             {selectedItem && (
               <p className="mt-1 text-xs text-slate-400">
                 {formatQuantity(selectedItem.onHand)} {selectedItem.unit} in hand, {formatQuantity(selectedItem.available)} available
@@ -118,7 +120,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Movement</Label>
+              <Label>{t('inventoryForm.movement')}</Label>
               <Select value={kind} onValueChange={(value) => setValue('kind', value as RecordableMovementKind)}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
@@ -133,7 +135,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
               </Select>
             </div>
             <div>
-              <Label>Quantity</Label>
+              <Label>{t('inventoryForm.quantity')}</Label>
               <Input
                 {...register('quantity')}
                 type="number"
@@ -141,15 +143,15 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
                 min={kind === 'adjustment' ? undefined : 0}
                 className="mt-1"
               />
-              {errors.quantity && <p className="mt-1 text-xs text-rose-600">{errors.quantity.message}</p>}
+              {errors.quantity && <p className="mt-1 text-xs text-rose-600">{t(errors.quantity.message ?? '')}</p>}
             </div>
           </div>
 
-          <p className="-mt-1 text-xs text-slate-400">{KIND_HELP[kind]}</p>
+          <p className="-mt-1 text-xs text-slate-400">{t(KIND_HELP[kind])}</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Location</Label>
+              <Label>{t('projectForm.location')}</Label>
               <Select
                 value={watch('locationId') || NONE}
                 onValueChange={(value) => setValue('locationId', value === NONE ? '' : value)}
@@ -158,7 +160,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={NONE}>Unspecified</SelectItem>
+                  <SelectItem value={NONE}>{t('inventoryForm.unspecified')}</SelectItem>
                   {locations.map((location) => (
                     <SelectItem key={location.id} value={location.id}>
                       {location.name}
@@ -168,7 +170,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
               </Select>
             </div>
             <div>
-              <Label>Project</Label>
+              <Label>{t('taskDetail.project')}</Label>
               <Select
                 value={watch('projectId') || NONE}
                 onValueChange={(value) => setValue('projectId', value === NONE ? '' : value)}
@@ -177,7 +179,7 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
-                  <SelectItem value={NONE}>No project</SelectItem>
+                  <SelectItem value={NONE}>{t('inventoryForm.noProject')}</SelectItem>
                   {projects.map((project) => (
                     <SelectItem key={project.id} value={project.id}>
                       {project.name}
@@ -190,16 +192,16 @@ export function RecordMovementModal({ items, initialItemId, onClose }: RecordMov
           </div>
 
           <div>
-            <Label>Note</Label>
+            <Label>{t('inventoryForm.note')}</Label>
             <Textarea {...register('note')} rows={2} className="mt-1 resize-none" placeholder="Delivery note number, who collected it…" />
           </div>
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={recordMovement.isPending} disabled={recordMovement.isPending}>
-              Record movement
+              {t('inventoryForm.record')}
             </Button>
           </div>
         </form>

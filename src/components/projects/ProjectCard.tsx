@@ -4,6 +4,7 @@ import { Folder as FolderIcon, MoreHorizontal } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import { cn } from '../../lib/utils'
 import type { Project } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 export interface ProjectCardAction {
   label: string
@@ -19,6 +20,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, actions = [] }: ProjectCardProps) {
+  const { t } = useTranslation()
   return (
     // The menu sits beside the link, not inside it: a button inside a link is
     // invalid and its clicks would also open the project.
@@ -56,7 +58,7 @@ export function ProjectCard({ project, actions = [] }: ProjectCardProps) {
       {actions.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger
-            aria-label={`Actions for ${project.name}`}
+            aria-label={t('projectCard.actions', { name: project.name })}
             // Always visible on touch screens, which have no hover.
             className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white/90 text-slate-600 shadow-sm outline-none backdrop-blur transition hover:bg-white hover:text-slate-900 focus-visible:opacity-100 data-[state=open]:opacity-100 lg:opacity-0 lg:group-hover/card:opacity-100"
           >

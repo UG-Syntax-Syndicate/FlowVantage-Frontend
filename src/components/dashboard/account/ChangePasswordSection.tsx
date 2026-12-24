@@ -10,14 +10,15 @@ import { showToast } from '../../../lib/toast'
 import { useAuth } from '../../../hooks/useAuth'
 import { Alert } from '../../common/Alert'
 import { ReauthModal } from './ReauthModal'
+import { useTranslation } from 'react-i18next'
 
 const schema = z
   .object({
-    newPassword: z.string().min(12, 'Password must be at least 12 characters'),
-    confirmPassword: z.string().min(1, 'Confirm your new password'),
+    newPassword: z.string().min(12, 'auth.validation.passwordLength'),
+    confirmPassword: z.string().min(1, 'changePassword.confirmRequired'),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'auth.validation.mismatch',
     path: ['confirmPassword'],
   })
 
@@ -29,6 +30,7 @@ interface ChangePasswordSectionProps {
 }
 
 export function ChangePasswordSection({ compact = false }: ChangePasswordSectionProps) {
+  const { t } = useTranslation()
   const { currentUser } = useAuth()
   const [reauthOpen, setReauthOpen] = useState(false)
   const [pendingValues, setPendingValues] = useState<FormValues | null>(null)
@@ -44,7 +46,7 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
   if (!currentUser?.providerData.some((p) => p.providerId === 'password')) {
     const noPasswordMessage = (
       <p className="text-sm text-slate-500">
-        You sign in with a Google or Microsoft account, so there&apos;s no Flow Vantage password to change.
+        {t('changePassword.noPassword')}
       </p>
     )
     if (compact) {
@@ -52,7 +54,7 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
     }
     return (
       <section className="space-y-2 border-b border-slate-100 py-8">
-        <h2 className="text-base font-semibold text-slate-900">Password</h2>
+        <h2 className="text-base font-semibold text-slate-900">{t('auth.password')}</h2>
         {noPasswordMessage}
       </section>
     )
@@ -70,7 +72,7 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
     try {
       await updatePassword(currentUser, pendingValues.newPassword)
       await logAuditEvent(currentUser.uid, 'password_changed')
-      showToast('success', 'Your password has been updated.')
+      showToast('success', t('changePassword.updated'))
       reset()
     } catch (caught) {
       setError(getAuthErrorMessage(caught))
@@ -83,15 +85,15 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
     <>
       {!compact && (
         <div>
-          <h2 className="text-base font-semibold text-slate-900">Password</h2>
-          <p className="text-sm text-slate-500">Choose a strong password you don&apos;t use elsewhere.</p>
+          <h2 className="text-base font-semibold text-slate-900">{t('auth.password')}</h2>
+          <p className="text-sm text-slate-500">{t('changePassword.description')}</p>
         </div>
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="max-w-sm space-y-3">
         <div className="space-y-1.5">
           <label htmlFor="newPassword" className="text-sm font-medium text-slate-700">
-            New password
+            {t('auth.action.newPassword')}
           </label>
           <input
             id="newPassword"
@@ -100,12 +102,12 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
             {...register('newPassword')}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100"
           />
-          {errors.newPassword && <p className="text-sm text-rose-600">{errors.newPassword.message}</p>}
+          {errors.newPassword && <p className="text-sm text-rose-600">{t(errors.newPassword.message ?? '')}</p>}
         </div>
 
         <div className="space-y-1.5">
           <label htmlFor="confirmPassword" className="text-sm font-medium text-slate-700">
-            Confirm new password
+            {t('auth.action.confirmNewPassword')}
           </label>
           <input
             id="confirmPassword"
@@ -115,7 +117,7 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100"
           />
           {errors.confirmPassword && (
-            <p className="text-sm text-rose-600">{errors.confirmPassword.message}</p>
+            <p className="text-sm text-rose-600">{t(errors.confirmPassword.message ?? '')}</p>
           )}
         </div>
 
@@ -127,7 +129,7 @@ export function ChangePasswordSection({ compact = false }: ChangePasswordSection
           className="inline-flex items-center gap-1.5 rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-white hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting && <Loader2 size={14} className="animate-spin" />}
-          {isSubmitting ? 'Updating…' : 'Update password'}
+          {isSubmitting ? t('common.updating') : t('changePassword.submit')}
         </button>
       </form>
 

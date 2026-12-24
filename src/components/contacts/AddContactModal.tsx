@@ -11,6 +11,7 @@ import { Textarea } from '../ui/textarea'
 import { Label } from '../ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface AddContactModalProps {
   /** Omit to add a new contact; pass one to edit it in place. */
@@ -25,6 +26,7 @@ interface AddContactModalProps {
  * first_name/last_name columns imply.
  */
 export function AddContactModal({ contact, onClose }: AddContactModalProps) {
+  const { t } = useTranslation()
   const createContact = useCreateContact()
   const updateContact = useUpdateContact()
   const { data: projects = [] } = useProjects()
@@ -64,14 +66,14 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
     try {
       if (contact) {
         await updateContact.mutateAsync({ contactId: contact.id, input: values })
-        showToast('success', 'Contact updated')
+        showToast('success', t('contactForm.updated'))
       } else {
         await createContact.mutateAsync(values)
-        showToast('success', 'Contact added')
+        showToast('success', t('contactForm.added'))
       }
       onClose()
     } catch {
-      showToast('error', contact ? 'Could not save this contact' : 'Could not add this contact')
+      showToast('error', contact ? t('contactForm.saveFailed') : t('contactForm.addFailed'))
     }
   })
 
@@ -79,51 +81,51 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit contact' : 'Add contact'}</DialogTitle>
+          <DialogTitle>{isEditing ? t('contactForm.editTitle') : t('contactForm.addTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>First name</Label>
+              <Label>{t('contactForm.firstName')}</Label>
               <Input {...register('firstName')} className="mt-1" placeholder="Jane" />
-              {errors.firstName && <p className="mt-1 text-xs text-rose-600">{errors.firstName.message}</p>}
+              {errors.firstName && <p className="mt-1 text-xs text-rose-600">{t(errors.firstName.message ?? '')}</p>}
             </div>
             <div>
-              <Label>Last name</Label>
+              <Label>{t('contactForm.lastName')}</Label>
               <Input {...register('lastName')} className="mt-1" placeholder="Doe" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Email</Label>
+              <Label>{t('auth.email')}</Label>
               <Input {...register('email')} type="email" className="mt-1" placeholder="jane@example.com" />
             </div>
             <div>
-              <Label>Phone</Label>
+              <Label>{t('inventoryForm.phone')}</Label>
               <Input {...register('phone')} className="mt-1" placeholder="+1 555 000 0000" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Company</Label>
+              <Label>{t('contactForm.company')}</Label>
               <Input {...register('company')} className="mt-1" placeholder="Acme Inc." />
             </div>
             <div>
-              <Label>Role</Label>
+              <Label>{t('members.role')}</Label>
               <Input {...register('role')} className="mt-1" placeholder="Marketing Lead" />
             </div>
           </div>
 
           <div>
-            <Label>Notes</Label>
+            <Label>{t('nav.notes')}</Label>
             <Textarea {...register('notes')} rows={3} className="mt-1 resize-none" placeholder="Anything worth remembering…" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Tag to project</Label>
+              <Label>{t('contactForm.tagProject')}</Label>
               <Select
                 value={selectedProjectId ?? 'none'}
                 onValueChange={(value) => setValue('projectId', value === 'none' ? null : value)}
@@ -132,7 +134,7 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">No project</SelectItem>
+                  <SelectItem value="none">{t('inventoryForm.noProject')}</SelectItem>
                   {projects.map((project) => (
                     <SelectItem key={project.id} value={project.id}>
                       {project.name}
@@ -143,7 +145,7 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
             </div>
             {activeWorkspace && !activeWorkspace.isPersonal && (
               <div>
-                <Label>Visibility</Label>
+                <Label>{t('projectForm.visibility')}</Label>
                 <Select
                   value={selectedVisibility ?? 'private'}
                   onValueChange={(v) => setValue('visibility', v as ContactVisibility)}
@@ -152,8 +154,8 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="private">Only me</SelectItem>
-                    <SelectItem value="shared">Shared with workspace</SelectItem>
+                    <SelectItem value="private">{t('projectForm.onlyMe')}</SelectItem>
+                    <SelectItem value="shared">{t('contactForm.shared')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -162,10 +164,10 @@ export function AddContactModal({ contact, onClose }: AddContactModalProps) {
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={isPending} disabled={isPending}>
-              {isPending ? 'Saving…' : isEditing ? 'Save Changes' : 'Add Contact'}
+              {isPending ? t('common.saving') : isEditing ? t('common.saveChanges') : t('contactForm.addTitle')}
             </Button>
           </div>
         </form>

@@ -11,7 +11,10 @@
     "inventory": "Inventar",
     "reporting": "Berichte",
     "projectsSection": "Projekte",
-    "openMenu": "Menü öffnen"
+    "openMenu": "Menü öffnen",
+    "unreadMessages_one": "{{count}} ungelesene Nachricht",
+    "unreadMessages_other": "{{count}} ungelesene Nachrichten",
+    "freeAccount": "Kostenloses Konto"
   },
   "common": {
     "save": "Speichern",
@@ -19,9 +22,30 @@
     "edit": "Bearbeiten",
     "remove": "Entfernen",
     "delete": "Löschen",
-    "add": "Hinzufügen",
     "loading": "Wird geladen…",
-    "language": "Sprache"
+    "language": "Sprache",
+    "optional": "Optional",
+    "takingLonger": "Das dauert länger als erwartet",
+    "checkConnection": "Prüfe deine Verbindung und versuche es erneut.",
+    "reload": "Neu laden",
+    "saving": "Speichern…",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "goToDashboard": "Zum Dashboard",
+    "goToSignIn": "Zur Anmeldung",
+    "tryAgain": "Erneut versuchen",
+    "create": "Erstellen",
+    "viewAll": "Alle anzeigen",
+    "comingSoonNamed": "{{name}} kommt bald",
+    "copied": "In die Zwischenablage kopiert",
+    "confirm": "Bestätigen",
+    "copiedShort": "Kopiert",
+    "updating": "Wird aktualisiert…",
+    "saveChanges": "Änderungen speichern",
+    "openNamed": "{{name}} öffnen",
+    "noSubject": "(kein Betreff)",
+    "close": "Schließen",
+    "rename": "Umbenennen"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -64,7 +88,8 @@
     "hint": "PNG, JPEG, GIF oder WEBP unter 2 MB — wird automatisch komprimiert",
     "invalidType": "Bitte wähle ein PNG-, JPEG-, GIF- oder WEBP-Bild.",
     "fileTooLarge": "Das Bild muss kleiner als 2 MB sein.",
-    "updateError": "Dein Foto konnte nicht aktualisiert werden. Bitte versuche es erneut."
+    "updateError": "Dein Foto konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+    "alt": "Benutzeravatar"
   },
   "twoFactor": {
     "title": "2-Stufen-Verifizierung",
@@ -75,7 +100,7 @@
     "disabledToast": "Zwei-Faktor-Authentifizierung deaktiviert",
     "disableTitle": "Zwei-Faktor-Authentifizierung deaktivieren",
     "disableDesc": "Gib zur Bestätigung einen aktuellen Code aus deiner Authenticator-App ein.",
-    "invalidCode": "Dieser Code hat nicht funktioniert. Prüfe deine Authenticator-App und versuche es erneut.",
+    "invalidCode": "Ungültiger Code. Bitte versuche es erneut.",
     "turnOff": "Deaktivieren",
     "turningOff": "Wird deaktiviert…"
   },
@@ -293,7 +318,8 @@
       "quantity": "Menge",
       "cost": "Kosten"
     },
-    "valuationNote": "Bewertet zu den bei jeder Bewegung erfassten Kosten, nicht zum heutigen Preis."
+    "valuationNote": "Bewertet zu den bei jeder Bewegung erfassten Kosten, nicht zum heutigen Preis.",
+    "allocationLabel": "{{quantity}} {{unit}} {{item}}"
   },
   "projectMessages": {
     "heading": "Projektchat",
@@ -303,12 +329,13 @@
     "deleted": "Nachricht gelöscht",
     "edited": "bearbeitet",
     "placeholder": "Nachricht an das Projektteam…",
-    "charactersLeft": "Noch {{count}} Zeichen übrig",
     "hint": "Enter zum Senden · Umschalt+Enter für eine neue Zeile",
     "send": "Senden",
     "sendErrorToast": "Diese Nachricht konnte nicht gesendet werden",
     "editErrorToast": "Diese Änderung konnte nicht gespeichert werden",
-    "deleteErrorToast": "Diese Nachricht konnte nicht gelöscht werden"
+    "deleteErrorToast": "Diese Nachricht konnte nicht gelöscht werden",
+    "charactersLeft_one": "Noch {{count}} Zeichen übrig",
+    "charactersLeft_other": "Noch {{count}} Zeichen übrig"
   },
   "projectTaskWidget": {
     "addTask": "Aufgabe hinzufügen"
@@ -321,9 +348,6 @@
     "importContacts": "Kontakte importieren",
     "allNiches": "Alle Nischen",
     "allProjects": "Alle Projekte",
-    "count": "{{count}} Kontakte",
-    "singular": "Kontakt",
-    "plural": "Kontakte",
     "selectAllAria": "Alle auswählen",
     "noMatches": "Keine Kontakte entsprechen deinen Filtern.",
     "columns": {
@@ -335,12 +359,6 @@
       "niche": "Nische",
       "tags": "Tags",
       "actions": "Aktionen"
-    },
-    "statuses": {
-      "newClient": "Neuer Kunde"
-    },
-    "tags": {
-      "inProgress": "In Bearbeitung"
     },
     "pageSize": "{{count}} Zeilen",
     "previous": "Zurück",
@@ -356,9 +374,12 @@
       "titleMany": "{{count}} Kontakte löschen?",
       "descOne": "Dieser Kontakt wird aus deinem Workspace entfernt. Dies kann nicht rückgängig gemacht werden.",
       "descMany": "Diese Kontakte werden aus deinem Workspace entfernt. Dies kann nicht rückgängig gemacht werden.",
-      "deletedToast": "{{count}} {{noun}} gelöscht",
-      "skippedToast": "{{count}} konnten nicht gelöscht werden – sie wurden möglicherweise bereits entfernt.",
-      "errorToast": "Diese {{noun}} konnten nicht gelöscht werden"
+      "deletedToast_one": "{{count}} Kontakt gelöscht",
+      "deletedToast_other": "{{count}} Kontakte gelöscht",
+      "skippedToast_one": "{{count}} konnte nicht gelöscht werden – er wurde möglicherweise bereits entfernt.",
+      "skippedToast_other": "{{count}} konnten nicht gelöscht werden – sie wurden möglicherweise bereits entfernt.",
+      "errorToast_one": "Dieser Kontakt konnte nicht gelöscht werden",
+      "errorToast_other": "Diese Kontakte konnten nicht gelöscht werden"
     },
     "singleDelete": {
       "title": "Diesen Kontakt löschen?",
@@ -371,7 +392,9 @@
       "checkConnection": "Prüfe deine Verbindung und versuche es erneut.",
       "notFound": "Der Server hat diese Anfrage nicht erkannt. Möglicherweise läuft eine ältere Version als diese App.",
       "unauthorized": "Deine Sitzung ist möglicherweise abgelaufen. Versuche, dich erneut anzumelden."
-    }
+    },
+    "count_one": "{{count}} Kontakt",
+    "count_other": "{{count}} Kontakte"
   },
   "calendar": {
     "title": "Kalender",
@@ -379,7 +402,9 @@
     "allProjects": "Alle Projekte",
     "allMembers": "Alle Mitglieder",
     "addEvent": "Termin hinzufügen",
-    "addTask": "Aufgabe hinzufügen"
+    "addTask": "Aufgabe hinzufügen",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat"
   },
   "email": {
     "welcomeBanner": "Willkommen zurück!",
@@ -437,9 +462,6 @@
     "reserved": "{{quantity}} reserviert",
     "noMatches": "Keine Artikel entsprechen deinen Filtern.",
     "kpi": {
-      "itemsInCatalogue": "Artikel im Katalog",
-      "itemsLowOnStock": "Artikel mit geringem Bestand",
-      "stockOnHandAtCost": "Bestand vor Ort, zu Kosten",
       "matchingItems": "Artikel passend zum Filter",
       "inCatalogue": "Artikel im Katalog",
       "matchingLowStock": "Passende Artikel mit niedrigem Bestand",
@@ -464,7 +486,6 @@
     },
     "addItem": "Artikel hinzufügen",
     "showArchived": "Archivierte anzeigen",
-    "count": "{{count}} Artikel",
     "columns": {
       "item": "Artikel",
       "sku": "SKU",
@@ -497,6 +518,25 @@
       "description": "Archivierte Artikel bleiben aus dem Katalog heraus, behalten aber ihre Bewegungshistorie, damit frühere Projektberichte reproduzierbar bleiben. Du kannst sie über „Archivierte anzeigen“ wieder einblenden.",
       "archivedToast": "„{{name}}“ archiviert",
       "errorToast": "Dieser Artikel konnte nicht archiviert werden"
+    },
+    "count_one": "{{count}} Artikel",
+    "count_other": "{{count}} Artikel",
+    "movementKinds": {
+      "receipt": "Eingegangen",
+      "issue": "Ausgegeben",
+      "return": "Zurückgegeben",
+      "adjustment": "Korrigiert",
+      "write_off": "Abgeschrieben",
+      "transfer_out": "Umgelagert (ab)",
+      "transfer_in": "Umgelagert (zu)"
+    },
+    "conditions": {
+      "new": "Neu",
+      "like_new": "Wie neu",
+      "fairly_used": "Leicht gebraucht",
+      "used": "Gebraucht",
+      "refurbished": "Generalüberholt",
+      "damaged": "Beschädigt"
     }
   },
   "reporting": {
@@ -515,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projekte nach Status",
       "subtitle": "Im aktiven Workspace.",
-      "planning": "Planung",
       "empty": "Noch keine Projekte.",
       "statuses": {
         "planning": "Planung",
@@ -538,7 +577,7 @@
       "empty": "Noch keine Aufgaben.",
       "done": "Erledigt",
       "open": "Offen",
-      "overdue": "?berf?llig"
+      "overdue": "Überfällig"
     },
     "report": {
       "pickProject": "Projekt auswählen",
@@ -550,17 +589,14 @@
       "loadError": "Die Berichtsdaten dieses Projekts konnten nicht geladen werden. Es wurde möglicherweise gelöscht oder du bist kein Mitglied mehr."
     },
     "preview": {
-      "generatedMeta": "Erstellt am {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "Mitglied",
-      "memberPlural": "Mitglieder",
       "rows": {
         "status": "Status",
         "client": "Kunde",
         "startDate": "Startdatum",
-        "dueDate": "F?lligkeitsdatum",
+        "dueDate": "Fälligkeitsdatum",
         "tasks": "Aufgaben",
         "checklist": "Checkliste",
-        "overdueTasks": "?berf?llige Aufgaben",
+        "overdueTasks": "Überfällige Aufgaben",
         "trackedTime": "Erfasste Zeit",
         "documents": "Dokumente",
         "notes": "Notizen",
@@ -577,8 +613,1380 @@
         "quantity": "Menge",
         "cost": "Kosten"
       },
-      "truncatedTasks": "Der Download enth?lt alle {{count}}; diese Vorschau zeigt die ersten 12.",
-      "footerNote": "Das heruntergeladene Dokument enth?lt au?erdem den Aktivit?tsverlauf, Notizen, Dokumente und den Hinweis ?Powered by FlowVantage?."
+      "truncatedTasks": "Der Download enthält alle {{count}}; diese Vorschau zeigt die ersten 12.",
+      "footerNote": "Das heruntergeladene Dokument enthält außerdem den Aktivitätsverlauf, Notizen, Dokumente und den Hinweis „Powered by FlowVantage“.",
+      "generatedMeta_one": "Erstellt am {{date}} · {{count}} Mitglied",
+      "generatedMeta_other": "Erstellt am {{date}} · {{count}} Mitglieder"
     }
+  },
+  "time": {
+    "today": "Heute",
+    "now": "jetzt",
+    "compactMinutes": "{{count}} Min.",
+    "compactHours": "{{count}} Std.",
+    "compactDays": "{{count}} T.",
+    "compactWeeks": "{{count}} W.",
+    "compactYears": "{{count}} J."
+  },
+  "language": {
+    "saveFailed": "Deine Sprache konnte nicht gespeichert werden",
+    "saveFailedHint": "Sie ist auf diesem Gerät eingestellt, andere Geräte behalten aber die alte."
+  },
+  "languageRegion": {
+    "languageTitle": "Sprache",
+    "languageDescription": "Die Sprache, in der Flow Vantage angezeigt wird. Sie wird in deinem Konto gespeichert und gilt so auch auf deinen anderen Geräten.",
+    "timezoneTitle": "Zeitzone",
+    "timezoneDescription": "Wird für Erinnerungen und zur Anzeige von Uhrzeiten an deinem Ort verwendet.",
+    "timezoneSaved": "Zeitzone gespeichert",
+    "timezoneSaveFailed": "Deine Zeitzone konnte nicht gespeichert werden",
+    "formatTitle": "Formate",
+    "formatDescription": "Datum, Uhrzeit und Zahlen richten sich nach deiner Sprache.",
+    "formatDate": "Datum",
+    "formatTime": "Uhrzeit",
+    "formatNumber": "Betrag"
+  },
+  "userMenu": {
+    "language": "Sprache und Region",
+    "account": "Konto",
+    "accountMenu": "Kontomenü",
+    "accountSettings": "Kontoeinstellungen",
+    "loggingOut": "Abmelden…",
+    "logOut": "Abmelden"
+  },
+  "authErrors": {
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+    "userDisabled": "Dieses Konto wurde deaktiviert. Wende dich an den Support.",
+    "badCredentials": "Kein Konto mit dieser E-Mail-Adresse und diesem Passwort gefunden.",
+    "emailInUse": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "weakPassword": "Wähle ein Passwort mit mindestens 12 Zeichen.",
+    "popupBlocked": "Dein Browser hat das Anmeldefenster blockiert. Erlaube Pop-ups und versuche es erneut.",
+    "differentCredential": "Für diese E-Mail-Adresse gibt es bereits ein Konto mit einer anderen Anmeldemethode.",
+    "recentLogin": "Melde dich zu deiner Sicherheit erneut an, um fortzufahren.",
+    "invalidActionCode": "Dieser Link ist ungültig oder wurde bereits verwendet.",
+    "expiredActionCode": "Dieser Link ist abgelaufen. Fordere einen neuen an.",
+    "tooManyRequests": "Zu viele Versuche. Warte einen Moment und versuche es erneut.",
+    "network": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.",
+    "operationNotAllowed": "Diese Anmeldemethode ist noch nicht aktiviert. Wende dich an den Support.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Mindestens 12 Zeichen",
+      "case": "Groß- und Kleinbuchstaben",
+      "number": "Mindestens eine Zahl",
+      "symbol": "Mindestens ein Sonderzeichen"
+    },
+    "strength": {
+      "weak": "Schwach",
+      "fair": "Mittel",
+      "good": "Gut",
+      "strong": "Stark"
+    },
+    "continueGoogle": "Weiter mit Google",
+    "continueMicrosoft": "Weiter mit Microsoft",
+    "hidePassword": "Passwort verbergen",
+    "showPassword": "Passwort anzeigen",
+    "copyright": "© 2026 Alle Rechte vorbehalten",
+    "slides": {
+      "one": "Ein Team arbeitet gemeinsam an einem Tisch in einem hellen Büro",
+      "two": "Eine Frau bespricht mehrere Diagramme mit ihren Kollegen",
+      "three": "Ein Team betrachtet gemeinsam eine Tafel im Besprechungsraum",
+      "four": "Zwei Teammitglieder besprechen Arbeit an einem Monitor",
+      "five": "Ein Raum voller Menschen verfolgt eine Präsentation auf dem Bildschirm",
+      "choose": "Folie auswählen",
+      "position": "Folie {{index}} von {{total}}"
+    },
+    "backToSignIn": "Zurück zur Anmeldung",
+    "validation": {
+      "emailRequired": "E-Mail-Adresse ist erforderlich",
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein",
+      "passwordRequired": "Passwort ist erforderlich",
+      "nameRequired": "Name ist erforderlich",
+      "passwordLength": "Das Passwort muss mindestens 12 Zeichen lang sein",
+      "passwordRules": "Das Passwort erfüllt nicht alle Anforderungen unten",
+      "confirmRequired": "Bestätige dein Passwort",
+      "mismatch": "Passwörter stimmen nicht überein",
+      "orgNameRequired": "Gib deiner Organisation einen Namen – du kannst ihn später ändern"
+    },
+    "tagline": "Verwalte deine Projekte in einem sicheren, zentralen Workspace.",
+    "email": "E-Mail",
+    "emailPlaceholder": "beispiel@email.de",
+    "password": "Passwort",
+    "passwordPlaceholder": "Mindestens 12 Zeichen",
+    "confirmPassword": "Passwort bestätigen",
+    "or": "oder",
+    "emailVerifiedToast": "E-Mail-Adresse bestätigt!",
+    "login": {
+      "signedIn": "Angemeldet",
+      "welcomeBack": "Willkommen zurück.",
+      "title": "Willkommen bei Flow Vantage",
+      "forgot": "Passwort vergessen?",
+      "submitting": "Anmelden…",
+      "submit": "Anmelden",
+      "google": "Mit Google anmelden",
+      "microsoft": "Mit Microsoft anmelden",
+      "noAccount": "Noch kein Konto?",
+      "signUp": "Registrieren"
+    },
+    "signup": {
+      "personal": "Nur ich",
+      "personalDescription": "Ein privater Workspace für deine eigenen Projekte.",
+      "organization": "Meine Organisation",
+      "organizationDescription": "Ein gemeinsamer Workspace, in den du dein Team einladen kannst.",
+      "created": "Konto erstellt",
+      "welcome": "Willkommen bei Flow Vantage.",
+      "title": "Konto erstellen",
+      "fullName": "Vollständiger Name",
+      "namePlaceholder": "Erika Mustermann",
+      "passwordHint": "Mindestens 12 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen.",
+      "whoFor": "Für wen ist das?",
+      "orgName": "Name der Organisation",
+      "orgPlaceholder": "Acme Bau",
+      "orgHint": "Sobald deine E-Mail-Adresse bestätigt ist, erstellen wir einen gemeinsamen Workspace mit diesem Namen.",
+      "submitting": "Konto wird erstellt…",
+      "submit": "Konto erstellen",
+      "google": "Mit Google registrieren",
+      "microsoft": "Mit Microsoft registrieren",
+      "haveAccount": "Du hast schon ein Konto?"
+    },
+    "forgot": {
+      "sentToast": "Link gesendet",
+      "sentToastHint": "Sieh in deinem Posteingang nach dem Link zum Zurücksetzen.",
+      "title": "Passwort zurücksetzen",
+      "description": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen.",
+      "sent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link gesendet.",
+      "submitting": "Wird gesendet…",
+      "submit": "Link senden"
+    },
+    "action": {
+      "missingInfo": "Diesem Link fehlen erforderliche Angaben.",
+      "unrecognized": "Dieser Link wird nicht erkannt.",
+      "passwordUpdatedToast": "Passwort aktualisiert. Du kannst dich jetzt anmelden.",
+      "invalidTitle": "Dieser Link ist ungültig",
+      "requestNew": "Neuen Link anfordern",
+      "chooseTitle": "Wähle ein neues Passwort",
+      "resettingFor": "Passwort für {{email}} wird zurückgesetzt",
+      "newPassword": "Neues Passwort",
+      "confirmNewPassword": "Neues Passwort bestätigen",
+      "save": "Neues Passwort speichern",
+      "updatedTitle": "Passwort aktualisiert",
+      "updatedBody": "Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt anmelden.",
+      "verifiedTitle": "E-Mail-Adresse bestätigt",
+      "verifiedBody": "Deine E-Mail-Adresse wurde erfolgreich bestätigt."
+    },
+    "twoFactorSetup": {
+      "title": "Sichere dein Konto",
+      "description": "Füge die Zwei-Faktor-Authentifizierung für zusätzliche Sicherheit bei jeder Anmeldung hinzu. Du kannst sie auch später in den Kontoeinstellungen aktivieren.",
+      "enable": "Zwei-Faktor-Authentifizierung aktivieren",
+      "skip": "Vorerst überspringen"
+    },
+    "verify": {
+      "resentToast": "Bestätigungs-E-Mail erneut gesendet.",
+      "sending": "Bestätigungs-E-Mail wird gesendet…",
+      "sent": "Bestätigungs-E-Mail gesendet",
+      "error": "Die Bestätigungs-E-Mail konnte nicht gesendet werden",
+      "checkEmail": "Sieh in deinen E-Mails nach dem Link zur Bestätigung deiner Adresse.",
+      "tryAgain": "Erneut versuchen:",
+      "noLink": "Keinen Link erhalten?",
+      "resendIn": "Erneut senden ({{seconds}} s)",
+      "resend": "Erneut senden"
+    },
+    "passwordPlaceholderLogin": "Dein Passwort"
+  },
+  "onboarding": {
+    "steps": {
+      "aboutYou": "Über dich",
+      "where": "Wo du bist",
+      "work": "Deine Arbeit",
+      "project": "Dein erstes Projekt"
+    },
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "validation": {
+      "futureDate": "Dieses Datum liegt in der Zukunft",
+      "checkYear": "Prüfe das Jahr",
+      "phoneFormat": "Verwende das vollständige internationale Format, beginnend mit „+“"
+    },
+    "notSignedIn": "Nicht angemeldet",
+    "orgCreated": "{{name}} erstellt",
+    "orgCreatedHint": "Du kannst dein Team in den Einstellungen einladen.",
+    "saveFailed": "Konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "projectFailed": "Das Projekt konnte nicht erstellt werden",
+    "projectFailedHint": "Du kannst eines im Dashboard hinzufügen.",
+    "title": "Lass uns loslegen",
+    "description": "Das ist alles optional – es passt FlowVantage nur an deine Arbeitsweise an. Du kannst alles später in den Einstellungen ändern.",
+    "fields": {
+      "dateOfBirth": "Geburtsdatum",
+      "dateOfBirthHint": "Wird für Standardwerte und Datumsformate verwendet. Wir zeigen es niemandem.",
+      "nationality": "Staatsangehörigkeit",
+      "nationalityHint": "Legt deine Standardsprache und dein Datumsformat fest.",
+      "preferNotToSay": "Keine Angabe",
+      "phone": "Telefonnummer",
+      "phoneHint": "Wird nur verwendet, wenn du WhatsApp-Benachrichtigungen aktivierst.",
+      "address": "Adresse",
+      "addressPlaceholder": "Hauptstraße 12",
+      "addressHint": "Erscheint auf Rechnungen und exportierten Berichten.",
+      "address2": "Adresszeile 2",
+      "address2Placeholder": "Büro 4",
+      "city": "Stadt",
+      "cityPlaceholder": "Berlin",
+      "postalCode": "Postleitzahl",
+      "postalCodePlaceholder": "10115",
+      "country": "Land",
+      "selectCountry": "Land auswählen",
+      "timezone": "Zeitzone",
+      "timezoneHint": "Aus deinem Browser übernommen. Fristen und Erinnerungen verwenden sie.",
+      "jobTitle": "Berufsbezeichnung",
+      "jobTitlePlaceholder": "Projektleiter",
+      "company": "Unternehmen",
+      "teamSize": "Teamgröße",
+      "selectSize": "Größe auswählen",
+      "workspaceFor": "Für wen ist dieser Workspace?",
+      "workspaceForHint": "Ein Organisations-Workspace kann mit deinem Team geteilt werden.",
+      "orgHint": "Wir erstellen einen gemeinsamen Workspace mit diesem Namen.",
+      "projectName": "Projektname",
+      "projectNamePlaceholder": "Büroausbau Flussufer",
+      "projectNameHint": "Ein Ausgangspunkt. Du kannst es jederzeit umbenennen oder löschen.",
+      "projectAbout": "Worum geht es?",
+      "projectAboutPlaceholder": "Phase eins des Baus am Flussufer"
+    },
+    "tourNotice": "Als Nächstes bekommst du eine kurze Tour durchs Dashboard. Erledige deine erste Aufgabe und wir feiern das ein bisschen.",
+    "finish": "Fertigstellen"
+  },
+  "invite": {
+    "projectIn": "{{project}} in {{workspace}}",
+    "theirWorkspace": "deren Workspace",
+    "aWorkspace": "einen Workspace",
+    "acceptFailed": "Die Einladung konnte nicht angenommen werden",
+    "signedOut": "Abgemeldet",
+    "youreIn": "Du bist dabei",
+    "joined": "Du bist {{target}} beigetreten. Es erscheint jetzt in deinem Workspace-Wechsler.",
+    "joinedAs": "Du bist {{target}} beigetreten. Es erscheint jetzt in deinem Workspace-Wechsler als {{name}}.",
+    "openProject": "Projekt öffnen",
+    "invalid": "Dieser Einladungslink ist ungültig. Bitte die einladende Person um einen neuen.",
+    "alreadyAccepted": "Diese Einladung wurde bereits angenommen.",
+    "expired": "Diese Einladung ist abgelaufen. Bitte die einladende Person um eine neue.",
+    "withdrawn": "Diese Einladung wurde zurückgezogen.",
+    "acceptFailedTitle": "Einladung konnte nicht angenommen werden",
+    "invitedBy": "{{name}} hat dich eingeladen, {{target}} beizutreten",
+    "invited": "Du wurdest eingeladen, {{target}} beizutreten",
+    "owner": "Workspace-Inhaber:",
+    "forEmail": "Diese Einladung gilt für <strong>{{email}}</strong>.",
+    "haveAccount": "Ich habe schon ein Konto",
+    "useAddress": "Verwende {{email}}; danach kommst du hierher zurück.",
+    "invitedAddress": "die eingeladene Adresse",
+    "wrongAccount": "Du bist als {{current}} angemeldet. Melde dich als {{invited}} an, um die Einladung anzunehmen.",
+    "switchAccount": "Konto wechseln",
+    "accept": "Einladung annehmen",
+    "roles": {
+      "contributor": "Mitwirkende – können an Aufgaben, Dokumenten und Chat arbeiten",
+      "viewer": "Betrachtende – können nur ansehen"
+    },
+    "title": "Personen einladen",
+    "toProject": "Zu einem Projekt",
+    "toWorkspace": "Zum Workspace",
+    "noProjects": "Hier gibt es noch keine Projekte, zu denen du einladen kannst. Erstelle zuerst ein Projekt.",
+    "guestHint": "Die Person tritt als Gast bei: Sie sieht nur dieses Projekt, nicht deine anderen Projekte, dein Team oder Inventar.",
+    "projectRole": "Rolle im Projekt",
+    "memberHint": "Ein vollwertiges Teammitglied: sieht die geteilten Projekte und das Team des Workspace und kann eigene Projekte starten.",
+    "workspaceRole": "Workspace-Rolle",
+    "adminOption": "Admin – verwaltet Mitglieder und alle Projekte",
+    "linkSent": "Einladung an {{email}} gesendet. Du kannst auch diesen Link schicken:",
+    "linkNotSent": "Die Einladung an {{email}} konnte nicht gesendet werden{{error}}. Schicke diesen Link selbst:",
+    "copy": "Kopieren",
+    "copied": "Link kopiert",
+    "copyFailed": "Link konnte nicht kopiert werden"
+  },
+  "notFound": {
+    "home": "FlowVantage-Startseite",
+    "title": "Diese Seite existiert nicht",
+    "description": "Der Link ist vielleicht defekt oder die Seite wurde verschoben. Nichts, woran du gearbeitet hast, ist verloren.",
+    "goBack": "Zurück"
+  },
+  "errorBoundary": {
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Dieser Teil der App konnte nicht geladen werden. Erneut versuchen hilft oft – passiert es weiter, lade die Seite neu.",
+    "reloadPage": "Seite neu laden"
+  },
+  "session": {
+    "stillThere": "Noch da?",
+    "inactiveWarning": "Du warst eine Weile inaktiv. Zu deiner Sicherheit wirst du in <strong>{{time}}</strong> abgemeldet.",
+    "staySignedIn": "Angemeldet bleiben",
+    "signingOut": "Abmelden…",
+    "logOutNow": "Jetzt abmelden",
+    "expired": "Sitzung abgelaufen",
+    "expiredBody": "Du wurdest wegen Inaktivität abgemeldet. Melde dich erneut an, um fortzufahren.",
+    "logInAgain": "Erneut anmelden",
+    "signOut": "Abmelden"
+  },
+  "emailGate": {
+    "title": "Deine E-Mail-Adresse ist nicht bestätigt",
+    "body": "Wir haben einen Bestätigungslink an <strong>{{email}}</strong> gesendet. Du musst deine E-Mail-Adresse bestätigen, bevor du Flow Vantage nutzen kannst – das aktualisiert sich automatisch.",
+    "resendIn": "Erneut senden in {{seconds}} s",
+    "resend": "Bestätigungs-E-Mail erneut senden"
+  },
+  "workspace": {
+    "personal": "Persönlich",
+    "ownersWorkspace": "Workspace von {{name}}",
+    "shared": "Gemeinsamer Workspace",
+    "owner": "Inhaber: {{name}}",
+    "sharedWithYou": "Mit dir geteilt",
+    "guestSuffix": "{{owner}} · Gast",
+    "loadFailed": "Workspaces konnten nicht geladen werden",
+    "createOrg": "Organisation erstellen",
+    "workspaces": "Workspaces",
+    "current": "Aktuell",
+    "manageMembers": "Mitglieder verwalten",
+    "orgCreated": "Organisation erstellt",
+    "orgCreateFailed": "Organisation konnte nicht erstellt werden",
+    "orgPlaceholder": "z. B. Acme GmbH"
+  },
+  "notifications": {
+    "unread": "Ungelesen",
+    "dismiss": "Benachrichtigung schließen",
+    "title": "Benachrichtigungen",
+    "ariaUnread_one": "Benachrichtigungen, {{count}} ungelesen",
+    "ariaUnread_other": "Benachrichtigungen, {{count}} ungelesen",
+    "markAllRead": "Alle als gelesen markieren",
+    "caughtUp": "Du bist auf dem neuesten Stand",
+    "emptyHint": "Zuweisungen, Kommentare und Einladungen zu deinen Projekten erscheinen hier.",
+    "view": "Ansehen"
+  },
+  "meetingCard": {
+    "nextUpOn": "Als Nächstes bei {{project}}",
+    "nextUp": "Als Nächstes",
+    "none": "Keine Meetings geplant",
+    "reminders": "Erinnerungen",
+    "clear": "Dein Kalender ist vorerst frei.",
+    "notWired": "Meetingräume sind noch nicht angebunden",
+    "start": "Meeting starten"
+  },
+  "emailSlider": {
+    "title": "Neueste E-Mails",
+    "empty": "Noch keine Projekt-E-Mails.",
+    "unstar": "Markierung entfernen",
+    "star": "Mit Stern markieren",
+    "show": "E-Mail {{index}} anzeigen",
+    "previous": "Vorherige E-Mail",
+    "next": "Nächste E-Mail"
+  },
+  "countdown": {
+    "noProjects": "Noch keine Projekte",
+    "title": "Projektfrist",
+    "previous": "Vorheriges Projekt",
+    "next": "Nächstes Projekt",
+    "passed": "Frist ist abgelaufen",
+    "days": "Tage",
+    "hours": "Std.",
+    "minutes": "Min.",
+    "seconds": "Sek.",
+    "show": "{{name}} anzeigen"
+  },
+  "gauge": {
+    "completed": "Abgeschlossen",
+    "inProgress": "In Bearbeitung",
+    "pending": "Ausstehend"
+  },
+  "twoFactorChallenge": {
+    "title": "Zwei-Faktor-Verifizierung",
+    "description": "Gib den 6-stelligen Code aus deiner Authenticator-App ein, um die Anmeldung abzuschließen.",
+    "verifying": "Wird überprüft…",
+    "verify": "Bestätigen",
+    "cancel": "Abbrechen und abmelden"
+  },
+  "ai": {
+    "composer": {
+      "add": "Hinzufügen",
+      "attach": "Datei anhängen",
+      "web": "Im Web suchen",
+      "voice": "Spracheingabe",
+      "send": "Nachricht senden"
+    },
+    "quickStart": {
+      "heading": "Schnellstart",
+      "status": {
+        "title": "Projektstatus",
+        "description": "Fasse den Fortschritt aller aktiven Projekte zusammen.",
+        "prompt": "Gib mir eine Statusübersicht über meine Projekte."
+      },
+      "overdue": {
+        "title": "Was ist überfällig",
+        "description": "Finde Aufgaben, die überfällig sind oder sich zu verzögern drohen.",
+        "prompt": "Welche Aufgaben sind gerade überfällig oder gefährdet?"
+      },
+      "update": {
+        "title": "Update entwerfen",
+        "description": "Entwirf ein kurzes Status-Update für dein Team.",
+        "prompt": "Entwirf ein Status-Update für das Marketingteam."
+      },
+      "meetings": {
+        "title": "Anstehende Meetings",
+        "description": "Sieh nach, was diese Woche in deinem Kalender steht.",
+        "prompt": "Was steht diese Woche in meinem Kalender?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Zusammenarbeit"
+    },
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI konnte den KI-Anbieter nicht erreichen. Bitte versuche es erneut.",
+    "loadingConversation": "Unterhaltung wird geladen…",
+    "copy": "Antwort kopieren",
+    "feedbackThanks": "Danke für dein Feedback",
+    "good": "Gute Antwort",
+    "bad": "Schlechte Antwort",
+    "regenerate": "Antwort neu generieren",
+    "thinking": "Denkt nach…",
+    "continuePlaceholder": "Unterhaltung fortsetzen…",
+    "disclaimer": "Venon AI kann Fehler machen. Überprüfe wichtige Informationen.",
+    "intro": "Ich bin Venon AI, dein Workspace-Assistent. Frag mich nach deinen Kontakten, Aufgaben oder Projekten.",
+    "askPlaceholder": "Frag Venon AI alles über deinen Workspace…"
+  },
+  "twoFactorSetup": {
+    "startFailed": "Die 2FA-Einrichtung konnte nicht gestartet werden. Bitte versuche es erneut.",
+    "codeFailed": "Der Code hat nicht funktioniert. Prüfe deine Authenticator-App und versuche es erneut.",
+    "preparing": "Deine sichere Sitzung wird eingerichtet…",
+    "generating": "Dein Einrichtungsschlüssel wird erzeugt…",
+    "onTitle": "Zwei-Faktor-Authentifizierung ist aktiv",
+    "onBody": "Für die Anmeldung ist jetzt ein Code aus deiner Authenticator-App nötig.",
+    "title": "Authenticator-App einrichten",
+    "description": "Bei jeder Anmeldung erzeugst du zusätzlich zu deinem Passwort einen Einmalcode mit einer Authenticator-App.",
+    "step": "Schritt {{number}}",
+    "scanTitle": "QR-Code scannen",
+    "scanBody": "Scanne den QR-Code unten oder gib den geheimen Schlüssel manuell in deine Authenticator-App ein.",
+    "qrAlt": "QR-Code für die Zwei-Faktor-Authentifizierung",
+    "cantScan": "QR-Code lässt sich nicht scannen?",
+    "enterSecret": "Gib stattdessen diesen Schlüssel ein:",
+    "copyCode": "Code kopieren",
+    "codeTitle": "Bestätigungscode abrufen",
+    "codeBody": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+    "codeLabel": "Bestätigungscode eingeben",
+    "verifyEnable": "Bestätigen und aktivieren"
+  },
+  "changeEmail": {
+    "sent": "Ein Bestätigungslink wurde an {{email}} gesendet. Deine E-Mail-Adresse ändert sich erst, wenn du ihn anklickst.",
+    "title": "E-Mail-Adresse",
+    "current": "Aktuelle E-Mail-Adresse:",
+    "newLabel": "Neue E-Mail-Adresse",
+    "submit": "E-Mail-Adresse aktualisieren"
+  },
+  "changePassword": {
+    "confirmRequired": "Bestätige dein neues Passwort",
+    "noPassword": "Du meldest dich mit einem Google- oder Microsoft-Konto an, daher gibt es kein Flow-Vantage-Passwort zu ändern.",
+    "updated": "Dein Passwort wurde aktualisiert.",
+    "description": "Wähle ein sicheres Passwort, das du nirgendwo sonst verwendest.",
+    "submit": "Passwort aktualisieren"
+  },
+  "reauth": {
+    "title": "Bestätige, dass du es bist",
+    "description": "Bestätige zu deiner Sicherheit deine Identität, um fortzufahren.",
+    "currentPassword": "Aktuelles Passwort",
+    "withProvider": "Erneut mit {{provider}} anmelden"
+  },
+  "notificationPrefs": {
+    "assignment": "Aufgabenzuweisungen",
+    "assignmentDescription": "Schick mir eine E-Mail, wenn mir eine Aufgabe zugewiesen wird.",
+    "mention": "Erwähnungen",
+    "mentionDescription": "Schick mir eine E-Mail, wenn ich in einer Notiz oder einem Kommentar erwähnt werde.",
+    "digest": "Wöchentliche Zusammenfassung",
+    "digestDescription": "Eine wöchentliche Zusammenfassung der Aktivität in deinem Workspace.",
+    "product": "Produktneuigkeiten",
+    "productDescription": "Gelegentliche E-Mails über neue Flow-Vantage-Funktionen.",
+    "saved": "Einstellung gespeichert.",
+    "saveFailed": "Einstellung konnte nicht aktualisiert werden.",
+    "description": "Wähle, worüber Flow Vantage dir E-Mails schickt."
+  },
+  "integrations": {
+    "catalogue": {
+      "google": {
+        "summary": "Eine Anmeldung für Kalender, Gmail und Drive.",
+        "detail": "Melde dich einmal bei Google an und genehmige Kalender, Gmail und Drive zusammen. Google erteilt eine einzige Autorisierung, du musst dich also nicht dreimal beim selben Konto anmelden – die Verbindung hier aktiviert alle drei."
+      },
+      "whatsapp": {
+        "summary": "Erhalte Aufgaben- und Projektbenachrichtigungen auf dein Telefon.",
+        "detail": "Bestätige einmal eine Telefonnummer und wähle, welche Projektereignisse eine Nachricht wert sind. Ein Projekt kann auch mit einem Gruppenchat verknüpft werden."
+      },
+      "google_calendar": {
+        "summary": "Zwei-Wege-Synchronisierung zwischen FlowVantage-Terminen und Google Kalender.",
+        "detail": "Termine, die du hier erstellst, werden an Google übertragen, und Änderungen in Google werden beim Synchronisieren übernommen. Deine vorhandenen Google-Termine erscheinen im FlowVantage-Kalender."
+      },
+      "gmail": {
+        "summary": "Sende und empfange Projekt-E-Mails über dein Gmail-Konto.",
+        "detail": "Nach dem Verbinden kann FlowVantage in deinem Namen E-Mails senden und Antworten lesen, sodass eine hier verfasste Nachricht wirklich dein Postfach verlässt, statt als Entwurf gespeichert zu werden.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Das Senden darüber kommt mit der Postfach-Arbeit – bis dahin speichert der Editor noch in den Entwürfen."
+      },
+      "outlook": {
+        "summary": "Dieselbe Postfachverbindung für Microsoft 365 und Outlook.com.",
+        "detail": "Nach dem Verbinden kann FlowVantage über Microsoft Graph in deinem Namen E-Mails senden und Antworten lesen – für Microsoft-365- und Outlook.com-Konten gleichermaßen.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Das Senden darüber kommt mit der Postfach-Arbeit – bis dahin speichert der Editor noch in den Entwürfen."
+      },
+      "slack": {
+        "summary": "Poste Projektaktivitäten in einen Slack-Kanal.",
+        "detail": "Dieselben Benachrichtigungen wie bei WhatsApp, aber in einem Kanal – praktisch, wenn das Team ohnehin in Slack arbeitet.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Die Auswahl eines Kanals kommt mit der Slack-Zustellung."
+      },
+      "google_drive": {
+        "summary": "Hänge Dateien direkt aus Drive an, statt sie erneut hochzuladen.",
+        "detail": "Wähle beim Anhängen an ein Projekt eine Datei aus deinem Drive, statt sie herunter- und wieder hochzuladen.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Die Dateiauswahl kommt mit den Drive-Anhängen."
+      },
+      "dropbox": {
+        "summary": "Dieselbe Dateiauswahl für Teams, die Dokumente in Dropbox ablegen.",
+        "detail": "Wähle beim Anhängen an ein Projekt eine Datei aus Dropbox, statt sie herunter- und wieder hochzuladen.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Die Dateiauswahl kommt mit den Dropbox-Anhängen."
+      },
+      "zoom": {
+        "summary": "Erstelle beim Planen eines Termins einen Meeting-Link.",
+        "detail": "Beim Planen eines Kalendertermins kann gleichzeitig das Zoom-Meeting erstellt werden, sodass der Link von Anfang an im Termin steht.",
+        "comingSoon": "Die Verbindung speichert die Autorisierung schon jetzt. Das Erzeugen von Links bei Terminen kommt mit den Zoom-Meetings."
+      },
+      "yuki": {
+        "summary": "Übertrage Rechnungen und Buchungen an die Yuki-Buchhaltung.",
+        "detail": "Yuki bietet keine Anmeldung für Drittanbieter-Apps, daher wird die Verbindung mit einem API-Schlüssel aus deiner Yuki-Administration hergestellt. Der Schlüssel wird vor dem Speichern verschlüsselt.",
+        "comingSoon": "Deine Zugangsdaten werden schon jetzt gespeichert. Das Übertragen von Rechnungen und Lesen der Sachkonten kommt mit der Buchhaltung."
+      },
+      "perfectview": {
+        "summary": "Synchronisiere Kontakte und Firmen mit PerfectView CRM Online.",
+        "detail": "PerfectView authentifiziert per API-Schlüssel statt per Anmeldung, daher wird es mit Zugangsdaten aus deinem PerfectView-Konto verbunden. Sie werden vor dem Speichern verschlüsselt.",
+        "comingSoon": "Deine Zugangsdaten werden schon jetzt gespeichert. Die Zwei-Wege-Synchronisierung der Kontakte kommt mit dem CRM."
+      }
+    },
+    "state": {
+      "connected": "Verbunden",
+      "unavailable": "Auf diesem Server nicht verfügbar",
+      "notConnected": "Nicht verbunden"
+    },
+    "intro": "Verbinde die Tools, die du schon nutzt. Wähle eines zum Einrichten –",
+    "checking": "prüfe, was verbunden ist…",
+    "connectedCount": "{{count}} verbunden.",
+    "result": {
+      "connected": "Verbunden.",
+      "denied": "Nicht verbunden – die Berechtigungsanfrage wurde abgelehnt.",
+      "error": "Beim Verbinden ist etwas schiefgelaufen. Bitte versuche es erneut."
+    },
+    "notFound": "Diese Integration gibt es nicht",
+    "notFoundDescription": "Diese Integration existiert nicht oder wird nicht mehr angeboten.",
+    "all": "Alle Integrationen",
+    "loadFailed": "Diese Integration konnte nicht geladen werden.",
+    "loadFailedHint": "Passiert das weiterhin, prüfe, ob die FlowVantage-API läuft und aktuell ist – Integrationen brauchen einen Server-Build mit den Connections-Endpunkten.",
+    "capabilities": {
+      "title": "Was diese Verbindung erlaubt",
+      "messages": {
+        "read": "Aktuelle Nachrichten lesen",
+        "write": "Nachrichten senden"
+      },
+      "channels": {
+        "read": "Kanäle auflisten",
+        "write": "Kanäle erstellen"
+      },
+      "files": {
+        "read": "Dateien auflisten",
+        "write": "Dateien hochladen"
+      },
+      "meetings": {
+        "read": "Anstehende Meetings auflisten",
+        "write": "Meetings erstellen"
+      },
+      "contacts": {
+        "read": "Kontakte lesen",
+        "write": "Kontakte erstellen und aktualisieren"
+      },
+      "administrations": {
+        "read": "Administrationen auflisten",
+        "write": "Administrationen erstellen"
+      },
+      "glAccounts": {
+        "read": "Kontenplan lesen",
+        "write": "Sachkonten schreiben"
+      },
+      "salesInvoices": {
+        "read": "Ausgangsrechnungen lesen",
+        "write": "Ausgangsrechnungen übertragen"
+      },
+      "genericRead": "{{resource}} lesen",
+      "genericWrite": "{{resource}} schreiben"
+    },
+    "connect": {
+      "startFailed": "Die Anmeldung bei {{name}} konnte nicht gestartet werden",
+      "disconnected": "{{name}} getrennt",
+      "disconnectFailed": "{{name}} konnte nicht getrennt werden",
+      "throughAccount": "Über dein {{source}}-Konto verbunden.",
+      "throughAccountLabel": "Über dein {{source}}-Konto verbunden ({{label}}).",
+      "partOf": "{{name}} gehört zu deinem {{source}}-Konto. Eine Verbindung mit {{source}} deckt Kalender, Gmail und Drive gemeinsam ab.",
+      "manage": "{{name}} verwalten oder trennen",
+      "connectName": "{{name}} verbinden",
+      "connectedAs": "Verbunden als {{label}}.",
+      "reconnect": "Neu verbinden",
+      "updateCredentials": "Zugangsdaten aktualisieren",
+      "disconnect": "Trennen",
+      "disconnectTitle": "{{name}} trennen?",
+      "disconnectDescription": "FlowVantage vergisst deine {{name}}-Autorisierung. Bereits Importiertes wird nicht gelöscht, und du kannst dich jederzeit neu verbinden.",
+      "apiKeyIntro": "{{name}} bietet keine Anmeldung für andere Apps, daher wird es mit Zugangsdaten aus deinem {{name}}-Konto verbunden. Im nächsten Schritt zeigen wir dir, wo du sie findest.",
+      "oauthIntro": "Du wirst zu {{name}} weitergeleitet, um dich anzumelden und den Zugriff zu genehmigen, und kommst dann direkt hierher zurück. Wir sehen dein {{name}}-Passwort nie.",
+      "redirecting": "Weiterleitung zu {{name}}…",
+      "connected": "{{name}} verbunden",
+      "credentialsFailed": "Diese Zugangsdaten konnten nicht gespeichert werden",
+      "credentialsNote": "Sie werden vor dem Speichern verschlüsselt und nie wieder angezeigt. Du kannst jederzeit trennen, wodurch sie gelöscht werden.",
+      "connecting": "Wird verbunden…"
+    },
+    "setup": {
+      "copy": "{{label}} kopieren",
+      "intro": "{{name}} ist auf diesem Server noch nicht verfügbar – zuerst werden {{name}}-App-Zugangsdaten benötigt. So erstellst du sie.",
+      "open": "{{console}} öffnen",
+      "enableFirst": "Zuerst aktivieren:",
+      "values": "Werte für diesen Server",
+      "redirectUri": "Autorisierte Weiterleitungs-URI – füge sie in der Konsole des Anbieters ein",
+      "envVars": "Umgebungsvariablen für die API setzen, dann neu starten",
+      "scopes": "Angeforderte Scopes"
+    }
+  },
+  "roles": {
+    "workspace": {
+      "owner": "Inhaber",
+      "admin": "Admin",
+      "member": "Mitglied",
+      "guest": "Gast"
+    }
+  },
+  "workspaceSettings": {
+    "current": "Aktueller Workspace",
+    "guestNote": "{{subtitle}} – du siehst nur die Projekte, zu denen du eingeladen wurdest.",
+    "own": "Dein eigener Workspace.",
+    "orgRole": "Organisation · deine Rolle: {{role}}",
+    "all": "Alle deine Workspaces"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Änderungen am Projektstatus",
+        "description": "Wenn ein Projekt in Planung, in Bearbeitung, pausiert oder abgeschlossen wechselt."
+      },
+      "task_assigned": {
+        "label": "Mir zugewiesene Aufgabe",
+        "description": "Wenn dir jemand eine Aufgabe gibt."
+      },
+      "task_completed": {
+        "label": "Aufgabe erledigt",
+        "description": "Wenn eine Aufgabe in deinen Projekten als erledigt markiert wird."
+      },
+      "task_due_soon": {
+        "label": "Aufgabe bald fällig",
+        "description": "Ein Hinweis vor der Frist, nicht danach."
+      },
+      "document_added": {
+        "label": "Dokument hinzugefügt",
+        "description": "Wenn eine Datei in eines deiner Projekte hochgeladen wird."
+      },
+      "message_posted": {
+        "label": "Neue Projektnachricht",
+        "description": "Wenn jemand in einem Projektverlauf schreibt."
+      },
+      "inventory_low_stock": {
+        "label": "Bestand wird knapp",
+        "description": "Wenn ein Artikel seinen Meldebestand erreicht."
+      }
+    },
+    "disconnected": "WhatsApp getrennt",
+    "disconnectedHint": "Deine Nummer wurde entfernt.",
+    "disconnectFailed": "WhatsApp konnte nicht getrennt werden",
+    "codeSent": "Bestätigungscode über WhatsApp gesendet",
+    "devCode": "Entwicklungscode: {{code}}",
+    "codeSendFailed": "Bestätigungscode konnte nicht gesendet werden",
+    "verified": "Nummer bestätigt. WhatsApp-Benachrichtigungen sind aktiv.",
+    "codeWrong": "Dieser Code ist nicht korrekt",
+    "on": "WhatsApp-Benachrichtigungen an",
+    "off": "WhatsApp-Benachrichtigungen aus",
+    "saveFailed": "Konnte nicht gespeichert werden",
+    "verifiedBadge": "Bestätigt",
+    "description": "Erhalte Projekt-Updates über WhatsApp – Statusänderungen, Zuweisungen, Fristen und Nachrichten.",
+    "notConfigured": "Für diese Installation sind keine WhatsApp-Zugangsdaten konfiguriert, daher kann noch nichts zugestellt werden. Du kannst deine Einstellungen trotzdem festlegen – siehe <code>docs/deployment.md</code> für die Meta-App-Einrichtung durch einen Administrator.",
+    "changeHint": "Gib unten eine neue Nummer ein und bestätige sie, um zu wechseln.",
+    "changeNumber": "Nummer ändern",
+    "number": "WhatsApp-Nummer",
+    "numberHint": "Mit Ländervorwahl. An unbestätigte Nummern wird nie etwas gesendet.",
+    "sendCode": "Bestätigungscode senden",
+    "sixDigit": "Sechsstelliger Code",
+    "notifications": "WhatsApp-Benachrichtigungen",
+    "masterSwitch": "Der Hauptschalter für alles darunter.",
+    "verifyFirst": "Bestätige zuerst eine Nummer – ohne kann dies nicht aktiviert werden.",
+    "whichUpdates": "Welche Updates",
+    "disconnect": "WhatsApp trennen",
+    "disconnectTitle": "WhatsApp trennen?",
+    "disconnectDescription": "Deine Telefonnummer, ihre Bestätigung und deine Benachrichtigungseinstellungen werden gelöscht. Beim erneuten Verbinden musst du die Nummer wieder bestätigen.",
+    "groupsUnavailable": "<strong>Projektgruppen sind noch nicht verfügbar.</strong> Für Beiträge in eine WhatsApp-Gruppe ist ein Official Business Account nötig, Gruppen sind auf 8 Teilnehmende begrenzt und Personen lassen sich nicht automatisch hinzufügen. Bis diese Freigabe da ist, gehen Updates direkt an jedes Mitglied – das erreicht alle, ohne Begrenzung. Du kannst trotzdem schon eine Gruppe mit einem Projekt verknüpfen, damit die Konfiguration bereitsteht."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Kalender verbunden.",
+      "denied": "Google Kalender wurde nicht verbunden – die Berechtigungsanfrage wurde abgelehnt.",
+      "error": "Google Kalender konnte nicht verbunden werden. Bitte versuche es erneut."
+    },
+    "upToDate": "Bereits aktuell",
+    "synced_one": "{{count}} Termin synchronisiert",
+    "synced_other": "{{count}} Termine synchronisiert",
+    "fullResync": "Google hat eine vollständige Neusynchronisierung angefordert, daher wurde alles neu eingelesen.",
+    "syncFailed": "Synchronisierung mit Google Kalender fehlgeschlagen",
+    "description": "Termine, die du in FlowVantage erstellst, werden an Google übertragen, und Änderungen in Google werden beim Synchronisieren übernommen.",
+    "lastFailed": "Der letzte Import aus Google ist fehlgeschlagen: {{error}}",
+    "connected": "Verbunden. Termine aus Google werden alle paar Minuten importiert, und hier erstellte Termine werden an Google übertragen.",
+    "lastImported": "Zuletzt importiert: {{date}}.",
+    "firstImport": "Der erste Import ist unterwegs.",
+    "syncing": "Wird synchronisiert…",
+    "syncNow": "Jetzt synchronisieren",
+    "redirectNote": "Du wirst zu Google weitergeleitet, um Kalenderzugriff zu gewähren, und dann hierher zurückgebracht.",
+    "redirecting": "Weiterleitung…",
+    "wantMore": "Möchtest du auch Gmail und Drive?",
+    "connectOnce": "Verbinde Google einmal",
+    "allThree": "und alle drei werden zusammen autorisiert.",
+    "disconnectDescription": "Bereits synchronisierte Termine bleiben in beiden Kalendern, werden aber nicht mehr synchronisiert. Du kannst dich jederzeit neu verbinden."
+  },
+  "members": {
+    "inviteSent": "Einladung gesendet",
+    "inviteSentHint": "{{email}} erhält eine E-Mail mit einem Beitrittslink.",
+    "inviteCreated": "Einladung erstellt",
+    "inviteCreatedHint": "Die E-Mail konnte nicht gesendet werden, teile daher den Link unten.",
+    "inviteFailed": "Einladung konnte nicht gesendet werden",
+    "inviteByEmail": "Per E-Mail einladen",
+    "emailPlaceholder": "kollege@firma.de",
+    "role": "Rolle",
+    "sendInvite": "Einladung senden",
+    "invitedAs": "Eingeladen als {{role}} · ausstehend",
+    "revoked": "Einladung widerrufen",
+    "revokeFailed": "Einladung konnte nicht widerrufen werden",
+    "revoke": "Einladung widerrufen",
+    "personalTitle": "Persönliche Workspaces sind nur für dich",
+    "personalBody": "Hier kann niemand sonst hinzugefügt werden. Erstelle über den Workspace-Wechsler eine Organisation, um Teammitglieder einzuladen.",
+    "inviteTeammates": "Teammitglieder einladen",
+    "roleFailed": "Rolle konnte nicht geändert werden",
+    "removed": "Mitglied entfernt",
+    "removeFailed": "Mitglied konnte nicht entfernt werden",
+    "remove": "Mitglied entfernen"
+  },
+  "sync": {
+    "resources": {
+      "messages": "E-Mail",
+      "events": "Kalendertermine",
+      "meetings": "Meetings",
+      "files": "Dateien",
+      "contacts": "Kontakte",
+      "outstandingInvoices": "Offene Rechnungen"
+    },
+    "waiting": "Wartet auf Start",
+    "importing": "Import läuft… bisher {{formatted}}",
+    "justNow": "gerade eben",
+    "upToDate_one": "Aktuell · {{formatted}} Element · geprüft {{when}}",
+    "upToDate_other": "Aktuell · {{formatted}} Elemente · geprüft {{when}}",
+    "started": "Synchronisierung von {{name}} gestartet",
+    "startFailed": "Synchronisierung von {{name}} konnte nicht gestartet werden",
+    "title": "Synchronisierung",
+    "openMail": "E-Mail öffnen",
+    "stopped": "{{name}} synchronisiert nicht mehr, weil der Zugriff widerrufen wurde oder abgelaufen ist."
+  },
+  "fileToProject": {
+    "none": "Noch keine Projekte in diesem Workspace",
+    "backToInbox": "Zurück zum Posteingang"
+  },
+  "status": {
+    "task": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Bearbeitung",
+      "in_review": "In Prüfung",
+      "done": "Erledigt"
+    },
+    "project": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "on_hold": "Pausiert",
+      "completed": "Abgeschlossen"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    },
+    "contact": {
+      "new_client": "Neukunde",
+      "potential_client": "Potenzieller Kunde",
+      "old_client": "Ehemaliger Kunde",
+      "blacklist": "Sperrliste"
+    },
+    "stage": {
+      "in_progress": "In Bearbeitung",
+      "proposal_sent": "Angebot gesendet",
+      "completed": "Abgeschlossen",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "files": {
+    "imageType": "Wähle ein PNG-, JPEG-, GIF- oder WEBP-Bild.",
+    "imageSize": "Das Bild muss kleiner als {{size}} MB sein.",
+    "documentType": "Wähle eine PDF-, Word-, CSV- oder Bilddatei.",
+    "documentSize": "Die Datei muss kleiner als {{size}} MB sein."
+  },
+  "validation": {
+    "titleRequired": "Titel ist erforderlich",
+    "assigneeRequired": "Zuständige Person ist erforderlich",
+    "firstNameRequired": "Vorname ist erforderlich",
+    "eventTitleRequired": "Gib dem Termin einen Titel",
+    "titleTooLong": "Der Titel ist zu lang",
+    "startTimeRequired": "Wähle eine Startzeit",
+    "endTimeRequired": "Wähle eine Endzeit",
+    "locationTooLong": "Der Ort ist zu lang",
+    "descriptionTooLong": "Die Beschreibung ist zu lang",
+    "endBeforeStart": "Der Termin kann nicht vor seinem Beginn enden",
+    "unitRequired": "Einheit ist erforderlich",
+    "costNegative": "Kosten dürfen nicht negativ sein",
+    "currencyCode": "Verwende einen 3-stelligen Währungscode",
+    "quantityNegative": "Die Menge darf nicht negativ sein",
+    "pickItem": "Wähle einen Artikel",
+    "quantityZero": "Die Menge darf nicht null sein",
+    "pickFrom": "Wähle, wo der Bestand jetzt ist",
+    "pickTo": "Wähle, wohin er geht",
+    "differentLocations": "Wähle zwei verschiedene Lagerorte",
+    "pickProject": "Wähle ein Projekt",
+    "notALink": "Das sieht nicht nach einem Link aus"
+  },
+  "projectForm": {
+    "kickoffDefault": "Kick-off {{name}}",
+    "kickoffMeeting": "Kick-off-Meeting",
+    "imageReadFailed": "Das Bild konnte nicht gelesen werden",
+    "created": "Projekt erstellt",
+    "createFailed": "Projekt konnte nicht erstellt werden",
+    "newTitle": "Neues Projekt",
+    "editTitle": "Projekt bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "z. B. Website-Relaunch",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Worum geht es in diesem Projekt?",
+    "priority": "Priorität",
+    "client": "Kunde",
+    "clientPlaceholder": "z. B. Acme GmbH",
+    "cover": "Titelbild",
+    "coverPreview": "Vorschau des Titelbilds",
+    "removeImage": "Bild entfernen",
+    "uploadCover": "Titelbild hochladen",
+    "coverHint": "PNG, JPEG, GIF oder WEBP. Max. 5 MB – wird in WEBP umgewandelt. Kein Bild? Dann gibt es einen Standard-Farbverlauf.",
+    "folders": "Ordner",
+    "visibility": "Sichtbarkeit",
+    "private": "Privat",
+    "privateHint": "Nur eingeladene Mitglieder sehen es",
+    "workspace": "Workspace",
+    "workspaceHint": "Alle im Workspace sehen es",
+    "startDate": "Startdatum",
+    "dueDate": "Fälligkeitsdatum",
+    "kickoff": "Auch ein Kick-off-Meeting planen",
+    "kickoffHint": "Fügt einen mit diesem Projekt verknüpften Kalendertermin hinzu.",
+    "meetingTitle": "Meeting-Titel",
+    "location": "Ort",
+    "locationPlaceholder": "z. B. Zoom-Link oder Raumname (optional)",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
+    "creating": "Wird erstellt…",
+    "create": "Projekt erstellen",
+    "updated": "Projekt aktualisiert",
+    "saveFailed": "Projekt konnte nicht gespeichert werden",
+    "tagline": "Slogan",
+    "taglinePlaceholder": "Eine Zeile, die dieses Projekt beschreibt",
+    "status": "Status",
+    "category": "Kategorie",
+    "categoryPlaceholder": "z. B. Marketing",
+    "tags": "Tags",
+    "removeTag": "Tag {{tag}} entfernen",
+    "tagsPlaceholder": "z. B. Launch, Q4…",
+    "onlyMe": "Nur ich",
+    "everyone": "Alle in diesem Workspace"
+  },
+  "taskForm": {
+    "updated": "Aufgabe aktualisiert",
+    "added": "Aufgabe hinzugefügt",
+    "saveFailed": "Aufgabe konnte nicht gespeichert werden",
+    "addFailed": "Aufgabe konnte nicht hinzugefügt werden",
+    "editTitle": "Aufgabe bearbeiten",
+    "newTitle": "Neue Aufgabe",
+    "title": "Titel",
+    "titlePlaceholder": "z. B. Launch-Ankündigung schreiben",
+    "assignee": "Zuständig",
+    "chooseAssignee": "Person auswählen",
+    "tagsHint": "Tags färben diese Aufgabe im Kalender ein, unabhängig von Projekt oder zuständiger Person.",
+    "tagsPlaceholder": "z. B. Design, Launch…",
+    "scheduleTime": "Zu einer bestimmten Uhrzeit planen",
+    "scheduleTimeHint": "Erscheint im Kalender wie ein Meeting.",
+    "start": "Start",
+    "due": "Fällig",
+    "add": "Aufgabe hinzufügen"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Gmail-Label",
+      "gmailLabelHint": "Die Label-ID, die in der Gmail-URL steht, während das Label geöffnet ist.",
+      "outlookCategory": "Outlook-Kategorie",
+      "outlookCategoryHint": "Der Kategoriename, genau wie er an der Nachricht steht.",
+      "slackChannel": "Slack-Kanal",
+      "slackChannelHint": "Die Kanal-ID, unten im Detailbereich des Kanals.",
+      "zoomAccount": "Zoom-Konto",
+      "zoomAccountPlaceholder": "dein Zoom-Konto oder deine Benutzer-ID",
+      "zoomAccountHint": "Meetings dieses Kontos werden diesem Projekt zugeordnet.",
+      "dropboxFolder": "Dropbox-Ordner",
+      "dropboxFolderHint": "Der Ordnerpfad, wie Dropbox ihn anzeigt."
+    },
+    "linked": "Quelle verknüpft",
+    "linkedHint": "Neue Elemente daraus werden diesem Projekt zugeordnet.",
+    "linkFailed": "Quelle konnte nicht verknüpft werden",
+    "dialogTitle": "Eine Quelle mit diesem Projekt verknüpfen",
+    "dialogDescription": "Alles, was von dort kommt, wird hier abgelegt. Ohne Verknüpfung landet ein Element nur dann in einem Projekt, wenn eine beteiligte Person Kontakt oder Mitglied in genau einem ist.",
+    "noProvider": "Noch kein Anbieter mit Verknüpfungsfunktion verbunden. Verbinde einen unter Einstellungen → Integrationen.",
+    "provider": "Anbieter",
+    "chooseProvider": "Anbieter wählen",
+    "nameOptional": "Name (optional)",
+    "namePlaceholder": "z. B. #checkout-redesign",
+    "nameHint": "Nur hier angezeigt; abgeglichen wird immer über die ID.",
+    "link": "Quelle verknüpfen",
+    "linkA": "Quelle verknüpfen",
+    "syncHint": "Neue Elemente erscheinen, sobald sie eintreffen.",
+    "syncFailed": "Anbieter konnte nicht synchronisiert werden",
+    "title": "Verbundene Quellen",
+    "emptyTitle": "Mit diesem Projekt ist nichts verknüpft",
+    "emptyBody": "E-Mails, Meetings und Nachrichten kommen trotzdem an, wenn eine beteiligte Person nur bei diesem Projekt Kontakt ist. Ein verknüpftes Label oder ein Kanal macht es sicher.",
+    "unlinked": "Quelle getrennt",
+    "unlinkFailed": "Quelle konnte nicht getrennt werden",
+    "unlinkNamed": "{{name}} trennen",
+    "unlink": "Trennen",
+    "syncNowLabel": "Jetzt synchronisieren:",
+    "synced": "In dieses Projekt synchronisiert",
+    "fileMore": "Mehr aus E-Mail ablegen",
+    "syncedEmpty": "Hier ist noch nichts aus einer verbundenen App abgelegt. Elemente, die zu einer verknüpften Quelle oder einem Projektkontakt passen, kommen automatisch; den Rest kannst du aus E-Mail ablegen.",
+    "skipped": "Konnte nicht gespeichert werden ({{count}})",
+    "skippedHint": "Elemente einer verbundenen App, die nicht gespeichert werden konnten, mit Grund. Sie werden {{days}} Tage aufbewahrt."
+  },
+  "timeline": {
+    "completed": "Abgeschlossen",
+    "overdue": "Überfällig",
+    "inProgress": "In Bearbeitung",
+    "notStarted": "Nicht begonnen",
+    "sort": "Phasen sortieren",
+    "sortBy": "Sortieren nach",
+    "progress": "Fortschritt",
+    "filter": "Phasen filtern",
+    "show": "Anzeigen",
+    "hideCompleted": "Abgeschlossene Phasen ausblenden",
+    "noTasks": "Noch keine Aufgaben",
+    "allComplete": "Alle Phasen sind abgeschlossen",
+    "noTasksHint": "Füge diesem Projekt Aufgaben hinzu und versieh sie mit Tags – jeder Tag wird hier zu einer Phase.",
+    "allCompleteHint": "Entferne den Filter, um die fertigen Phasen wieder zu sehen.",
+    "phaseProgress": "Fortschritt {{name}}",
+    "done": "{{done}} von {{total}} erledigt",
+    "ends": "endet am {{date}}",
+    "untagged": "Ohne Tag"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Zugestellt",
+      "pending": "In Warteschlange",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Übersprungen"
+    },
+    "linked": "WhatsApp-Gruppe verknüpft",
+    "linkFailed": "Gruppe konnte nicht verknüpft werden",
+    "group": "WhatsApp-Gruppe",
+    "groupHint": "Optional. Alle Mitglieder mit bestätigter Nummer erhalten diese Updates bereits direkt – eine Gruppe ist für einen zusätzlichen gemeinsamen Verlauf.",
+    "groupId": "Gruppen-ID",
+    "inviteLink": "Einladungslink",
+    "inviteLinkHint": "Mitglieder treten über diesen Link bei – es gibt keine API zum Hinzufügen, deshalb ist eine Gruppe auch auf 8 Personen begrenzt.",
+    "updateLink": "Link aktualisieren",
+    "linkGroup": "Gruppe verknüpfen",
+    "updated": "Aktualisiert {{date}}",
+    "log": "Zustellprotokoll",
+    "logEmpty": "Für dieses Projekt wurde noch nichts gesendet. Ändere den Status oder schreibe eine Nachricht – alles in der Warteschlange erscheint hier, auch der Grund für einen Fehler.",
+    "notification": "Benachrichtigung",
+    "channelGroup": "Gruppe",
+    "channelDirect": "direkt",
+    "attempts_one": "{{count}} Versuch",
+    "attempts_other": "{{count}} Versuche"
+  },
+  "addMember": {
+    "added": "Zum Projekt hinzugefügt",
+    "addFailed": "Person konnte nicht zum Projekt hinzugefügt werden",
+    "title": "Teammitglied hinzufügen",
+    "description": "Füge jemanden aus diesem Workspace hinzu oder lade eine neue Person per E-Mail ein.",
+    "fromWorkspace": "Aus dem Workspace",
+    "everyoneOn": "Alle im Workspace sind bereits im Projekt. Lade über den anderen Tab jemand Neues ein.",
+    "projectRole": "Projektrolle",
+    "addToProject": "Zum Projekt hinzufügen",
+    "inviteHint": "Nach der Annahme tritt die Person dem Workspace als Mitglied und diesem Projekt mit der obigen Rolle bei. Die Einladung läuft nach sieben Tagen ab."
+  },
+  "taskDetail": {
+    "deleted": "Aufgabe gelöscht",
+    "deleteFailed": "Aufgabe konnte nicht gelöscht werden",
+    "created": "Erstellt {{date}}",
+    "project": "Projekt",
+    "assignees": "Zuständig",
+    "unassigned": "Nicht zugewiesen",
+    "deleteTitle": "Diese Aufgabe löschen?",
+    "deleteDescription": "„{{title}}“ und die Kommentare werden entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "Aufgabe löschen"
+  },
+  "imageCrop": {
+    "loadFailed": "Diese Bilddatei konnte nicht geladen werden. Versuche ein anderes PNG oder JPG.",
+    "readFailed": "Die ausgewählte Datei konnte nicht gelesen werden.",
+    "cropFailed": "Das Bild konnte nicht zugeschnitten werden.",
+    "title": "Titelbild anpassen",
+    "zoom": "Zoom"
+  },
+  "todos": {
+    "renameFailed": "To-do konnte nicht umbenannt werden",
+    "deleted": "To-do gelöscht",
+    "deleteFailed": "To-do konnte nicht gelöscht werden",
+    "saveTitle": "Titel speichern",
+    "deleteTitle": "Dieses To-do löschen?",
+    "deleteDescription": "„{{title}}“ wird entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "To-do löschen",
+    "addFailed": "To-do konnte nicht hinzugefügt werden",
+    "started": "Aufgabe nach „In Bearbeitung“ verschoben",
+    "markStarted": "Als begonnen markieren",
+    "addPlaceholder": "To-do hinzufügen…",
+    "add": "To-do hinzufügen",
+    "all": "Alle To-dos"
+  },
+  "overview": {
+    "objectivesSaved": "Ziele gespeichert",
+    "objectivesFailed": "Ziele konnten nicht gespeichert werden",
+    "objectivePlaceholder": "z. B. Warenkorbabbrüche in diesem Quartal um 20 % senken",
+    "removeObjective": "Ziel {{number}} entfernen",
+    "addObjective": "Ziel hinzufügen",
+    "description": "Beschreibung:",
+    "noDescription": "Noch keine Beschreibung.",
+    "addOne": "Hinzufügen",
+    "objectives": "Wichtigste Ziele:",
+    "editObjectives": "Wichtigste Ziele bearbeiten",
+    "noObjectives": "Keine Ziele festgelegt.",
+    "addPurpose": "Füge hinzu, wofür dieses Projekt ist"
+  },
+  "folders": {
+    "added_one": "{{count}} Projekt zu {{folder}} hinzugefügt",
+    "added_other": "{{count}} Projekte zu {{folder}} hinzugefügt",
+    "aProject": "ein Projekt",
+    "addFailed_one": "{{names}} konnte nicht hinzugefügt werden. Möglicherweise darfst du es nicht ändern.",
+    "addFailed_other": "{{names}} konnten nicht hinzugefügt werden. Möglicherweise darfst du sie nicht ändern.",
+    "addTitle": "Projekte zu {{folder}} hinzufügen",
+    "allIn": "Alle Projekte sind bereits in diesem Ordner.",
+    "search": "Projekte suchen",
+    "searchPlaceholder": "Projekte suchen…",
+    "noMatch": "Keine Projekte passen zu „{{query}}“.",
+    "selected": "{{count}} ausgewählt",
+    "addCount_one": "{{count}} zum Ordner hinzufügen",
+    "addCount_other": "{{count}} zum Ordner hinzufügen",
+    "addToFolder": "Zum Ordner hinzufügen",
+    "created": "Ordner erstellt",
+    "createFailed": "Ordner konnte nicht erstellt werden",
+    "newTitle": "Neuer Ordner",
+    "icon": "Symbol",
+    "color": "Farbe",
+    "colorNamed": "Farbe {{color}}",
+    "create": "Ordner erstellen",
+    "multiHint": "Ein Projekt kann in mehreren Ordnern liegen; hier hinzufügen behält es in den anderen."
+  },
+  "taskViews": {
+    "noMatch": "Keine Aufgaben passen zu deiner Suche.",
+    "list": "Liste",
+    "board": "Board",
+    "gantt": "Gantt",
+    "restore": "Ansicht wiederherstellen",
+    "expand": "Ansicht vergrößern",
+    "dropHere": "Aufgabe hier ablegen"
+  },
+  "documents": {
+    "download": "Dokument herunterladen",
+    "delete": "Dokument löschen",
+    "noPreview": "Für diesen Dateityp ist keine Vorschau verfügbar.",
+    "openNewTab": "In neuem Tab öffnen",
+    "uploaded": "Dokument hochgeladen",
+    "uploadFailed": "Datei konnte nicht hochgeladen werden",
+    "deleted": "Dokument gelöscht",
+    "deleteFailed": "Dokument konnte nicht gelöscht werden",
+    "upload": "Hochladen"
+  },
+  "deleteProject": {
+    "title": "Dieses Projekt löschen?",
+    "description": "Beim Löschen von „{{name}}“ werden auch Aufgaben, To-dos, Notizen und Dokumente gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "confirm": "Projekt löschen",
+    "deleted": "{{name}} gelöscht",
+    "failed": "Projekt konnte nicht gelöscht werden"
+  },
+  "projectCard": {
+    "actions": "Aktionen für {{name}}"
+  },
+  "inventoryForm": {
+    "updated": "Artikel aktualisiert",
+    "added": "Artikel zum Katalog hinzugefügt",
+    "saveFailed": "Artikel konnte nicht gespeichert werden",
+    "unit": "Einheit",
+    "units": "Einheiten",
+    "currency": "Währung",
+    "quantityInHand": "Bestand vorhanden",
+    "changeStock": "Um den Bestand zu ändern, nutze <strong>Erfassen → Bestandsbewegung</strong>.",
+    "openingHint": "Wie viele {{unit}} du jetzt hast. Wird als Eingang im Verlauf des Artikels erfasst.",
+    "storedAt": "Gelagert in",
+    "noLocation": "Kein bestimmter Lagerort",
+    "reorderThreshold": "Meldebestand",
+    "supplier": "Lieferant",
+    "noSupplier": "Kein Lieferant",
+    "kindHelp": {
+      "receipt": "Bestand, der von einem Lieferanten eingeht.",
+      "issue": "Entnommener Bestand, meist für ein Projekt.",
+      "return": "Ungenutzter Bestand, der zurückkommt.",
+      "adjustment": "Eine Inventurkorrektur. Gib eine negative Zahl ein, um zu verringern.",
+      "write_off": "Beschädigt, verloren oder verschrottet."
+    },
+    "recordFailed": "Bewegung konnte nicht erfasst werden",
+    "recordTitle": "Bestandsbewegung erfassen",
+    "movement": "Bewegung",
+    "quantity": "Menge",
+    "unspecified": "Nicht angegeben",
+    "noProject": "Kein Projekt",
+    "note": "Notiz",
+    "record": "Bewegung erfassen",
+    "locationKinds": {
+      "warehouse": "Lager",
+      "site": "Standort",
+      "vehicle": "Fahrzeug",
+      "other": "Sonstiges"
+    },
+    "locationAdded": "Lagerort hinzugefügt",
+    "locationFailed": "Lagerort konnte nicht hinzugefügt werden",
+    "supplierAdded": "Lieferant hinzugefügt",
+    "supplierFailed": "Lieferant konnte nicht hinzugefügt werden",
+    "locations": "Lagerorte",
+    "locationsHint": "Wo der Bestand physisch liegt – ein Lager, ein Standort, ein Transporter. Umlagerungen bewegen Bestand zwischen ihnen.",
+    "kind": "Art",
+    "address": "Adresse",
+    "addLocation": "Lagerort hinzufügen",
+    "suppliers": "Lieferanten",
+    "suppliersHint": "Bei wem Bestand gekauft wird. Ordne einen einem Artikel zu, um schnell nachzubestellen.",
+    "noContact": "Keine Kontaktdaten",
+    "phone": "Telefon",
+    "addSupplier": "Lieferant hinzufügen",
+    "sheetHint": "Referenzlisten, aus denen der Rest des Inventars wählt.",
+    "transferred": "Bestand umgelagert",
+    "transferFailed": "Bestand konnte nicht umgelagert werden",
+    "transferTitle": "Bestand umlagern",
+    "transferNeedsTwo": "Eine Umlagerung braucht mindestens zwei Lagerorte. Füge zuerst unter „Lagerorte & Lieferanten“ einen weiteren hinzu.",
+    "from": "Von",
+    "fromPlaceholder": "Wo er jetzt ist",
+    "to": "Nach",
+    "toPlaceholder": "Wohin er geht",
+    "reserved": "Bestand für das Projekt reserviert",
+    "reserveFailed": "Bestand konnte nicht reserviert werden",
+    "reserveTitle": "Bestand für ein Projekt reservieren",
+    "reserve": "Reservieren",
+    "reservedLabel": "Reserviert",
+    "stockValue": "Bestandswert",
+    "stockValueHint": "Vorhanden × Stückkosten",
+    "below": "Unter {{quantity}} {{unit}}",
+    "reorderAt": "Nachbestellen bei {{quantity}} {{unit}}",
+    "history": "Bewegungsverlauf",
+    "noMovements": "Noch keine Bewegungen. Erfasse einen Eingang, um diesen Artikel einzulagern."
+  },
+  "contactForm": {
+    "updated": "Kontakt aktualisiert",
+    "added": "Kontakt hinzugefügt",
+    "saveFailed": "Kontakt konnte nicht gespeichert werden",
+    "addFailed": "Kontakt konnte nicht hinzugefügt werden",
+    "editTitle": "Kontakt bearbeiten",
+    "addTitle": "Kontakt hinzufügen",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "company": "Firma",
+    "tagProject": "Einem Projekt zuordnen",
+    "shared": "Mit dem Workspace geteilt",
+    "addedOn": "Hinzugefügt",
+    "emailName": "{{name}} eine E-Mail schreiben",
+    "noEmail": "Keine E-Mail-Adresse",
+    "hasNoEmail": "{{name}} hat keine E-Mail-Adresse",
+    "noEmailOnFile": "Keine E-Mail-Adresse hinterlegt",
+    "delete": "Kontakt löschen",
+    "select": "{{name}} auswählen",
+    "editName": "{{name}} bearbeiten",
+    "deleteName": "{{name}} löschen",
+    "viewName": "{{name}} ansehen"
+  },
+  "contactImport": {
+    "noneFound": "Keine Kontakte in dieser Datei gefunden",
+    "readFailed": "Datei konnte nicht gelesen werden",
+    "failed": "Import fehlgeschlagen – bitte versuche es erneut",
+    "title": "Kontakte importieren",
+    "imported_one": "{{count}} Kontakt importiert",
+    "imported_other": "{{count}} Kontakte importiert",
+    "failedCount_one": "{{count}} konnte nicht importiert werden.",
+    "failedCount_other": "{{count}} konnten nicht importiert werden.",
+    "duplicates_one": "{{count}} als wahrscheinliches Duplikat übersprungen:",
+    "duplicates_other": "{{count}} als wahrscheinliche Duplikate übersprungen:",
+    "noName": "(kein Name)",
+    "matches": "Entspricht {{name}}",
+    "rowFailed": "Konnte nicht importiert werden",
+    "importAnyway": "{{count}} trotzdem importieren",
+    "done": "Fertig",
+    "importing": "{{done}} von {{total}} Kontakten werden importiert…",
+    "takesAMoment": "Bei größeren Importen kann das einen Moment dauern.",
+    "aiMapping": "Spaltenzuordnung per KI",
+    "reading": "Datei wird gelesen…",
+    "choose": "CSV- oder vCard-Dateien (.vcf) auswählen",
+    "formats": "CSV-Exporte aus Outlook/Google und vCard-Dateien funktionieren beide",
+    "selected": "{{selected}} von {{total}} ausgewählt",
+    "addMore": "Weitere Dateien hinzufügen",
+    "importCount_one": "{{count}} Kontakt importieren",
+    "importCount_other": "{{count}} Kontakte importieren"
+  },
+  "editor": {
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "bulleted": "Aufzählung",
+    "numbered": "Nummerierte Liste",
+    "link": "Link",
+    "preview": "Vorschau"
+  },
+  "noteForm": {
+    "placeholder": "Schreib deine Notiz…",
+    "updated": "Notiz aktualisiert",
+    "added": "Notiz hinzugefügt",
+    "saveFailed": "Notiz konnte nicht gespeichert werden",
+    "editTitle": "Notiz bearbeiten",
+    "newTitle": "Neue Notiz",
+    "color": "Farbe der Notiz",
+    "add": "Notiz hinzufügen",
+    "delete": "Notiz löschen",
+    "pin": "Notiz anheften",
+    "unpin": "Notiz lösen"
+  },
+  "eventForm": {
+    "updated": "Termin aktualisiert",
+    "added": "Termin hinzugefügt",
+    "saveFailed": "Termin konnte nicht gespeichert werden",
+    "addFailed": "Termin konnte nicht hinzugefügt werden",
+    "editTitle": "Termin bearbeiten",
+    "newTitle": "Neuer Termin",
+    "starts": "Beginnt",
+    "ends": "Endet",
+    "link": "Meeting-Link",
+    "descriptionPlaceholder": "Agenda, Einwahldaten, alles, was nützlich ist…"
+  },
+  "calendarToolbar": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "colorBy": "Aufgaben einfärben nach",
+    "byProject": "Nach Projekt einfärben",
+    "byAssignee": "Nach zuständiger Person einfärben",
+    "byTag": "Nach Tag einfärben"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} Mitglied",
+    "members_other": "{{count}} Mitglieder"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} Min.",
+    "minutes_other": "{{count}} Min.",
+    "hours_one": "{{formatted}} Stunde",
+    "hours_other": "{{formatted}} Stunden",
+    "twoNames": "{{first}} und {{second}}",
+    "moreNames": "{{names}} +{{count}} weitere",
+    "noLocation": "Kein Ort angegeben",
+    "syncedFrom": "Synchronisiert aus",
+    "join": "Meeting beitreten",
+    "noLink": "Dieser Termin hat keinen Meeting-Link.",
+    "addLinkHint": "Füge beim Bearbeiten einen hinzu.",
+    "deleteTitle": "Diesen Termin löschen?",
+    "deleteDescription": "„{{title}}“ wird aus deinem Kalender entfernt, und aus Google Kalender, falls verknüpft.",
+    "deleteConfirm": "Termin löschen",
+    "deleted": "Termin gelöscht",
+    "deleteFailed": "Termin konnte nicht gelöscht werden"
+  },
+  "calendarViews": {
+    "day": "Tag",
+    "week": "Woche",
+    "month": "Monat"
+  },
+  "addTaskFlow": {
+    "choose": "Projekt auswählen",
+    "noMatch": "Keine passenden Projekte."
+  },
+  "calendarGrid": {
+    "deadline": "Projektfrist"
+  },
+  "compose": {
+    "checkingSender": "Wird geprüft, über welches Postfach gesendet wird…",
+    "sendingAs": "Wird als <strong>{{address}}</strong> über {{provider}} gesendet. Es erscheint in deinem eigenen Ordner „Gesendet“.",
+    "viaSmtp": "Kein Postfach verbunden, daher geht dies über {{provider}} mit deiner Adresse als Reply-To raus. Verbinde eines unter <settings>Einstellungen → Integrationen</settings>, um von deiner eigenen Adresse zu senden.",
+    "noMailbox": "Noch kein Postfach zum Senden vorhanden, daher kann dies nur als Entwurf gespeichert werden. Verbinde eines unter <settings>Einstellungen → Integrationen</settings>.",
+    "sent": "Gesendet",
+    "sendFailed": "E-Mail konnte nicht gesendet werden",
+    "draftSaved": "In Entwürfen gespeichert",
+    "draftFailed": "Entwurf konnte nicht gespeichert werden",
+    "newTitle": "Neue E-Mail",
+    "to": "An",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "saveDraft": "Entwurf speichern",
+    "sending": "Wird gesendet…",
+    "send": "Senden"
+  },
+  "emailReader": {
+    "filed": "Im Projekt abgelegt",
+    "unfiled": "Aus dem Projekt entfernt",
+    "fileFailed": "E-Mail konnte nicht abgelegt werden",
+    "to": "An {{to}}",
+    "starred": "Markiert",
+    "star": "Markieren",
+    "fileToProject": "In Projekt ablegen",
+    "openIn": "In {{provider}} öffnen",
+    "imagesHidden": "Bilder sind ausgeblendet, damit der Absender nicht erkennt, wann du diese E-Mail öffnest.",
+    "showImages": "Bilder anzeigen",
+    "openFailed": "E-Mail konnte nicht geöffnet werden",
+    "frameTitle": "E-Mail: {{subject}}"
+  },
+  "mailRow": {
+    "select": "E-Mail von {{name}} auswählen"
+  },
+  "comments": {
+    "postFailed": "Kommentar konnte nicht gepostet werden",
+    "editFailed": "Änderung konnte nicht gespeichert werden",
+    "deleteFailed": "Kommentar konnte nicht gelöscht werden",
+    "title": "Kommentare",
+    "placeholder": "Kommentar hinzufügen…",
+    "submit": "Kommentieren"
+  },
+  "confirm": {
+    "typeToConfirm": "Gib „{{phrase}}“ zur Bestätigung ein",
+    "wait": "Bitte warten…",
+    "confirm": "Bestätigen"
+  },
+  "timezone": {
+    "search": "Zeitzone suchen…",
+    "none": "Keine Zeitzone gefunden."
+  },
+  "datePicker": {
+    "placeholder": "Datum wählen"
+  },
+  "folderPage": {
+    "addProjects": "Projekte hinzufügen",
+    "remove": "Aus Ordner entfernen",
+    "removed": "{{name}} aus {{folder}} entfernt",
+    "removeFailed": "{{name}} konnte nicht aus diesem Ordner entfernt werden"
+  },
+  "documentsPage": {
+    "title": "Dokumente"
+  },
+  "billing": {
+    "title": "Abrechnung",
+    "description": "Verwalte deinen Tarif und deine Zahlungsdaten. Demnächst verfügbar."
+  },
+  "logout": {
+    "failed": "Abmelden fehlgeschlagen",
+    "tryAgain": "Bitte versuche es erneut.",
+    "done": "Abgemeldet"
   }
 }

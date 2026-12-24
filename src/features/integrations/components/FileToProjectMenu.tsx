@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from '../../../components/ui/dropdown-menu'
 import { useProjects } from '../../projects/hooks'
+import { useTranslation } from 'react-i18next'
 
 interface FileToProjectMenuProps {
   trigger: ReactNode
@@ -19,6 +20,7 @@ interface FileToProjectMenuProps {
 
 /** Picks the project to file synced items into, from the active workspace. */
 export function FileToProjectMenu({ trigger, canUnfile = false, disabled = false, onSelect }: FileToProjectMenuProps) {
+  const { t } = useTranslation()
   const { data: projects = [] } = useProjects()
 
   return (
@@ -28,7 +30,7 @@ export function FileToProjectMenu({ trigger, canUnfile = false, disabled = false
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-72 w-56 overflow-y-auto">
         {projects.length === 0 && (
-          <div className="px-2 py-1.5 text-sm text-slate-500">No projects in this workspace yet</div>
+          <div className="px-2 py-1.5 text-sm text-slate-500">{t('fileToProject.none')}</div>
         )}
         {projects.map((project) => (
           <DropdownMenuItem key={project.id} className="gap-2 px-2 py-1.5" onSelect={() => onSelect(project.id)}>
@@ -41,7 +43,7 @@ export function FileToProjectMenu({ trigger, canUnfile = false, disabled = false
             <DropdownMenuSeparator />
             <DropdownMenuItem className="gap-2 px-2 py-1.5" onSelect={() => onSelect(null)}>
               <Inbox size={14} strokeWidth={2} className="text-slate-400" />
-              Back to inbox
+              {t('fileToProject.backToInbox')}
             </DropdownMenuItem>
           </>
         )}

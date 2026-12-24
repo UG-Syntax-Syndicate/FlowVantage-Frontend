@@ -10,6 +10,7 @@ import { useAuth } from '../hooks/useAuth'
 import { useLogout } from '../hooks/useLogout'
 import { fetchInvitePreview } from '../api/workspacesApi'
 import { clearPendingInvite, rememberPendingInvite } from '../lib/pendingInvite'
+import { Trans, useTranslation } from 'react-i18next'
 
 /**
  * Where an invite link lands. Public, so a visitor sees who invited them, to
@@ -19,6 +20,7 @@ import { clearPendingInvite, rememberPendingInvite } from '../lib/pendingInvite'
  * back here at the end of it.
  */
 export function InviteAcceptPage() {
+  const { t } = useTranslation()
   const { token = '' } = useParams<{ token: string }>()
   const navigate = useNavigate()
   const { currentUser, loading } = useAuth()
@@ -50,8 +52,8 @@ export function InviteAcceptPage() {
   const signedInEmail = currentUser?.email?.toLowerCase() ?? null
   const wrongAccount = Boolean(signedIn && invite && signedInEmail && signedInEmail !== invite.email)
   const target = invite?.projectName
-    ? `${invite.projectName} in ${invite.workspaceName ?? 'their workspace'}`
-    : (invite?.workspaceName ?? 'a workspace')
+    ? t('invite.projectIn', { project: invite.projectName, workspace: invite.workspaceName ?? t('invite.theirWorkspace') })
+    : (invite?.workspaceName ?? t('invite.aWorkspace'))
 
   async function handleAccept() {
     try {
@@ -62,13 +64,13 @@ export function InviteAcceptPage() {
       setAcceptedProjectId(accepted.projectId ?? null)
       setResult('accepted')
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Could not accept this invite')
+      setErrorMessage(error instanceof Error ? error.message : t('invite.acceptFailed'))
       setResult('error')
     }
   }
 
   async function switchAccount() {
-    await logout({ redirectTo: `/invite/${encodeURIComponent(token)}`, toastVariant: 'info', toastMessage: 'Signed out' })
+    await logout({ redirectTo: `/invite/${encodeURIComponent(token)}`, toastVariant: 'info', toastMessage: t('invite.signedOut') })
   }
 
   const authState = { from: { pathname: `/invite/${token}` } }
@@ -81,17 +83,18 @@ export function InviteAcceptPage() {
       <>
         <CheckCircle2 size={40} strokeWidth={1.7} className="text-emerald-500" />
         <div>
-          <p className="text-sm font-medium text-slate-800">You're in</p>
+          <p className="text-sm font-medium text-slate-800">{t('invite.youreIn')}</p>
           <p className="mt-1 text-sm text-slate-500">
-            You joined {target}. It now shows up in your workspace switcher
-            {invite?.workspaceOwnerName ? ` as ${invite.workspaceName}` : ''}.
+            {invite?.workspaceOwnerName
+              ? t('invite.joinedAs', { target, name: invite.workspaceName })
+              : t('invite.joined', { target })}
           </p>
         </div>
         <Button
           type="button"
           onClick={() => navigate(acceptedProjectId ? `/dashboard/projects/${acceptedProjectId}` : '/dashboard')}
         >
-          {acceptedProjectId ? 'Open the project' : 'Go to dashboard'}
+          {acceptedProjectId ? t('invite.openProject') : t('common.goToDashboard')}
         </Button>
       </>
     )
@@ -100,17 +103,17 @@ export function InviteAcceptPage() {
       result === 'error'
         ? errorMessage
         : preview.isError
-          ? 'This invite link is not valid. Ask the person who invited you to send a new one.'
+          ? t('invite.invalid')
           : invite?.status === 'accepted'
-            ? 'This invitation has already been accepted.'
+            ? t('invite.alreadyAccepted')
             : invite?.status === 'expired'
-              ? 'This invitation has expired. Ask the person who invited you to send a new one.'
-              : 'This invitation was withdrawn.'
+              ? t('invite.expired')
+              : t('invite.withdrawn')
     body = (
       <>
         <XCircle size={40} strokeWidth={1.7} className="text-rose-500" />
         <div>
-          <p className="text-sm font-medium text-slate-800">Couldn't accept this invite</p>
+          <p className="text-sm font-medium text-slate-800">{t('invite.acceptFailedTitle')}</p>
           <p className="mt-1 text-sm text-slate-500">{message}</p>
         </div>
         <Button
@@ -121,7 +124,7 @@ export function InviteAcceptPage() {
             navigate(signedIn ? '/dashboard' : '/login')
           }}
         >
-          {signedIn ? 'Go to dashboard' : 'Go to sign in'}
+          {signedIn ? t('common.goToDashboard') : t('common.goToSignIn')}
         </Button>
       </>
     )
@@ -131,16 +134,18 @@ export function InviteAcceptPage() {
         <Mail size={40} strokeWidth={1.7} className="text-primary" />
         <div>
           <p className="text-sm font-medium text-slate-800">
-            {invite?.inviterName ? `${invite.inviterName} invited you` : "You've been invited"} to join {target}
+            {invite?.inviterName
+              ? t('invite.invitedBy', { name: invite.inviterName, target })
+              : t('invite.invited', { target })}
           </p>
           {invite?.workspaceOwnerName && (
             <p className="mt-1 text-sm text-slate-500">
-              Workspace owner: <span className="font-medium text-slate-700">{invite.workspaceOwnerName}</span>
+              {t('invite.owner')} <span className="font-medium text-slate-700">{invite.workspaceOwnerName}</span>
             </p>
           )}
           {invite?.email && (
             <p className="mt-1 text-sm text-slate-500">
-              This invitation is for <span className="font-medium text-slate-700">{invite.email}</span>.
+              <Trans i18nKey="invite.forEmail" values={{ email: invite.email }} components={{ strong: <span className="font-medium text-slate-700" /> }} />
             </p>
           )}
         </div>
@@ -148,28 +153,28 @@ export function InviteAcceptPage() {
         {!signedIn ? (
           <div className="flex w-full flex-col gap-2">
             <Button type="button" onClick={() => navigate('/signup', { state: authState })}>
-              Create an account
+              {t('auth.signup.title')}
             </Button>
             <Button type="button" variant="outline" onClick={() => navigate('/login', { state: authState })}>
-              I already have an account
+              {t('invite.haveAccount')}
             </Button>
-            <p className="text-xs text-slate-400">Use {invite?.email ?? 'the invited address'}; you'll come back here afterwards.</p>
+            <p className="text-xs text-slate-400">{t('invite.useAddress', { email: invite?.email ?? t('invite.invitedAddress') })}</p>
           </div>
         ) : wrongAccount ? (
           <div className="flex w-full flex-col gap-3">
             <div className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-left text-xs text-amber-800">
               <TriangleAlert size={14} className="mt-0.5 shrink-0" />
               <span>
-                You're signed in as {currentUser?.email}. Sign in as {invite?.email} to accept this invitation.
+                {t('invite.wrongAccount', { current: currentUser?.email, invited: invite?.email })}
               </span>
             </div>
             <Button type="button" onClick={switchAccount}>
-              Switch account
+              {t('invite.switchAccount')}
             </Button>
           </div>
         ) : (
           <Button type="button" onClick={handleAccept} loading={acceptInvite.isPending} disabled={acceptInvite.isPending}>
-            Accept invite
+            {t('invite.accept')}
           </Button>
         )}
       </>

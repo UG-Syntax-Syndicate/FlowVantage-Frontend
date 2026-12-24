@@ -11,7 +11,10 @@
     "inventory": "Voorraad",
     "reporting": "Rapportage",
     "projectsSection": "Projecten",
-    "openMenu": "Menu openen"
+    "openMenu": "Menu openen",
+    "unreadMessages_one": "{{count}} ongelezen bericht",
+    "unreadMessages_other": "{{count}} ongelezen berichten",
+    "freeAccount": "Gratis account"
   },
   "common": {
     "save": "Opslaan",
@@ -31,7 +34,8 @@
     "back": "Terug",
     "goToDashboard": "Naar dashboard",
     "goToSignIn": "Naar inloggen",
-    "tryAgain": "Opnieuw proberen"
+    "tryAgain": "Opnieuw proberen",
+    "create": "Aanmaken"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -392,7 +396,9 @@
     "allProjects": "Alle projecten",
     "allMembers": "Alle leden",
     "addEvent": "Gebeurtenis toevoegen",
-    "addTask": "Taak toevoegen"
+    "addTask": "Taak toevoegen",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand"
   },
   "email": {
     "welcomeBanner": "Welkom terug!",
@@ -862,5 +868,57 @@
     "title": "Er ging iets mis",
     "description": "Dit deel van de app kon niet laden. Opnieuw proberen helpt vaak — blijft het gebeuren, herlaad dan de pagina.",
     "reloadPage": "Pagina herladen"
+  },
+  "session": {
+    "stillThere": "Ben je er nog?",
+    "inactiveWarning": "Je bent een tijdje inactief geweest. Voor je veiligheid word je uitgelogd over <strong>{{time}}</strong>.",
+    "staySignedIn": "Ingelogd blijven",
+    "signingOut": "Uitloggen…",
+    "logOutNow": "Nu uitloggen",
+    "expired": "Sessie verlopen",
+    "expiredBody": "Je bent uitgelogd wegens inactiviteit. Log opnieuw in om door te gaan.",
+    "logInAgain": "Opnieuw inloggen",
+    "signOut": "Uitloggen"
+  },
+  "emailGate": {
+    "title": "Je e-mailadres is niet geverifieerd",
+    "body": "We hebben een verificatielink gestuurd naar <strong>{{email}}</strong>. Je moet je e-mailadres verifiëren voordat je Flow Vantage kunt gebruiken — dit wordt automatisch bijgewerkt zodra je dat doet.",
+    "resendIn": "Opnieuw versturen over {{seconds}}s",
+    "resend": "Verificatiemail opnieuw versturen"
+  },
+  "workspace": {
+    "personal": "Persoonlijk",
+    "ownersWorkspace": "Werkruimte van {{name}}",
+    "shared": "Gedeelde werkruimte",
+    "owner": "Eigenaar: {{name}}",
+    "sharedWithYou": "Gedeeld met jou",
+    "guestSuffix": "{{owner}} · Gast",
+    "loadFailed": "Kan werkruimtes niet laden",
+    "createOrg": "Organisatie aanmaken",
+    "workspaces": "Werkruimtes",
+    "current": "Huidig",
+    "manageMembers": "Leden beheren",
+    "orgCreated": "Organisatie aangemaakt",
+    "orgCreateFailed": "Kan organisatie niet aanmaken",
+    "orgPlaceholder": "bijv. Acme bv"
+  },
+  "notifications": {
+    "unread": "Ongelezen",
+    "dismiss": "Melding sluiten",
+    "title": "Meldingen",
+    "ariaUnread_one": "Meldingen, {{count}} ongelezen",
+    "ariaUnread_other": "Meldingen, {{count}} ongelezen",
+    "markAllRead": "Alles als gelezen markeren",
+    "caughtUp": "Je bent helemaal bij",
+    "emptyHint": "Toewijzingen, reacties en uitnodigingen voor je projecten verschijnen hier."
+  },
+  "meetingCard": {
+    "nextUpOn": "Volgende bij {{project}}",
+    "nextUp": "Volgende",
+    "none": "Geen vergaderingen gepland",
+    "reminders": "Herinneringen",
+    "clear": "Je agenda is voorlopig leeg.",
+    "notWired": "Vergaderruimtes zijn nog niet gekoppeld",
+    "start": "Vergadering starten"
   }
 }

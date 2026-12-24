@@ -11,7 +11,10 @@
     "inventory": "Inventario",
     "reporting": "Informes",
     "projectsSection": "Proyectos",
-    "openMenu": "Abrir menú"
+    "openMenu": "Abrir menú",
+    "unreadMessages_one": "{{count}} mensaje sin leer",
+    "unreadMessages_other": "{{count}} mensajes sin leer",
+    "freeAccount": "Cuenta gratuita"
   },
   "common": {
     "save": "Guardar",
@@ -31,7 +34,8 @@
     "back": "Atrás",
     "goToDashboard": "Ir al panel",
     "goToSignIn": "Ir a iniciar sesión",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "create": "Crear"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -392,7 +396,9 @@
     "allProjects": "Todos los proyectos",
     "allMembers": "Todos los miembros",
     "addEvent": "Añadir evento",
-    "addTask": "Añadir tarea"
+    "addTask": "Añadir tarea",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente"
   },
   "email": {
     "welcomeBanner": "¡Bienvenido de nuevo!",
@@ -862,5 +868,57 @@
     "title": "Algo salió mal",
     "description": "Esta parte de la aplicación no se pudo cargar. Reintentar suele solucionarlo; si sigue pasando, recarga la página.",
     "reloadPage": "Recargar página"
+  },
+  "session": {
+    "stillThere": "¿Sigues ahí?",
+    "inactiveWarning": "Llevas un rato inactivo. Por tu seguridad, se cerrará tu sesión en <strong>{{time}}</strong>.",
+    "staySignedIn": "Mantener la sesión",
+    "signingOut": "Cerrando sesión…",
+    "logOutNow": "Cerrar sesión ahora",
+    "expired": "Sesión caducada",
+    "expiredBody": "Se cerró tu sesión por inactividad. Vuelve a iniciar sesión para continuar.",
+    "logInAgain": "Volver a iniciar sesión",
+    "signOut": "Cerrar sesión"
+  },
+  "emailGate": {
+    "title": "Tu correo no está verificado",
+    "body": "Hemos enviado un enlace de verificación a <strong>{{email}}</strong>. Debes verificar tu correo antes de usar Flow Vantage; esto se actualizará automáticamente cuando lo hagas.",
+    "resendIn": "Reenviar disponible en {{seconds}} s",
+    "resend": "Reenviar correo de verificación"
+  },
+  "workspace": {
+    "personal": "Personal",
+    "ownersWorkspace": "Espacio de {{name}}",
+    "shared": "Espacio compartido",
+    "owner": "Propietario: {{name}}",
+    "sharedWithYou": "Compartido contigo",
+    "guestSuffix": "{{owner}} · Invitado",
+    "loadFailed": "No se pudieron cargar los espacios",
+    "createOrg": "Crear organización",
+    "workspaces": "Espacios de trabajo",
+    "current": "Actual",
+    "manageMembers": "Gestionar miembros",
+    "orgCreated": "Organización creada",
+    "orgCreateFailed": "No se pudo crear la organización",
+    "orgPlaceholder": "p. ej. Acme S.L."
+  },
+  "notifications": {
+    "unread": "No leída",
+    "dismiss": "Descartar notificación",
+    "title": "Notificaciones",
+    "ariaUnread_one": "Notificaciones, {{count}} sin leer",
+    "ariaUnread_other": "Notificaciones, {{count}} sin leer",
+    "markAllRead": "Marcar todo como leído",
+    "caughtUp": "Estás al día",
+    "emptyHint": "Aquí aparecerán asignaciones, comentarios e invitaciones a tus proyectos."
+  },
+  "meetingCard": {
+    "nextUpOn": "Lo siguiente en {{project}}",
+    "nextUp": "Lo siguiente",
+    "none": "No hay reuniones programadas",
+    "reminders": "Recordatorios",
+    "clear": "Tu calendario está libre por ahora.",
+    "notWired": "Las salas de reunión aún no están conectadas",
+    "start": "Iniciar reunión"
   }
 }

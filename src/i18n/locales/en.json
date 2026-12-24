@@ -11,7 +11,10 @@
     "inventory": "Inventory",
     "reporting": "Reporting",
     "projectsSection": "Projects",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "unreadMessages_one": "{{count}} unread message",
+    "unreadMessages_other": "{{count}} unread messages",
+    "freeAccount": "Free account"
   },
   "common": {
     "save": "Save",
@@ -31,7 +34,8 @@
     "back": "Back",
     "goToDashboard": "Go to dashboard",
     "goToSignIn": "Go to sign in",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "create": "Create"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -392,7 +396,9 @@
     "allProjects": "All projects",
     "allMembers": "All members",
     "addEvent": "Add event",
-    "addTask": "Add task"
+    "addTask": "Add task",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
   },
   "email": {
     "welcomeBanner": "Welcome Back, there!",
@@ -862,5 +868,57 @@
     "title": "Something went wrong",
     "description": "This part of the app failed to load. Trying again often clears it — if it keeps happening, reloading the page will.",
     "reloadPage": "Reload page"
+  },
+  "session": {
+    "stillThere": "Still there?",
+    "inactiveWarning": "You've been inactive for a while. For your security, you'll be signed out in <strong>{{time}}</strong>.",
+    "staySignedIn": "Stay signed in",
+    "signingOut": "Signing out…",
+    "logOutNow": "Log out now",
+    "expired": "Session expired",
+    "expiredBody": "You were signed out due to inactivity. Please log in again to continue.",
+    "logInAgain": "Log in again",
+    "signOut": "Sign out"
+  },
+  "emailGate": {
+    "title": "Your email is not verified",
+    "body": "We sent a verification link to <strong>{{email}}</strong>. You need to verify your email before you can use Flow Vantage — this will update automatically once you do.",
+    "resendIn": "Resend available in {{seconds}}s",
+    "resend": "Resend verification email"
+  },
+  "workspace": {
+    "personal": "Personal",
+    "ownersWorkspace": "{{name}}'s workspace",
+    "shared": "Shared workspace",
+    "owner": "Owner: {{name}}",
+    "sharedWithYou": "Shared with you",
+    "guestSuffix": "{{owner}} · Guest",
+    "loadFailed": "Couldn't load workspaces",
+    "createOrg": "Create organization",
+    "workspaces": "Workspaces",
+    "current": "Current",
+    "manageMembers": "Manage members",
+    "orgCreated": "Organization created",
+    "orgCreateFailed": "Could not create organization",
+    "orgPlaceholder": "e.g. Acme Inc"
+  },
+  "notifications": {
+    "unread": "Unread",
+    "dismiss": "Dismiss notification",
+    "title": "Notifications",
+    "ariaUnread_one": "Notifications, {{count}} unread",
+    "ariaUnread_other": "Notifications, {{count}} unread",
+    "markAllRead": "Mark all read",
+    "caughtUp": "You're all caught up",
+    "emptyHint": "Assignments, comments and invitations to your projects will show up here."
+  },
+  "meetingCard": {
+    "nextUpOn": "Next up on {{project}}",
+    "nextUp": "Next up",
+    "none": "No meetings scheduled",
+    "reminders": "Reminders",
+    "clear": "Your calendar is clear for now.",
+    "notWired": "Meeting rooms aren’t wired up yet",
+    "start": "Start meeting"
   }
 }

@@ -107,7 +107,7 @@ export function Sidebar() {
                       {(unreadCounts[project.id] ?? 0) > 0 && (
                         <span
                           className="ml-auto shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white"
-                          aria-label={`${unreadCounts[project.id]} unread messages`}
+                          aria-label={t('nav.unreadMessages', { count: unreadCounts[project.id] })}
                         >
                           {unreadCounts[project.id] > 99 ? '99+' : unreadCounts[project.id]}
                         </span>
@@ -137,7 +137,7 @@ export function Sidebar() {
             <p className="truncate text-sm font-medium text-white">
               {userProfile?.name ?? currentUser?.displayName ?? t('settingsNav.account')}
             </p>
-            <p className="truncate text-xs text-[#a0a0a3]">Free Account</p>
+            <p className="truncate text-xs text-[#a0a0a3]">{t('nav.freeAccount')}</p>
           </div>
         </UserMenu>
       </SidebarFooter>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Bell, BellOff, CheckCheck, X } from 'lucide-react'
@@ -34,6 +35,7 @@ interface NotificationRowProps {
 }
 
 function NotificationRow({ notification, onOpen, onDismiss }: NotificationRowProps) {
+  const { t } = useTranslation()
   const unread = notification.readAt === null
 
   return (
@@ -63,7 +65,7 @@ function NotificationRow({ notification, onOpen, onDismiss }: NotificationRowPro
         {unread && (
           <span
             className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary group-hover:invisible"
-            aria-label="Unread"
+            aria-label={t('notifications.unread')}
           />
         )}
       </button>
@@ -71,7 +73,7 @@ function NotificationRow({ notification, onOpen, onDismiss }: NotificationRowPro
       <button
         type="button"
         onClick={() => onDismiss(notification.id)}
-        aria-label="Dismiss notification"
+        aria-label={t('notifications.dismiss')}
         className="absolute top-2.5 right-2 hidden h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-200 hover:text-slate-600 group-hover:flex focus-visible:flex focus-visible:outline-none"
       >
         <X size={13} strokeWidth={2.2} />
@@ -88,6 +90,7 @@ function NotificationRow({ notification, onOpen, onDismiss }: NotificationRowPro
  * stays current without polling.
  */
 export function NotificationBell() {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const { data, isLoading } = useNotifications()
@@ -111,8 +114,8 @@ export function NotificationBell() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        title="Notifications"
-        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+        title={t('notifications.title')}
+        aria-label={unreadCount > 0 ? t('notifications.ariaUnread', { count: unreadCount }) : t('notifications.title')}
         className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-400 outline-none hover:bg-slate-100 hover:text-slate-600 data-[state=open]:bg-slate-100 data-[state=open]:text-slate-600"
       >
         <Bell size={18} strokeWidth={1.9} />
@@ -125,7 +128,7 @@ export function NotificationBell() {
 
       <PopoverContent align="end" className="w-[22rem] max-w-[calc(100vw-2rem)] gap-0 p-0">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-          <p className="text-sm font-semibold text-slate-900">Notifications</p>
+          <p className="text-sm font-semibold text-slate-900">{t('notifications.title')}</p>
           {unreadCount > 0 && (
             <button
               type="button"
@@ -134,7 +137,7 @@ export function NotificationBell() {
               className="flex items-center gap-1.5 text-xs font-medium text-primary hover:underline disabled:opacity-60"
             >
               <CheckCheck size={13} strokeWidth={2} />
-              Mark all read
+              {t('notifications.markAllRead')}
             </button>
           )}
         </div>
@@ -155,9 +158,9 @@ export function NotificationBell() {
           ) : notifications.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
               <BellOff size={22} strokeWidth={1.8} className="text-slate-300" aria-hidden="true" />
-              <p className="text-sm font-medium text-slate-600">You're all caught up</p>
+              <p className="text-sm font-medium text-slate-600">{t('notifications.caughtUp')}</p>
               <p className="max-w-[16rem] text-xs text-slate-400">
-                Assignments, comments and invitations to your projects will show up here.
+                {t('notifications.emptyHint')}
               </p>
             </div>
           ) : (

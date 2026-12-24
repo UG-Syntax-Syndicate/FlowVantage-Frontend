@@ -11,7 +11,10 @@
     "inventory": "Inventaire",
     "reporting": "Rapports",
     "projectsSection": "Projets",
-    "openMenu": "Ouvrir le menu"
+    "openMenu": "Ouvrir le menu",
+    "unreadMessages_one": "{{count}} message non lu",
+    "unreadMessages_other": "{{count}} messages non lus",
+    "freeAccount": "Compte gratuit"
   },
   "common": {
     "save": "Enregistrer",
@@ -31,7 +34,8 @@
     "back": "Retour",
     "goToDashboard": "Aller au tableau de bord",
     "goToSignIn": "Aller à la connexion",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "create": "Créer"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -392,7 +396,9 @@
     "allProjects": "Tous les projets",
     "allMembers": "Tous les membres",
     "addEvent": "Ajouter un événement",
-    "addTask": "Ajouter une tâche"
+    "addTask": "Ajouter une tâche",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant"
   },
   "email": {
     "welcomeBanner": "Bon retour !",
@@ -862,5 +868,57 @@
     "title": "Une erreur s'est produite",
     "description": "Cette partie de l'application n'a pas pu se charger. Réessayer suffit souvent — si cela persiste, rechargez la page.",
     "reloadPage": "Recharger la page"
+  },
+  "session": {
+    "stillThere": "Toujours là ?",
+    "inactiveWarning": "Vous êtes inactif depuis un moment. Pour votre sécurité, vous serez déconnecté dans <strong>{{time}}</strong>.",
+    "staySignedIn": "Rester connecté",
+    "signingOut": "Déconnexion…",
+    "logOutNow": "Se déconnecter maintenant",
+    "expired": "Session expirée",
+    "expiredBody": "Vous avez été déconnecté pour inactivité. Reconnectez-vous pour continuer.",
+    "logInAgain": "Se reconnecter",
+    "signOut": "Se déconnecter"
+  },
+  "emailGate": {
+    "title": "Votre e-mail n'est pas vérifié",
+    "body": "Nous avons envoyé un lien de vérification à <strong>{{email}}</strong>. Vous devez vérifier votre e-mail avant d'utiliser Flow Vantage — cette page se mettra à jour automatiquement.",
+    "resendIn": "Renvoi possible dans {{seconds}} s",
+    "resend": "Renvoyer l'e-mail de vérification"
+  },
+  "workspace": {
+    "personal": "Personnel",
+    "ownersWorkspace": "Espace de {{name}}",
+    "shared": "Espace partagé",
+    "owner": "Propriétaire : {{name}}",
+    "sharedWithYou": "Partagé avec vous",
+    "guestSuffix": "{{owner}} · Invité",
+    "loadFailed": "Impossible de charger les espaces",
+    "createOrg": "Créer une organisation",
+    "workspaces": "Espaces de travail",
+    "current": "Actuel",
+    "manageMembers": "Gérer les membres",
+    "orgCreated": "Organisation créée",
+    "orgCreateFailed": "Impossible de créer l'organisation",
+    "orgPlaceholder": "ex. Acme SAS"
+  },
+  "notifications": {
+    "unread": "Non lue",
+    "dismiss": "Ignorer la notification",
+    "title": "Notifications",
+    "ariaUnread_one": "Notifications, {{count}} non lue",
+    "ariaUnread_other": "Notifications, {{count}} non lues",
+    "markAllRead": "Tout marquer comme lu",
+    "caughtUp": "Vous êtes à jour",
+    "emptyHint": "Les attributions, commentaires et invitations à vos projets apparaîtront ici."
+  },
+  "meetingCard": {
+    "nextUpOn": "Prochainement sur {{project}}",
+    "nextUp": "Prochainement",
+    "none": "Aucune réunion prévue",
+    "reminders": "Rappels",
+    "clear": "Votre agenda est libre pour le moment.",
+    "notWired": "Les salles de réunion ne sont pas encore reliées",
+    "start": "Démarrer la réunion"
   }
 }

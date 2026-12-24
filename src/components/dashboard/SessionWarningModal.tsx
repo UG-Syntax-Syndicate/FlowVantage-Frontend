@@ -3,6 +3,8 @@ import { Clock } from 'lucide-react'
 import { useLogout } from '../../hooks/useLogout'
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog'
 import { Button } from '../ui/button'
+import { useTranslation } from 'react-i18next'
+import { Trans } from 'react-i18next'
 
 function formatCountdown(seconds: number): string {
   const clamped = Math.max(0, seconds)
@@ -24,6 +26,7 @@ interface SessionWarningModalProps {
  * DashboardLayout) handles the actual sign-out if it's ignored.
  */
 export function SessionWarningModal({ secondsRemaining, onStayActive }: SessionWarningModalProps) {
+  const { t } = useTranslation()
   const logout = useLogout()
   const [loggingOut, setLoggingOut] = useState(false)
 
@@ -49,14 +52,17 @@ export function SessionWarningModal({ secondsRemaining, onStayActive }: SessionW
             <Clock size={24} />
           </div>
 
-          <DialogTitle className="text-xl font-semibold text-slate-900">Still there?</DialogTitle>
+          <DialogTitle className="text-xl font-semibold text-slate-900">{t('session.stillThere')}</DialogTitle>
           <p className="text-sm text-slate-500">
-            You've been inactive for a while. For your security, you'll be signed out in{' '}
-            <span className="font-semibold tabular-nums text-slate-700">{formatCountdown(secondsRemaining)}</span>.
+            <Trans
+              i18nKey="session.inactiveWarning"
+              values={{ time: formatCountdown(secondsRemaining) }}
+              components={{ strong: <span className="font-semibold tabular-nums text-slate-700" /> }}
+            />
           </p>
 
           <Button type="button" className="w-full" onClick={onStayActive}>
-            Stay signed in
+            {t('session.staySignedIn')}
           </Button>
 
           <button
@@ -65,7 +71,7 @@ export function SessionWarningModal({ secondsRemaining, onStayActive }: SessionW
             disabled={loggingOut}
             className="w-full text-sm font-medium text-slate-500 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loggingOut ? 'Signing out…' : 'Log out now'}
+            {loggingOut ? t('session.signingOut') : t('session.logOutNow')}
           </button>
         </div>
       </DialogContent>

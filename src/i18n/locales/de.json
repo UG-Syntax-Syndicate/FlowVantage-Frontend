@@ -11,7 +11,10 @@
     "inventory": "Inventar",
     "reporting": "Berichte",
     "projectsSection": "Projekte",
-    "openMenu": "Menü öffnen"
+    "openMenu": "Menü öffnen",
+    "unreadMessages_one": "{{count}} ungelesene Nachricht",
+    "unreadMessages_other": "{{count}} ungelesene Nachrichten",
+    "freeAccount": "Kostenloses Konto"
   },
   "common": {
     "save": "Speichern",
@@ -31,7 +34,8 @@
     "back": "Zurück",
     "goToDashboard": "Zum Dashboard",
     "goToSignIn": "Zur Anmeldung",
-    "tryAgain": "Erneut versuchen"
+    "tryAgain": "Erneut versuchen",
+    "create": "Erstellen"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -392,7 +396,9 @@
     "allProjects": "Alle Projekte",
     "allMembers": "Alle Mitglieder",
     "addEvent": "Termin hinzufügen",
-    "addTask": "Aufgabe hinzufügen"
+    "addTask": "Aufgabe hinzufügen",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat"
   },
   "email": {
     "welcomeBanner": "Willkommen zurück!",
@@ -862,5 +868,57 @@
     "title": "Etwas ist schiefgelaufen",
     "description": "Dieser Teil der App konnte nicht geladen werden. Erneut versuchen hilft oft – passiert es weiter, lade die Seite neu.",
     "reloadPage": "Seite neu laden"
+  },
+  "session": {
+    "stillThere": "Noch da?",
+    "inactiveWarning": "Du warst eine Weile inaktiv. Zu deiner Sicherheit wirst du in <strong>{{time}}</strong> abgemeldet.",
+    "staySignedIn": "Angemeldet bleiben",
+    "signingOut": "Abmelden…",
+    "logOutNow": "Jetzt abmelden",
+    "expired": "Sitzung abgelaufen",
+    "expiredBody": "Du wurdest wegen Inaktivität abgemeldet. Melde dich erneut an, um fortzufahren.",
+    "logInAgain": "Erneut anmelden",
+    "signOut": "Abmelden"
+  },
+  "emailGate": {
+    "title": "Deine E-Mail-Adresse ist nicht bestätigt",
+    "body": "Wir haben einen Bestätigungslink an <strong>{{email}}</strong> gesendet. Du musst deine E-Mail-Adresse bestätigen, bevor du Flow Vantage nutzen kannst – das aktualisiert sich automatisch.",
+    "resendIn": "Erneut senden in {{seconds}} s",
+    "resend": "Bestätigungs-E-Mail erneut senden"
+  },
+  "workspace": {
+    "personal": "Persönlich",
+    "ownersWorkspace": "Workspace von {{name}}",
+    "shared": "Gemeinsamer Workspace",
+    "owner": "Inhaber: {{name}}",
+    "sharedWithYou": "Mit dir geteilt",
+    "guestSuffix": "{{owner}} · Gast",
+    "loadFailed": "Workspaces konnten nicht geladen werden",
+    "createOrg": "Organisation erstellen",
+    "workspaces": "Workspaces",
+    "current": "Aktuell",
+    "manageMembers": "Mitglieder verwalten",
+    "orgCreated": "Organisation erstellt",
+    "orgCreateFailed": "Organisation konnte nicht erstellt werden",
+    "orgPlaceholder": "z. B. Acme GmbH"
+  },
+  "notifications": {
+    "unread": "Ungelesen",
+    "dismiss": "Benachrichtigung schließen",
+    "title": "Benachrichtigungen",
+    "ariaUnread_one": "Benachrichtigungen, {{count}} ungelesen",
+    "ariaUnread_other": "Benachrichtigungen, {{count}} ungelesen",
+    "markAllRead": "Alle als gelesen markieren",
+    "caughtUp": "Du bist auf dem neuesten Stand",
+    "emptyHint": "Zuweisungen, Kommentare und Einladungen zu deinen Projekten erscheinen hier."
+  },
+  "meetingCard": {
+    "nextUpOn": "Als Nächstes bei {{project}}",
+    "nextUp": "Als Nächstes",
+    "none": "Keine Meetings geplant",
+    "reminders": "Erinnerungen",
+    "clear": "Dein Kalender ist vorerst frei.",
+    "notWired": "Meetingräume sind noch nicht angebunden",
+    "start": "Meeting starten"
   }
 }

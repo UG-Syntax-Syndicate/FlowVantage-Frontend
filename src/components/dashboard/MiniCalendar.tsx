@@ -5,6 +5,7 @@ import { Card } from '../ui/card'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../animate-ui/components/animate/tooltip'
 import { currentLocale } from '../../i18n'
 import { weekdayLabels } from '../../i18n/dateLocale'
+import { useTranslation } from 'react-i18next'
 
 interface MiniCalendarProps {
   tasks: Task[]
@@ -17,6 +18,7 @@ function isSameDay(a: Date, b: Date): boolean {
 }
 
 export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
+  const { t } = useTranslation()
   const [cursor, setCursor] = useState(() => new Date())
   const today = new Date()
 
@@ -42,7 +44,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
             type="button"
             onClick={() => setCursor(new Date(year, month - 1, 1))}
             className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100"
-            aria-label="Previous month"
+            aria-label={t('calendar.previousMonth')}
           >
             <ChevronLeft size={13} />
           </button>
@@ -50,7 +52,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
             type="button"
             onClick={() => setCursor(new Date(year, month + 1, 1))}
             className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100"
-            aria-label="Next month"
+            aria-label={t('calendar.nextMonth')}
           >
             <ChevronRight size={13} />
           </button>

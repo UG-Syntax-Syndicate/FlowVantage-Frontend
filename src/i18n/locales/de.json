@@ -35,7 +35,10 @@
     "goToDashboard": "Zum Dashboard",
     "goToSignIn": "Zur Anmeldung",
     "tryAgain": "Erneut versuchen",
-    "create": "Erstellen"
+    "create": "Erstellen",
+    "viewAll": "Alle anzeigen",
+    "comingSoonNamed": "{{name}} kommt bald",
+    "copied": "In die Zwischenablage kopiert"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -89,7 +92,7 @@
     "disabledToast": "Zwei-Faktor-Authentifizierung deaktiviert",
     "disableTitle": "Zwei-Faktor-Authentifizierung deaktivieren",
     "disableDesc": "Gib zur Bestätigung einen aktuellen Code aus deiner Authenticator-App ein.",
-    "invalidCode": "Dieser Code hat nicht funktioniert. Prüfe deine Authenticator-App und versuche es erneut.",
+    "invalidCode": "Ungültiger Code. Bitte versuche es erneut.",
     "turnOff": "Deaktivieren",
     "turningOff": "Wird deaktiviert…"
   },
@@ -920,5 +923,92 @@
     "clear": "Dein Kalender ist vorerst frei.",
     "notWired": "Meetingräume sind noch nicht angebunden",
     "start": "Meeting starten"
+  },
+  "emailSlider": {
+    "title": "Neueste E-Mails",
+    "empty": "Noch keine Projekt-E-Mails.",
+    "unstar": "Markierung entfernen",
+    "star": "Mit Stern markieren",
+    "show": "E-Mail {{index}} anzeigen",
+    "previous": "Vorherige E-Mail",
+    "next": "Nächste E-Mail"
+  },
+  "countdown": {
+    "noProjects": "Noch keine Projekte",
+    "title": "Projektfrist",
+    "previous": "Vorheriges Projekt",
+    "next": "Nächstes Projekt",
+    "passed": "Frist ist abgelaufen",
+    "days": "Tage",
+    "hours": "Std.",
+    "minutes": "Min.",
+    "seconds": "Sek.",
+    "show": "{{name}} anzeigen"
+  },
+  "gauge": {
+    "completed": "Abgeschlossen",
+    "inProgress": "In Bearbeitung",
+    "pending": "Ausstehend"
+  },
+  "twoFactorChallenge": {
+    "title": "Zwei-Faktor-Verifizierung",
+    "description": "Gib den 6-stelligen Code aus deiner Authenticator-App ein, um die Anmeldung abzuschließen.",
+    "verifying": "Wird überprüft…",
+    "verify": "Bestätigen",
+    "cancel": "Abbrechen und abmelden"
+  },
+  "ai": {
+    "composer": {
+      "add": "Hinzufügen",
+      "attach": "Datei anhängen",
+      "web": "Im Web suchen",
+      "voice": "Spracheingabe",
+      "send": "Nachricht senden"
+    },
+    "quickStart": {
+      "heading": "Schnellstart",
+      "status": {
+        "title": "Projektstatus",
+        "description": "Fasse den Fortschritt aller aktiven Projekte zusammen.",
+        "prompt": "Gib mir eine Statusübersicht über meine Projekte."
+      },
+      "overdue": {
+        "title": "Was ist überfällig",
+        "description": "Finde Aufgaben, die überfällig sind oder sich zu verzögern drohen.",
+        "prompt": "Welche Aufgaben sind gerade überfällig oder gefährdet?"
+      },
+      "update": {
+        "title": "Update entwerfen",
+        "description": "Entwirf ein kurzes Status-Update für dein Team.",
+        "prompt": "Entwirf ein Status-Update für das Marketingteam."
+      },
+      "meetings": {
+        "title": "Anstehende Meetings",
+        "description": "Sieh nach, was diese Woche in deinem Kalender steht.",
+        "prompt": "Was steht diese Woche in meinem Kalender?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Zusammenarbeit"
+    },
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI konnte den KI-Anbieter nicht erreichen. Bitte versuche es erneut.",
+    "loadingConversation": "Unterhaltung wird geladen…",
+    "copy": "Antwort kopieren",
+    "feedbackThanks": "Danke für dein Feedback",
+    "good": "Gute Antwort",
+    "bad": "Schlechte Antwort",
+    "regenerate": "Antwort neu generieren",
+    "thinking": "Denkt nach…",
+    "continuePlaceholder": "Unterhaltung fortsetzen…",
+    "disclaimer": "Venon AI kann Fehler machen. Überprüfe wichtige Informationen.",
+    "intro": "Ich bin Venon AI, dein Workspace-Assistent. Frag mich nach deinen Kontakten, Aufgaben oder Projekten.",
+    "askPlaceholder": "Frag Venon AI alles über deinen Workspace…"
   }
 }

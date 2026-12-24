@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Project } from '../../types/project'
 import { useCountdown } from '../../hooks/useCountdown'
 import { EASE_PREMIUM, slideVariants, useCarousel } from '../../lib/motion'
+import { useTranslation } from 'react-i18next'
 
 interface ProjectCountdownSliderProps {
   projects: Project[]
@@ -18,6 +19,7 @@ function TimeBlock({ value, label }: { value: number; label: string }) {
 }
 
 export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps) {
+  const { t } = useTranslation()
   const { index, direction, goBy, goTo } = useCarousel(projects.length)
   const project = projects[index]
   const countdown = useCountdown(project?.dueDate ?? null)
@@ -25,7 +27,7 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
   if (!project) {
     return (
       <div className="flex h-[220px] items-center justify-center rounded-2xl border border-line bg-white text-sm text-slate-400">
-        No projects yet
+        {t('countdown.noProjects')}
       </div>
     )
   }
@@ -48,7 +50,7 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
 
           <div className="relative flex items-start justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-medium tracking-wide text-white/60 uppercase">Project Deadline</p>
+              <p className="text-xs font-medium tracking-wide text-white/60 uppercase">{t('countdown.title')}</p>
               <p className="mt-0.5 truncate text-sm font-semibold text-white">{project.name}</p>
             </div>
             {projects.length > 1 && (
@@ -56,7 +58,7 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
                 <button
                   type="button"
                   onClick={() => goBy(-1)}
-                  aria-label="Previous project"
+                  aria-label={t('countdown.previous')}
                   className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
                 >
                   <ChevronLeft size={14} />
@@ -64,7 +66,7 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
                 <button
                   type="button"
                   onClick={() => goBy(1)}
-                  aria-label="Next project"
+                  aria-label={t('countdown.next')}
                   className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
                 >
                   <ChevronRight size={14} />
@@ -75,13 +77,13 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
 
           <div className="relative">
             {countdown.isPast ? (
-              <p className="text-sm font-medium text-white/80">Deadline has passed</p>
+              <p className="text-sm font-medium text-white/80">{t('countdown.passed')}</p>
             ) : (
               <div className="flex items-end gap-2">
-                {countdown.days > 0 && <TimeBlock value={countdown.days} label="days" />}
-                <TimeBlock value={countdown.hours} label="hrs" />
-                <TimeBlock value={countdown.minutes} label="min" />
-                <TimeBlock value={countdown.seconds} label="sec" />
+                {countdown.days > 0 && <TimeBlock value={countdown.days} label={t('countdown.days')} />}
+                <TimeBlock value={countdown.hours} label={t('countdown.hours')} />
+                <TimeBlock value={countdown.minutes} label={t('countdown.minutes')} />
+                <TimeBlock value={countdown.seconds} label={t('countdown.seconds')} />
               </div>
             )}
 
@@ -92,7 +94,7 @@ export function ProjectCountdownSlider({ projects }: ProjectCountdownSliderProps
                     key={p.id}
                     type="button"
                     onClick={() => goTo(i)}
-                    aria-label={`Show ${p.name}`}
+                    aria-label={t('countdown.show', { name: p.name })}
                     className={`h-1.5 rounded-full transition-all ${
                       i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/60'
                     }`}

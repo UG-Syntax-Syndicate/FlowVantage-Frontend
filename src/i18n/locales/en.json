@@ -35,7 +35,10 @@
     "goToDashboard": "Go to dashboard",
     "goToSignIn": "Go to sign in",
     "tryAgain": "Try again",
-    "create": "Create"
+    "create": "Create",
+    "viewAll": "View all",
+    "comingSoonNamed": "{{name}} is coming soon",
+    "copied": "Copied to clipboard"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -89,7 +92,7 @@
     "disabledToast": "Two-factor authentication turned off",
     "disableTitle": "Turn off two-factor authentication",
     "disableDesc": "Enter a current code from your authenticator app to confirm.",
-    "invalidCode": "That code didn’t work. Check your authenticator app and try again.",
+    "invalidCode": "Invalid code. Please try again.",
     "turnOff": "Turn off",
     "turningOff": "Turning off…"
   },
@@ -920,5 +923,92 @@
     "clear": "Your calendar is clear for now.",
     "notWired": "Meeting rooms aren’t wired up yet",
     "start": "Start meeting"
+  },
+  "emailSlider": {
+    "title": "Latest emails",
+    "empty": "No project emails yet.",
+    "unstar": "Unstar email",
+    "star": "Star email",
+    "show": "Show email {{index}}",
+    "previous": "Previous email",
+    "next": "Next email"
+  },
+  "countdown": {
+    "noProjects": "No projects yet",
+    "title": "Project deadline",
+    "previous": "Previous project",
+    "next": "Next project",
+    "passed": "Deadline has passed",
+    "days": "days",
+    "hours": "hrs",
+    "minutes": "min",
+    "seconds": "sec",
+    "show": "Show {{name}}"
+  },
+  "gauge": {
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "pending": "Pending"
+  },
+  "twoFactorChallenge": {
+    "title": "Two-factor verification",
+    "description": "Enter the 6-digit code from your authenticator app to finish signing in.",
+    "verifying": "Verifying…",
+    "verify": "Verify",
+    "cancel": "Cancel and sign out"
+  },
+  "ai": {
+    "composer": {
+      "add": "Add",
+      "attach": "Attach a file",
+      "web": "Search the web",
+      "voice": "Voice input",
+      "send": "Send message"
+    },
+    "quickStart": {
+      "heading": "Quick start",
+      "status": {
+        "title": "Project status",
+        "description": "Summarize progress across all your active projects.",
+        "prompt": "Give me a status summary across my projects."
+      },
+      "overdue": {
+        "title": "What's overdue",
+        "description": "Find tasks that are overdue or at risk of slipping.",
+        "prompt": "What tasks are overdue or at risk right now?"
+      },
+      "update": {
+        "title": "Draft an update",
+        "description": "Draft a short status update to share with your team.",
+        "prompt": "Draft a status update for the marketing team."
+      },
+      "meetings": {
+        "title": "Upcoming meetings",
+        "description": "See what's on your calendar this week.",
+        "prompt": "What's on my calendar this week?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Colab"
+    },
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI couldn't reach the AI provider. Please try again.",
+    "loadingConversation": "Loading conversation…",
+    "copy": "Copy response",
+    "feedbackThanks": "Thanks for the feedback",
+    "good": "Good response",
+    "bad": "Bad response",
+    "regenerate": "Regenerate response",
+    "thinking": "Thinking…",
+    "continuePlaceholder": "Continue the conversation…",
+    "disclaimer": "Venon AI can make mistakes. Verify important information.",
+    "intro": "I'm Venon AI, your workspace assistant. Ask me about your contacts, tasks, or projects.",
+    "askPlaceholder": "Ask Venon AI anything about your workspace…"
   }
 }

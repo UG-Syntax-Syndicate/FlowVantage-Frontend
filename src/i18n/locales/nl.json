@@ -35,7 +35,10 @@
     "goToDashboard": "Naar dashboard",
     "goToSignIn": "Naar inloggen",
     "tryAgain": "Opnieuw proberen",
-    "create": "Aanmaken"
+    "create": "Aanmaken",
+    "viewAll": "Alles bekijken",
+    "comingSoonNamed": "{{name}} komt binnenkort",
+    "copied": "Gekopieerd naar klembord"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -89,7 +92,7 @@
     "disabledToast": "Tweefactorauthenticatie uitgeschakeld",
     "disableTitle": "Tweefactorauthenticatie uitschakelen",
     "disableDesc": "Voer een huidige code uit je authenticator-app in om te bevestigen.",
-    "invalidCode": "Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.",
+    "invalidCode": "Ongeldige code. Probeer het opnieuw.",
     "turnOff": "Uitschakelen",
     "turningOff": "Uitschakelen…"
   },
@@ -920,5 +923,92 @@
     "clear": "Je agenda is voorlopig leeg.",
     "notWired": "Vergaderruimtes zijn nog niet gekoppeld",
     "start": "Vergadering starten"
+  },
+  "emailSlider": {
+    "title": "Laatste e-mails",
+    "empty": "Nog geen projectmails.",
+    "unstar": "Ster verwijderen",
+    "star": "Ster toevoegen",
+    "show": "E-mail {{index}} tonen",
+    "previous": "Vorige e-mail",
+    "next": "Volgende e-mail"
+  },
+  "countdown": {
+    "noProjects": "Nog geen projecten",
+    "title": "Projectdeadline",
+    "previous": "Vorig project",
+    "next": "Volgend project",
+    "passed": "Deadline is verstreken",
+    "days": "dagen",
+    "hours": "uur",
+    "minutes": "min",
+    "seconds": "sec",
+    "show": "{{name}} tonen"
+  },
+  "gauge": {
+    "completed": "Voltooid",
+    "inProgress": "Bezig",
+    "pending": "In afwachting"
+  },
+  "twoFactorChallenge": {
+    "title": "Tweestapsverificatie",
+    "description": "Voer de 6-cijferige code uit je authenticator-app in om het inloggen te voltooien.",
+    "verifying": "Verifiëren…",
+    "verify": "Verifiëren",
+    "cancel": "Annuleren en uitloggen"
+  },
+  "ai": {
+    "composer": {
+      "add": "Toevoegen",
+      "attach": "Bestand bijvoegen",
+      "web": "Zoeken op het web",
+      "voice": "Spraakinvoer",
+      "send": "Bericht versturen"
+    },
+    "quickStart": {
+      "heading": "Snel starten",
+      "status": {
+        "title": "Projectstatus",
+        "description": "Vat de voortgang van al je actieve projecten samen.",
+        "prompt": "Geef me een statusoverzicht van mijn projecten."
+      },
+      "overdue": {
+        "title": "Wat is te laat",
+        "description": "Vind taken die te laat zijn of dreigen uit te lopen.",
+        "prompt": "Welke taken zijn nu te laat of lopen risico?"
+      },
+      "update": {
+        "title": "Update opstellen",
+        "description": "Stel een korte statusupdate op om met je team te delen.",
+        "prompt": "Stel een statusupdate op voor het marketingteam."
+      },
+      "meetings": {
+        "title": "Komende vergaderingen",
+        "description": "Bekijk wat er deze week in je agenda staat.",
+        "prompt": "Wat staat er deze week in mijn agenda?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Samenwerken"
+    },
+    "greeting": {
+      "morning": "Goedemorgen",
+      "afternoon": "Goedemiddag",
+      "evening": "Goedenavond",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI kon de AI-provider niet bereiken. Probeer het opnieuw.",
+    "loadingConversation": "Gesprek laden…",
+    "copy": "Antwoord kopiëren",
+    "feedbackThanks": "Bedankt voor je feedback",
+    "good": "Goed antwoord",
+    "bad": "Slecht antwoord",
+    "regenerate": "Antwoord opnieuw genereren",
+    "thinking": "Aan het nadenken…",
+    "continuePlaceholder": "Ga verder met het gesprek…",
+    "disclaimer": "Venon AI kan fouten maken. Controleer belangrijke informatie.",
+    "intro": "Ik ben Venon AI, je werkruimte-assistent. Vraag me naar je contacten, taken of projecten.",
+    "askPlaceholder": "Vraag Venon AI alles over je werkruimte…"
   }
 }

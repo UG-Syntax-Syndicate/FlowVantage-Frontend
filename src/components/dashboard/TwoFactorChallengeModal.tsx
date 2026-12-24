@@ -7,12 +7,14 @@ import { Dialog, DialogContent, DialogTitle } from '../ui/dialog'
 import { OtpInput } from '../ui/otp-input'
 import { Button } from '../ui/button'
 import { Alert } from '../common/Alert'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Blocks the dashboard until a pending 2FA login challenge is resolved, the
  * same non-dismissable pattern EmailVerificationGateModal uses.
  */
 export function TwoFactorChallengeModal() {
+  const { t } = useTranslation()
   const { twoFactorChallenge, resolveTwoFactorChallenge, cancelTwoFactorChallenge } = useAuth()
   const [code, setCode] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -29,10 +31,10 @@ export function TwoFactorChallengeModal() {
       const result = await validateTwoFactorLogin(twoFactorChallenge.userId, code, twoFactorChallenge.challenge)
       if (result.status === 'ok') {
         resolveTwoFactorChallenge(result.sessionToken)
-        showToast('success', 'Signed in')
+        showToast('success', t('auth.login.signedIn'))
       }
     } catch {
-      setError('Invalid code. Please try again.')
+      setError(t('twoFactor.invalidCode'))
     } finally {
       setSubmitting(false)
     }
@@ -60,8 +62,8 @@ export function TwoFactorChallengeModal() {
             <ShieldCheck size={24} />
           </div>
 
-          <DialogTitle className="text-xl font-semibold text-slate-900">Two-factor verification</DialogTitle>
-          <p className="text-sm text-slate-500">Enter the 6-digit code from your authenticator app to finish signing in.</p>
+          <DialogTitle className="text-xl font-semibold text-slate-900">{t('twoFactorChallenge.title')}</DialogTitle>
+          <p className="text-sm text-slate-500">{t('twoFactorChallenge.description')}</p>
 
           <div className="flex justify-center">
             <OtpInput value={code} onChange={setCode} autoFocus />
@@ -70,7 +72,7 @@ export function TwoFactorChallengeModal() {
           {error && <Alert variant="error">{error}</Alert>}
 
           <Button type="button" className="w-full" disabled={code.length !== 6 || submitting} onClick={handleVerify}>
-            {submitting ? 'Verifying…' : 'Verify'}
+            {submitting ? t('twoFactorChallenge.verifying') : t('twoFactorChallenge.verify')}
           </Button>
 
           <button
@@ -79,7 +81,7 @@ export function TwoFactorChallengeModal() {
             disabled={cancelling}
             className="w-full text-sm font-medium text-slate-500 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {cancelling ? 'Signing out…' : 'Cancel and sign out'}
+            {cancelling ? t('session.signingOut') : t('twoFactorChallenge.cancel')}
           </button>
         </div>
       </DialogContent>

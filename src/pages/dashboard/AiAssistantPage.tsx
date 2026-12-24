@@ -18,24 +18,25 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '../../components/ui/message-scroller'
+import { useTranslation } from 'react-i18next'
 
 const TABS = [
-  { id: 'chats', label: 'Chats' },
-  { id: 'colab', label: 'Colab' },
+  { id: 'chats', label: 'ai.tabs.chats' },
+  { id: 'colab', label: 'ai.tabs.colab' },
 ] as const
 
 type TabId = (typeof TABS)[number]['id']
 
 function firstName(name?: string | null): string {
-  if (!name) return 'there'
+  if (!name) return ''
   return name.trim().split(/\s+/)[0]
 }
 
 function timeOfDayGreeting(): string {
   const hour = new Date().getHours()
-  if (hour < 12) return 'Good morning'
-  if (hour < 18) return 'Good afternoon'
-  return 'Good evening'
+  if (hour < 12) return 'ai.greeting.morning'
+  if (hour < 18) return 'ai.greeting.afternoon'
+  return 'ai.greeting.evening'
 }
 
 /** FlowVantage mark used as the AI's avatar next to its replies; briefly pulses once when `pulse` is set. */
@@ -69,6 +70,7 @@ function AssistantMessageBody({ content, animate, onDone }: { content: string; a
 }
 
 export function AiAssistantPage() {
+  const { t } = useTranslation()
   const { userProfile, currentUser } = useAuth()
   const { data: messages = [], isLoading: messagesLoading } = useChatMessages()
   const sendMessage = useSendChatMessage()
@@ -126,7 +128,7 @@ export function AiAssistantPage() {
           setAwaitingReply(false)
           setPendingUserMessage(null)
           setDraft(trimmed)
-          showToast('error', error instanceof Error ? error.message : "Venon AI couldn't reach the AI provider. Please try again.")
+          showToast('error', error instanceof Error ? error.message : t('ai.providerError'))
         },
       },
     )
@@ -142,7 +144,7 @@ export function AiAssistantPage() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-orange-100 via-amber-50 to-white">
-      {messagesLoading && <BrandedLoadingOverlay message="Loading conversation…" />}
+      {messagesLoading && <BrandedLoadingOverlay message={t('ai.loadingConversation')} />}
       <div className="flex shrink-0 items-center justify-center gap-3 pt-4">
         <div className="flex items-center gap-1 rounded-full bg-white/60 p-1 ring-1 ring-black/5 backdrop-blur-sm">
           {TABS.map((item) => (
@@ -151,7 +153,7 @@ export function AiAssistantPage() {
               type="button"
               onClick={() => {
                 if (item.id !== 'chats') {
-                  showToast('info', `${item.label} is coming soon`)
+                  showToast('info', t('common.comingSoonNamed', { name: t(item.label) }))
                   return
                 }
                 setTab(item.id)
@@ -160,7 +162,7 @@ export function AiAssistantPage() {
                 tab === item.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
               }`}
             >
-              {item.label}
+              {t(item.label)}
             </button>
           ))}
         </div>
@@ -204,26 +206,26 @@ export function AiAssistantPage() {
                                   type="button"
                                   onClick={() => {
                                     navigator.clipboard.writeText(message.content).catch(() => {})
-                                    showToast('success', 'Copied to clipboard')
+                                    showToast('success', t('common.copied'))
                                   }}
                                   className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600"
-                                  aria-label="Copy response"
+                                  aria-label={t('ai.copy')}
                                 >
                                   <Copy size={13} />
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => showToast('success', 'Thanks for the feedback')}
+                                  onClick={() => showToast('success', t('ai.feedbackThanks'))}
                                   className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600"
-                                  aria-label="Good response"
+                                  aria-label={t('ai.good')}
                                 >
                                   <ThumbsUp size={13} />
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => showToast('info', 'Thanks for the feedback')}
+                                  onClick={() => showToast('info', t('ai.feedbackThanks'))}
                                   className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600"
-                                  aria-label="Bad response"
+                                  aria-label={t('ai.bad')}
                                 >
                                   <ThumbsDown size={13} />
                                 </button>
@@ -232,7 +234,7 @@ export function AiAssistantPage() {
                                     type="button"
                                     onClick={handleRegenerate}
                                     className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600"
-                                    aria-label="Regenerate response"
+                                    aria-label={t('ai.regenerate')}
                                   >
                                     <RotateCcw size={13} />
                                   </button>
@@ -265,7 +267,7 @@ export function AiAssistantPage() {
                           animate={{ scale: [1, 1.15, 1], opacity: [0.55, 1, 0.55] }}
                           transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                         />
-                        <span className="shimmer text-sm text-slate-500">Thinking…</span>
+                        <span className="shimmer text-sm text-slate-500">{t('ai.thinking')}</span>
                       </div>
                     </MessageScrollerItem>
                   )}
@@ -280,11 +282,11 @@ export function AiAssistantPage() {
                 value={draft}
                 onChange={setDraft}
                 onSubmit={() => submit(draft)}
-                placeholder="Continue the conversation…"
+                placeholder={t('ai.continuePlaceholder')}
                 disabled={sendMessage.isPending}
               />
               <p className="mt-3 text-center text-xs text-slate-400">
-                Venon AI can make mistakes. Verify important information.
+                {t('ai.disclaimer')}
               </p>
             </div>
           </div>
@@ -293,17 +295,17 @@ export function AiAssistantPage() {
         <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10">
           <div className="w-full max-w-2xl">
             <h1 className="mb-2 text-center text-4xl font-light tracking-tight text-slate-800">
-              {timeOfDayGreeting()}, {name}
+              {name ? t('ai.greeting.withName', { greeting: t(timeOfDayGreeting()), name }) : t(timeOfDayGreeting())}
             </h1>
             <p className="mb-6 text-center text-sm text-slate-500">
-              I'm Venon AI, your workspace assistant. Ask me about your contacts, tasks, or projects.
+              {t('ai.intro')}
             </p>
 
             <AiComposer
               value={draft}
               onChange={setDraft}
               onSubmit={() => submit(draft)}
-              placeholder="Ask Venon AI anything about your workspace…"
+              placeholder={t('ai.askPlaceholder')}
               disabled={sendMessage.isPending}
             />
 

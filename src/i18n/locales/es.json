@@ -35,7 +35,10 @@
     "goToDashboard": "Ir al panel",
     "goToSignIn": "Ir a iniciar sesión",
     "tryAgain": "Reintentar",
-    "create": "Crear"
+    "create": "Crear",
+    "viewAll": "Ver todo",
+    "comingSoonNamed": "{{name}} llegará pronto",
+    "copied": "Copiado al portapapeles"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -89,7 +92,7 @@
     "disabledToast": "Autenticación en dos factores desactivada",
     "disableTitle": "Desactivar la autenticación en dos factores",
     "disableDesc": "Introduce un código actual de tu aplicación de autenticación para confirmar.",
-    "invalidCode": "Ese código no funcionó. Revisa tu aplicación de autenticación e inténtalo de nuevo.",
+    "invalidCode": "Código no válido. Inténtalo de nuevo.",
     "turnOff": "Desactivar",
     "turningOff": "Desactivando…"
   },
@@ -920,5 +923,92 @@
     "clear": "Tu calendario está libre por ahora.",
     "notWired": "Las salas de reunión aún no están conectadas",
     "start": "Iniciar reunión"
+  },
+  "emailSlider": {
+    "title": "Últimos correos",
+    "empty": "Aún no hay correos de proyectos.",
+    "unstar": "Quitar estrella",
+    "star": "Destacar correo",
+    "show": "Mostrar correo {{index}}",
+    "previous": "Correo anterior",
+    "next": "Correo siguiente"
+  },
+  "countdown": {
+    "noProjects": "Aún no hay proyectos",
+    "title": "Fecha límite del proyecto",
+    "previous": "Proyecto anterior",
+    "next": "Proyecto siguiente",
+    "passed": "La fecha límite ha pasado",
+    "days": "días",
+    "hours": "h",
+    "minutes": "min",
+    "seconds": "s",
+    "show": "Mostrar {{name}}"
+  },
+  "gauge": {
+    "completed": "Completado",
+    "inProgress": "En curso",
+    "pending": "Pendiente"
+  },
+  "twoFactorChallenge": {
+    "title": "Verificación en dos pasos",
+    "description": "Introduce el código de 6 dígitos de tu app de autenticación para terminar de iniciar sesión.",
+    "verifying": "Verificando…",
+    "verify": "Verificar",
+    "cancel": "Cancelar y cerrar sesión"
+  },
+  "ai": {
+    "composer": {
+      "add": "Añadir",
+      "attach": "Adjuntar un archivo",
+      "web": "Buscar en la web",
+      "voice": "Entrada de voz",
+      "send": "Enviar mensaje"
+    },
+    "quickStart": {
+      "heading": "Inicio rápido",
+      "status": {
+        "title": "Estado de los proyectos",
+        "description": "Resume el progreso de todos tus proyectos activos.",
+        "prompt": "Dame un resumen del estado de mis proyectos."
+      },
+      "overdue": {
+        "title": "Qué está atrasado",
+        "description": "Encuentra tareas atrasadas o en riesgo de retrasarse.",
+        "prompt": "¿Qué tareas están atrasadas o en riesgo ahora mismo?"
+      },
+      "update": {
+        "title": "Redactar una actualización",
+        "description": "Redacta una breve actualización para compartir con tu equipo.",
+        "prompt": "Redacta una actualización de estado para el equipo de marketing."
+      },
+      "meetings": {
+        "title": "Próximas reuniones",
+        "description": "Mira qué tienes en el calendario esta semana.",
+        "prompt": "¿Qué tengo en el calendario esta semana?"
+      }
+    },
+    "tabs": {
+      "chats": "Chats",
+      "colab": "Colaborar"
+    },
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI no pudo conectar con el proveedor de IA. Inténtalo de nuevo.",
+    "loadingConversation": "Cargando conversación…",
+    "copy": "Copiar respuesta",
+    "feedbackThanks": "Gracias por tus comentarios",
+    "good": "Buena respuesta",
+    "bad": "Mala respuesta",
+    "regenerate": "Regenerar respuesta",
+    "thinking": "Pensando…",
+    "continuePlaceholder": "Continúa la conversación…",
+    "disclaimer": "Venon AI puede cometer errores. Verifica la información importante.",
+    "intro": "Soy Venon AI, tu asistente del espacio de trabajo. Pregúntame por tus contactos, tareas o proyectos.",
+    "askPlaceholder": "Pregunta a Venon AI lo que quieras sobre tu espacio…"
   }
 }

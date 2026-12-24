@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { ArrowUp, ChevronDown, Globe, Mic, Paperclip, Plus } from 'lucide-react'
 import { Textarea } from '../../ui/textarea'
+import { useTranslation } from 'react-i18next'
 
 interface AiComposerProps {
   value: string
@@ -12,6 +13,7 @@ interface AiComposerProps {
 
 /** The rounded chat input card shared by the empty state and the active conversation. */
 export function AiComposer({ value, onChange, onSubmit, placeholder, disabled }: AiComposerProps) {
+  const { t } = useTranslation()
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault()
@@ -33,16 +35,16 @@ export function AiComposer({ value, onChange, onSubmit, placeholder, disabled }:
 
       <div className="mt-3 flex items-center justify-between">
         <div className="flex items-center gap-1 text-slate-400">
-          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label="Add">
+          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label={t('ai.composer.add')}>
             <Plus size={17} strokeWidth={1.9} />
           </button>
-          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label="Attach a file">
+          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label={t('ai.composer.attach')}>
             <Paperclip size={16} strokeWidth={1.9} />
           </button>
-          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label="Search the web">
+          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label={t('ai.composer.web')}>
             <Globe size={16} strokeWidth={1.9} />
           </button>
-          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label="Voice input">
+          <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 hover:text-slate-600" aria-label={t('ai.composer.voice')}>
             <Mic size={16} strokeWidth={1.9} />
           </button>
         </div>
@@ -56,7 +58,7 @@ export function AiComposer({ value, onChange, onSubmit, placeholder, disabled }:
             type="button"
             onClick={onSubmit}
             disabled={!value.trim() || disabled}
-            aria-label="Send message"
+            aria-label={t('ai.composer.send')}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
           >
             <ArrowUp size={16} strokeWidth={2.2} />

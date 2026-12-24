@@ -35,7 +35,10 @@
     "goToDashboard": "Aller au tableau de bord",
     "goToSignIn": "Aller à la connexion",
     "tryAgain": "Réessayer",
-    "create": "Créer"
+    "create": "Créer",
+    "viewAll": "Tout voir",
+    "comingSoonNamed": "{{name}} arrive bientôt",
+    "copied": "Copié dans le presse-papiers"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -89,7 +92,7 @@
     "disabledToast": "Authentification à deux facteurs désactivée",
     "disableTitle": "Désactiver l'authentification à deux facteurs",
     "disableDesc": "Saisissez un code actuel de votre application d'authentification pour confirmer.",
-    "invalidCode": "Ce code n'a pas fonctionné. Vérifiez votre application d'authentification et réessayez.",
+    "invalidCode": "Code invalide. Réessayez.",
     "turnOff": "Désactiver",
     "turningOff": "Désactivation…"
   },
@@ -920,5 +923,92 @@
     "clear": "Votre agenda est libre pour le moment.",
     "notWired": "Les salles de réunion ne sont pas encore reliées",
     "start": "Démarrer la réunion"
+  },
+  "emailSlider": {
+    "title": "Derniers e-mails",
+    "empty": "Aucun e-mail de projet pour l'instant.",
+    "unstar": "Retirer l'étoile",
+    "star": "Marquer d'une étoile",
+    "show": "Afficher l'e-mail {{index}}",
+    "previous": "E-mail précédent",
+    "next": "E-mail suivant"
+  },
+  "countdown": {
+    "noProjects": "Aucun projet pour l'instant",
+    "title": "Échéance du projet",
+    "previous": "Projet précédent",
+    "next": "Projet suivant",
+    "passed": "L'échéance est dépassée",
+    "days": "jours",
+    "hours": "h",
+    "minutes": "min",
+    "seconds": "s",
+    "show": "Afficher {{name}}"
+  },
+  "gauge": {
+    "completed": "Terminé",
+    "inProgress": "En cours",
+    "pending": "En attente"
+  },
+  "twoFactorChallenge": {
+    "title": "Vérification à deux facteurs",
+    "description": "Saisissez le code à 6 chiffres de votre application d'authentification pour terminer la connexion.",
+    "verifying": "Vérification…",
+    "verify": "Vérifier",
+    "cancel": "Annuler et se déconnecter"
+  },
+  "ai": {
+    "composer": {
+      "add": "Ajouter",
+      "attach": "Joindre un fichier",
+      "web": "Rechercher sur le web",
+      "voice": "Saisie vocale",
+      "send": "Envoyer le message"
+    },
+    "quickStart": {
+      "heading": "Démarrage rapide",
+      "status": {
+        "title": "État des projets",
+        "description": "Résumez l'avancement de tous vos projets actifs.",
+        "prompt": "Donne-moi un résumé de l'état de mes projets."
+      },
+      "overdue": {
+        "title": "Ce qui est en retard",
+        "description": "Trouvez les tâches en retard ou qui risquent de glisser.",
+        "prompt": "Quelles tâches sont en retard ou à risque en ce moment ?"
+      },
+      "update": {
+        "title": "Rédiger un point d'avancement",
+        "description": "Rédigez un court point d'avancement à partager avec votre équipe.",
+        "prompt": "Rédige un point d'avancement pour l'équipe marketing."
+      },
+      "meetings": {
+        "title": "Réunions à venir",
+        "description": "Voyez ce qui est prévu dans votre agenda cette semaine.",
+        "prompt": "Qu'y a-t-il dans mon agenda cette semaine ?"
+      }
+    },
+    "tabs": {
+      "chats": "Discussions",
+      "colab": "Collaboration"
+    },
+    "greeting": {
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir",
+      "withName": "{{greeting}}, {{name}}"
+    },
+    "providerError": "Venon AI n'a pas pu joindre le fournisseur d'IA. Réessayez.",
+    "loadingConversation": "Chargement de la conversation…",
+    "copy": "Copier la réponse",
+    "feedbackThanks": "Merci pour votre retour",
+    "good": "Bonne réponse",
+    "bad": "Mauvaise réponse",
+    "regenerate": "Régénérer la réponse",
+    "thinking": "Réflexion…",
+    "continuePlaceholder": "Poursuivez la conversation…",
+    "disclaimer": "Venon AI peut se tromper. Vérifiez les informations importantes.",
+    "intro": "Je suis Venon AI, votre assistant d'espace de travail. Posez-moi des questions sur vos contacts, tâches ou projets.",
+    "askPlaceholder": "Demandez à Venon AI ce que vous voulez sur votre espace…"
   }
 }

@@ -2,6 +2,7 @@ import { CalendarDays, Pin } from 'lucide-react'
 import type { Note } from '../../types/project'
 import { NOTE_COLORS } from '../../lib/noteColors'
 import { formatShortDate } from '../../lib/formatDate'
+import { useTranslation } from 'react-i18next'
 
 interface NoteCardProps {
   note: Note
@@ -10,6 +11,7 @@ interface NoteCardProps {
 }
 
 export function NoteCard({ note, onClick, onTogglePin }: NoteCardProps) {
+  const { t } = useTranslation()
   const meta = NOTE_COLORS[note.color]
 
   return (
@@ -35,7 +37,7 @@ export function NoteCard({ note, onClick, onTogglePin }: NoteCardProps) {
             e.stopPropagation()
             onTogglePin()
           }}
-          aria-label={note.pinned ? 'Unpin note' : 'Pin note'}
+          aria-label={note.pinned ? t('noteForm.unpin') : t('noteForm.pin')}
           className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 hover:bg-black/5 hover:text-slate-600"
         >
           <Pin size={15} className={note.pinned ? 'fill-slate-700 text-slate-700' : ''} />

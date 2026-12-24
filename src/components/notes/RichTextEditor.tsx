@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { Bold, Italic, Link as LinkIcon, List, ListOrdered } from 'lucide-react'
 import { RichText } from './RichText'
+import { useTranslation } from 'react-i18next'
 
 interface RichTextEditorProps {
   /** The note body, as Markdown. */
@@ -17,6 +18,7 @@ interface RichTextEditorProps {
  * and every note written before this existed still reads correctly.
  */
 export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorProps) {
+  const { t } = useTranslation()
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [preview, setPreview] = useState(false)
 
@@ -98,8 +100,8 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         <button
           type="button"
           className={toolbarButton}
-          aria-label="Bold"
-          title="Bold (Ctrl+B)"
+          aria-label={t('editor.bold')}
+          title={`${t('editor.bold')} (Ctrl+B)`}
           disabled={preview}
           onClick={() => wrap('**', 'bold text')}
         >
@@ -108,8 +110,8 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         <button
           type="button"
           className={toolbarButton}
-          aria-label="Italic"
-          title="Italic (Ctrl+I)"
+          aria-label={t('editor.italic')}
+          title={`${t('editor.italic')} (Ctrl+I)`}
           disabled={preview}
           onClick={() => wrap('*', 'italic text')}
         >
@@ -118,8 +120,8 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         <button
           type="button"
           className={toolbarButton}
-          aria-label="Bulleted list"
-          title="Bulleted list"
+          aria-label={t('editor.bulleted')}
+          title={t('editor.bulleted')}
           disabled={preview}
           onClick={() => prefixLines(() => '- ')}
         >
@@ -128,8 +130,8 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         <button
           type="button"
           className={toolbarButton}
-          aria-label="Numbered list"
-          title="Numbered list"
+          aria-label={t('editor.numbered')}
+          title={t('editor.numbered')}
           disabled={preview}
           onClick={() => prefixLines((index) => `${index + 1}. `)}
         >
@@ -138,8 +140,8 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         <button
           type="button"
           className={toolbarButton}
-          aria-label="Link"
-          title="Link"
+          aria-label={t('editor.link')}
+          title={t('editor.link')}
           disabled={preview}
           onClick={addLink}
         >
@@ -150,7 +152,7 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
           onClick={() => setPreview((current) => !current)}
           className="ml-auto rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100"
         >
-          {preview ? 'Edit' : 'Preview'}
+          {preview ? t('inventory.rowActions.edit') : t('editor.preview')}
         </button>
       </div>
 
@@ -164,7 +166,7 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder={placeholder ?? 'Write your note…'}
+          placeholder={placeholder ?? t('noteForm.placeholder')}
           className="min-h-32 w-full resize-y bg-transparent p-3 text-sm outline-none placeholder:text-muted-foreground"
         />
       )}

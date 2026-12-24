@@ -9,12 +9,15 @@ import { showToast } from '../../lib/toast'
 import { AuthLayout } from '../../components/auth/AuthLayout'
 import { AuthLoadingOverlay } from '../../components/auth/AuthLoadingOverlay'
 import { ResendCountdownRing } from '../../components/common/ResendCountdownRing'
+import { useTranslation } from 'react-i18next'
+import i18n from '../../i18n'
 
 const RESEND_COOLDOWN_SECONDS = 60
 
 type SendStatus = 'sending' | 'sent' | 'error'
 
 export function VerifyEmailPendingPage() {
+  const { t } = useTranslation()
   const { currentUser, loading, emailVerified } = useAuth()
   const navigate = useNavigate()
   const [cooldown, setCooldown] = useState(0)
@@ -34,7 +37,7 @@ export function VerifyEmailPendingPage() {
 
   useEffect(() => {
     if (!currentUser || !emailVerified) return
-    showToast('success', 'Email verified!')
+    showToast('success', i18n.t('auth.emailVerifiedToast'))
     navigate('/setup-two-factor', { replace: true, state: { next: '/dashboard' } })
   }, [currentUser, emailVerified, navigate])
 
@@ -77,7 +80,7 @@ export function VerifyEmailPendingPage() {
         handleCodeInApp: true,
       })
       setSendStatus('sent')
-      showToast('success', 'Verification email sent again.')
+      showToast('success', t('auth.verify.resentToast'))
       setCooldown(RESEND_COOLDOWN_SECONDS)
     } catch (caught) {
       showToast('error', getAuthErrorMessage(caught))
@@ -102,23 +105,23 @@ export function VerifyEmailPendingPage() {
         )}
 
         <h2 className="text-2xl font-semibold text-slate-900">
-          {sendStatus === 'sending' && 'Sending verification email…'}
-          {sendStatus === 'sent' && 'Verification Email Sent'}
-          {sendStatus === 'error' && "Couldn't send the verification email"}
+          {sendStatus === 'sending' && t('auth.verify.sending')}
+          {sendStatus === 'sent' && t('auth.verify.sent')}
+          {sendStatus === 'error' && t('auth.verify.error')}
         </h2>
         <p className="text-sm text-slate-500">
-          {sendStatus === 'error' ? sendError : 'Check your email for link to verify your email.'}
+          {sendStatus === 'error' ? sendError : t('auth.verify.checkEmail')}
         </p>
 
         <p className="text-sm text-slate-500">
-          {sendStatus === 'error' ? 'Try again: ' : "Didn't receive Link? "}
+          {sendStatus === 'error' ? t('auth.verify.tryAgain') : t('auth.verify.noLink')}{' '}
           <button
             type="button"
             onClick={handleResend}
             disabled={cooldown > 0}
             className="font-medium text-accent-600 hover:text-accent-700 disabled:cursor-not-allowed disabled:text-slate-400"
           >
-            {cooldown > 0 ? `Resend (${cooldown}s)` : 'Resend'}
+            {cooldown > 0 ? t('auth.verify.resendIn', { seconds: cooldown }) : t('auth.verify.resend')}
           </button>
         </p>
 
@@ -126,7 +129,7 @@ export function VerifyEmailPendingPage() {
           to="/login"
           className="block w-full rounded-xl bg-rail px-4 py-3 text-sm font-semibold text-white transition hover:bg-rail-hover"
         >
-          Sign in
+          {t('auth.login.submit')}
         </Link>
       </div>
     </AuthLayout>

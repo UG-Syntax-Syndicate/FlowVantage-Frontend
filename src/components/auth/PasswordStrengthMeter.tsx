@@ -1,11 +1,12 @@
 import { Check, X } from 'lucide-react'
 import { getPasswordStrength } from '../../lib/passwordStrength'
+import { useTranslation } from 'react-i18next'
 
 const LEVEL_STYLE = {
-  weak: { label: 'Weak', bar: 'bg-rose-500', text: 'text-rose-600' },
-  fair: { label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-600' },
-  good: { label: 'Good', bar: 'bg-yellow-500', text: 'text-yellow-600' },
-  strong: { label: 'Strong', bar: 'bg-emerald-500', text: 'text-emerald-600' },
+  weak: { label: 'auth.strength.weak', bar: 'bg-rose-500', text: 'text-rose-600' },
+  fair: { label: 'auth.strength.fair', bar: 'bg-amber-500', text: 'text-amber-600' },
+  good: { label: 'auth.strength.good', bar: 'bg-yellow-500', text: 'text-yellow-600' },
+  strong: { label: 'auth.strength.strong', bar: 'bg-emerald-500', text: 'text-emerald-600' },
 } as const
 
 interface PasswordStrengthMeterProps {
@@ -13,6 +14,7 @@ interface PasswordStrengthMeterProps {
 }
 
 export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) {
+  const { t } = useTranslation()
   const { score, level, requirements } = getPasswordStrength(password)
   const style = LEVEL_STYLE[level]
   const filledBars = Math.max(score, password.length > 0 ? 1 : 0)
@@ -30,7 +32,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
             />
           ))}
         </div>
-        <span className={`text-xs font-medium ${style.text}`}>{style.label}</span>
+        <span className={`text-xs font-medium ${style.text}`}>{t(style.label)}</span>
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
         {requirements.map((req) => (
@@ -43,7 +45,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
             ) : (
               <X size={13} strokeWidth={2.5} className="shrink-0 text-slate-300" />
             )}
-            {req.label}
+            {t(req.label)}
           </li>
         ))}
       </ul>

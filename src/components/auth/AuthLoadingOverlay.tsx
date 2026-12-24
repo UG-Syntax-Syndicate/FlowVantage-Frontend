@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import { AuthHeroPanel } from './AuthHeroPanel'
 import { BrandedLoadingOverlay } from '../common/BrandedLoadingOverlay'
 import { useLoadingTimeout } from '../../hooks/useLoadingTimeout'
+import { useTranslation } from 'react-i18next'
 
 export function AuthLoadingOverlay() {
+  const { t } = useTranslation()
   const timedOut = useLoadingTimeout(true)
 
   return (
@@ -14,20 +16,20 @@ export function AuthLoadingOverlay() {
         {timedOut ? (
           <div className="absolute inset-0 flex items-center justify-center bg-slate-900/10 backdrop-blur-sm">
             <div className="mx-4 w-full max-w-xs rounded-2xl bg-white p-5 text-center shadow-lg">
-              <p className="text-sm font-medium text-slate-900">This is taking longer than expected</p>
-              <p className="mt-1 text-sm text-slate-500">Check your connection and try again.</p>
+              <p className="text-sm font-medium text-slate-900">{t('common.takingLonger')}</p>
+              <p className="mt-1 text-sm text-slate-500">{t('common.checkConnection')}</p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
                 className="mt-4 w-full rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-600"
               >
-                Reload
+                {t('common.reload')}
               </button>
               <Link
                 to="/login"
                 className="mt-2 block text-sm font-medium text-accent-600 hover:text-accent-700"
               >
-                Back to sign in
+                {t('auth.backToSignIn')}
               </Link>
             </div>
           </div>

@@ -21,7 +21,13 @@
     "delete": "Delete",
     "add": "Add",
     "loading": "Loading…",
-    "language": "Language"
+    "language": "Language",
+    "optional": "Optional",
+    "takingLonger": "This is taking longer than expected",
+    "checkConnection": "Check your connection and try again.",
+    "reload": "Reload",
+    "saving": "Saving…",
+    "continue": "Continue"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -617,5 +623,144 @@
     "accountSettings": "Account settings",
     "loggingOut": "Logging out…",
     "logOut": "Log out"
+  },
+  "authErrors": {
+    "invalidEmail": "Enter a valid email address.",
+    "userDisabled": "This account has been disabled. Contact support for help.",
+    "badCredentials": "No account found with that email and password.",
+    "emailInUse": "An account with this email already exists.",
+    "weakPassword": "Choose a password with at least 12 characters.",
+    "popupBlocked": "Your browser blocked the sign-in popup. Please allow popups and try again.",
+    "differentCredential": "An account already exists with this email using a different sign-in method.",
+    "recentLogin": "For your security, please sign in again to continue.",
+    "invalidActionCode": "This link is invalid or has already been used.",
+    "expiredActionCode": "This link has expired. Please request a new one.",
+    "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+    "network": "Network error. Check your connection and try again.",
+    "operationNotAllowed": "This sign-in method is not enabled yet. Please contact support.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "At least 12 characters",
+      "case": "Upper and lowercase letters",
+      "number": "At least one number",
+      "symbol": "At least one symbol"
+    },
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "continueGoogle": "Continue with Google",
+    "continueMicrosoft": "Continue with Microsoft",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "copyright": "© 2026 All rights reserved",
+    "slides": {
+      "one": "A team working together at a shared table in a bright office",
+      "two": "A woman talking through a set of charts with her colleagues",
+      "three": "A team reviewing a board together in a meeting room",
+      "four": "Two teammates discussing work at a monitor",
+      "five": "A room of people following a presentation on screen",
+      "choose": "Choose a slide",
+      "position": "Slide {{index}} of {{total}}"
+    },
+    "backToSignIn": "Back to sign in",
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Password is required",
+      "nameRequired": "Name is required",
+      "passwordLength": "Password must be at least 12 characters",
+      "passwordRules": "Password does not meet all the requirements below",
+      "confirmRequired": "Confirm your password",
+      "mismatch": "Passwords do not match",
+      "orgNameRequired": "Give your organization a name - you can change it later"
+    },
+    "tagline": "Manage your projects from one secure, centralized workspace.",
+    "email": "Email",
+    "emailPlaceholder": "example@email.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 12 characters",
+    "confirmPassword": "Confirm password",
+    "or": "or",
+    "emailVerifiedToast": "Email verified!",
+    "login": {
+      "signedIn": "Signed in",
+      "welcomeBack": "Welcome back.",
+      "title": "Welcome to Flow Vantage",
+      "forgot": "Forgot password?",
+      "submitting": "Signing in…",
+      "submit": "Sign in",
+      "google": "Sign in with Google",
+      "microsoft": "Sign in with Microsoft",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "signup": {
+      "personal": "Just me",
+      "personalDescription": "A private workspace for your own projects.",
+      "organization": "My organization",
+      "organizationDescription": "A shared workspace you can invite your team into.",
+      "created": "Account created",
+      "welcome": "Welcome to Flow Vantage.",
+      "title": "Create an account",
+      "fullName": "Full name",
+      "namePlaceholder": "Jane Doe",
+      "passwordHint": "12+ characters, with upper and lowercase letters, a number and a symbol.",
+      "whoFor": "Who is this for?",
+      "orgName": "Organization name",
+      "orgPlaceholder": "Acme Construction",
+      "orgHint": "We'll create a shared workspace with this name once your email is verified.",
+      "submitting": "Creating account…",
+      "submit": "Create account",
+      "google": "Sign up with Google",
+      "microsoft": "Sign up with Microsoft",
+      "haveAccount": "Already have an account?"
+    },
+    "forgot": {
+      "sentToast": "Reset link sent",
+      "sentToastHint": "Check your inbox for the password reset link.",
+      "title": "Reset your password",
+      "description": "Enter your email and we'll send you a link to reset your password.",
+      "sent": "If an account exists for that email, a reset link has been sent.",
+      "submitting": "Sending…",
+      "submit": "Send reset link"
+    },
+    "action": {
+      "missingInfo": "This link is missing required information.",
+      "unrecognized": "This link is not recognized.",
+      "passwordUpdatedToast": "Password updated. You can now sign in.",
+      "invalidTitle": "This link isn't valid",
+      "requestNew": "Request a new link",
+      "chooseTitle": "Choose a new password",
+      "resettingFor": "Resetting the password for {{email}}",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "save": "Save new password",
+      "updatedTitle": "Password updated",
+      "updatedBody": "Your password has been reset. You can now sign in.",
+      "verifiedTitle": "Email verified",
+      "verifiedBody": "Your email address was successfully verified."
+    },
+    "twoFactorSetup": {
+      "title": "Secure your account",
+      "description": "Add two-factor authentication for an extra layer of security every time you sign in. You can always turn it on later from Account Settings.",
+      "enable": "Enable two-factor authentication",
+      "skip": "Skip for now"
+    },
+    "verify": {
+      "resentToast": "Verification email sent again.",
+      "sending": "Sending verification email…",
+      "sent": "Verification email sent",
+      "error": "Couldn't send the verification email",
+      "checkEmail": "Check your email for a link to verify your address.",
+      "tryAgain": "Try again:",
+      "noLink": "Didn't receive the link?",
+      "resendIn": "Resend ({{seconds}}s)",
+      "resend": "Resend"
+    }
   }
 }

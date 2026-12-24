@@ -21,7 +21,13 @@
     "delete": "Supprimer",
     "add": "Ajouter",
     "loading": "Chargement…",
-    "language": "Langue"
+    "language": "Langue",
+    "optional": "Facultatif",
+    "takingLonger": "Cela prend plus de temps que prévu",
+    "checkConnection": "Vérifiez votre connexion et réessayez.",
+    "reload": "Recharger",
+    "saving": "Enregistrement…",
+    "continue": "Continuer"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -617,5 +623,144 @@
     "accountSettings": "Paramètres du compte",
     "loggingOut": "Déconnexion…",
     "logOut": "Se déconnecter"
+  },
+  "authErrors": {
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "userDisabled": "Ce compte a été désactivé. Contactez le support pour obtenir de l'aide.",
+    "badCredentials": "Aucun compte ne correspond à cet e-mail et ce mot de passe.",
+    "emailInUse": "Un compte existe déjà avec cet e-mail.",
+    "weakPassword": "Choisissez un mot de passe d'au moins 12 caractères.",
+    "popupBlocked": "Votre navigateur a bloqué la fenêtre de connexion. Autorisez les pop-ups et réessayez.",
+    "differentCredential": "Un compte existe déjà avec cet e-mail via une autre méthode de connexion.",
+    "recentLogin": "Pour votre sécurité, reconnectez-vous pour continuer.",
+    "invalidActionCode": "Ce lien est invalide ou a déjà été utilisé.",
+    "expiredActionCode": "Ce lien a expiré. Demandez-en un nouveau.",
+    "tooManyRequests": "Trop de tentatives. Patientez un instant et réessayez.",
+    "network": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+    "operationNotAllowed": "Cette méthode de connexion n'est pas encore activée. Contactez le support.",
+    "generic": "Une erreur s'est produite. Réessayez."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Au moins 12 caractères",
+      "case": "Majuscules et minuscules",
+      "number": "Au moins un chiffre",
+      "symbol": "Au moins un symbole"
+    },
+    "strength": {
+      "weak": "Faible",
+      "fair": "Moyen",
+      "good": "Bon",
+      "strong": "Fort"
+    },
+    "continueGoogle": "Continuer avec Google",
+    "continueMicrosoft": "Continuer avec Microsoft",
+    "hidePassword": "Masquer le mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "copyright": "© 2026 Tous droits réservés",
+    "slides": {
+      "one": "Une équipe qui travaille ensemble autour d'une table dans un bureau lumineux",
+      "two": "Une femme qui présente des graphiques à ses collègues",
+      "three": "Une équipe qui passe en revue un tableau dans une salle de réunion",
+      "four": "Deux collègues qui discutent devant un écran",
+      "five": "Une salle qui suit une présentation à l'écran",
+      "choose": "Choisir une diapositive",
+      "position": "Diapositive {{index}} sur {{total}}"
+    },
+    "backToSignIn": "Retour à la connexion",
+    "validation": {
+      "emailRequired": "L'e-mail est obligatoire",
+      "emailInvalid": "Saisissez une adresse e-mail valide",
+      "passwordRequired": "Le mot de passe est obligatoire",
+      "nameRequired": "Le nom est obligatoire",
+      "passwordLength": "Le mot de passe doit contenir au moins 12 caractères",
+      "passwordRules": "Le mot de passe ne respecte pas toutes les exigences ci-dessous",
+      "confirmRequired": "Confirmez votre mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas",
+      "orgNameRequired": "Donnez un nom à votre organisation - vous pourrez le modifier plus tard"
+    },
+    "tagline": "Gérez vos projets depuis un espace de travail centralisé et sécurisé.",
+    "email": "E-mail",
+    "emailPlaceholder": "exemple@email.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Au moins 12 caractères",
+    "confirmPassword": "Confirmer le mot de passe",
+    "or": "ou",
+    "emailVerifiedToast": "E-mail vérifié !",
+    "login": {
+      "signedIn": "Connecté",
+      "welcomeBack": "Bon retour.",
+      "title": "Bienvenue sur Flow Vantage",
+      "forgot": "Mot de passe oublié ?",
+      "submitting": "Connexion…",
+      "submit": "Se connecter",
+      "google": "Se connecter avec Google",
+      "microsoft": "Se connecter avec Microsoft",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "signUp": "Inscrivez-vous"
+    },
+    "signup": {
+      "personal": "Juste moi",
+      "personalDescription": "Un espace privé pour vos propres projets.",
+      "organization": "Mon organisation",
+      "organizationDescription": "Un espace partagé où vous pouvez inviter votre équipe.",
+      "created": "Compte créé",
+      "welcome": "Bienvenue sur Flow Vantage.",
+      "title": "Créer un compte",
+      "fullName": "Nom complet",
+      "namePlaceholder": "Marie Dupont",
+      "passwordHint": "12 caractères minimum, avec majuscules et minuscules, un chiffre et un symbole.",
+      "whoFor": "Pour qui est-ce ?",
+      "orgName": "Nom de l'organisation",
+      "orgPlaceholder": "Acme Construction",
+      "orgHint": "Nous créerons un espace partagé portant ce nom dès que votre e-mail sera vérifié.",
+      "submitting": "Création du compte…",
+      "submit": "Créer le compte",
+      "google": "S'inscrire avec Google",
+      "microsoft": "S'inscrire avec Microsoft",
+      "haveAccount": "Vous avez déjà un compte ?"
+    },
+    "forgot": {
+      "sentToast": "Lien envoyé",
+      "sentToastHint": "Consultez votre boîte de réception pour le lien de réinitialisation.",
+      "title": "Réinitialiser votre mot de passe",
+      "description": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "sent": "Si un compte existe pour cet e-mail, un lien de réinitialisation a été envoyé.",
+      "submitting": "Envoi…",
+      "submit": "Envoyer le lien"
+    },
+    "action": {
+      "missingInfo": "Il manque des informations dans ce lien.",
+      "unrecognized": "Ce lien n'est pas reconnu.",
+      "passwordUpdatedToast": "Mot de passe mis à jour. Vous pouvez maintenant vous connecter.",
+      "invalidTitle": "Ce lien n'est pas valide",
+      "requestNew": "Demander un nouveau lien",
+      "chooseTitle": "Choisissez un nouveau mot de passe",
+      "resettingFor": "Réinitialisation du mot de passe de {{email}}",
+      "newPassword": "Nouveau mot de passe",
+      "confirmNewPassword": "Confirmer le nouveau mot de passe",
+      "save": "Enregistrer le mot de passe",
+      "updatedTitle": "Mot de passe mis à jour",
+      "updatedBody": "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.",
+      "verifiedTitle": "E-mail vérifié",
+      "verifiedBody": "Votre adresse e-mail a bien été vérifiée."
+    },
+    "twoFactorSetup": {
+      "title": "Sécurisez votre compte",
+      "description": "Ajoutez l'authentification à deux facteurs pour plus de sécurité à chaque connexion. Vous pourrez toujours l'activer plus tard dans les paramètres du compte.",
+      "enable": "Activer l'authentification à deux facteurs",
+      "skip": "Ignorer pour l'instant"
+    },
+    "verify": {
+      "resentToast": "E-mail de vérification renvoyé.",
+      "sending": "Envoi de l'e-mail de vérification…",
+      "sent": "E-mail de vérification envoyé",
+      "error": "Impossible d'envoyer l'e-mail de vérification",
+      "checkEmail": "Consultez vos e-mails : un lien vous permet de vérifier votre adresse.",
+      "tryAgain": "Réessayez :",
+      "noLink": "Vous n'avez pas reçu le lien ?",
+      "resendIn": "Renvoyer ({{seconds}} s)",
+      "resend": "Renvoyer"
+    }
   }
 }

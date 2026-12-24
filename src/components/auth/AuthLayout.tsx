@@ -4,12 +4,14 @@ import { motion } from 'motion/react'
 import { EASE_PREMIUM } from '../../lib/motion'
 import { AuthHeroPanel } from './AuthHeroPanel'
 import { LanguageSwitcher } from '../common/LanguageSwitcher'
+import { useTranslation } from 'react-i18next'
 
 interface AuthLayoutProps {
   children: ReactNode
 }
 
 export function AuthLayout({ children }: AuthLayoutProps) {
+  const { t } = useTranslation()
   return (
     <main className="flex h-dvh w-full overflow-hidden bg-white">
       <div className="flex h-full min-h-0 w-full items-center justify-center overflow-y-auto p-5 sm:p-8 lg:w-1/2 lg:p-10">
@@ -26,7 +28,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             {children}
           </motion.div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-slate-400">© 2026 ALL RIGHTS RESERVED</p>
+            <p className="text-xs text-slate-400">{t('auth.copyright')}</p>
             {/* Signed-out visitors need a way to pick a language too. Once
                 they sign in, the language saved on their profile applies. */}
             <LanguageSwitcher id="auth-language-select" />

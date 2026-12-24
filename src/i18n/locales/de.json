@@ -21,7 +21,13 @@
     "delete": "Löschen",
     "add": "Hinzufügen",
     "loading": "Wird geladen…",
-    "language": "Sprache"
+    "language": "Sprache",
+    "optional": "Optional",
+    "takingLonger": "Das dauert länger als erwartet",
+    "checkConnection": "Prüfe deine Verbindung und versuche es erneut.",
+    "reload": "Neu laden",
+    "saving": "Speichern…",
+    "continue": "Weiter"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -617,5 +623,144 @@
     "accountSettings": "Kontoeinstellungen",
     "loggingOut": "Abmelden…",
     "logOut": "Abmelden"
+  },
+  "authErrors": {
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+    "userDisabled": "Dieses Konto wurde deaktiviert. Wende dich an den Support.",
+    "badCredentials": "Kein Konto mit dieser E-Mail-Adresse und diesem Passwort gefunden.",
+    "emailInUse": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "weakPassword": "Wähle ein Passwort mit mindestens 12 Zeichen.",
+    "popupBlocked": "Dein Browser hat das Anmeldefenster blockiert. Erlaube Pop-ups und versuche es erneut.",
+    "differentCredential": "Für diese E-Mail-Adresse gibt es bereits ein Konto mit einer anderen Anmeldemethode.",
+    "recentLogin": "Melde dich zu deiner Sicherheit erneut an, um fortzufahren.",
+    "invalidActionCode": "Dieser Link ist ungültig oder wurde bereits verwendet.",
+    "expiredActionCode": "Dieser Link ist abgelaufen. Fordere einen neuen an.",
+    "tooManyRequests": "Zu viele Versuche. Warte einen Moment und versuche es erneut.",
+    "network": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.",
+    "operationNotAllowed": "Diese Anmeldemethode ist noch nicht aktiviert. Wende dich an den Support.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Mindestens 12 Zeichen",
+      "case": "Groß- und Kleinbuchstaben",
+      "number": "Mindestens eine Zahl",
+      "symbol": "Mindestens ein Sonderzeichen"
+    },
+    "strength": {
+      "weak": "Schwach",
+      "fair": "Mittel",
+      "good": "Gut",
+      "strong": "Stark"
+    },
+    "continueGoogle": "Weiter mit Google",
+    "continueMicrosoft": "Weiter mit Microsoft",
+    "hidePassword": "Passwort verbergen",
+    "showPassword": "Passwort anzeigen",
+    "copyright": "© 2026 Alle Rechte vorbehalten",
+    "slides": {
+      "one": "Ein Team arbeitet gemeinsam an einem Tisch in einem hellen Büro",
+      "two": "Eine Frau bespricht mehrere Diagramme mit ihren Kollegen",
+      "three": "Ein Team betrachtet gemeinsam eine Tafel im Besprechungsraum",
+      "four": "Zwei Teammitglieder besprechen Arbeit an einem Monitor",
+      "five": "Ein Raum voller Menschen verfolgt eine Präsentation auf dem Bildschirm",
+      "choose": "Folie auswählen",
+      "position": "Folie {{index}} von {{total}}"
+    },
+    "backToSignIn": "Zurück zur Anmeldung",
+    "validation": {
+      "emailRequired": "E-Mail-Adresse ist erforderlich",
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein",
+      "passwordRequired": "Passwort ist erforderlich",
+      "nameRequired": "Name ist erforderlich",
+      "passwordLength": "Das Passwort muss mindestens 12 Zeichen lang sein",
+      "passwordRules": "Das Passwort erfüllt nicht alle Anforderungen unten",
+      "confirmRequired": "Bestätige dein Passwort",
+      "mismatch": "Passwörter stimmen nicht überein",
+      "orgNameRequired": "Gib deiner Organisation einen Namen – du kannst ihn später ändern"
+    },
+    "tagline": "Verwalte deine Projekte in einem sicheren, zentralen Workspace.",
+    "email": "E-Mail",
+    "emailPlaceholder": "beispiel@email.de",
+    "password": "Passwort",
+    "passwordPlaceholder": "Mindestens 12 Zeichen",
+    "confirmPassword": "Passwort bestätigen",
+    "or": "oder",
+    "emailVerifiedToast": "E-Mail-Adresse bestätigt!",
+    "login": {
+      "signedIn": "Angemeldet",
+      "welcomeBack": "Willkommen zurück.",
+      "title": "Willkommen bei Flow Vantage",
+      "forgot": "Passwort vergessen?",
+      "submitting": "Anmelden…",
+      "submit": "Anmelden",
+      "google": "Mit Google anmelden",
+      "microsoft": "Mit Microsoft anmelden",
+      "noAccount": "Noch kein Konto?",
+      "signUp": "Registrieren"
+    },
+    "signup": {
+      "personal": "Nur ich",
+      "personalDescription": "Ein privater Workspace für deine eigenen Projekte.",
+      "organization": "Meine Organisation",
+      "organizationDescription": "Ein gemeinsamer Workspace, in den du dein Team einladen kannst.",
+      "created": "Konto erstellt",
+      "welcome": "Willkommen bei Flow Vantage.",
+      "title": "Konto erstellen",
+      "fullName": "Vollständiger Name",
+      "namePlaceholder": "Erika Mustermann",
+      "passwordHint": "Mindestens 12 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen.",
+      "whoFor": "Für wen ist das?",
+      "orgName": "Name der Organisation",
+      "orgPlaceholder": "Acme Bau",
+      "orgHint": "Sobald deine E-Mail-Adresse bestätigt ist, erstellen wir einen gemeinsamen Workspace mit diesem Namen.",
+      "submitting": "Konto wird erstellt…",
+      "submit": "Konto erstellen",
+      "google": "Mit Google registrieren",
+      "microsoft": "Mit Microsoft registrieren",
+      "haveAccount": "Du hast schon ein Konto?"
+    },
+    "forgot": {
+      "sentToast": "Link gesendet",
+      "sentToastHint": "Sieh in deinem Posteingang nach dem Link zum Zurücksetzen.",
+      "title": "Passwort zurücksetzen",
+      "description": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen.",
+      "sent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link gesendet.",
+      "submitting": "Wird gesendet…",
+      "submit": "Link senden"
+    },
+    "action": {
+      "missingInfo": "Diesem Link fehlen erforderliche Angaben.",
+      "unrecognized": "Dieser Link wird nicht erkannt.",
+      "passwordUpdatedToast": "Passwort aktualisiert. Du kannst dich jetzt anmelden.",
+      "invalidTitle": "Dieser Link ist ungültig",
+      "requestNew": "Neuen Link anfordern",
+      "chooseTitle": "Wähle ein neues Passwort",
+      "resettingFor": "Passwort für {{email}} wird zurückgesetzt",
+      "newPassword": "Neues Passwort",
+      "confirmNewPassword": "Neues Passwort bestätigen",
+      "save": "Neues Passwort speichern",
+      "updatedTitle": "Passwort aktualisiert",
+      "updatedBody": "Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt anmelden.",
+      "verifiedTitle": "E-Mail-Adresse bestätigt",
+      "verifiedBody": "Deine E-Mail-Adresse wurde erfolgreich bestätigt."
+    },
+    "twoFactorSetup": {
+      "title": "Sichere dein Konto",
+      "description": "Füge die Zwei-Faktor-Authentifizierung für zusätzliche Sicherheit bei jeder Anmeldung hinzu. Du kannst sie auch später in den Kontoeinstellungen aktivieren.",
+      "enable": "Zwei-Faktor-Authentifizierung aktivieren",
+      "skip": "Vorerst überspringen"
+    },
+    "verify": {
+      "resentToast": "Bestätigungs-E-Mail erneut gesendet.",
+      "sending": "Bestätigungs-E-Mail wird gesendet…",
+      "sent": "Bestätigungs-E-Mail gesendet",
+      "error": "Die Bestätigungs-E-Mail konnte nicht gesendet werden",
+      "checkEmail": "Sieh in deinen E-Mails nach dem Link zur Bestätigung deiner Adresse.",
+      "tryAgain": "Erneut versuchen:",
+      "noLink": "Keinen Link erhalten?",
+      "resendIn": "Erneut senden ({{seconds}} s)",
+      "resend": "Erneut senden"
+    }
   }
 }

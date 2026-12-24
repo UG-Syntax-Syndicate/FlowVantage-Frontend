@@ -21,7 +21,13 @@
     "delete": "Verwijderen",
     "add": "Toevoegen",
     "loading": "Laden…",
-    "language": "Taal"
+    "language": "Taal",
+    "optional": "Optioneel",
+    "takingLonger": "Dit duurt langer dan verwacht",
+    "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
+    "reload": "Herladen",
+    "saving": "Opslaan…",
+    "continue": "Doorgaan"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -617,5 +623,144 @@
     "accountSettings": "Accountinstellingen",
     "loggingOut": "Uitloggen…",
     "logOut": "Uitloggen"
+  },
+  "authErrors": {
+    "invalidEmail": "Voer een geldig e-mailadres in.",
+    "userDisabled": "Dit account is uitgeschakeld. Neem contact op met support voor hulp.",
+    "badCredentials": "Geen account gevonden met dat e-mailadres en wachtwoord.",
+    "emailInUse": "Er bestaat al een account met dit e-mailadres.",
+    "weakPassword": "Kies een wachtwoord van minstens 12 tekens.",
+    "popupBlocked": "Je browser heeft het aanmeldvenster geblokkeerd. Sta pop-ups toe en probeer het opnieuw.",
+    "differentCredential": "Er bestaat al een account met dit e-mailadres via een andere aanmeldmethode.",
+    "recentLogin": "Log voor je veiligheid opnieuw in om door te gaan.",
+    "invalidActionCode": "Deze link is ongeldig of al gebruikt.",
+    "expiredActionCode": "Deze link is verlopen. Vraag een nieuwe aan.",
+    "tooManyRequests": "Te veel pogingen. Wacht even en probeer het opnieuw.",
+    "network": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
+    "operationNotAllowed": "Deze aanmeldmethode is nog niet ingeschakeld. Neem contact op met support.",
+    "generic": "Er ging iets mis. Probeer het opnieuw."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Minstens 12 tekens",
+      "case": "Hoofdletters en kleine letters",
+      "number": "Minstens één cijfer",
+      "symbol": "Minstens één symbool"
+    },
+    "strength": {
+      "weak": "Zwak",
+      "fair": "Matig",
+      "good": "Goed",
+      "strong": "Sterk"
+    },
+    "continueGoogle": "Doorgaan met Google",
+    "continueMicrosoft": "Doorgaan met Microsoft",
+    "hidePassword": "Wachtwoord verbergen",
+    "showPassword": "Wachtwoord tonen",
+    "copyright": "© 2026 Alle rechten voorbehouden",
+    "slides": {
+      "one": "Een team dat samenwerkt aan een gedeelde tafel in een licht kantoor",
+      "two": "Een vrouw die een reeks grafieken doorneemt met haar collega's",
+      "three": "Een team dat samen een bord bekijkt in een vergaderruimte",
+      "four": "Twee teamgenoten die werk bespreken achter een scherm",
+      "five": "Een zaal vol mensen die een presentatie op een scherm volgen",
+      "choose": "Kies een dia",
+      "position": "Dia {{index}} van {{total}}"
+    },
+    "backToSignIn": "Terug naar inloggen",
+    "validation": {
+      "emailRequired": "E-mailadres is verplicht",
+      "emailInvalid": "Voer een geldig e-mailadres in",
+      "passwordRequired": "Wachtwoord is verplicht",
+      "nameRequired": "Naam is verplicht",
+      "passwordLength": "Wachtwoord moet minstens 12 tekens hebben",
+      "passwordRules": "Wachtwoord voldoet niet aan alle eisen hieronder",
+      "confirmRequired": "Bevestig je wachtwoord",
+      "mismatch": "Wachtwoorden komen niet overeen",
+      "orgNameRequired": "Geef je organisatie een naam - je kunt dit later wijzigen"
+    },
+    "tagline": "Beheer je projecten vanuit één veilige, centrale werkruimte.",
+    "email": "E-mail",
+    "emailPlaceholder": "voorbeeld@email.com",
+    "password": "Wachtwoord",
+    "passwordPlaceholder": "Minstens 12 tekens",
+    "confirmPassword": "Wachtwoord bevestigen",
+    "or": "of",
+    "emailVerifiedToast": "E-mailadres geverifieerd!",
+    "login": {
+      "signedIn": "Ingelogd",
+      "welcomeBack": "Welkom terug.",
+      "title": "Welkom bij Flow Vantage",
+      "forgot": "Wachtwoord vergeten?",
+      "submitting": "Inloggen…",
+      "submit": "Inloggen",
+      "google": "Inloggen met Google",
+      "microsoft": "Inloggen met Microsoft",
+      "noAccount": "Nog geen account?",
+      "signUp": "Registreren"
+    },
+    "signup": {
+      "personal": "Alleen ik",
+      "personalDescription": "Een privéwerkruimte voor je eigen projecten.",
+      "organization": "Mijn organisatie",
+      "organizationDescription": "Een gedeelde werkruimte waar je je team voor kunt uitnodigen.",
+      "created": "Account aangemaakt",
+      "welcome": "Welkom bij Flow Vantage.",
+      "title": "Account aanmaken",
+      "fullName": "Volledige naam",
+      "namePlaceholder": "Jan Jansen",
+      "passwordHint": "12+ tekens, met hoofdletters en kleine letters, een cijfer en een symbool.",
+      "whoFor": "Voor wie is dit?",
+      "orgName": "Naam van de organisatie",
+      "orgPlaceholder": "Acme Bouw",
+      "orgHint": "We maken een gedeelde werkruimte met deze naam zodra je e-mailadres is geverifieerd.",
+      "submitting": "Account aanmaken…",
+      "submit": "Account aanmaken",
+      "google": "Registreren met Google",
+      "microsoft": "Registreren met Microsoft",
+      "haveAccount": "Heb je al een account?"
+    },
+    "forgot": {
+      "sentToast": "Resetlink verstuurd",
+      "sentToastHint": "Kijk in je inbox voor de link om je wachtwoord te resetten.",
+      "title": "Wachtwoord resetten",
+      "description": "Voer je e-mailadres in en we sturen je een link om je wachtwoord te resetten.",
+      "sent": "Als er een account bestaat voor dat e-mailadres, is er een resetlink verstuurd.",
+      "submitting": "Versturen…",
+      "submit": "Resetlink versturen"
+    },
+    "action": {
+      "missingInfo": "Deze link mist vereiste informatie.",
+      "unrecognized": "Deze link wordt niet herkend.",
+      "passwordUpdatedToast": "Wachtwoord bijgewerkt. Je kunt nu inloggen.",
+      "invalidTitle": "Deze link is niet geldig",
+      "requestNew": "Nieuwe link aanvragen",
+      "chooseTitle": "Kies een nieuw wachtwoord",
+      "resettingFor": "Wachtwoord resetten voor {{email}}",
+      "newPassword": "Nieuw wachtwoord",
+      "confirmNewPassword": "Nieuw wachtwoord bevestigen",
+      "save": "Nieuw wachtwoord opslaan",
+      "updatedTitle": "Wachtwoord bijgewerkt",
+      "updatedBody": "Je wachtwoord is gereset. Je kunt nu inloggen.",
+      "verifiedTitle": "E-mailadres geverifieerd",
+      "verifiedBody": "Je e-mailadres is geverifieerd."
+    },
+    "twoFactorSetup": {
+      "title": "Beveilig je account",
+      "description": "Voeg tweestapsverificatie toe voor extra beveiliging bij elke aanmelding. Je kunt het ook later inschakelen via Accountinstellingen.",
+      "enable": "Tweestapsverificatie inschakelen",
+      "skip": "Nu overslaan"
+    },
+    "verify": {
+      "resentToast": "Verificatiemail opnieuw verstuurd.",
+      "sending": "Verificatiemail versturen…",
+      "sent": "Verificatiemail verstuurd",
+      "error": "Kan de verificatiemail niet versturen",
+      "checkEmail": "Kijk in je e-mail voor een link om je adres te verifiëren.",
+      "tryAgain": "Probeer het opnieuw:",
+      "noLink": "Geen link ontvangen?",
+      "resendIn": "Opnieuw versturen ({{seconds}}s)",
+      "resend": "Opnieuw versturen"
+    }
   }
 }

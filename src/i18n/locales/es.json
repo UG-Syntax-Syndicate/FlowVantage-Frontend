@@ -21,7 +21,13 @@
     "delete": "Eliminar",
     "add": "Añadir",
     "loading": "Cargando…",
-    "language": "Idioma"
+    "language": "Idioma",
+    "optional": "Opcional",
+    "takingLonger": "Esto está tardando más de lo esperado",
+    "checkConnection": "Comprueba tu conexión e inténtalo de nuevo.",
+    "reload": "Recargar",
+    "saving": "Guardando…",
+    "continue": "Continuar"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -617,5 +623,144 @@
     "accountSettings": "Configuración de la cuenta",
     "loggingOut": "Cerrando sesión…",
     "logOut": "Cerrar sesión"
+  },
+  "authErrors": {
+    "invalidEmail": "Introduce una dirección de correo válida.",
+    "userDisabled": "Esta cuenta se ha desactivado. Contacta con soporte para obtener ayuda.",
+    "badCredentials": "No hay ninguna cuenta con ese correo y contraseña.",
+    "emailInUse": "Ya existe una cuenta con este correo.",
+    "weakPassword": "Elige una contraseña de al menos 12 caracteres.",
+    "popupBlocked": "Tu navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes e inténtalo de nuevo.",
+    "differentCredential": "Ya existe una cuenta con este correo que usa otro método de inicio de sesión.",
+    "recentLogin": "Por tu seguridad, vuelve a iniciar sesión para continuar.",
+    "invalidActionCode": "Este enlace no es válido o ya se ha usado.",
+    "expiredActionCode": "Este enlace ha caducado. Solicita uno nuevo.",
+    "tooManyRequests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "network": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+    "operationNotAllowed": "Este método de inicio de sesión aún no está activado. Contacta con soporte.",
+    "generic": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "auth": {
+    "passwordRules": {
+      "length": "Al menos 12 caracteres",
+      "case": "Mayúsculas y minúsculas",
+      "number": "Al menos un número",
+      "symbol": "Al menos un símbolo"
+    },
+    "strength": {
+      "weak": "Débil",
+      "fair": "Aceptable",
+      "good": "Buena",
+      "strong": "Fuerte"
+    },
+    "continueGoogle": "Continuar con Google",
+    "continueMicrosoft": "Continuar con Microsoft",
+    "hidePassword": "Ocultar contraseña",
+    "showPassword": "Mostrar contraseña",
+    "copyright": "© 2026 Todos los derechos reservados",
+    "slides": {
+      "one": "Un equipo trabajando junto en una mesa compartida en una oficina luminosa",
+      "two": "Una mujer repasando unos gráficos con sus compañeros",
+      "three": "Un equipo revisando un tablero en una sala de reuniones",
+      "four": "Dos compañeros comentando trabajo frente a un monitor",
+      "five": "Una sala de personas siguiendo una presentación en pantalla",
+      "choose": "Elige una diapositiva",
+      "position": "Diapositiva {{index}} de {{total}}"
+    },
+    "backToSignIn": "Volver a iniciar sesión",
+    "validation": {
+      "emailRequired": "El correo es obligatorio",
+      "emailInvalid": "Introduce un correo válido",
+      "passwordRequired": "La contraseña es obligatoria",
+      "nameRequired": "El nombre es obligatorio",
+      "passwordLength": "La contraseña debe tener al menos 12 caracteres",
+      "passwordRules": "La contraseña no cumple todos los requisitos de abajo",
+      "confirmRequired": "Confirma tu contraseña",
+      "mismatch": "Las contraseñas no coinciden",
+      "orgNameRequired": "Ponle un nombre a tu organización; puedes cambiarlo después"
+    },
+    "tagline": "Gestiona tus proyectos desde un espacio de trabajo seguro y centralizado.",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "ejemplo@correo.com",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Al menos 12 caracteres",
+    "confirmPassword": "Confirmar contraseña",
+    "or": "o",
+    "emailVerifiedToast": "¡Correo verificado!",
+    "login": {
+      "signedIn": "Sesión iniciada",
+      "welcomeBack": "Bienvenido de nuevo.",
+      "title": "Bienvenido a Flow Vantage",
+      "forgot": "¿Has olvidado tu contraseña?",
+      "submitting": "Iniciando sesión…",
+      "submit": "Iniciar sesión",
+      "google": "Iniciar sesión con Google",
+      "microsoft": "Iniciar sesión con Microsoft",
+      "noAccount": "¿No tienes cuenta?",
+      "signUp": "Regístrate"
+    },
+    "signup": {
+      "personal": "Solo yo",
+      "personalDescription": "Un espacio privado para tus propios proyectos.",
+      "organization": "Mi organización",
+      "organizationDescription": "Un espacio compartido al que puedes invitar a tu equipo.",
+      "created": "Cuenta creada",
+      "welcome": "Bienvenido a Flow Vantage.",
+      "title": "Crear una cuenta",
+      "fullName": "Nombre completo",
+      "namePlaceholder": "Ana García",
+      "passwordHint": "12 o más caracteres, con mayúsculas y minúsculas, un número y un símbolo.",
+      "whoFor": "¿Para quién es?",
+      "orgName": "Nombre de la organización",
+      "orgPlaceholder": "Construcciones Acme",
+      "orgHint": "Crearemos un espacio compartido con este nombre cuando verifiques tu correo.",
+      "submitting": "Creando cuenta…",
+      "submit": "Crear cuenta",
+      "google": "Registrarse con Google",
+      "microsoft": "Registrarse con Microsoft",
+      "haveAccount": "¿Ya tienes cuenta?"
+    },
+    "forgot": {
+      "sentToast": "Enlace enviado",
+      "sentToastHint": "Busca en tu bandeja de entrada el enlace para restablecer la contraseña.",
+      "title": "Restablece tu contraseña",
+      "description": "Introduce tu correo y te enviaremos un enlace para restablecer la contraseña.",
+      "sent": "Si existe una cuenta con ese correo, se ha enviado un enlace.",
+      "submitting": "Enviando…",
+      "submit": "Enviar enlace"
+    },
+    "action": {
+      "missingInfo": "A este enlace le falta información necesaria.",
+      "unrecognized": "No se reconoce este enlace.",
+      "passwordUpdatedToast": "Contraseña actualizada. Ya puedes iniciar sesión.",
+      "invalidTitle": "Este enlace no es válido",
+      "requestNew": "Solicitar un enlace nuevo",
+      "chooseTitle": "Elige una contraseña nueva",
+      "resettingFor": "Restableciendo la contraseña de {{email}}",
+      "newPassword": "Contraseña nueva",
+      "confirmNewPassword": "Confirmar contraseña nueva",
+      "save": "Guardar contraseña nueva",
+      "updatedTitle": "Contraseña actualizada",
+      "updatedBody": "Tu contraseña se ha restablecido. Ya puedes iniciar sesión.",
+      "verifiedTitle": "Correo verificado",
+      "verifiedBody": "Tu correo se ha verificado correctamente."
+    },
+    "twoFactorSetup": {
+      "title": "Protege tu cuenta",
+      "description": "Añade la verificación en dos pasos para tener más seguridad cada vez que inicies sesión. Siempre puedes activarla más tarde en la configuración de la cuenta.",
+      "enable": "Activar verificación en dos pasos",
+      "skip": "Omitir por ahora"
+    },
+    "verify": {
+      "resentToast": "Correo de verificación reenviado.",
+      "sending": "Enviando correo de verificación…",
+      "sent": "Correo de verificación enviado",
+      "error": "No se pudo enviar el correo de verificación",
+      "checkEmail": "Revisa tu correo: te hemos enviado un enlace para verificar tu dirección.",
+      "tryAgain": "Inténtalo de nuevo:",
+      "noLink": "¿No has recibido el enlace?",
+      "resendIn": "Reenviar ({{seconds}} s)",
+      "resend": "Reenviar"
+    }
   }
 }

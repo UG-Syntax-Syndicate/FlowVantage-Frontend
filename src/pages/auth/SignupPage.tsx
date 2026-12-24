@@ -21,6 +21,7 @@ import { MicrosoftButton } from '../../components/auth/MicrosoftButton'
 import { PasswordInput } from '../../components/auth/PasswordInput'
 import { PasswordStrengthMeter } from '../../components/auth/PasswordStrengthMeter'
 import { Alert } from '../../components/common/Alert'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Signup stays deliberately short: name, email, password, and who the account
@@ -35,38 +36,39 @@ import { Alert } from '../../components/common/Alert'
  */
 const schema = z
   .object({
-    name: z.string().min(1, 'Name is required'),
-    email: z.string().min(1, 'Email is required').email('Enter a valid email address'),
+    name: z.string().min(1, 'auth.validation.nameRequired'),
+    email: z.string().min(1, 'auth.validation.emailRequired').email('auth.validation.emailInvalid'),
     password: z
       .string()
-      .min(12, 'Password must be at least 12 characters')
-      .refine(isPasswordStrong, 'Password does not meet all the requirements below'),
-    confirmPassword: z.string().min(1, 'Confirm your password'),
+      .min(12, 'auth.validation.passwordLength')
+      .refine(isPasswordStrong, 'auth.validation.passwordRules'),
+    confirmPassword: z.string().min(1, 'auth.validation.confirmRequired'),
     accountType: z.enum(['personal', 'organization']),
     organizationName: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'auth.validation.mismatch',
     path: ['confirmPassword'],
   })
   .refine((data) => data.accountType !== 'organization' || (data.organizationName ?? '').trim().length > 0, {
-    message: "Give your organization a name - you can change it later",
+    message: 'auth.validation.orgNameRequired',
     path: ['organizationName'],
   })
 
 type FormValues = z.infer<typeof schema>
 
 const ACCOUNT_TYPES: { value: AccountType; label: string; description: string; Icon: typeof UserRound }[] = [
-  { value: 'personal', label: 'Just me', description: 'A private workspace for your own projects.', Icon: UserRound },
+  { value: 'personal', label: 'auth.signup.personal', description: 'auth.signup.personalDescription', Icon: UserRound },
   {
     value: 'organization',
-    label: 'My organization',
-    description: 'A shared workspace you can invite your team into.',
+    label: 'auth.signup.organization',
+    description: 'auth.signup.organizationDescription',
     Icon: Building2,
   },
 ]
 
 export function SignupPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [formError, setFormError] = useState('')
   const [oauthLoading, setOauthLoading] = useState<'google' | 'microsoft' | null>(null)
@@ -139,7 +141,7 @@ export function SignupPage() {
         const signedIn = await signInWithMicrosoft()
         if (!signedIn) return
       }
-      showToast('success', 'Account created', 'Welcome to Flow Vantage.')
+      showToast('success', t('auth.signup.created'), t('auth.signup.welcome'))
       navigate('/setup-two-factor', { replace: true, state: { next: '/dashboard' } })
     } catch (error) {
       setFormError(getAuthErrorMessage(error))
@@ -151,68 +153,68 @@ export function SignupPage() {
   return (
     <AuthLayout>
       <div className="space-y-1.5">
-        <h2 className="text-3xl font-semibold text-slate-900">Create an account</h2>
-        <p className="text-sm text-slate-500">Manage your projects from one secure, centralized workspace.</p>
+        <h2 className="text-3xl font-semibold text-slate-900">{t('auth.signup.title')}</h2>
+        <p className="text-sm text-slate-500">{t('auth.tagline')}</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
         <AuthField
-          label="Full name"
+          label={t('auth.signup.fullName')}
           autoComplete="name"
-          placeholder="Jane Doe"
-          error={errors.name?.message}
+          placeholder={t('auth.signup.namePlaceholder')}
+          error={errors.name?.message && t(errors.name.message)}
           {...register('name')}
         />
 
         <AuthField
-          label="Email"
+          label={t('auth.email')}
           type="email"
           autoComplete="email"
-          placeholder="Example@email.com"
-          error={errors.email?.message}
+          placeholder={t('auth.emailPlaceholder')}
+          error={errors.email?.message && t(errors.email.message)}
           {...register('email')}
         />
 
         <div className="space-y-2">
           <label htmlFor="password" className="text-sm font-medium text-slate-700">
-            Password
+            {t('auth.password')}
           </label>
           <PasswordInput
             id="password"
             autoComplete="new-password"
             {...register('password')}
-            placeholder="at least 12 characters"
+            placeholder={t('auth.passwordPlaceholder')}
           />
-          {errors.password && <p className="text-sm text-rose-600">{errors.password.message}</p>}
+          {errors.password && <p className="text-sm text-rose-600">{t(errors.password.message ?? '')}</p>}
           {/* The meter lists every rule and ticks them off as they are met, so
               the requirements are stated up front rather than discovered on a
               rejected submit. */}
           <PasswordStrengthMeter password={password} />
           {!password && (
             <p className="text-xs text-slate-400">
-              8+ characters, with upper and lowercase letters, a number and a symbol.
+              {t('auth.signup.passwordHint')}
             </p>
           )}
         </div>
 
         <div className="space-y-2">
           <label htmlFor="confirmPassword" className="text-sm font-medium text-slate-700">
-            Confirm password
+            {t('auth.confirmPassword')}
           </label>
           <PasswordInput
             id="confirmPassword"
             autoComplete="new-password"
             {...register('confirmPassword')}
-            placeholder="at least 12 characters"
+            placeholder={t('auth.passwordPlaceholder')}
           />
-          {errors.confirmPassword && <p className="text-sm text-rose-600">{errors.confirmPassword.message}</p>}
+          {errors.confirmPassword && <p className="text-sm text-rose-600">{t(errors.confirmPassword.message ?? '')}</p>}
         </div>
 
         {/* Asked here rather than later because it decides which workspace the
             account lands in - and so who owns the branding and the billing from
             the start. */}
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium text-slate-700">Who is this for?</legend>
+          <legend className="text-sm font-medium text-slate-700">{t('auth.signup.whoFor')}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {ACCOUNT_TYPES.map((option) => {
               const selected = accountType === option.value
@@ -236,8 +238,8 @@ export function SignupPage() {
                     className={`mt-0.5 shrink-0 ${selected ? 'text-accent-600' : 'text-slate-400'}`}
                   />
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium text-slate-800">{option.label}</span>
-                    <span className="block text-xs text-slate-500">{option.description}</span>
+                    <span className="block text-sm font-medium text-slate-800">{t(option.label)}</span>
+                    <span className="block text-xs text-slate-500">{t(option.description)}</span>
                   </span>
                 </label>
               )
@@ -247,11 +249,11 @@ export function SignupPage() {
 
         {accountType === 'organization' && (
           <AuthField
-            label="Organization name"
-            placeholder="Acme Construction"
+            label={t('auth.signup.orgName')}
+            placeholder={t('auth.signup.orgPlaceholder')}
             autoComplete="organization"
-            hint="We'll create a shared workspace with this name once your email is verified."
-            error={errors.organizationName?.message}
+            hint={t('auth.signup.orgHint')}
+            error={errors.organizationName?.message && t(errors.organizationName.message)}
             {...register('organizationName')}
           />
         )}
@@ -264,29 +266,29 @@ export function SignupPage() {
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-rail px-4 py-3 font-semibold text-white transition hover:bg-rail-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting && <Loader2 size={16} className="animate-spin" />}
-          {isSubmitting ? 'Creating account…' : 'Create account'}
+          {isSubmitting ? t('auth.signup.submitting') : t('auth.signup.submit')}
         </button>
       </form>
 
       <div className="my-6 flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-200" />
-        <span className="text-xs tracking-wide text-slate-400 uppercase">or</span>
+        <span className="text-xs tracking-wide text-slate-400 uppercase">{t('auth.or')}</span>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
       <div className="space-y-3">
-        <GoogleButton onClick={() => handleOAuth('google')} disabled={oauthLoading !== null} label="Sign up with Google" />
+        <GoogleButton onClick={() => handleOAuth('google')} disabled={oauthLoading !== null} label={t('auth.signup.google')} />
         <MicrosoftButton
           onClick={() => handleOAuth('microsoft')}
           disabled={oauthLoading !== null}
-          label="Sign up with Microsoft"
+          label={t('auth.signup.microsoft')}
         />
       </div>
 
       <p className="mt-6 text-center text-sm text-slate-500">
-        Already have an account?{' '}
+        {t('auth.signup.haveAccount')}{' '}
         <Link to="/login" className="font-medium text-accent-600 hover:text-accent-700">
-          Sign In
+          {t('auth.login.submit')}
         </Link>
       </p>
     </AuthLayout>

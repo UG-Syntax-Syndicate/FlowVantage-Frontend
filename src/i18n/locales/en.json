@@ -27,7 +27,11 @@
     "checkConnection": "Check your connection and try again.",
     "reload": "Reload",
     "saving": "Saving…",
-    "continue": "Continue"
+    "continue": "Continue",
+    "back": "Back",
+    "goToDashboard": "Go to dashboard",
+    "goToSignIn": "Go to sign in",
+    "tryAgain": "Try again"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -762,5 +766,101 @@
       "resendIn": "Resend ({{seconds}}s)",
       "resend": "Resend"
     }
+  },
+  "onboarding": {
+    "steps": {
+      "aboutYou": "About you",
+      "where": "Where you are",
+      "work": "Your work",
+      "project": "Your first project"
+    },
+    "stepOf": "Step {{current}} of {{total}}",
+    "validation": {
+      "futureDate": "That date is in the future",
+      "checkYear": "Check the year",
+      "phoneFormat": "Use the full international format, starting with “+”"
+    },
+    "notSignedIn": "Not signed in",
+    "orgCreated": "{{name}} created",
+    "orgCreatedHint": "You can invite your team from settings.",
+    "saveFailed": "Could not save that. Please try again.",
+    "projectFailed": "Could not create that project",
+    "projectFailedHint": "You can add one from the dashboard.",
+    "title": "Let's set you up",
+    "description": "All of this is optional — it just makes FlowVantage fit how you work. You can change any of it later in settings.",
+    "fields": {
+      "dateOfBirth": "Date of birth",
+      "dateOfBirthHint": "Used to tailor defaults and date formats. We never show it to anyone else.",
+      "nationality": "Nationality",
+      "nationalityHint": "Sets your default language and date format.",
+      "preferNotToSay": "Prefer not to say",
+      "phone": "Phone number",
+      "phoneHint": "Only used if you turn on WhatsApp notifications.",
+      "address": "Address",
+      "addressPlaceholder": "12 Independence Avenue",
+      "addressHint": "Appears on invoices and exported reports.",
+      "address2": "Address line 2",
+      "address2Placeholder": "Suite 4",
+      "city": "City",
+      "cityPlaceholder": "Accra",
+      "postalCode": "Postal code",
+      "postalCodePlaceholder": "GA-184",
+      "country": "Country",
+      "selectCountry": "Select a country",
+      "timezone": "Timezone",
+      "timezoneHint": "Prefilled from your browser. Deadlines and reminders use this.",
+      "jobTitle": "Job title",
+      "jobTitlePlaceholder": "Project Manager",
+      "company": "Company",
+      "teamSize": "Team size",
+      "selectSize": "Select a size",
+      "workspaceFor": "Who is this workspace for?",
+      "workspaceForHint": "An organization workspace can be shared with your team.",
+      "orgHint": "We'll create a shared workspace with this name.",
+      "projectName": "Project name",
+      "projectNamePlaceholder": "Riverside office fit-out",
+      "projectNameHint": "Gives you somewhere to start. You can rename or delete it any time.",
+      "projectAbout": "What is it about?",
+      "projectAboutPlaceholder": "Phase one of the Riverside build"
+    },
+    "tourNotice": "Next you'll get a short tour of the dashboard. Complete your first task and we'll make a bit of a fuss about it.",
+    "finish": "Finish"
+  },
+  "invite": {
+    "projectIn": "{{project}} in {{workspace}}",
+    "theirWorkspace": "their workspace",
+    "aWorkspace": "a workspace",
+    "acceptFailed": "Could not accept this invite",
+    "signedOut": "Signed out",
+    "youreIn": "You're in",
+    "joined": "You joined {{target}}. It now shows up in your workspace switcher.",
+    "joinedAs": "You joined {{target}}. It now shows up in your workspace switcher as {{name}}.",
+    "openProject": "Open the project",
+    "invalid": "This invite link is not valid. Ask the person who invited you to send a new one.",
+    "alreadyAccepted": "This invitation has already been accepted.",
+    "expired": "This invitation has expired. Ask the person who invited you to send a new one.",
+    "withdrawn": "This invitation was withdrawn.",
+    "acceptFailedTitle": "Couldn't accept this invite",
+    "invitedBy": "{{name}} invited you to join {{target}}",
+    "invited": "You've been invited to join {{target}}",
+    "owner": "Workspace owner:",
+    "forEmail": "This invitation is for <strong>{{email}}</strong>.",
+    "haveAccount": "I already have an account",
+    "useAddress": "Use {{email}}; you'll come back here afterwards.",
+    "invitedAddress": "the invited address",
+    "wrongAccount": "You're signed in as {{current}}. Sign in as {{invited}} to accept this invitation.",
+    "switchAccount": "Switch account",
+    "accept": "Accept invite"
+  },
+  "notFound": {
+    "home": "FlowVantage home",
+    "title": "This page doesn't exist",
+    "description": "The link may be broken, or the page may have moved. Nothing you were working on has been lost.",
+    "goBack": "Go back"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "This part of the app failed to load. Trying again often clears it — if it keeps happening, reloading the page will.",
+    "reloadPage": "Reload page"
   }
 }

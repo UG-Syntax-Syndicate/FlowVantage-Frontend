@@ -27,7 +27,11 @@
     "checkConnection": "Comprueba tu conexión e inténtalo de nuevo.",
     "reload": "Recargar",
     "saving": "Guardando…",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "back": "Atrás",
+    "goToDashboard": "Ir al panel",
+    "goToSignIn": "Ir a iniciar sesión",
+    "tryAgain": "Reintentar"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -762,5 +766,101 @@
       "resendIn": "Reenviar ({{seconds}} s)",
       "resend": "Reenviar"
     }
+  },
+  "onboarding": {
+    "steps": {
+      "aboutYou": "Sobre ti",
+      "where": "Dónde estás",
+      "work": "Tu trabajo",
+      "project": "Tu primer proyecto"
+    },
+    "stepOf": "Paso {{current}} de {{total}}",
+    "validation": {
+      "futureDate": "Esa fecha está en el futuro",
+      "checkYear": "Revisa el año",
+      "phoneFormat": "Usa el formato internacional completo, empezando por «+»"
+    },
+    "notSignedIn": "No has iniciado sesión",
+    "orgCreated": "{{name}} creada",
+    "orgCreatedHint": "Puedes invitar a tu equipo desde la configuración.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "projectFailed": "No se pudo crear ese proyecto",
+    "projectFailedHint": "Puedes añadir uno desde el panel.",
+    "title": "Vamos a configurarlo todo",
+    "description": "Todo esto es opcional: solo sirve para adaptar FlowVantage a tu forma de trabajar. Puedes cambiarlo más tarde en la configuración.",
+    "fields": {
+      "dateOfBirth": "Fecha de nacimiento",
+      "dateOfBirthHint": "Sirve para ajustar valores predeterminados y formatos de fecha. Nunca se lo mostramos a nadie.",
+      "nationality": "Nacionalidad",
+      "nationalityHint": "Define tu idioma y formato de fecha predeterminados.",
+      "preferNotToSay": "Prefiero no decirlo",
+      "phone": "Número de teléfono",
+      "phoneHint": "Solo se usa si activas las notificaciones de WhatsApp.",
+      "address": "Dirección",
+      "addressPlaceholder": "Calle Mayor 12",
+      "addressHint": "Aparece en las facturas y los informes exportados.",
+      "address2": "Dirección (línea 2)",
+      "address2Placeholder": "Piso 4",
+      "city": "Ciudad",
+      "cityPlaceholder": "Madrid",
+      "postalCode": "Código postal",
+      "postalCodePlaceholder": "28013",
+      "country": "País",
+      "selectCountry": "Selecciona un país",
+      "timezone": "Zona horaria",
+      "timezoneHint": "Rellenado desde tu navegador. Lo usan las fechas límite y los recordatorios.",
+      "jobTitle": "Puesto",
+      "jobTitlePlaceholder": "Jefe de proyecto",
+      "company": "Empresa",
+      "teamSize": "Tamaño del equipo",
+      "selectSize": "Selecciona un tamaño",
+      "workspaceFor": "¿Para quién es este espacio de trabajo?",
+      "workspaceForHint": "Un espacio de organización se puede compartir con tu equipo.",
+      "orgHint": "Crearemos un espacio compartido con este nombre.",
+      "projectName": "Nombre del proyecto",
+      "projectNamePlaceholder": "Reforma de la oficina Ribera",
+      "projectNameHint": "Te da un punto de partida. Puedes renombrarlo o eliminarlo cuando quieras.",
+      "projectAbout": "¿De qué trata?",
+      "projectAboutPlaceholder": "Primera fase de la obra Ribera"
+    },
+    "tourNotice": "A continuación verás un breve recorrido por el panel. Completa tu primera tarea y lo celebraremos.",
+    "finish": "Finalizar"
+  },
+  "invite": {
+    "projectIn": "{{project}} en {{workspace}}",
+    "theirWorkspace": "su espacio de trabajo",
+    "aWorkspace": "un espacio de trabajo",
+    "acceptFailed": "No se pudo aceptar esta invitación",
+    "signedOut": "Sesión cerrada",
+    "youreIn": "Ya estás dentro",
+    "joined": "Te has unido a {{target}}. Ahora aparece en tu selector de espacios.",
+    "joinedAs": "Te has unido a {{target}}. Ahora aparece en tu selector de espacios como {{name}}.",
+    "openProject": "Abrir el proyecto",
+    "invalid": "Este enlace de invitación no es válido. Pide a quien te invitó que te envíe otro.",
+    "alreadyAccepted": "Esta invitación ya se ha aceptado.",
+    "expired": "Esta invitación ha caducado. Pide a quien te invitó que te envíe otra.",
+    "withdrawn": "Esta invitación se ha retirado.",
+    "acceptFailedTitle": "No se pudo aceptar esta invitación",
+    "invitedBy": "{{name}} te ha invitado a unirte a {{target}}",
+    "invited": "Te han invitado a unirte a {{target}}",
+    "owner": "Propietario del espacio:",
+    "forEmail": "Esta invitación es para <strong>{{email}}</strong>.",
+    "haveAccount": "Ya tengo una cuenta",
+    "useAddress": "Usa {{email}}; después volverás aquí.",
+    "invitedAddress": "la dirección invitada",
+    "wrongAccount": "Has iniciado sesión como {{current}}. Inicia sesión como {{invited}} para aceptar esta invitación.",
+    "switchAccount": "Cambiar de cuenta",
+    "accept": "Aceptar invitación"
+  },
+  "notFound": {
+    "home": "Inicio de FlowVantage",
+    "title": "Esta página no existe",
+    "description": "Puede que el enlace esté roto o que la página se haya movido. No se ha perdido nada de lo que estabas haciendo.",
+    "goBack": "Volver"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "description": "Esta parte de la aplicación no se pudo cargar. Reintentar suele solucionarlo; si sigue pasando, recarga la página.",
+    "reloadPage": "Recargar página"
   }
 }

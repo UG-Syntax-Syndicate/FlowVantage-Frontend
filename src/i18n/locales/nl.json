@@ -27,7 +27,11 @@
     "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
     "reload": "Herladen",
     "saving": "Opslaan…",
-    "continue": "Doorgaan"
+    "continue": "Doorgaan",
+    "back": "Terug",
+    "goToDashboard": "Naar dashboard",
+    "goToSignIn": "Naar inloggen",
+    "tryAgain": "Opnieuw proberen"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -762,5 +766,101 @@
       "resendIn": "Opnieuw versturen ({{seconds}}s)",
       "resend": "Opnieuw versturen"
     }
+  },
+  "onboarding": {
+    "steps": {
+      "aboutYou": "Over jou",
+      "where": "Waar je bent",
+      "work": "Je werk",
+      "project": "Je eerste project"
+    },
+    "stepOf": "Stap {{current}} van {{total}}",
+    "validation": {
+      "futureDate": "Die datum ligt in de toekomst",
+      "checkYear": "Controleer het jaar",
+      "phoneFormat": "Gebruik het volledige internationale formaat, beginnend met “+”"
+    },
+    "notSignedIn": "Niet ingelogd",
+    "orgCreated": "{{name}} aangemaakt",
+    "orgCreatedHint": "Je kunt je team uitnodigen via de instellingen.",
+    "saveFailed": "Kan dit niet opslaan. Probeer het opnieuw.",
+    "projectFailed": "Kan dat project niet aanmaken",
+    "projectFailedHint": "Je kunt er een toevoegen vanaf het dashboard.",
+    "title": "Laten we je op weg helpen",
+    "description": "Dit is allemaal optioneel — het laat FlowVantage beter aansluiten op hoe je werkt. Je kunt alles later wijzigen in de instellingen.",
+    "fields": {
+      "dateOfBirth": "Geboortedatum",
+      "dateOfBirthHint": "Gebruikt om standaardinstellingen en datumnotaties af te stemmen. We tonen het nooit aan anderen.",
+      "nationality": "Nationaliteit",
+      "nationalityHint": "Bepaalt je standaardtaal en datumnotatie.",
+      "preferNotToSay": "Zeg ik liever niet",
+      "phone": "Telefoonnummer",
+      "phoneHint": "Alleen gebruikt als je WhatsApp-meldingen inschakelt.",
+      "address": "Adres",
+      "addressPlaceholder": "Hoofdstraat 12",
+      "addressHint": "Verschijnt op facturen en geëxporteerde rapporten.",
+      "address2": "Adresregel 2",
+      "address2Placeholder": "Unit 4",
+      "city": "Plaats",
+      "cityPlaceholder": "Amsterdam",
+      "postalCode": "Postcode",
+      "postalCodePlaceholder": "1012 AB",
+      "country": "Land",
+      "selectCountry": "Kies een land",
+      "timezone": "Tijdzone",
+      "timezoneHint": "Vooraf ingevuld vanuit je browser. Deadlines en herinneringen gebruiken dit.",
+      "jobTitle": "Functie",
+      "jobTitlePlaceholder": "Projectmanager",
+      "company": "Bedrijf",
+      "teamSize": "Teamgrootte",
+      "selectSize": "Kies een grootte",
+      "workspaceFor": "Voor wie is deze werkruimte?",
+      "workspaceForHint": "Een organisatiewerkruimte kun je delen met je team.",
+      "orgHint": "We maken een gedeelde werkruimte met deze naam.",
+      "projectName": "Projectnaam",
+      "projectNamePlaceholder": "Inrichting kantoor Rivierzijde",
+      "projectNameHint": "Zo heb je een startpunt. Je kunt het altijd hernoemen of verwijderen.",
+      "projectAbout": "Waar gaat het over?",
+      "projectAboutPlaceholder": "Fase één van de bouw aan de Rivierzijde"
+    },
+    "tourNotice": "Hierna krijg je een korte rondleiding door het dashboard. Rond je eerste taak af en we maken er een feestje van.",
+    "finish": "Voltooien"
+  },
+  "invite": {
+    "projectIn": "{{project}} in {{workspace}}",
+    "theirWorkspace": "hun werkruimte",
+    "aWorkspace": "een werkruimte",
+    "acceptFailed": "Kan deze uitnodiging niet accepteren",
+    "signedOut": "Uitgelogd",
+    "youreIn": "Je bent erbij",
+    "joined": "Je bent lid geworden van {{target}}. Het staat nu in je werkruimtewisselaar.",
+    "joinedAs": "Je bent lid geworden van {{target}}. Het staat nu in je werkruimtewisselaar als {{name}}.",
+    "openProject": "Project openen",
+    "invalid": "Deze uitnodigingslink is niet geldig. Vraag degene die je uitnodigde om een nieuwe.",
+    "alreadyAccepted": "Deze uitnodiging is al geaccepteerd.",
+    "expired": "Deze uitnodiging is verlopen. Vraag degene die je uitnodigde om een nieuwe.",
+    "withdrawn": "Deze uitnodiging is ingetrokken.",
+    "acceptFailedTitle": "Kan deze uitnodiging niet accepteren",
+    "invitedBy": "{{name}} heeft je uitgenodigd voor {{target}}",
+    "invited": "Je bent uitgenodigd voor {{target}}",
+    "owner": "Eigenaar van de werkruimte:",
+    "forEmail": "Deze uitnodiging is voor <strong>{{email}}</strong>.",
+    "haveAccount": "Ik heb al een account",
+    "useAddress": "Gebruik {{email}}; daarna kom je hier terug.",
+    "invitedAddress": "het uitgenodigde adres",
+    "wrongAccount": "Je bent ingelogd als {{current}}. Log in als {{invited}} om deze uitnodiging te accepteren.",
+    "switchAccount": "Ander account",
+    "accept": "Uitnodiging accepteren"
+  },
+  "notFound": {
+    "home": "FlowVantage-startpagina",
+    "title": "Deze pagina bestaat niet",
+    "description": "De link is misschien kapot, of de pagina is verplaatst. Er is niets verloren gegaan van waar je aan werkte.",
+    "goBack": "Ga terug"
+  },
+  "errorBoundary": {
+    "title": "Er ging iets mis",
+    "description": "Dit deel van de app kon niet laden. Opnieuw proberen helpt vaak — blijft het gebeuren, herlaad dan de pagina.",
+    "reloadPage": "Pagina herladen"
   }
 }

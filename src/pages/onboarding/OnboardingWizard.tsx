@@ -24,6 +24,7 @@ import { countryOptions, detectCountryCode, detectTimezone, TEAM_SIZES, timezone
 import { currentLocale } from '../../i18n'
 import { EASE_PREMIUM, slideVariants } from '../../lib/motion'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 /**
  * The onboarding wizard, run once after email verification.
@@ -39,15 +40,15 @@ import { showToast } from '../../lib/toast'
  * requiring what the product does not need.
  */
 
-const STEP_LABELS = ['About you', 'Where you are', 'Your work', 'Your first project']
+const STEP_LABELS = ['onboarding.steps.aboutYou', 'onboarding.steps.where', 'onboarding.steps.work', 'onboarding.steps.project']
 
 // zod v3 here, not v4 - so z.coerce/.refine rather than z.iso.date().
 const aboutYouSchema = z.object({
   dateOfBirth: z
     .string()
     .optional()
-    .refine((value) => !value || new Date(value) <= new Date(), 'That date is in the future')
-    .refine((value) => !value || new Date(value).getUTCFullYear() >= 1900, 'Check the year'),
+    .refine((value) => !value || new Date(value) <= new Date(), 'onboarding.validation.futureDate')
+    .refine((value) => !value || new Date(value).getUTCFullYear() >= 1900, 'onboarding.validation.checkYear'),
   nationality: z.string().trim().max(80).optional(),
   phone: z
     .string()
@@ -55,7 +56,7 @@ const aboutYouSchema = z.object({
     .optional()
     .refine(
       (value) => !value || /^\+[1-9]\d{7,14}$/.test(value),
-      'Use the full international format, starting with “+”',
+      'onboarding.validation.phoneFormat',
     ),
 })
 
@@ -97,6 +98,7 @@ function toProfileUpdate(values: Record<string, string | undefined>): BackendPro
 }
 
 export function OnboardingWizard() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { backendSessionToken, refreshUserProfile, userProfile } = useAuth()
   const { data: onboarding } = useOnboarding()
@@ -176,7 +178,7 @@ export function OnboardingWizard() {
   }
 
   async function saveProfile(update: BackendProfileUpdate) {
-    if (!backendSessionToken) throw new Error('Not signed in')
+    if (!backendSessionToken) throw new Error(t('onboarding.notSignedIn'))
     await updateBackendProfile(backendSessionToken, update)
   }
 
@@ -215,7 +217,7 @@ export function OnboardingWizard() {
         // and only if one does not already exist under that name.
         if (chosenType === 'organization' && organizationName && organizationName.trim().length > 0) {
           await createOrganization.mutateAsync(organizationName.trim())
-          showToast('success', `${organizationName.trim()} created`, 'You can invite your team from settings.')
+          showToast('success', t('onboarding.orgCreated', { name: organizationName.trim() }), t('onboarding.orgCreatedHint'))
         }
         clearPendingAccountType()
       }
@@ -227,7 +229,7 @@ export function OnboardingWizard() {
 
       goTo(step + 1)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save that. Please try again.')
+      setError(caught instanceof Error ? caught.message : t('onboarding.saveFailed'))
     } finally {
       setSaving(false)
     }
@@ -252,7 +254,7 @@ export function OnboardingWizard() {
       } catch {
         // A failed first project must not trap someone in the wizard - they can
         // create one from the dashboard, and the checklist will still ask.
-        showToast('error', 'Could not create that project', 'You can add one from the dashboard.')
+        showToast('error', t('onboarding.projectFailed'), t('onboarding.projectFailedHint'))
       }
     }
 
@@ -279,14 +281,13 @@ export function OnboardingWizard() {
     <AuthLayout>
       <div className="space-y-5">
         <div className="space-y-1.5">
-          <h2 className="text-3xl font-semibold text-slate-900">Let's set you up</h2>
+          <h2 className="text-3xl font-semibold text-slate-900">{t('onboarding.title')}</h2>
           <p className="text-sm text-slate-500">
-            All of this is optional — it just makes FlowVantage fit how you work. You can change any of it later in
-            settings.
+            {t('onboarding.description')}
           </p>
         </div>
 
-        <WizardProgress current={step} total={STEP_LABELS.length} labels={STEP_LABELS} />
+        <WizardProgress current={step} total={STEP_LABELS.length} labels={STEP_LABELS.map((label) => t(label))} />
 
         {/* AnimatePresence lives inside AuthLayout's children, not around it:
             AuthLayout animates its children once on mount, and wrapping it
@@ -305,21 +306,21 @@ export function OnboardingWizard() {
             {step === 0 && (
               <>
                 <AuthField
-                  label="Date of birth"
+                  label={t('onboarding.fields.dateOfBirth')}
                   type="date"
                   optional
-                  hint="Used to tailor defaults and date formats. We never show it to anyone else."
-                  error={aboutYou.formState.errors.dateOfBirth?.message}
+                  hint={t('onboarding.fields.dateOfBirthHint')}
+                  error={aboutYou.formState.errors.dateOfBirth?.message && t(aboutYou.formState.errors.dateOfBirth.message)}
                   {...aboutYou.register('dateOfBirth')}
                 />
                 <AuthSelect
-                  label="Nationality"
+                  label={t('onboarding.fields.nationality')}
                   optional
-                  hint="Sets your default language and date format."
-                  error={aboutYou.formState.errors.nationality?.message}
+                  hint={t('onboarding.fields.nationalityHint')}
+                  error={aboutYou.formState.errors.nationality?.message && t(aboutYou.formState.errors.nationality.message)}
                   {...aboutYou.register('nationality')}
                 >
-                  <option value="">Prefer not to say</option>
+                  <option value="">{t('onboarding.fields.preferNotToSay')}</option>
                   {countries.map((country) => (
                     <option key={country.code} value={country.name}>
                       {country.name}
@@ -327,12 +328,12 @@ export function OnboardingWizard() {
                   ))}
                 </AuthSelect>
                 <AuthField
-                  label="Phone number"
+                  label={t('onboarding.fields.phone')}
                   type="tel"
                   optional
                   placeholder="+233241234567"
-                  hint="Only used if you turn on WhatsApp notifications."
-                  error={aboutYou.formState.errors.phone?.message}
+                  hint={t('onboarding.fields.phoneHint')}
+                  error={aboutYou.formState.errors.phone?.message && t(aboutYou.formState.errors.phone.message)}
                   {...aboutYou.register('phone')}
                 />
               </>
@@ -341,25 +342,25 @@ export function OnboardingWizard() {
             {step === 1 && (
               <>
                 <AuthField
-                  label="Address"
+                  label={t('onboarding.fields.address')}
                   optional
-                  placeholder="12 Independence Avenue"
-                  hint="Appears on invoices and exported reports."
+                  placeholder={t('onboarding.fields.addressPlaceholder')}
+                  hint={t('onboarding.fields.addressHint')}
                   error={where.formState.errors.addressLine1?.message}
                   {...where.register('addressLine1')}
                 />
                 <AuthField
-                  label="Address line 2"
+                  label={t('onboarding.fields.address2')}
                   optional
-                  placeholder="Suite 4"
+                  placeholder={t('onboarding.fields.address2Placeholder')}
                   {...where.register('addressLine2')}
                 />
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <AuthField label="City" optional placeholder="Accra" {...where.register('city')} />
-                  <AuthField label="Postal code" optional placeholder="GA-184" {...where.register('postalCode')} />
+                  <AuthField label={t('onboarding.fields.city')} optional placeholder={t('onboarding.fields.cityPlaceholder')} {...where.register('city')} />
+                  <AuthField label={t('onboarding.fields.postalCode')} optional placeholder={t('onboarding.fields.postalCodePlaceholder')} {...where.register('postalCode')} />
                 </div>
-                <AuthSelect label="Country" optional {...where.register('country')}>
-                  <option value="">Select a country</option>
+                <AuthSelect label={t('onboarding.fields.country')} optional {...where.register('country')}>
+                  <option value="">{t('onboarding.fields.selectCountry')}</option>
                   {countries.map((country) => (
                     <option key={country.code} value={country.code}>
                       {country.name}
@@ -367,8 +368,8 @@ export function OnboardingWizard() {
                   ))}
                 </AuthSelect>
                 <AuthSelect
-                  label="Timezone"
-                  hint="Prefilled from your browser. Deadlines and reminders use this."
+                  label={t('onboarding.fields.timezone')}
+                  hint={t('onboarding.fields.timezoneHint')}
                   {...where.register('timezone')}
                 >
                   {timezones.map((zone) => (
@@ -383,17 +384,17 @@ export function OnboardingWizard() {
             {step === 2 && (
               <>
                 <AuthField
-                  label="Job title"
+                  label={t('onboarding.fields.jobTitle')}
                   optional
-                  placeholder="Project Manager"
+                  placeholder={t('onboarding.fields.jobTitlePlaceholder')}
                   {...work.register('jobTitle')}
                 />
-                <AuthField label="Company" optional placeholder="Acme Construction" {...work.register('company')} />
-                <AuthSelect label="Team size" optional {...work.register('teamSize')}>
-                  <option value="">Select a size</option>
+                <AuthField label={t('onboarding.fields.company')} optional placeholder={t('auth.signup.orgPlaceholder')} {...work.register('company')} />
+                <AuthSelect label={t('onboarding.fields.teamSize')} optional {...work.register('teamSize')}>
+                  <option value="">{t('onboarding.fields.selectSize')}</option>
                   {TEAM_SIZES.map((size) => (
                     <option key={size} value={size}>
-                      {size}
+                      {size === 'Just me' ? t('auth.signup.personal') : size}
                     </option>
                   ))}
                 </AuthSelect>
@@ -402,20 +403,20 @@ export function OnboardingWizard() {
                     browser, or an OAuth signup that skipped the form. */}
                 {!pending && (
                   <AuthSelect
-                    label="Who is this workspace for?"
-                    hint="An organization workspace can be shared with your team."
+                    label={t('onboarding.fields.workspaceFor')}
+                    hint={t('onboarding.fields.workspaceForHint')}
                     {...work.register('accountType')}
                   >
-                    <option value="personal">Just me</option>
-                    <option value="organization">My organization</option>
+                    <option value="personal">{t('auth.signup.personal')}</option>
+                    <option value="organization">{t('auth.signup.organization')}</option>
                   </AuthSelect>
                 )}
 
                 {accountType === 'organization' && (
                   <AuthField
-                    label="Organization name"
-                    placeholder="Acme Construction"
-                    hint="We'll create a shared workspace with this name."
+                    label={t('auth.signup.orgName')}
+                    placeholder={t('auth.signup.orgPlaceholder')}
+                    hint={t('onboarding.fields.orgHint')}
                     error={work.formState.errors.organizationName?.message}
                     {...work.register('organizationName')}
                   />
@@ -426,21 +427,20 @@ export function OnboardingWizard() {
             {step === 3 && (
               <>
                 <AuthField
-                  label="Project name"
+                  label={t('onboarding.fields.projectName')}
                   optional
-                  placeholder="Riverside office fit-out"
-                  hint="Gives you somewhere to start. You can rename or delete it any time."
+                  placeholder={t('onboarding.fields.projectNamePlaceholder')}
+                  hint={t('onboarding.fields.projectNameHint')}
                   {...project.register('projectName')}
                 />
                 <AuthField
-                  label="What is it about?"
+                  label={t('onboarding.fields.projectAbout')}
                   optional
-                  placeholder="Phase one of the Riverside build"
+                  placeholder={t('onboarding.fields.projectAboutPlaceholder')}
                   {...project.register('projectDescription')}
                 />
                 <Alert variant="info">
-                  Next you'll get a short tour of the dashboard. Complete your first task and we'll make a bit of a
-                  fuss about it.
+                  {t('onboarding.tourNotice')}
                 </Alert>
               </>
             )}
@@ -457,7 +457,7 @@ export function OnboardingWizard() {
             className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-slate-100 disabled:invisible"
           >
             <ArrowLeft size={15} />
-            Back
+            {t('common.back')}
           </button>
 
           <div className="flex items-center gap-2">
@@ -467,7 +467,7 @@ export function OnboardingWizard() {
               disabled={saving}
               className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Skip for now
+              {t('auth.twoFactorSetup.skip')}
             </button>
             <button
               type="button"
@@ -479,11 +479,11 @@ export function OnboardingWizard() {
               {step === STEP_LABELS.length - 1 ? (
                 <>
                   <Check size={15} />
-                  Finish
+                  {t('onboarding.finish')}
                 </>
               ) : (
                 <>
-                  Continue
+                  {t('common.continue')}
                   <ArrowRight size={15} />
                 </>
               )}

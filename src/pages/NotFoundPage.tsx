@@ -6,8 +6,10 @@ import { LogoBadge } from '../components/auth/LogoBadge'
 import { NotFoundIllustration } from '../components/common/NotFoundIllustration'
 import { useAuth } from '../hooks/useAuth'
 import { EASE_PREMIUM } from '../lib/motion'
+import { useTranslation } from 'react-i18next'
 
 export function NotFoundPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
   const { currentUser } = useAuth()
@@ -23,7 +25,7 @@ export function NotFoundPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface px-4 py-8 sm:px-6">
-      <Link to={homePath} className="self-start rounded-full" aria-label="FlowVantage home">
+      <Link to={homePath} className="self-start rounded-full" aria-label={t('notFound.home')}>
         <LogoBadge />
       </Link>
 
@@ -37,11 +39,10 @@ export function NotFoundPage() {
 
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-            This page doesn&apos;t exist
+            {t('notFound.title')}
           </h1>
           <p className="mx-auto max-w-md text-sm leading-relaxed text-slate-500">
-            The link may be broken, or the page may have moved. Nothing you were working on has been
-            lost.
+            {t('notFound.description')}
           </p>
         </div>
 
@@ -55,11 +56,11 @@ export function NotFoundPage() {
               onClick={() => navigate(-1)}
             >
               <ArrowLeft aria-hidden="true" />
-              Go back
+              {t('notFound.goBack')}
             </Button>
           )}
           <Button asChild size="lg" className="w-full sm:w-auto">
-            <Link to={homePath}>{currentUser ? 'Go to dashboard' : 'Go to sign in'}</Link>
+            <Link to={homePath}>{currentUser ? t('common.goToDashboard') : t('common.goToSignIn')}</Link>
           </Button>
         </div>
       </motion.main>

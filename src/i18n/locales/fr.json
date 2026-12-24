@@ -22,7 +22,6 @@
     "edit": "Modifier",
     "remove": "Retirer",
     "delete": "Supprimer",
-    "add": "Ajouter",
     "loading": "Chargement…",
     "language": "Langue",
     "optional": "Facultatif",
@@ -361,12 +360,6 @@
       "tags": "Tags",
       "actions": "Actions"
     },
-    "statuses": {
-      "newClient": "Nouveau client"
-    },
-    "tags": {
-      "inProgress": "En cours"
-    },
     "pageSize": "{{count}} lignes",
     "previous": "Précédent",
     "next": "Suivant",
@@ -469,9 +462,6 @@
     "reserved": "{{quantity}} réservé",
     "noMatches": "Aucun article ne correspond à vos filtres.",
     "kpi": {
-      "itemsInCatalogue": "Articles au catalogue",
-      "itemsLowOnStock": "Articles en stock faible",
-      "stockOnHandAtCost": "Stock disponible, au coût",
       "matchingItems": "Articles correspondant au filtre",
       "inCatalogue": "Articles au catalogue",
       "matchingLowStock": "Articles correspondants en stock faible",
@@ -565,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projets par statut",
       "subtitle": "Dans l'espace de travail actif.",
-      "planning": "Planification",
       "empty": "Aucun projet pour l'instant.",
       "statuses": {
         "planning": "Planification",
@@ -902,7 +891,9 @@
     "adminOption": "Administrateur — gère les membres et tous les projets",
     "linkSent": "Invitation envoyée à {{email}}. Vous pouvez aussi lui envoyer ce lien :",
     "linkNotSent": "L'invitation à {{email}} n'a pas pu être envoyée{{error}}. Envoyez-lui ce lien vous-même :",
-    "copy": "Copier"
+    "copy": "Copier",
+    "copied": "Lien copié",
+    "copyFailed": "Impossible de copier le lien"
   },
   "notFound": {
     "home": "Accueil FlowVantage",
@@ -1696,7 +1687,8 @@
     "icon": "Icône",
     "color": "Couleur",
     "colorNamed": "Couleur {{color}}",
-    "create": "Créer le dossier"
+    "create": "Créer le dossier",
+    "multiHint": "Un projet peut figurer dans plusieurs dossiers ; l'ajouter ici le conserve dans les autres."
   },
   "taskViews": {
     "noMatch": "Aucune tâche ne correspond à votre recherche.",
@@ -1990,5 +1982,10 @@
   "billing": {
     "title": "Facturation",
     "description": "Gérez votre offre et vos informations de paiement. Bientôt disponible."
+  },
+  "logout": {
+    "failed": "Impossible de se déconnecter",
+    "tryAgain": "Veuillez réessayer.",
+    "done": "Déconnecté"
   }
 }

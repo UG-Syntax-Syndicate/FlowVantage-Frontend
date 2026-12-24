@@ -10,9 +10,8 @@ import { Input } from '../ui/input'
 import { Textarea } from '../ui/textarea'
 import { Label } from '../ui/label'
 import { showToast } from '../../lib/toast'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import i18n from '../../i18n'
-import { Trans } from 'react-i18next'
 
 interface ComposeMailModalProps {
   /** Prefills the recipient, e.g. when composing from a contact. */

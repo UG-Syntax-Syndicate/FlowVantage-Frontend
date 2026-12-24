@@ -10,8 +10,7 @@ import { useAuth } from '../hooks/useAuth'
 import { useLogout } from '../hooks/useLogout'
 import { fetchInvitePreview } from '../api/workspacesApi'
 import { clearPendingInvite, rememberPendingInvite } from '../lib/pendingInvite'
-import { useTranslation } from 'react-i18next'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 /**
  * Where an invite link lands. Public, so a visitor sees who invited them, to

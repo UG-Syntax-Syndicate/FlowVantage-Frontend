@@ -36,8 +36,8 @@ export function InviteLinkNotice({ invite }: { invite: Invitation }) {
           onClick={() => {
             void navigator.clipboard
               .writeText(link)
-              .then(() => showToast('success', 'Link copied'))
-              .catch(() => showToast('error', 'Could not copy the link'))
+              .then(() => showToast('success', t('invite.copied')))
+              .catch(() => showToast('error', t('invite.copyFailed')))
           }}
         >
           <Copy size={13} strokeWidth={2} />

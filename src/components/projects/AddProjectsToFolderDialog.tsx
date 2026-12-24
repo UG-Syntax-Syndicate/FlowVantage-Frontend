@@ -72,7 +72,7 @@ export function AddProjectsToFolderDialog({ folder, projects, onClose }: AddProj
         <DialogHeader>
           <DialogTitle>{t('folders.addTitle', { folder: folder.name })}</DialogTitle>
           <DialogDescription>
-            A project can sit in more than one folder; adding it here keeps it in any others.
+            {t('folders.multiHint')}
           </DialogDescription>
         </DialogHeader>
 

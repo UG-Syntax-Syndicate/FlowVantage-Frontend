@@ -22,7 +22,6 @@
     "edit": "Edit",
     "remove": "Remove",
     "delete": "Delete",
-    "add": "Add",
     "loading": "Loading…",
     "language": "Language",
     "optional": "Optional",
@@ -361,12 +360,6 @@
       "tags": "Tags",
       "actions": "Actions"
     },
-    "statuses": {
-      "newClient": "New client"
-    },
-    "tags": {
-      "inProgress": "In progress"
-    },
     "pageSize": "{{count}} rows",
     "previous": "Previous",
     "next": "Next",
@@ -469,9 +462,6 @@
     "reserved": "{{quantity}} reserved",
     "noMatches": "No items match your filters.",
     "kpi": {
-      "itemsInCatalogue": "Items in catalogue",
-      "itemsLowOnStock": "Items low on stock",
-      "stockOnHandAtCost": "Stock on hand, at cost",
       "matchingItems": "Items matching filter",
       "inCatalogue": "Items in catalogue",
       "matchingLowStock": "Matching items low on stock",
@@ -565,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projects by status",
       "subtitle": "Across the active workspace.",
-      "planning": "Planning",
       "empty": "No projects yet.",
       "statuses": {
         "planning": "Planning",
@@ -902,7 +891,9 @@
     "adminOption": "Admin — can manage members and every project",
     "linkSent": "Invitation emailed to {{email}}. You can also send them this link:",
     "linkNotSent": "The invitation email to {{email}} could not be sent{{error}}. Send them this link yourself:",
-    "copy": "Copy"
+    "copy": "Copy",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy the link"
   },
   "notFound": {
     "home": "FlowVantage home",
@@ -1696,7 +1687,8 @@
     "icon": "Icon",
     "color": "Color",
     "colorNamed": "Color {{color}}",
-    "create": "Create folder"
+    "create": "Create folder",
+    "multiHint": "A project can sit in more than one folder; adding it here keeps it in any others."
   },
   "taskViews": {
     "noMatch": "No tasks match your search.",
@@ -1990,5 +1982,10 @@
   "billing": {
     "title": "Billing",
     "description": "Manage your plan and payment details. Coming soon."
+  },
+  "logout": {
+    "failed": "Could not sign out",
+    "tryAgain": "Please try again.",
+    "done": "Signed out"
   }
 }

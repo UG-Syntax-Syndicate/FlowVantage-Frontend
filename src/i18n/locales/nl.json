@@ -22,7 +22,6 @@
     "edit": "Bewerken",
     "remove": "Verwijderen",
     "delete": "Verwijderen",
-    "add": "Toevoegen",
     "loading": "Laden…",
     "language": "Taal",
     "optional": "Optioneel",
@@ -361,12 +360,6 @@
       "tags": "Tags",
       "actions": "Acties"
     },
-    "statuses": {
-      "newClient": "Nieuwe klant"
-    },
-    "tags": {
-      "inProgress": "In uitvoering"
-    },
     "pageSize": "{{count}} rijen",
     "previous": "Vorige",
     "next": "Volgende",
@@ -469,9 +462,6 @@
     "reserved": "{{quantity}} gereserveerd",
     "noMatches": "Geen items komen overeen met je filters.",
     "kpi": {
-      "itemsInCatalogue": "Items in catalogus",
-      "itemsLowOnStock": "Items met lage voorraad",
-      "stockOnHandAtCost": "Voorraad aanwezig, tegen kostprijs",
       "matchingItems": "Items die aan het filter voldoen",
       "inCatalogue": "Items in catalogus",
       "matchingLowStock": "Overeenkomende items met lage voorraad",
@@ -565,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projecten op status",
       "subtitle": "In de actieve werkruimte.",
-      "planning": "Planning",
       "empty": "Nog geen projecten.",
       "statuses": {
         "planning": "Planning",
@@ -902,7 +891,9 @@
     "adminOption": "Beheerder — kan leden en alle projecten beheren",
     "linkSent": "Uitnodiging gemaild naar {{email}}. Je kunt ook deze link sturen:",
     "linkNotSent": "De uitnodiging aan {{email}} kon niet worden verstuurd{{error}}. Stuur deze link zelf:",
-    "copy": "Kopiëren"
+    "copy": "Kopiëren",
+    "copied": "Link gekopieerd",
+    "copyFailed": "Kan de link niet kopiëren"
   },
   "notFound": {
     "home": "FlowVantage-startpagina",
@@ -1696,7 +1687,8 @@
     "icon": "Pictogram",
     "color": "Kleur",
     "colorNamed": "Kleur {{color}}",
-    "create": "Map aanmaken"
+    "create": "Map aanmaken",
+    "multiHint": "Een project kan in meerdere mappen staan; als je het hier toevoegt, blijft het ook in de andere."
   },
   "taskViews": {
     "noMatch": "Geen taken gevonden.",
@@ -1990,5 +1982,10 @@
   "billing": {
     "title": "Facturatie",
     "description": "Beheer je abonnement en betaalgegevens. Binnenkort beschikbaar."
+  },
+  "logout": {
+    "failed": "Kan niet uitloggen",
+    "tryAgain": "Probeer het opnieuw.",
+    "done": "Uitgelogd"
   }
 }

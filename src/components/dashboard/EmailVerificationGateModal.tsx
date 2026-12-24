@@ -7,8 +7,7 @@ import { getAuthErrorMessage } from '../../lib/authErrors'
 import { showToast } from '../../lib/toast'
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog'
 import { ResendCountdownRing } from '../common/ResendCountdownRing'
-import { useTranslation } from 'react-i18next'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 const RESEND_COOLDOWN_SECONDS = 60
 

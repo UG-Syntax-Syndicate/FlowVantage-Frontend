@@ -23,8 +23,7 @@ import {
 import { fromMinorUnits } from '../../lib/money'
 import { formatQuantity } from '../../lib/quantity'
 import { showToast } from '../../lib/toast'
-import { useTranslation } from 'react-i18next'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 interface ItemFormModalProps {
   /** Null means "create"; an item means "edit that item". */

@@ -22,7 +22,6 @@
     "edit": "Editar",
     "remove": "Quitar",
     "delete": "Eliminar",
-    "add": "Añadir",
     "loading": "Cargando…",
     "language": "Idioma",
     "optional": "Opcional",
@@ -361,12 +360,6 @@
       "tags": "Etiquetas",
       "actions": "Acciones"
     },
-    "statuses": {
-      "newClient": "Cliente nuevo"
-    },
-    "tags": {
-      "inProgress": "En curso"
-    },
     "pageSize": "{{count}} filas",
     "previous": "Anterior",
     "next": "Siguiente",
@@ -469,9 +462,6 @@
     "reserved": "{{quantity}} reservado",
     "noMatches": "Ningún artículo coincide con tus filtros.",
     "kpi": {
-      "itemsInCatalogue": "Artículos en catálogo",
-      "itemsLowOnStock": "Artículos con stock bajo",
-      "stockOnHandAtCost": "Stock disponible, a coste",
       "matchingItems": "Artículos que coinciden con el filtro",
       "inCatalogue": "Artículos en catálogo",
       "matchingLowStock": "Artículos coincidentes con bajo stock",
@@ -565,7 +555,6 @@
     "projectsByStatus": {
       "title": "Proyectos por estado",
       "subtitle": "En el espacio de trabajo activo.",
-      "planning": "Planificación",
       "empty": "Aún no hay proyectos.",
       "statuses": {
         "planning": "Planificación",
@@ -902,7 +891,9 @@
     "adminOption": "Administrador: gestiona miembros y todos los proyectos",
     "linkSent": "Invitación enviada a {{email}}. También puedes mandarle este enlace:",
     "linkNotSent": "No se pudo enviar la invitación a {{email}}{{error}}. Envíale tú este enlace:",
-    "copy": "Copiar"
+    "copy": "Copiar",
+    "copied": "Enlace copiado",
+    "copyFailed": "No se pudo copiar el enlace"
   },
   "notFound": {
     "home": "Inicio de FlowVantage",
@@ -1696,7 +1687,8 @@
     "icon": "Icono",
     "color": "Color",
     "colorNamed": "Color {{color}}",
-    "create": "Crear carpeta"
+    "create": "Crear carpeta",
+    "multiHint": "Un proyecto puede estar en varias carpetas; añadirlo aquí lo mantiene en las demás."
   },
   "taskViews": {
     "noMatch": "Ninguna tarea coincide con tu búsqueda.",
@@ -1990,5 +1982,10 @@
   "billing": {
     "title": "Facturación",
     "description": "Gestiona tu plan y tus datos de pago. Próximamente."
+  },
+  "logout": {
+    "failed": "No se pudo cerrar sesión",
+    "tryAgain": "Inténtalo de nuevo.",
+    "done": "Sesión cerrada"
   }
 }

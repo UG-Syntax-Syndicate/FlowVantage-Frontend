@@ -22,7 +22,6 @@
     "edit": "Bearbeiten",
     "remove": "Entfernen",
     "delete": "Löschen",
-    "add": "Hinzufügen",
     "loading": "Wird geladen…",
     "language": "Sprache",
     "optional": "Optional",
@@ -361,12 +360,6 @@
       "tags": "Tags",
       "actions": "Aktionen"
     },
-    "statuses": {
-      "newClient": "Neuer Kunde"
-    },
-    "tags": {
-      "inProgress": "In Bearbeitung"
-    },
     "pageSize": "{{count}} Zeilen",
     "previous": "Zurück",
     "next": "Weiter",
@@ -469,9 +462,6 @@
     "reserved": "{{quantity}} reserviert",
     "noMatches": "Keine Artikel entsprechen deinen Filtern.",
     "kpi": {
-      "itemsInCatalogue": "Artikel im Katalog",
-      "itemsLowOnStock": "Artikel mit geringem Bestand",
-      "stockOnHandAtCost": "Bestand vor Ort, zu Kosten",
       "matchingItems": "Artikel passend zum Filter",
       "inCatalogue": "Artikel im Katalog",
       "matchingLowStock": "Passende Artikel mit niedrigem Bestand",
@@ -565,7 +555,6 @@
     "projectsByStatus": {
       "title": "Projekte nach Status",
       "subtitle": "Im aktiven Workspace.",
-      "planning": "Planung",
       "empty": "Noch keine Projekte.",
       "statuses": {
         "planning": "Planung",
@@ -902,7 +891,9 @@
     "adminOption": "Admin – verwaltet Mitglieder und alle Projekte",
     "linkSent": "Einladung an {{email}} gesendet. Du kannst auch diesen Link schicken:",
     "linkNotSent": "Die Einladung an {{email}} konnte nicht gesendet werden{{error}}. Schicke diesen Link selbst:",
-    "copy": "Kopieren"
+    "copy": "Kopieren",
+    "copied": "Link kopiert",
+    "copyFailed": "Link konnte nicht kopiert werden"
   },
   "notFound": {
     "home": "FlowVantage-Startseite",
@@ -1696,7 +1687,8 @@
     "icon": "Symbol",
     "color": "Farbe",
     "colorNamed": "Farbe {{color}}",
-    "create": "Ordner erstellen"
+    "create": "Ordner erstellen",
+    "multiHint": "Ein Projekt kann in mehreren Ordnern liegen; hier hinzufügen behält es in den anderen."
   },
   "taskViews": {
     "noMatch": "Keine Aufgaben passen zu deiner Suche.",
@@ -1990,5 +1982,10 @@
   "billing": {
     "title": "Abrechnung",
     "description": "Verwalte deinen Tarif und deine Zahlungsdaten. Demnächst verfügbar."
+  },
+  "logout": {
+    "failed": "Abmelden fehlgeschlagen",
+    "tryAgain": "Bitte versuche es erneut.",
+    "done": "Abgemeldet"
   }
 }

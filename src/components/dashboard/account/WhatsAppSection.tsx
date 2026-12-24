@@ -20,8 +20,7 @@ import { WHATSAPP_EVENT_LABELS, type WhatsAppEvent } from '../../../types/integr
 import { logAuditEvent } from '../../../lib/auditLog'
 import { useAuth } from '../../../hooks/useAuth'
 import { showToast } from '../../../lib/toast'
-import { useTranslation } from 'react-i18next'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 /** E.164, matching the pattern notifications.service.js validates against, so the client rejects what the server would. */
 const E164 = /^\+[1-9]\d{7,14}$/

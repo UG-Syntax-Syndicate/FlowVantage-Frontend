@@ -1226,5 +1226,136 @@
     "own": "Votre propre espace.",
     "orgRole": "Organisation · votre rôle : {{role}}",
     "all": "Tous vos espaces"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Changements de statut de projet",
+        "description": "Quand un projet passe en planification, en cours, en pause ou terminé."
+      },
+      "task_assigned": {
+        "label": "Tâche qui m'est attribuée",
+        "description": "Quand quelqu'un vous confie une tâche."
+      },
+      "task_completed": {
+        "label": "Tâche terminée",
+        "description": "Quand une tâche de vos projets est marquée comme faite."
+      },
+      "task_due_soon": {
+        "label": "Tâche bientôt due",
+        "description": "Un rappel avant l'échéance, pas après."
+      },
+      "document_added": {
+        "label": "Document ajouté",
+        "description": "Quand un fichier est importé dans l'un de vos projets."
+      },
+      "message_posted": {
+        "label": "Nouveau message de projet",
+        "description": "Quand quelqu'un publie dans un fil de projet."
+      },
+      "inventory_low_stock": {
+        "label": "Stock bas",
+        "description": "Quand un article atteint son seuil de réapprovisionnement."
+      }
+    },
+    "disconnected": "WhatsApp déconnecté",
+    "disconnectedHint": "Votre numéro a été supprimé.",
+    "disconnectFailed": "Impossible de déconnecter WhatsApp",
+    "codeSent": "Code de vérification envoyé par WhatsApp",
+    "devCode": "Code de développement : {{code}}",
+    "codeSendFailed": "Impossible d'envoyer un code de vérification",
+    "verified": "Numéro vérifié. Les notifications WhatsApp sont activées.",
+    "codeWrong": "Ce code est incorrect",
+    "on": "Notifications WhatsApp activées",
+    "off": "Notifications WhatsApp désactivées",
+    "saveFailed": "Impossible d'enregistrer",
+    "verifiedBadge": "Vérifié",
+    "description": "Recevez les nouvelles des projets sur WhatsApp — changements de statut, attributions, échéances et messages.",
+    "notConfigured": "Ce déploiement n'a pas d'identifiants WhatsApp configurés : rien ne peut encore être envoyé. Vous pouvez tout de même définir vos préférences — voir <code>docs/deployment.md</code> pour la configuration de l'app Meta qu'un administrateur doit terminer.",
+    "changeHint": "Saisissez un nouveau numéro ci-dessous et vérifiez-le pour changer.",
+    "changeNumber": "Changer de numéro",
+    "number": "Numéro WhatsApp",
+    "numberHint": "Incluez l'indicatif du pays. Rien n'est jamais envoyé à un numéro non vérifié.",
+    "sendCode": "Envoyer le code de vérification",
+    "sixDigit": "Code à six chiffres",
+    "notifications": "Notifications WhatsApp",
+    "masterSwitch": "L'interrupteur général pour tout ce qui suit.",
+    "verifyFirst": "Vérifiez d'abord un numéro — impossible de l'activer sans.",
+    "whichUpdates": "Quelles mises à jour",
+    "disconnect": "Déconnecter WhatsApp",
+    "disconnectTitle": "Déconnecter WhatsApp ?",
+    "disconnectDescription": "Votre numéro, sa vérification et vos choix de notification seront supprimés. Pour vous reconnecter, il faudra revérifier le numéro.",
+    "groupsUnavailable": "<strong>Les groupes de projet ne sont pas encore disponibles.</strong> Publier dans un groupe WhatsApp nécessite un compte Official Business, limite un groupe à 8 participants et ne permet pas d'ajouter des personnes automatiquement. En attendant cette approbation, les mises à jour sont envoyées directement à chaque membre — ce qui touche tout le monde, sans limite. Vous pouvez quand même lier un groupe à un projet pour que la configuration soit prête."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Agenda connecté.",
+      "denied": "Google Agenda n'a pas été connecté — la demande d'autorisation a été refusée.",
+      "error": "Impossible de connecter Google Agenda. Réessayez."
+    },
+    "upToDate": "Déjà à jour",
+    "synced_one": "{{count}} événement synchronisé",
+    "synced_other": "{{count}} événements synchronisés",
+    "fullResync": "Google a demandé une resynchronisation complète : tout a été relu.",
+    "syncFailed": "Impossible de synchroniser avec Google Agenda",
+    "description": "Les événements créés dans FlowVantage sont envoyés vers Google, et les modifications faites dans Google sont récupérées lors de la synchronisation.",
+    "lastFailed": "La dernière importation depuis Google a échoué : {{error}}",
+    "connected": "Connecté. Les événements Google sont importés toutes les quelques minutes, et ceux que vous créez ici sont envoyés vers Google.",
+    "lastImported": "Dernière importation : {{date}}.",
+    "firstImport": "La première importation est en cours.",
+    "syncing": "Synchronisation…",
+    "syncNow": "Synchroniser",
+    "redirectNote": "Vous serez redirigé vers Google pour autoriser l'accès à l'agenda, puis ramené ici.",
+    "redirecting": "Redirection…",
+    "wantMore": "Vous voulez aussi Gmail et Drive ?",
+    "connectOnce": "Connectez Google une fois",
+    "allThree": "et les trois sont autorisés ensemble.",
+    "disconnectDescription": "Les événements déjà synchronisés restent dans les deux agendas, mais ne seront plus synchronisés. Vous pouvez vous reconnecter à tout moment."
+  },
+  "members": {
+    "inviteSent": "Invitation envoyée",
+    "inviteSentHint": "{{email}} recevra un e-mail avec un lien pour rejoindre l'espace.",
+    "inviteCreated": "Invitation créée",
+    "inviteCreatedHint": "L'e-mail n'a pas pu être envoyé : partagez le lien ci-dessous.",
+    "inviteFailed": "Impossible d'envoyer l'invitation",
+    "inviteByEmail": "Inviter par e-mail",
+    "emailPlaceholder": "collegue@entreprise.fr",
+    "role": "Rôle",
+    "sendInvite": "Envoyer l'invitation",
+    "invitedAs": "Invité en tant que {{role}} · en attente",
+    "revoked": "Invitation révoquée",
+    "revokeFailed": "Impossible de révoquer l'invitation",
+    "revoke": "Révoquer l'invitation",
+    "personalTitle": "Les espaces personnels sont réservés à vous",
+    "personalBody": "Personne d'autre ne peut être ajouté ici. Créez une organisation depuis le sélecteur d'espaces pour inviter vos collègues.",
+    "inviteTeammates": "Inviter des collègues",
+    "roleFailed": "Impossible de changer le rôle",
+    "removed": "Membre retiré",
+    "removeFailed": "Impossible de retirer le membre",
+    "remove": "Retirer le membre"
+  },
+  "sync": {
+    "resources": {
+      "messages": "Messagerie",
+      "events": "Événements d'agenda",
+      "meetings": "Réunions",
+      "files": "Fichiers",
+      "contacts": "Contacts",
+      "outstandingInvoices": "Factures en attente"
+    },
+    "waiting": "En attente de démarrage",
+    "importing": "Importation… {{formatted}} pour l'instant",
+    "justNow": "à l'instant",
+    "upToDate_one": "À jour · {{formatted}} élément · vérifié {{when}}",
+    "upToDate_other": "À jour · {{formatted}} éléments · vérifié {{when}}",
+    "started": "Synchronisation de {{name}} lancée",
+    "startFailed": "Impossible de lancer la synchronisation de {{name}}",
+    "title": "Synchronisation",
+    "openMail": "Ouvrir la messagerie",
+    "stopped": "{{name}} ne se synchronise plus car son accès a été révoqué ou a expiré."
+  },
+  "fileToProject": {
+    "none": "Aucun projet dans cet espace pour l'instant",
+    "backToInbox": "Retour à la boîte de réception"
   }
 }

@@ -1226,5 +1226,136 @@
     "own": "Your own workspace.",
     "orgRole": "Organization · your role is {{role}}",
     "all": "All your workspaces"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Project status changes",
+        "description": "When a project moves to planning, in progress, on hold or completed."
+      },
+      "task_assigned": {
+        "label": "Task assigned to me",
+        "description": "When someone puts a task on your plate."
+      },
+      "task_completed": {
+        "label": "Task completed",
+        "description": "When a task on your projects is marked done."
+      },
+      "task_due_soon": {
+        "label": "Task due soon",
+        "description": "A nudge before a deadline, rather than after it."
+      },
+      "document_added": {
+        "label": "Document added",
+        "description": "When a file is uploaded to one of your projects."
+      },
+      "message_posted": {
+        "label": "New project message",
+        "description": "When someone posts in a project thread."
+      },
+      "inventory_low_stock": {
+        "label": "Stock running low",
+        "description": "When an item reaches its reorder threshold."
+      }
+    },
+    "disconnected": "WhatsApp disconnected",
+    "disconnectedHint": "Your number has been removed.",
+    "disconnectFailed": "Could not disconnect WhatsApp",
+    "codeSent": "Verification code sent over WhatsApp",
+    "devCode": "Development code: {{code}}",
+    "codeSendFailed": "Could not send a verification code",
+    "verified": "Number verified. WhatsApp notifications are on.",
+    "codeWrong": "That code is not correct",
+    "on": "WhatsApp notifications on",
+    "off": "WhatsApp notifications off",
+    "saveFailed": "Could not save that",
+    "verifiedBadge": "Verified",
+    "description": "Get project updates on WhatsApp — status changes, assignments, deadlines and messages.",
+    "notConfigured": "This deployment has no WhatsApp credentials configured, so nothing can be delivered yet. You can still set your preferences — see <code>docs/deployment.md</code> for the Meta app setup an administrator needs to complete.",
+    "changeHint": "Enter a new number below and verify it to switch.",
+    "changeNumber": "Change number",
+    "number": "WhatsApp number",
+    "numberHint": "Include the country code. Nothing is ever sent to an unverified number.",
+    "sendCode": "Send verification code",
+    "sixDigit": "Six-digit code",
+    "notifications": "WhatsApp notifications",
+    "masterSwitch": "The master switch for everything below.",
+    "verifyFirst": "Verify a number first — this cannot be turned on without one.",
+    "whichUpdates": "Which updates",
+    "disconnect": "Disconnect WhatsApp",
+    "disconnectTitle": "Disconnect WhatsApp?",
+    "disconnectDescription": "Your phone number, its verification and your notification choices will be deleted. Reconnecting means verifying the number again.",
+    "groupsUnavailable": "<strong>Project groups are not available yet.</strong> Posting into a WhatsApp group needs an Official Business Account, caps a group at 8 participants and has no way to add people programmatically. Until that approval lands, updates go to each member directly — which reaches everyone, with no cap. You can still link a group on a project so the configuration is ready."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Calendar connected.",
+      "denied": "Google Calendar was not connected — the permission request was declined.",
+      "error": "Google Calendar could not be connected. Please try again."
+    },
+    "upToDate": "Already up to date",
+    "synced_one": "{{count}} event synced",
+    "synced_other": "{{count}} events synced",
+    "fullResync": "Google asked for a full resync, so everything was re-read.",
+    "syncFailed": "Could not sync with Google Calendar",
+    "description": "Events you create in FlowVantage are pushed to Google, and changes made in Google are pulled back when you sync.",
+    "lastFailed": "The last import from Google failed: {{error}}",
+    "connected": "Connected. Events from Google are imported every few minutes, and events you create here are pushed to Google.",
+    "lastImported": "Last imported {{date}}.",
+    "firstImport": "The first import is on its way.",
+    "syncing": "Syncing…",
+    "syncNow": "Sync now",
+    "redirectNote": "You will be sent to Google to grant calendar access, then returned here.",
+    "redirecting": "Redirecting…",
+    "wantMore": "Want Gmail and Drive as well?",
+    "connectOnce": "Connect Google once",
+    "allThree": "and all three are authorised together.",
+    "disconnectDescription": "Events already synced stay in both calendars, but they will stop syncing. You can reconnect at any time."
+  },
+  "members": {
+    "inviteSent": "Invite sent",
+    "inviteSentHint": "{{email}} will get an email with a link to join.",
+    "inviteCreated": "Invite created",
+    "inviteCreatedHint": "The email could not be sent, so share the link below.",
+    "inviteFailed": "Could not send invite",
+    "inviteByEmail": "Invite by email",
+    "emailPlaceholder": "teammate@company.com",
+    "role": "Role",
+    "sendInvite": "Send invite",
+    "invitedAs": "Invited as {{role}} · pending",
+    "revoked": "Invite revoked",
+    "revokeFailed": "Could not revoke invite",
+    "revoke": "Revoke invite",
+    "personalTitle": "Personal workspaces are just for you",
+    "personalBody": "Nobody else can ever be added here. Create an organization from the workspace switcher to invite teammates.",
+    "inviteTeammates": "Invite teammates",
+    "roleFailed": "Could not change role",
+    "removed": "Member removed",
+    "removeFailed": "Could not remove member",
+    "remove": "Remove member"
+  },
+  "sync": {
+    "resources": {
+      "messages": "Mail",
+      "events": "Calendar events",
+      "meetings": "Meetings",
+      "files": "Files",
+      "contacts": "Contacts",
+      "outstandingInvoices": "Open invoices"
+    },
+    "waiting": "Waiting to start",
+    "importing": "Importing… {{formatted}} so far",
+    "justNow": "just now",
+    "upToDate_one": "Up to date · {{formatted}} item · checked {{when}}",
+    "upToDate_other": "Up to date · {{formatted}} items · checked {{when}}",
+    "started": "{{name}} sync started",
+    "startFailed": "Could not start a {{name}} sync",
+    "title": "Sync",
+    "openMail": "Open mail",
+    "stopped": "{{name}} stopped syncing because its access was revoked or expired."
+  },
+  "fileToProject": {
+    "none": "No projects in this workspace yet",
+    "backToInbox": "Back to inbox"
   }
 }

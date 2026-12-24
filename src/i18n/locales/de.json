@@ -1226,5 +1226,136 @@
     "own": "Dein eigener Workspace.",
     "orgRole": "Organisation · deine Rolle: {{role}}",
     "all": "Alle deine Workspaces"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Änderungen am Projektstatus",
+        "description": "Wenn ein Projekt in Planung, in Bearbeitung, pausiert oder abgeschlossen wechselt."
+      },
+      "task_assigned": {
+        "label": "Mir zugewiesene Aufgabe",
+        "description": "Wenn dir jemand eine Aufgabe gibt."
+      },
+      "task_completed": {
+        "label": "Aufgabe erledigt",
+        "description": "Wenn eine Aufgabe in deinen Projekten als erledigt markiert wird."
+      },
+      "task_due_soon": {
+        "label": "Aufgabe bald fällig",
+        "description": "Ein Hinweis vor der Frist, nicht danach."
+      },
+      "document_added": {
+        "label": "Dokument hinzugefügt",
+        "description": "Wenn eine Datei in eines deiner Projekte hochgeladen wird."
+      },
+      "message_posted": {
+        "label": "Neue Projektnachricht",
+        "description": "Wenn jemand in einem Projektverlauf schreibt."
+      },
+      "inventory_low_stock": {
+        "label": "Bestand wird knapp",
+        "description": "Wenn ein Artikel seinen Meldebestand erreicht."
+      }
+    },
+    "disconnected": "WhatsApp getrennt",
+    "disconnectedHint": "Deine Nummer wurde entfernt.",
+    "disconnectFailed": "WhatsApp konnte nicht getrennt werden",
+    "codeSent": "Bestätigungscode über WhatsApp gesendet",
+    "devCode": "Entwicklungscode: {{code}}",
+    "codeSendFailed": "Bestätigungscode konnte nicht gesendet werden",
+    "verified": "Nummer bestätigt. WhatsApp-Benachrichtigungen sind aktiv.",
+    "codeWrong": "Dieser Code ist nicht korrekt",
+    "on": "WhatsApp-Benachrichtigungen an",
+    "off": "WhatsApp-Benachrichtigungen aus",
+    "saveFailed": "Konnte nicht gespeichert werden",
+    "verifiedBadge": "Bestätigt",
+    "description": "Erhalte Projekt-Updates über WhatsApp – Statusänderungen, Zuweisungen, Fristen und Nachrichten.",
+    "notConfigured": "Für diese Installation sind keine WhatsApp-Zugangsdaten konfiguriert, daher kann noch nichts zugestellt werden. Du kannst deine Einstellungen trotzdem festlegen – siehe <code>docs/deployment.md</code> für die Meta-App-Einrichtung durch einen Administrator.",
+    "changeHint": "Gib unten eine neue Nummer ein und bestätige sie, um zu wechseln.",
+    "changeNumber": "Nummer ändern",
+    "number": "WhatsApp-Nummer",
+    "numberHint": "Mit Ländervorwahl. An unbestätigte Nummern wird nie etwas gesendet.",
+    "sendCode": "Bestätigungscode senden",
+    "sixDigit": "Sechsstelliger Code",
+    "notifications": "WhatsApp-Benachrichtigungen",
+    "masterSwitch": "Der Hauptschalter für alles darunter.",
+    "verifyFirst": "Bestätige zuerst eine Nummer – ohne kann dies nicht aktiviert werden.",
+    "whichUpdates": "Welche Updates",
+    "disconnect": "WhatsApp trennen",
+    "disconnectTitle": "WhatsApp trennen?",
+    "disconnectDescription": "Deine Telefonnummer, ihre Bestätigung und deine Benachrichtigungseinstellungen werden gelöscht. Beim erneuten Verbinden musst du die Nummer wieder bestätigen.",
+    "groupsUnavailable": "<strong>Projektgruppen sind noch nicht verfügbar.</strong> Für Beiträge in eine WhatsApp-Gruppe ist ein Official Business Account nötig, Gruppen sind auf 8 Teilnehmende begrenzt und Personen lassen sich nicht automatisch hinzufügen. Bis diese Freigabe da ist, gehen Updates direkt an jedes Mitglied – das erreicht alle, ohne Begrenzung. Du kannst trotzdem schon eine Gruppe mit einem Projekt verknüpfen, damit die Konfiguration bereitsteht."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Kalender verbunden.",
+      "denied": "Google Kalender wurde nicht verbunden – die Berechtigungsanfrage wurde abgelehnt.",
+      "error": "Google Kalender konnte nicht verbunden werden. Bitte versuche es erneut."
+    },
+    "upToDate": "Bereits aktuell",
+    "synced_one": "{{count}} Termin synchronisiert",
+    "synced_other": "{{count}} Termine synchronisiert",
+    "fullResync": "Google hat eine vollständige Neusynchronisierung angefordert, daher wurde alles neu eingelesen.",
+    "syncFailed": "Synchronisierung mit Google Kalender fehlgeschlagen",
+    "description": "Termine, die du in FlowVantage erstellst, werden an Google übertragen, und Änderungen in Google werden beim Synchronisieren übernommen.",
+    "lastFailed": "Der letzte Import aus Google ist fehlgeschlagen: {{error}}",
+    "connected": "Verbunden. Termine aus Google werden alle paar Minuten importiert, und hier erstellte Termine werden an Google übertragen.",
+    "lastImported": "Zuletzt importiert: {{date}}.",
+    "firstImport": "Der erste Import ist unterwegs.",
+    "syncing": "Wird synchronisiert…",
+    "syncNow": "Jetzt synchronisieren",
+    "redirectNote": "Du wirst zu Google weitergeleitet, um Kalenderzugriff zu gewähren, und dann hierher zurückgebracht.",
+    "redirecting": "Weiterleitung…",
+    "wantMore": "Möchtest du auch Gmail und Drive?",
+    "connectOnce": "Verbinde Google einmal",
+    "allThree": "und alle drei werden zusammen autorisiert.",
+    "disconnectDescription": "Bereits synchronisierte Termine bleiben in beiden Kalendern, werden aber nicht mehr synchronisiert. Du kannst dich jederzeit neu verbinden."
+  },
+  "members": {
+    "inviteSent": "Einladung gesendet",
+    "inviteSentHint": "{{email}} erhält eine E-Mail mit einem Beitrittslink.",
+    "inviteCreated": "Einladung erstellt",
+    "inviteCreatedHint": "Die E-Mail konnte nicht gesendet werden, teile daher den Link unten.",
+    "inviteFailed": "Einladung konnte nicht gesendet werden",
+    "inviteByEmail": "Per E-Mail einladen",
+    "emailPlaceholder": "kollege@firma.de",
+    "role": "Rolle",
+    "sendInvite": "Einladung senden",
+    "invitedAs": "Eingeladen als {{role}} · ausstehend",
+    "revoked": "Einladung widerrufen",
+    "revokeFailed": "Einladung konnte nicht widerrufen werden",
+    "revoke": "Einladung widerrufen",
+    "personalTitle": "Persönliche Workspaces sind nur für dich",
+    "personalBody": "Hier kann niemand sonst hinzugefügt werden. Erstelle über den Workspace-Wechsler eine Organisation, um Teammitglieder einzuladen.",
+    "inviteTeammates": "Teammitglieder einladen",
+    "roleFailed": "Rolle konnte nicht geändert werden",
+    "removed": "Mitglied entfernt",
+    "removeFailed": "Mitglied konnte nicht entfernt werden",
+    "remove": "Mitglied entfernen"
+  },
+  "sync": {
+    "resources": {
+      "messages": "E-Mail",
+      "events": "Kalendertermine",
+      "meetings": "Meetings",
+      "files": "Dateien",
+      "contacts": "Kontakte",
+      "outstandingInvoices": "Offene Rechnungen"
+    },
+    "waiting": "Wartet auf Start",
+    "importing": "Import läuft… bisher {{formatted}}",
+    "justNow": "gerade eben",
+    "upToDate_one": "Aktuell · {{formatted}} Element · geprüft {{when}}",
+    "upToDate_other": "Aktuell · {{formatted}} Elemente · geprüft {{when}}",
+    "started": "Synchronisierung von {{name}} gestartet",
+    "startFailed": "Synchronisierung von {{name}} konnte nicht gestartet werden",
+    "title": "Synchronisierung",
+    "openMail": "E-Mail öffnen",
+    "stopped": "{{name}} synchronisiert nicht mehr, weil der Zugriff widerrufen wurde oder abgelaufen ist."
+  },
+  "fileToProject": {
+    "none": "Noch keine Projekte in diesem Workspace",
+    "backToInbox": "Zurück zum Posteingang"
   }
 }

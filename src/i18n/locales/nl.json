@@ -1226,5 +1226,136 @@
     "own": "Je eigen werkruimte.",
     "orgRole": "Organisatie · je rol is {{role}}",
     "all": "Al je werkruimtes"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Wijzigingen in projectstatus",
+        "description": "Wanneer een project naar planning, bezig, gepauzeerd of voltooid gaat."
+      },
+      "task_assigned": {
+        "label": "Taak aan mij toegewezen",
+        "description": "Wanneer iemand je een taak geeft."
+      },
+      "task_completed": {
+        "label": "Taak voltooid",
+        "description": "Wanneer een taak in je projecten als klaar wordt gemarkeerd."
+      },
+      "task_due_soon": {
+        "label": "Taak verloopt binnenkort",
+        "description": "Een seintje vóór een deadline, niet erna."
+      },
+      "document_added": {
+        "label": "Document toegevoegd",
+        "description": "Wanneer een bestand wordt geüpload naar een van je projecten."
+      },
+      "message_posted": {
+        "label": "Nieuw projectbericht",
+        "description": "Wanneer iemand iets plaatst in een projectgesprek."
+      },
+      "inventory_low_stock": {
+        "label": "Voorraad raakt op",
+        "description": "Wanneer een artikel de besteldrempel bereikt."
+      }
+    },
+    "disconnected": "WhatsApp ontkoppeld",
+    "disconnectedHint": "Je nummer is verwijderd.",
+    "disconnectFailed": "Kan WhatsApp niet ontkoppelen",
+    "codeSent": "Verificatiecode verstuurd via WhatsApp",
+    "devCode": "Ontwikkelcode: {{code}}",
+    "codeSendFailed": "Kan geen verificatiecode versturen",
+    "verified": "Nummer geverifieerd. WhatsApp-meldingen staan aan.",
+    "codeWrong": "Die code is niet juist",
+    "on": "WhatsApp-meldingen aan",
+    "off": "WhatsApp-meldingen uit",
+    "saveFailed": "Kan dit niet opslaan",
+    "verifiedBadge": "Geverifieerd",
+    "description": "Ontvang projectupdates via WhatsApp — statuswijzigingen, toewijzingen, deadlines en berichten.",
+    "notConfigured": "Deze installatie heeft geen WhatsApp-gegevens ingesteld, dus er kan nog niets worden bezorgd. Je kunt je voorkeuren wel al instellen — zie <code>docs/deployment.md</code> voor de Meta-app-configuratie die een beheerder moet voltooien.",
+    "changeHint": "Voer hieronder een nieuw nummer in en verifieer het om over te stappen.",
+    "changeNumber": "Nummer wijzigen",
+    "number": "WhatsApp-nummer",
+    "numberHint": "Voeg de landcode toe. Er wordt nooit iets naar een niet-geverifieerd nummer gestuurd.",
+    "sendCode": "Verificatiecode versturen",
+    "sixDigit": "Zescijferige code",
+    "notifications": "WhatsApp-meldingen",
+    "masterSwitch": "De hoofdschakelaar voor alles hieronder.",
+    "verifyFirst": "Verifieer eerst een nummer — zonder nummer kan dit niet aan.",
+    "whichUpdates": "Welke updates",
+    "disconnect": "WhatsApp ontkoppelen",
+    "disconnectTitle": "WhatsApp ontkoppelen?",
+    "disconnectDescription": "Je telefoonnummer, de verificatie en je meldingskeuzes worden verwijderd. Opnieuw verbinden betekent het nummer opnieuw verifiëren.",
+    "groupsUnavailable": "<strong>Projectgroepen zijn nog niet beschikbaar.</strong> Berichten in een WhatsApp-groep vereisen een Official Business Account, beperken een groep tot 8 deelnemers en bieden geen manier om automatisch mensen toe te voegen. Tot die goedkeuring er is, gaan updates rechtstreeks naar elk lid — zo bereik je iedereen, zonder limiet. Je kunt wel al een groep aan een project koppelen, zodat de configuratie klaarstaat."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Agenda verbonden.",
+      "denied": "Google Agenda is niet verbonden — het toestemmingsverzoek is geweigerd.",
+      "error": "Google Agenda kon niet worden verbonden. Probeer het opnieuw."
+    },
+    "upToDate": "Al up-to-date",
+    "synced_one": "{{count}} afspraak gesynchroniseerd",
+    "synced_other": "{{count}} afspraken gesynchroniseerd",
+    "fullResync": "Google vroeg om een volledige hersynchronisatie, dus alles is opnieuw ingelezen.",
+    "syncFailed": "Kan niet synchroniseren met Google Agenda",
+    "description": "Afspraken die je in FlowVantage maakt worden naar Google gestuurd, en wijzigingen in Google worden opgehaald als je synchroniseert.",
+    "lastFailed": "De laatste import uit Google is mislukt: {{error}}",
+    "connected": "Verbonden. Afspraken uit Google worden om de paar minuten geïmporteerd, en afspraken die je hier maakt worden naar Google gestuurd.",
+    "lastImported": "Laatst geïmporteerd op {{date}}.",
+    "firstImport": "De eerste import is onderweg.",
+    "syncing": "Synchroniseren…",
+    "syncNow": "Nu synchroniseren",
+    "redirectNote": "Je wordt naar Google gestuurd om agendatoegang te geven en daarna hier teruggebracht.",
+    "redirecting": "Doorsturen…",
+    "wantMore": "Wil je ook Gmail en Drive?",
+    "connectOnce": "Verbind Google één keer",
+    "allThree": "en ze worden alle drie samen geautoriseerd.",
+    "disconnectDescription": "Al gesynchroniseerde afspraken blijven in beide agenda's staan, maar worden niet meer gesynchroniseerd. Je kunt altijd opnieuw verbinden."
+  },
+  "members": {
+    "inviteSent": "Uitnodiging verstuurd",
+    "inviteSentHint": "{{email}} krijgt een e-mail met een link om lid te worden.",
+    "inviteCreated": "Uitnodiging aangemaakt",
+    "inviteCreatedHint": "De e-mail kon niet worden verstuurd, deel daarom de link hieronder.",
+    "inviteFailed": "Kan uitnodiging niet versturen",
+    "inviteByEmail": "Uitnodigen per e-mail",
+    "emailPlaceholder": "collega@bedrijf.nl",
+    "role": "Rol",
+    "sendInvite": "Uitnodiging versturen",
+    "invitedAs": "Uitgenodigd als {{role}} · in afwachting",
+    "revoked": "Uitnodiging ingetrokken",
+    "revokeFailed": "Kan uitnodiging niet intrekken",
+    "revoke": "Uitnodiging intrekken",
+    "personalTitle": "Persoonlijke werkruimtes zijn alleen voor jou",
+    "personalBody": "Hier kan nooit iemand anders worden toegevoegd. Maak een organisatie aan via de werkruimtewisselaar om teamgenoten uit te nodigen.",
+    "inviteTeammates": "Teamgenoten uitnodigen",
+    "roleFailed": "Kan rol niet wijzigen",
+    "removed": "Lid verwijderd",
+    "removeFailed": "Kan lid niet verwijderen",
+    "remove": "Lid verwijderen"
+  },
+  "sync": {
+    "resources": {
+      "messages": "Mail",
+      "events": "Agenda-afspraken",
+      "meetings": "Vergaderingen",
+      "files": "Bestanden",
+      "contacts": "Contacten",
+      "outstandingInvoices": "Openstaande facturen"
+    },
+    "waiting": "Wacht op start",
+    "importing": "Importeren… {{formatted}} tot nu toe",
+    "justNow": "zojuist",
+    "upToDate_one": "Up-to-date · {{formatted}} item · gecontroleerd {{when}}",
+    "upToDate_other": "Up-to-date · {{formatted}} items · gecontroleerd {{when}}",
+    "started": "Synchronisatie van {{name}} gestart",
+    "startFailed": "Kan synchronisatie van {{name}} niet starten",
+    "title": "Synchronisatie",
+    "openMail": "Mail openen",
+    "stopped": "{{name}} synchroniseert niet meer omdat de toegang is ingetrokken of verlopen."
+  },
+  "fileToProject": {
+    "none": "Nog geen projecten in deze werkruimte",
+    "backToInbox": "Terug naar inbox"
   }
 }

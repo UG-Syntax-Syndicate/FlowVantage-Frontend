@@ -18,10 +18,12 @@ import {
 } from '../../../hooks/useWorkspacesData'
 import type { Invitation, WorkspaceRole } from '../../../types/workspace'
 import { InviteLinkNotice } from '../../../components/invitations/InviteLinkNotice'
+import { useTranslation } from 'react-i18next'
 
 const WORKSPACE_ROLES: WorkspaceRole[] = ['admin', 'member']
 
 function InviteForm({ workspaceId }: { workspaceId: string }) {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<WorkspaceRole>('member')
   // Held so the link can be shown when the server could not email it. Without
@@ -36,11 +38,11 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
     try {
       const invite = await createInvite.mutateAsync({ workspaceId, email: trimmed, workspaceRole: role })
       setLastInvite(invite)
-      if (invite.emailSent) showToast('success', 'Invite sent', `${trimmed} will get an email with a link to join.`)
-      else showToast('info', 'Invite created', 'The email could not be sent, so share the link below.')
+      if (invite.emailSent) showToast('success', t('members.inviteSent'), t('members.inviteSentHint', { email: trimmed }))
+      else showToast('info', t('members.inviteCreated'), t('members.inviteCreatedHint'))
       setEmail('')
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not send invite')
+      showToast('error', error instanceof Error ? error.message : t('members.inviteFailed'))
     }
   }
 
@@ -48,25 +50,25 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
     <div className="flex flex-col gap-3">
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
       <div className="flex-1">
-        <Label>Invite by email</Label>
+        <Label>{t('members.inviteByEmail')}</Label>
         <Input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="teammate@company.com"
+          placeholder={t('members.emailPlaceholder')}
           className="mt-1"
         />
       </div>
       <div className="w-32">
-        <Label>Role</Label>
+        <Label>{t('members.role')}</Label>
         <Select value={role} onValueChange={(value) => setRole(value as WorkspaceRole)}>
           <SelectTrigger className="mt-1">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             {WORKSPACE_ROLES.map((r) => (
-              <SelectItem key={r} value={r} className="capitalize">
-                {r}
+              <SelectItem key={r} value={r}>
+                {t(`roles.workspace.${r}`)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -78,7 +80,7 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
         loading={createInvite.isPending}
         disabled={createInvite.isPending || email.trim().length === 0}
       >
-        Send invite
+        {t('members.sendInvite')}
       </Button>
     </div>
 
@@ -88,10 +90,11 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
 }
 
 function PendingInvites({ workspaceId }: { workspaceId: string }) {
+  const { t } = useTranslation()
   const { data: invites = [], isLoading } = usePendingInvites(workspaceId)
   const revokeInvite = useRevokeInvite(workspaceId)
 
-  if (isLoading) return <p className="py-6 text-center text-sm text-slate-400">Loading…</p>
+  if (isLoading) return <p className="py-6 text-center text-sm text-slate-400">{t('common.loading')}</p>
   if (invites.length === 0) return null
 
   return (
@@ -104,7 +107,7 @@ function PendingInvites({ workspaceId }: { workspaceId: string }) {
             </div>
             <div>
               <p className="text-sm font-medium text-slate-800">{invite.email}</p>
-              <p className="text-xs text-slate-400 capitalize">Invited as {invite.workspaceRole} · pending</p>
+              <p className="text-xs text-slate-400">{t('members.invitedAs', { role: t(`roles.workspace.${invite.workspaceRole}`) })}</p>
             </div>
           </div>
           <Button
@@ -113,11 +116,11 @@ function PendingInvites({ workspaceId }: { workspaceId: string }) {
             size="icon-sm"
             onClick={() =>
               revokeInvite.mutate(invite.id, {
-                onSuccess: () => showToast('success', 'Invite revoked'),
-                onError: () => showToast('error', 'Could not revoke invite'),
+                onSuccess: () => showToast('success', t('members.revoked')),
+                onError: () => showToast('error', t('members.revokeFailed')),
               })
             }
-            title="Revoke invite"
+            title={t('members.revoke')}
           >
             <X size={14} strokeWidth={2} />
           </Button>
@@ -128,6 +131,7 @@ function PendingInvites({ workspaceId }: { workspaceId: string }) {
 }
 
 export function WorkspaceMembersTab() {
+  const { t } = useTranslation()
   const { activeWorkspace } = useWorkspace()
   const role = useWorkspaceRole()
   const canManage = role === 'owner' || role === 'admin'
@@ -148,10 +152,9 @@ export function WorkspaceMembersTab() {
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
             <Building2 size={20} strokeWidth={2} />
           </div>
-          <p className="text-sm font-medium text-slate-800">Personal workspaces are just for you</p>
+          <p className="text-sm font-medium text-slate-800">{t('members.personalTitle')}</p>
           <p className="max-w-sm text-sm text-slate-500">
-            Nobody else can ever be added here. Create an organization from the workspace switcher to invite
-            teammates.
+            {t('members.personalBody')}
           </p>
         </CardContent>
       </Card>
@@ -163,7 +166,7 @@ export function WorkspaceMembersTab() {
       {canManage && (
         <Card>
           <CardHeader>
-            <CardTitle>Invite teammates</CardTitle>
+            <CardTitle>{t('members.inviteTeammates')}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <InviteForm workspaceId={activeWorkspace.id} />
@@ -174,11 +177,11 @@ export function WorkspaceMembersTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Members</CardTitle>
+          <CardTitle>{t('settingsNav.members')}</CardTitle>
         </CardHeader>
         <CardContent className="divide-y divide-slate-100">
           {isLoading ? (
-            <p className="py-6 text-center text-sm text-slate-400">Loading…</p>
+            <p className="py-6 text-center text-sm text-slate-400">{t('common.loading')}</p>
           ) : (
             members.map((member) => (
               <div key={member.userId} className="flex items-center justify-between gap-3 py-3 first:pt-0">
@@ -197,7 +200,7 @@ export function WorkspaceMembersTab() {
                       onValueChange={(value) =>
                         updateRole.mutate(
                           { userId: member.userId, role: value as WorkspaceRole },
-                          { onError: (error) => showToast('error', error instanceof Error ? error.message : 'Could not change role') },
+                          { onError: (error) => showToast('error', error instanceof Error ? error.message : t('members.roleFailed')) },
                         )
                       }
                     >
@@ -206,8 +209,8 @@ export function WorkspaceMembersTab() {
                       </SelectTrigger>
                       <SelectContent>
                         {(['owner', 'admin', 'member'] as WorkspaceRole[]).map((r) => (
-                          <SelectItem key={r} value={r} className="capitalize">
-                            {r}
+                          <SelectItem key={r} value={r}>
+                            {t(`roles.workspace.${r}`)}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -218,18 +221,18 @@ export function WorkspaceMembersTab() {
                       size="icon-sm"
                       onClick={() =>
                         removeMember.mutate(member.userId, {
-                          onSuccess: () => showToast('success', 'Member removed'),
+                          onSuccess: () => showToast('success', t('members.removed')),
                           onError: (error) =>
-                            showToast('error', error instanceof Error ? error.message : 'Could not remove member'),
+                            showToast('error', error instanceof Error ? error.message : t('members.removeFailed')),
                         })
                       }
-                      title="Remove member"
+                      title={t('members.remove')}
                     >
                       <X size={14} strokeWidth={2} />
                     </Button>
                   </div>
                 ) : (
-                  <span className="text-xs font-medium text-slate-500 capitalize">{member.role}</span>
+                  <span className="text-xs font-medium text-slate-500">{t(`roles.workspace.${member.role}`)}</span>
                 )}
               </div>
             ))

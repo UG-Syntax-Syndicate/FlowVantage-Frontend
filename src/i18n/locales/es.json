@@ -1226,5 +1226,136 @@
     "own": "Tu propio espacio.",
     "orgRole": "Organización · tu rol es {{role}}",
     "all": "Todos tus espacios"
+  },
+  "whatsapp": {
+    "events": {
+      "project_status_changed": {
+        "label": "Cambios de estado del proyecto",
+        "description": "Cuando un proyecto pasa a planificación, en curso, en pausa o completado."
+      },
+      "task_assigned": {
+        "label": "Tarea asignada a mí",
+        "description": "Cuando alguien te asigna una tarea."
+      },
+      "task_completed": {
+        "label": "Tarea completada",
+        "description": "Cuando una tarea de tus proyectos se marca como hecha."
+      },
+      "task_due_soon": {
+        "label": "Tarea próxima a vencer",
+        "description": "Un aviso antes de la fecha límite, no después."
+      },
+      "document_added": {
+        "label": "Documento añadido",
+        "description": "Cuando se sube un archivo a uno de tus proyectos."
+      },
+      "message_posted": {
+        "label": "Nuevo mensaje del proyecto",
+        "description": "Cuando alguien publica en un hilo del proyecto."
+      },
+      "inventory_low_stock": {
+        "label": "Stock bajo",
+        "description": "Cuando un artículo alcanza su umbral de reposición."
+      }
+    },
+    "disconnected": "WhatsApp desconectado",
+    "disconnectedHint": "Se ha eliminado tu número.",
+    "disconnectFailed": "No se pudo desconectar WhatsApp",
+    "codeSent": "Código de verificación enviado por WhatsApp",
+    "devCode": "Código de desarrollo: {{code}}",
+    "codeSendFailed": "No se pudo enviar un código de verificación",
+    "verified": "Número verificado. Las notificaciones de WhatsApp están activadas.",
+    "codeWrong": "Ese código no es correcto",
+    "on": "Notificaciones de WhatsApp activadas",
+    "off": "Notificaciones de WhatsApp desactivadas",
+    "saveFailed": "No se pudo guardar",
+    "verifiedBadge": "Verificado",
+    "description": "Recibe novedades de los proyectos por WhatsApp: cambios de estado, asignaciones, fechas límite y mensajes.",
+    "notConfigured": "Esta instalación no tiene credenciales de WhatsApp configuradas, así que aún no se puede enviar nada. Puedes configurar tus preferencias igualmente; consulta <code>docs/deployment.md</code> para la configuración de la app de Meta que debe completar un administrador.",
+    "changeHint": "Introduce un número nuevo abajo y verifícalo para cambiar.",
+    "changeNumber": "Cambiar número",
+    "number": "Número de WhatsApp",
+    "numberHint": "Incluye el prefijo del país. Nunca se envía nada a un número sin verificar.",
+    "sendCode": "Enviar código de verificación",
+    "sixDigit": "Código de seis dígitos",
+    "notifications": "Notificaciones de WhatsApp",
+    "masterSwitch": "El interruptor general de todo lo de abajo.",
+    "verifyFirst": "Verifica primero un número: sin él no se puede activar.",
+    "whichUpdates": "Qué novedades",
+    "disconnect": "Desconectar WhatsApp",
+    "disconnectTitle": "¿Desconectar WhatsApp?",
+    "disconnectDescription": "Se eliminarán tu número, su verificación y tus preferencias de notificación. Para volver a conectar tendrás que verificar el número otra vez.",
+    "groupsUnavailable": "<strong>Los grupos de proyecto aún no están disponibles.</strong> Publicar en un grupo de WhatsApp requiere una cuenta Official Business, limita el grupo a 8 participantes y no permite añadir personas automáticamente. Hasta que llegue esa aprobación, las novedades se envían a cada miembro directamente, lo que llega a todos sin límite. Puedes vincular igualmente un grupo a un proyecto para dejarlo configurado."
+  },
+  "googleCalendar": {
+    "result": {
+      "connected": "Google Calendar conectado.",
+      "denied": "Google Calendar no se conectó: se rechazó la solicitud de permiso.",
+      "error": "No se pudo conectar Google Calendar. Inténtalo de nuevo."
+    },
+    "upToDate": "Ya está al día",
+    "synced_one": "{{count}} evento sincronizado",
+    "synced_other": "{{count}} eventos sincronizados",
+    "fullResync": "Google pidió una resincronización completa, así que se volvió a leer todo.",
+    "syncFailed": "No se pudo sincronizar con Google Calendar",
+    "description": "Los eventos que creas en FlowVantage se envían a Google, y los cambios hechos en Google se traen al sincronizar.",
+    "lastFailed": "La última importación desde Google falló: {{error}}",
+    "connected": "Conectado. Los eventos de Google se importan cada pocos minutos, y los que creas aquí se envían a Google.",
+    "lastImported": "Última importación: {{date}}.",
+    "firstImport": "La primera importación está en camino.",
+    "syncing": "Sincronizando…",
+    "syncNow": "Sincronizar ahora",
+    "redirectNote": "Te llevaremos a Google para conceder acceso al calendario y luego volverás aquí.",
+    "redirecting": "Redirigiendo…",
+    "wantMore": "¿Quieres también Gmail y Drive?",
+    "connectOnce": "Conecta Google una vez",
+    "allThree": "y los tres quedan autorizados a la vez.",
+    "disconnectDescription": "Los eventos ya sincronizados se quedan en ambos calendarios, pero dejarán de sincronizarse. Puedes volver a conectar cuando quieras."
+  },
+  "members": {
+    "inviteSent": "Invitación enviada",
+    "inviteSentHint": "{{email}} recibirá un correo con un enlace para unirse.",
+    "inviteCreated": "Invitación creada",
+    "inviteCreatedHint": "No se pudo enviar el correo, así que comparte el enlace de abajo.",
+    "inviteFailed": "No se pudo enviar la invitación",
+    "inviteByEmail": "Invitar por correo",
+    "emailPlaceholder": "compañero@empresa.com",
+    "role": "Rol",
+    "sendInvite": "Enviar invitación",
+    "invitedAs": "Invitado como {{role}} · pendiente",
+    "revoked": "Invitación revocada",
+    "revokeFailed": "No se pudo revocar la invitación",
+    "revoke": "Revocar invitación",
+    "personalTitle": "Los espacios personales son solo para ti",
+    "personalBody": "Aquí nunca se puede añadir a nadie más. Crea una organización desde el selector de espacios para invitar a tu equipo.",
+    "inviteTeammates": "Invitar al equipo",
+    "roleFailed": "No se pudo cambiar el rol",
+    "removed": "Miembro eliminado",
+    "removeFailed": "No se pudo eliminar al miembro",
+    "remove": "Eliminar miembro"
+  },
+  "sync": {
+    "resources": {
+      "messages": "Correo",
+      "events": "Eventos del calendario",
+      "meetings": "Reuniones",
+      "files": "Archivos",
+      "contacts": "Contactos",
+      "outstandingInvoices": "Facturas pendientes"
+    },
+    "waiting": "Esperando para empezar",
+    "importing": "Importando… {{formatted}} hasta ahora",
+    "justNow": "justo ahora",
+    "upToDate_one": "Al día · {{formatted}} elemento · comprobado {{when}}",
+    "upToDate_other": "Al día · {{formatted}} elementos · comprobado {{when}}",
+    "started": "Sincronización de {{name}} iniciada",
+    "startFailed": "No se pudo iniciar la sincronización de {{name}}",
+    "title": "Sincronización",
+    "openMail": "Abrir correo",
+    "stopped": "{{name}} dejó de sincronizarse porque su acceso se revocó o caducó."
+  },
+  "fileToProject": {
+    "none": "Aún no hay proyectos en este espacio",
+    "backToInbox": "Volver a la bandeja de entrada"
   }
 }

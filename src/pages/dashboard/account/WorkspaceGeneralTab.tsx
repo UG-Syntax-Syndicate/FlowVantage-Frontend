@@ -3,8 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui
 import { useWorkspace } from '../../../hooks/useWorkspace'
 import { useAuth } from '../../../hooks/useAuth'
 import { isSharedWithMe, workspaceLabel, workspaceSubtitle } from '../../../lib/workspaceDisplay'
+import { useTranslation } from 'react-i18next'
 
 export function WorkspaceGeneralTab() {
+  const { t } = useTranslation()
   const { activeWorkspace, workspaces } = useWorkspace()
   const myId = useAuth().userProfile?.id
 
@@ -12,7 +14,7 @@ export function WorkspaceGeneralTab() {
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Current workspace</CardTitle>
+          <CardTitle>{t('workspaceSettings.current')}</CardTitle>
         </CardHeader>
         <CardContent>
           {activeWorkspace ? (
@@ -24,22 +26,24 @@ export function WorkspaceGeneralTab() {
                 <p className="text-sm font-medium text-slate-800">{workspaceLabel(activeWorkspace, myId)}</p>
                 <p className="text-sm text-slate-500">
                   {isSharedWithMe(activeWorkspace, myId)
-                    ? `${workspaceSubtitle(activeWorkspace, myId)}${activeWorkspace.memberRole === 'guest' ? ' — you can see only the projects you were invited to.' : ''}`
+                    ? activeWorkspace.memberRole === 'guest'
+                      ? t('workspaceSettings.guestNote', { subtitle: workspaceSubtitle(activeWorkspace, myId) })
+                      : workspaceSubtitle(activeWorkspace, myId)
                     : activeWorkspace.isPersonal
-                      ? 'Your own workspace.'
-                      : `Organization · your role is ${activeWorkspace.memberRole}`}
+                      ? t('workspaceSettings.own')
+                      : t('workspaceSettings.orgRole', { role: t(`roles.workspace.${activeWorkspace.memberRole}`) })}
                 </p>
               </div>
             </div>
           ) : (
-            <p className="text-sm text-slate-400">Loading…</p>
+            <p className="text-sm text-slate-400">{t('common.loading')}</p>
           )}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>All your workspaces</CardTitle>
+          <CardTitle>{t('workspaceSettings.all')}</CardTitle>
         </CardHeader>
         <CardContent className="divide-y divide-slate-100">
           {workspaces.map((workspace) => (
@@ -50,11 +54,11 @@ export function WorkspaceGeneralTab() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-slate-800">{workspaceLabel(workspace, myId)}</p>
                 <p className="text-xs text-slate-400">
-                  {workspaceSubtitle(workspace, myId) ?? <span className="capitalize">{workspace.memberRole}</span>}
+                  {workspaceSubtitle(workspace, myId) ?? <span>{t(`roles.workspace.${workspace.memberRole}`)}</span>}
                 </p>
               </div>
               {workspace.id === activeWorkspace?.id && (
-                <span className="text-xs font-medium text-primary">Current</span>
+                <span className="text-xs font-medium text-primary">{t('workspace.current')}</span>
               )}
             </div>
           ))}

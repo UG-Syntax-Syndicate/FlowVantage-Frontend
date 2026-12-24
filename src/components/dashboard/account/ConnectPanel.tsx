@@ -12,6 +12,7 @@ import type { IntegrationConnection } from '../../../types/integrations'
 import type { IntegrationIconName } from './IntegrationIcon'
 import { showToast } from '../../../lib/toast'
 import { ConnectionSyncStatus } from '../../../features/integrations/components/ConnectionSyncStatus'
+import { useTranslation } from 'react-i18next'
 
 interface ConnectPanelProps {
   connection: IntegrationConnection
@@ -28,6 +29,7 @@ interface ConnectPanelProps {
  * shown here as "Connected".
  */
 export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
+  const { t } = useTranslation()
   const startConnection = useStartConnection()
   const disconnect = useDisconnectConnection(connection.id)
   const [confirmingDisconnect, setConfirmingDisconnect] = useState(false)
@@ -38,7 +40,7 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
       await startConnection.mutateAsync(connection.id)
       // On success the browser navigates away, so nothing runs after this.
     } catch {
-      showToast('error', `Could not start the ${connection.name} sign-in`)
+      showToast('error', t('integrations.connect.startFailed', { name: connection.name }))
     }
   }
 
@@ -46,9 +48,9 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
     try {
       await disconnect.mutateAsync()
       setConfirmingDisconnect(false)
-      showToast('success', `${connection.name} disconnected`)
+      showToast('success', t('integrations.connect.disconnected', { name: connection.name }))
     } catch {
-      showToast('error', `Could not disconnect ${connection.name}`)
+      showToast('error', t('integrations.connect.disconnectFailed', { name: connection.name }))
     }
   }
 
@@ -64,13 +66,13 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
           {connection.connected ? (
             <span className="flex items-center gap-2">
               <Check size={15} strokeWidth={2.5} className="shrink-0" />
-              Connected through your {sourceName} account
-              {connection.accountLabel ? ` (${connection.accountLabel})` : ''}.
+              {connection.accountLabel
+                ? t('integrations.connect.throughAccountLabel', { source: sourceName, label: connection.accountLabel })
+                : t('integrations.connect.throughAccount', { source: sourceName })}
             </span>
           ) : (
             <>
-              {connection.name} is part of your {sourceName} account. Connecting {sourceName} once covers Calendar,
-              Gmail and Drive together.
+              {t('integrations.connect.partOf', { name: connection.name, source: sourceName })}
             </>
           )}
         </Alert>
@@ -89,7 +91,9 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
               : 'flex w-fit items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95'
           }
         >
-          {connection.connected ? `Manage or disconnect ${sourceName}` : `Connect ${sourceName}`}
+          {connection.connected
+            ? t('integrations.connect.manage', { name: sourceName })
+            : t('integrations.connect.connectName', { name: sourceName })}
           <ArrowRight size={14} strokeWidth={2} />
         </Link>
       </div>
@@ -102,7 +106,9 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
         <Alert variant="success">
           <span className="flex items-center gap-2">
             <Check size={15} strokeWidth={2.5} className="shrink-0" />
-            Connected{connection.accountLabel ? ` as ${connection.accountLabel}` : ''}.
+            {connection.accountLabel
+              ? t('integrations.connect.connectedAs', { label: connection.accountLabel })
+              : t('integrations.result.connected')}
           </span>
         </Alert>
 
@@ -124,7 +130,7 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
             onClick={connection.kind === 'oauth' ? handleConnect : () => setCredentialModalOpen(true)}
             disabled={startConnection.isPending}
           >
-            {connection.kind === 'oauth' ? 'Reconnect' : 'Update credentials'}
+            {connection.kind === 'oauth' ? t('integrations.connect.reconnect') : t('integrations.connect.updateCredentials')}
           </Button>
           <Button
             type="button"
@@ -134,7 +140,7 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
             className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
           >
             <Unlink size={14} strokeWidth={2} />
-            Disconnect
+            {t('integrations.connect.disconnect')}
           </Button>
         </div>
 
@@ -148,9 +154,9 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
 
         <ConfirmDialog
           open={confirmingDisconnect}
-          title={`Disconnect ${connection.name}?`}
-          description={`FlowVantage will forget your ${connection.name} authorisation. Nothing already imported is deleted, and you can reconnect at any time.`}
-          confirmLabel="Disconnect"
+          title={t('integrations.connect.disconnectTitle', { name: connection.name })}
+          description={t('integrations.connect.disconnectDescription', { name: connection.name })}
+          confirmLabel={t('integrations.connect.disconnect')}
           danger
           loading={disconnect.isPending}
           onCancel={() => setConfirmingDisconnect(false)}
@@ -179,11 +185,10 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
     return (
       <div className="flex flex-col items-start gap-3">
         <p className="text-sm text-slate-500">
-          {connection.name} does not offer a sign-in for other apps, so it is connected with credentials from your{' '}
-          {connection.name} account. The next step walks you through finding them.
+          {t('integrations.connect.apiKeyIntro', { name: connection.name })}
         </p>
         <Button type="button" onClick={() => setCredentialModalOpen(true)}>
-          Connect {connection.name}
+          {t('integrations.connect.connectName', { name: connection.name })}
         </Button>
 
         {credentialModalOpen && (
@@ -200,17 +205,16 @@ export function ConnectPanel({ connection, icon }: ConnectPanelProps) {
   return (
     <div className="flex flex-col items-start gap-3">
       <p className="text-sm text-slate-500">
-        You will be sent to {connection.name} to sign in and approve access, then brought straight back here. We never
-        see your {connection.name} password.
+        {t('integrations.connect.oauthIntro', { name: connection.name })}
       </p>
       <Button type="button" onClick={handleConnect} disabled={startConnection.isPending}>
         {startConnection.isPending ? (
           <>
             <Loader2 size={15} className="animate-spin" />
-            Taking you to {connection.name}…
+            {t('integrations.connect.redirecting', { name: connection.name })}
           </>
         ) : (
-          `Connect ${connection.name}`
+          t('integrations.connect.connectName', { name: connection.name })
         )}
       </Button>
     </div>

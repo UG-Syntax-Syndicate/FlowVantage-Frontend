@@ -13,11 +13,12 @@ import { GoogleCalendarSection } from '../../../components/dashboard/account/Goo
 import { INTEGRATION_PRESENTATION } from '../../../components/dashboard/account/integrationCatalogue'
 import { useConnection } from '../../../hooks/useIntegrationsData'
 import { showToast } from '../../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 const CALLBACK_MESSAGES: Record<string, { variant: 'success' | 'error'; message: string }> = {
-  connected: { variant: 'success', message: 'Connected.' },
-  denied: { variant: 'error', message: 'Not connected — the permission request was declined.' },
-  error: { variant: 'error', message: 'Something went wrong connecting. Please try again.' },
+  connected: { variant: 'success', message: 'integrations.result.connected' },
+  denied: { variant: 'error', message: 'integrations.result.denied' },
+  error: { variant: 'error', message: 'integrations.result.error' },
 }
 
 const LABELS: Record<string, string> = {
@@ -41,6 +42,7 @@ const LABELS: Record<string, string> = {
  * connect panel driven by the backend's provider registry.
  */
 export function IntegrationDetailPage() {
+  const { t } = useTranslation()
   const { provider = '' } = useParams<{ provider: string }>()
   const presentation = INTEGRATION_PRESENTATION[provider]
   const isSelfManaged = provider === 'whatsapp' || provider === 'google_calendar'
@@ -54,7 +56,7 @@ export function IntegrationDetailPage() {
   useEffect(() => {
     if (!callbackStatus) return
     const result = CALLBACK_MESSAGES[callbackStatus]
-    if (result) showToast(result.variant, result.message)
+    if (result) showToast(result.variant, t(result.message))
     // Drop the param so a refresh does not replay the toast.
     const next = new URLSearchParams(searchParams)
     next.delete('connection')
@@ -65,8 +67,8 @@ export function IntegrationDetailPage() {
     return (
       <EmptyState
         icon={Plug}
-        title="No such integration"
-        description="This integration does not exist, or is no longer offered."
+        title={t('integrations.notFound')}
+        description={t('integrations.notFoundDescription')}
       />
     )
   }
@@ -80,14 +82,14 @@ export function IntegrationDetailPage() {
         className="flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800"
       >
         <ArrowLeft size={15} strokeWidth={2} />
-        All integrations
+        {t('integrations.all')}
       </Link>
 
       <div className="flex items-start gap-3.5">
         <IntegrationIcon name={presentation.icon} className="h-12 w-12" />
         <div className="min-w-0">
           <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-500">{presentation.detail}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-500">{t(presentation.detail)}</p>
         </div>
       </div>
 
@@ -113,14 +115,13 @@ export function IntegrationDetailPage() {
               <Alert variant="error">
                 {isError && error instanceof Error
                   ? error.message
-                  : 'This integration could not be loaded.'}
+                  : t('integrations.loadFailed')}
               </Alert>
               <p className="text-sm text-slate-500">
-                If this keeps happening, check that the FlowVantage API is running and up to date — integrations need
-                a server build that includes the connections endpoints.
+                {t('integrations.loadFailedHint')}
               </p>
               <Button type="button" variant="outline" size="sm" onClick={() => refetch()}>
-                Try again
+                {t('common.tryAgain')}
               </Button>
             </div>
           )}
@@ -131,7 +132,7 @@ export function IntegrationDetailPage() {
           does store the authorisation, and the feature it powers is what is
           still to come. Claiming otherwise in either direction would mislead. */}
       {presentation.comingSoon && !isSelfManaged && (
-        <Alert variant="info">{presentation.comingSoon}</Alert>
+        <Alert variant="info">{t(presentation.comingSoon)}</Alert>
       )}
     </div>
   )

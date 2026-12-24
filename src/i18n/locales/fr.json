@@ -38,7 +38,10 @@
     "create": "Créer",
     "viewAll": "Tout voir",
     "comingSoonNamed": "{{name}} arrive bientôt",
-    "copied": "Copié dans le presse-papiers"
+    "copied": "Copié dans le presse-papiers",
+    "confirm": "Confirmer",
+    "copiedShort": "Copié",
+    "updating": "Mise à jour…"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -1010,5 +1013,218 @@
     "disclaimer": "Venon AI peut se tromper. Vérifiez les informations importantes.",
     "intro": "Je suis Venon AI, votre assistant d'espace de travail. Posez-moi des questions sur vos contacts, tâches ou projets.",
     "askPlaceholder": "Demandez à Venon AI ce que vous voulez sur votre espace…"
+  },
+  "twoFactorSetup": {
+    "startFailed": "Impossible de lancer la configuration 2FA. Réessayez.",
+    "codeFailed": "Ce code n'a pas fonctionné. Vérifiez votre application d'authentification et réessayez.",
+    "preparing": "Configuration de votre session sécurisée…",
+    "generating": "Génération de votre clé de configuration…",
+    "onTitle": "L'authentification à deux facteurs est activée",
+    "onBody": "Votre compte exige désormais un code de votre application d'authentification pour vous connecter.",
+    "title": "Configurer une application d'authentification",
+    "description": "À chaque connexion, en plus de votre mot de passe, vous utiliserez une application d'authentification pour générer un code à usage unique.",
+    "step": "Étape {{number}}",
+    "scanTitle": "Scanner le code QR",
+    "scanBody": "Scannez le code QR ci-dessous ou saisissez la clé secrète manuellement dans votre application.",
+    "qrAlt": "Code QR d'authentification à deux facteurs",
+    "cantScan": "Impossible de scanner le code QR ?",
+    "enterSecret": "Saisissez plutôt cette clé :",
+    "copyCode": "Copier le code",
+    "codeTitle": "Obtenir le code de vérification",
+    "codeBody": "Saisissez le code à 6 chiffres affiché dans votre application.",
+    "codeLabel": "Saisissez le code de vérification",
+    "verifyEnable": "Vérifier et activer"
+  },
+  "changeEmail": {
+    "sent": "Un lien de confirmation a été envoyé à {{email}}. Votre e-mail ne changera pas tant que vous n'aurez pas cliqué dessus.",
+    "title": "Adresse e-mail",
+    "current": "E-mail actuel :",
+    "newLabel": "Nouvelle adresse e-mail",
+    "submit": "Mettre à jour l'e-mail"
+  },
+  "changePassword": {
+    "confirmRequired": "Confirmez votre nouveau mot de passe",
+    "noPassword": "Vous vous connectez avec un compte Google ou Microsoft : il n'y a donc pas de mot de passe Flow Vantage à modifier.",
+    "updated": "Votre mot de passe a été mis à jour.",
+    "description": "Choisissez un mot de passe robuste que vous n'utilisez nulle part ailleurs.",
+    "submit": "Mettre à jour le mot de passe"
+  },
+  "reauth": {
+    "title": "Confirmez votre identité",
+    "description": "Pour votre sécurité, confirmez votre identité pour continuer.",
+    "currentPassword": "Mot de passe actuel",
+    "withProvider": "Se réauthentifier avec {{provider}}"
+  },
+  "notificationPrefs": {
+    "assignment": "Attributions de tâches",
+    "assignmentDescription": "M'envoyer un e-mail quand on m'attribue une tâche.",
+    "mention": "Mentions",
+    "mentionDescription": "M'envoyer un e-mail quand on me mentionne dans une note ou un commentaire.",
+    "digest": "Récapitulatif hebdomadaire",
+    "digestDescription": "Un résumé hebdomadaire de l'activité de votre espace.",
+    "product": "Nouveautés du produit",
+    "productDescription": "Des e-mails occasionnels sur les nouvelles fonctionnalités de Flow Vantage.",
+    "saved": "Préférence enregistrée.",
+    "saveFailed": "Impossible de mettre à jour la préférence.",
+    "description": "Choisissez les sujets pour lesquels Flow Vantage vous envoie des e-mails."
+  },
+  "integrations": {
+    "catalogue": {
+      "google": {
+        "summary": "Une seule connexion pour Agenda, Gmail et Drive.",
+        "detail": "Connectez-vous une fois à Google et autorisez Agenda, Gmail et Drive ensemble. Google délivre une seule autorisation : inutile de vous connecter trois fois au même compte — la connexion ici active les trois."
+      },
+      "whatsapp": {
+        "summary": "Recevez les notifications de tâches et de projets sur votre téléphone.",
+        "detail": "Vérifiez un numéro de téléphone une fois, puis choisissez les événements de projet qui méritent un message. Un projet peut aussi être lié à une discussion de groupe."
+      },
+      "google_calendar": {
+        "summary": "Synchronisation bidirectionnelle entre les événements FlowVantage et Google Agenda.",
+        "detail": "Les événements créés ici sont envoyés vers Google, et les modifications faites dans Google sont récupérées lors de la synchronisation. Vos événements Google existants apparaissent dans l'agenda FlowVantage."
+      },
+      "gmail": {
+        "summary": "Envoyez et recevez les e-mails de projet depuis votre compte Gmail.",
+        "detail": "La connexion permet à FlowVantage d'envoyer des e-mails en votre nom et de lire les réponses : un message rédigé ici part vraiment de votre boîte au lieu d'être enregistré comme brouillon.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. L'envoi via celle-ci arrivera avec le travail sur la messagerie - d'ici là, l'éditeur enregistre dans les Brouillons."
+      },
+      "outlook": {
+        "summary": "La même connexion de messagerie pour Microsoft 365 et Outlook.com.",
+        "detail": "La connexion permet à FlowVantage d'envoyer des e-mails en votre nom et de lire les réponses via Microsoft Graph, pour les comptes Microsoft 365 comme Outlook.com.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. L'envoi via celle-ci arrivera avec le travail sur la messagerie - d'ici là, l'éditeur enregistre dans les Brouillons."
+      },
+      "slack": {
+        "summary": "Publiez l'activité des projets dans un canal Slack.",
+        "detail": "Les mêmes notifications que WhatsApp, publiées dans un canal - pratique quand l'équipe vit déjà dans Slack.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. Le choix du canal de publication arrivera avec le travail sur l'envoi vers Slack."
+      },
+      "google_drive": {
+        "summary": "Joignez des fichiers directement depuis Drive au lieu de les réimporter.",
+        "detail": "Choisissez un fichier dans votre Drive lorsque vous joignez un document à un projet, plutôt que de le télécharger puis le réimporter.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. Le sélecteur de fichiers arrivera avec le travail sur les pièces jointes Drive."
+      },
+      "dropbox": {
+        "summary": "Le même sélecteur de fichiers pour les équipes qui stockent leurs documents dans Dropbox.",
+        "detail": "Choisissez un fichier dans Dropbox lorsque vous joignez un document à un projet, plutôt que de le télécharger puis le réimporter.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. Le sélecteur de fichiers arrivera avec le travail sur les pièces jointes Dropbox."
+      },
+      "zoom": {
+        "summary": "Générez un lien de réunion lorsque vous planifiez un événement.",
+        "detail": "Planifier un événement peut créer la réunion Zoom en même temps, pour que le lien soit présent dès le départ.",
+        "comingSoon": "La connexion enregistre l'autorisation dès maintenant. La génération de liens sur les événements arrivera avec le travail sur les réunions Zoom."
+      },
+      "yuki": {
+        "summary": "Envoyez factures et écritures comptables vers la comptabilité Yuki.",
+        "detail": "Yuki ne propose pas de connexion pour les applications tierces : la liaison se fait donc avec une clé API issue de votre administration Yuki. La clé est chiffrée avant d'être stockée.",
+        "comingSoon": "Vos identifiants sont enregistrés dès maintenant. L'envoi de factures et la lecture des comptes arriveront avec le travail sur la comptabilité."
+      },
+      "perfectview": {
+        "summary": "Synchronisez contacts et entreprises avec PerfectView CRM Online.",
+        "detail": "PerfectView s'authentifie par clé API plutôt que par connexion : la liaison se fait donc avec des identifiants de votre compte PerfectView. Ils sont chiffrés avant d'être stockés.",
+        "comingSoon": "Vos identifiants sont enregistrés dès maintenant. La synchronisation bidirectionnelle des contacts arrivera avec le travail sur le CRM."
+      }
+    },
+    "state": {
+      "connected": "Connecté",
+      "unavailable": "Indisponible sur ce serveur",
+      "notConnected": "Non connecté"
+    },
+    "intro": "Connectez les outils que vous utilisez déjà. Choisissez-en un pour le configurer —",
+    "checking": "vérification des connexions…",
+    "connectedCount": "{{count}} connecté(s).",
+    "result": {
+      "connected": "Connecté.",
+      "denied": "Non connecté — la demande d'autorisation a été refusée.",
+      "error": "Une erreur s'est produite lors de la connexion. Réessayez."
+    },
+    "notFound": "Intégration introuvable",
+    "notFoundDescription": "Cette intégration n'existe pas ou n'est plus proposée.",
+    "all": "Toutes les intégrations",
+    "loadFailed": "Impossible de charger cette intégration.",
+    "loadFailedHint": "Si cela persiste, vérifiez que l'API FlowVantage fonctionne et est à jour — les intégrations nécessitent une version du serveur incluant les endpoints de connexion.",
+    "capabilities": {
+      "title": "Ce que permet cette connexion",
+      "messages": {
+        "read": "Lire les messages récents",
+        "write": "Envoyer des messages"
+      },
+      "channels": {
+        "read": "Lister les canaux",
+        "write": "Créer des canaux"
+      },
+      "files": {
+        "read": "Lister les fichiers",
+        "write": "Importer des fichiers"
+      },
+      "meetings": {
+        "read": "Lister les réunions à venir",
+        "write": "Créer des réunions"
+      },
+      "contacts": {
+        "read": "Lire les contacts",
+        "write": "Créer et mettre à jour des contacts"
+      },
+      "administrations": {
+        "read": "Lister les administrations",
+        "write": "Créer des administrations"
+      },
+      "glAccounts": {
+        "read": "Lire le plan comptable",
+        "write": "Écrire des comptes"
+      },
+      "salesInvoices": {
+        "read": "Lire les factures de vente",
+        "write": "Envoyer des factures de vente"
+      },
+      "genericRead": "Lire {{resource}}",
+      "genericWrite": "Écrire {{resource}}"
+    },
+    "connect": {
+      "startFailed": "Impossible de lancer la connexion à {{name}}",
+      "disconnected": "{{name}} déconnecté",
+      "disconnectFailed": "Impossible de déconnecter {{name}}",
+      "throughAccount": "Connecté via votre compte {{source}}.",
+      "throughAccountLabel": "Connecté via votre compte {{source}} ({{label}}).",
+      "partOf": "{{name}} fait partie de votre compte {{source}}. Connecter {{source}} une seule fois couvre Agenda, Gmail et Drive.",
+      "manage": "Gérer ou déconnecter {{name}}",
+      "connectName": "Connecter {{name}}",
+      "connectedAs": "Connecté en tant que {{label}}.",
+      "reconnect": "Reconnecter",
+      "updateCredentials": "Mettre à jour les identifiants",
+      "disconnect": "Déconnecter",
+      "disconnectTitle": "Déconnecter {{name}} ?",
+      "disconnectDescription": "FlowVantage oubliera votre autorisation {{name}}. Rien de ce qui a déjà été importé n'est supprimé, et vous pouvez vous reconnecter à tout moment.",
+      "apiKeyIntro": "{{name}} ne propose pas de connexion pour d'autres applications : la liaison se fait avec des identifiants de votre compte {{name}}. L'étape suivante vous aide à les trouver.",
+      "oauthIntro": "Vous serez redirigé vers {{name}} pour vous connecter et autoriser l'accès, puis ramené ici. Nous ne voyons jamais votre mot de passe {{name}}.",
+      "redirecting": "Redirection vers {{name}}…",
+      "connected": "{{name}} connecté",
+      "credentialsFailed": "Impossible d'enregistrer ces identifiants",
+      "credentialsNote": "Ils sont chiffrés avant d'être stockés et ne sont plus jamais affichés. Vous pouvez vous déconnecter à tout moment, ce qui les supprime.",
+      "connecting": "Connexion…"
+    },
+    "setup": {
+      "copy": "Copier {{label}}",
+      "intro": "{{name}} n'est pas encore disponible sur ce serveur — il faut des identifiants d'application {{name}} avant que quiconque puisse se connecter. Voici comment les créer.",
+      "open": "Ouvrir {{console}}",
+      "enableFirst": "À activer d'abord :",
+      "values": "Valeurs pour ce serveur",
+      "redirectUri": "URI de redirection autorisée — collez-la dans la console du fournisseur",
+      "envVars": "Variables d'environnement à définir sur l'API, puis redémarrez-la",
+      "scopes": "Portées demandées"
+    }
+  },
+  "roles": {
+    "workspace": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "member": "Membre",
+      "guest": "Invité"
+    }
+  },
+  "workspaceSettings": {
+    "current": "Espace actuel",
+    "guestNote": "{{subtitle}} — vous ne voyez que les projets auxquels vous avez été invité.",
+    "own": "Votre propre espace.",
+    "orgRole": "Organisation · votre rôle : {{role}}",
+    "all": "Tous vos espaces"
   }
 }

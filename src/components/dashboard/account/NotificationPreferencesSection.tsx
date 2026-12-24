@@ -4,31 +4,33 @@ import { logAuditEvent } from '../../../lib/auditLog'
 import { showToast } from '../../../lib/toast'
 import { useAuth } from '../../../hooks/useAuth'
 import type { NotificationPreferences } from '../../../types/user'
+import { useTranslation } from 'react-i18next'
 
 const TOGGLES: { key: keyof NotificationPreferences; label: string; description: string }[] = [
   {
     key: 'emailOnAssignment',
-    label: 'Task assignments',
-    description: 'Email me when I’m assigned to a task.',
+    label: 'notificationPrefs.assignment',
+    description: 'notificationPrefs.assignmentDescription',
   },
   {
     key: 'emailOnMention',
-    label: 'Mentions',
-    description: 'Email me when I’m mentioned in a note or comment.',
+    label: 'notificationPrefs.mention',
+    description: 'notificationPrefs.mentionDescription',
   },
   {
     key: 'weeklyDigest',
-    label: 'Weekly digest',
-    description: 'A weekly summary of activity across your workspace.',
+    label: 'notificationPrefs.digest',
+    description: 'notificationPrefs.digestDescription',
   },
   {
     key: 'productUpdates',
-    label: 'Product updates',
-    description: 'Occasional emails about new Flow Vantage features.',
+    label: 'notificationPrefs.product',
+    description: 'notificationPrefs.productDescription',
   },
 ]
 
 export function NotificationPreferencesSection() {
+  const { t } = useTranslation()
   const { currentUser, userProfile, backendSessionToken, refreshUserProfile } = useAuth()
   const [savingKey, setSavingKey] = useState<string | null>(null)
 
@@ -39,9 +41,9 @@ export function NotificationPreferencesSection() {
       await updateBackendProfile(backendSessionToken, { notificationPreferences: { [key]: value } })
       await refreshUserProfile()
       await logAuditEvent(currentUser.uid, 'notification_preferences_updated', { key, value })
-      showToast('success', 'Preference saved.')
+      showToast('success', t('notificationPrefs.saved'))
     } catch {
-      showToast('error', 'Could not update preference.')
+      showToast('error', t('notificationPrefs.saveFailed'))
     } finally {
       setSavingKey(null)
     }
@@ -50,8 +52,8 @@ export function NotificationPreferencesSection() {
   return (
     <section className="space-y-4 border-b border-slate-100 py-8">
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Notifications</h2>
-        <p className="text-sm text-slate-500">Choose what Flow Vantage emails you about.</p>
+        <h2 className="text-base font-semibold text-slate-900">{t('notifications.title')}</h2>
+        <p className="text-sm text-slate-500">{t('notificationPrefs.description')}</p>
       </div>
 
       <div className="max-w-md space-y-3">
@@ -63,8 +65,8 @@ export function NotificationPreferencesSection() {
               className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-slate-100 px-4 py-3"
             >
               <div>
-                <p className="text-sm font-medium text-slate-800">{toggle.label}</p>
-                <p className="text-xs text-slate-500">{toggle.description}</p>
+                <p className="text-sm font-medium text-slate-800">{t(toggle.label)}</p>
+                <p className="text-xs text-slate-500">{t(toggle.description)}</p>
               </div>
               <input
                 type="checkbox"

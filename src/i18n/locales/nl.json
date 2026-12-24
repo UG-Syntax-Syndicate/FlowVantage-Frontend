@@ -38,7 +38,10 @@
     "create": "Aanmaken",
     "viewAll": "Alles bekijken",
     "comingSoonNamed": "{{name}} komt binnenkort",
-    "copied": "Gekopieerd naar klembord"
+    "copied": "Gekopieerd naar klembord",
+    "confirm": "Bevestigen",
+    "copiedShort": "Gekopieerd",
+    "updating": "Bijwerken…"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -1010,5 +1013,218 @@
     "disclaimer": "Venon AI kan fouten maken. Controleer belangrijke informatie.",
     "intro": "Ik ben Venon AI, je werkruimte-assistent. Vraag me naar je contacten, taken of projecten.",
     "askPlaceholder": "Vraag Venon AI alles over je werkruimte…"
+  },
+  "twoFactorSetup": {
+    "startFailed": "Kan het instellen van 2FA niet starten. Probeer het opnieuw.",
+    "codeFailed": "Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.",
+    "preparing": "Je beveiligde sessie wordt ingesteld…",
+    "generating": "Je instelsleutel wordt gegenereerd…",
+    "onTitle": "Tweestapsverificatie staat aan",
+    "onBody": "Je account vraagt nu om een code uit je authenticator-app bij het inloggen.",
+    "title": "Authenticator-app instellen",
+    "description": "Bij elke aanmelding gebruik je naast je wachtwoord een authenticator-app om een eenmalige code te maken.",
+    "step": "Stap {{number}}",
+    "scanTitle": "QR-code scannen",
+    "scanBody": "Scan de QR-code hieronder of voer de geheime sleutel handmatig in je authenticator-app in.",
+    "qrAlt": "QR-code voor tweestapsverificatie",
+    "cantScan": "Kun je de QR-code niet scannen?",
+    "enterSecret": "Voer in plaats daarvan deze sleutel in:",
+    "copyCode": "Code kopiëren",
+    "codeTitle": "Verificatiecode ophalen",
+    "codeBody": "Voer de 6-cijferige code uit je authenticator-app in.",
+    "codeLabel": "Voer verificatiecode in",
+    "verifyEnable": "Verifiëren en inschakelen"
+  },
+  "changeEmail": {
+    "sent": "Er is een bevestigingslink gestuurd naar {{email}}. Je e-mailadres verandert pas als je erop klikt.",
+    "title": "E-mailadres",
+    "current": "Huidig e-mailadres:",
+    "newLabel": "Nieuw e-mailadres",
+    "submit": "E-mailadres bijwerken"
+  },
+  "changePassword": {
+    "confirmRequired": "Bevestig je nieuwe wachtwoord",
+    "noPassword": "Je logt in met een Google- of Microsoft-account, dus er is geen Flow Vantage-wachtwoord om te wijzigen.",
+    "updated": "Je wachtwoord is bijgewerkt.",
+    "description": "Kies een sterk wachtwoord dat je nergens anders gebruikt.",
+    "submit": "Wachtwoord bijwerken"
+  },
+  "reauth": {
+    "title": "Bevestig dat jij het bent",
+    "description": "Bevestig voor je veiligheid je identiteit om door te gaan.",
+    "currentPassword": "Huidig wachtwoord",
+    "withProvider": "Opnieuw verifiëren met {{provider}}"
+  },
+  "notificationPrefs": {
+    "assignment": "Taaktoewijzingen",
+    "assignmentDescription": "Mail me als ik aan een taak word toegewezen.",
+    "mention": "Vermeldingen",
+    "mentionDescription": "Mail me als ik word genoemd in een notitie of reactie.",
+    "digest": "Wekelijks overzicht",
+    "digestDescription": "Een wekelijkse samenvatting van de activiteit in je werkruimte.",
+    "product": "Productupdates",
+    "productDescription": "Af en toe e-mails over nieuwe functies van Flow Vantage.",
+    "saved": "Voorkeur opgeslagen.",
+    "saveFailed": "Kan voorkeur niet bijwerken.",
+    "description": "Kies waarover Flow Vantage je mailt."
+  },
+  "integrations": {
+    "catalogue": {
+      "google": {
+        "summary": "Eén aanmelding voor Agenda, Gmail en Drive.",
+        "detail": "Meld je één keer aan bij Google en keur Agenda, Gmail en Drive samen goed. Google geeft één autorisatie uit, dus je hoeft niet drie keer in te loggen op hetzelfde account — hier verbinden schakelt ze alle drie in."
+      },
+      "whatsapp": {
+        "summary": "Ontvang taak- en projectmeldingen op je telefoon.",
+        "detail": "Verifieer één keer een telefoonnummer en kies welke projectgebeurtenissen een bericht waard zijn. Een project kan ook aan een groepschat worden gekoppeld."
+      },
+      "google_calendar": {
+        "summary": "Synchronisatie in twee richtingen tussen FlowVantage-afspraken en Google Agenda.",
+        "detail": "Afspraken die je hier maakt worden naar Google gestuurd, en wijzigingen in Google worden opgehaald als je synchroniseert. Je bestaande Google-afspraken verschijnen in de FlowVantage-agenda."
+      },
+      "gmail": {
+        "summary": "Verstuur en ontvang projectmail vanuit je Gmail-account.",
+        "detail": "Na het verbinden kan FlowVantage mail versturen namens jou en antwoorden lezen, zodat een bericht dat je hier opstelt echt je mailbox verlaat in plaats van als concept te worden opgeslagen.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Versturen via deze verbinding komt met het mailboxwerk - tot dan slaat de editor nog op in Concepten."
+      },
+      "outlook": {
+        "summary": "Dezelfde mailboxverbinding voor Microsoft 365 en Outlook.com.",
+        "detail": "Na het verbinden kan FlowVantage via Microsoft Graph mail versturen namens jou en antwoorden lezen, voor zowel Microsoft 365- als Outlook.com-accounts.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Versturen via deze verbinding komt met het mailboxwerk - tot dan slaat de editor nog op in Concepten."
+      },
+      "slack": {
+        "summary": "Plaats projectactiviteit in een Slack-kanaal.",
+        "detail": "Dezelfde meldingen die WhatsApp kan bezorgen, maar dan in een kanaal - handig als het team al in Slack leeft.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Een kanaal kiezen om in te posten komt met het Slack-bezorgwerk."
+      },
+      "google_drive": {
+        "summary": "Voeg bestanden direct uit Drive toe in plaats van ze opnieuw te uploaden.",
+        "detail": "Kies een bestand uit je Drive bij het toevoegen aan een project, in plaats van het te downloaden en opnieuw te uploaden.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. De bestandskiezer komt met het Drive-bijlagewerk."
+      },
+      "dropbox": {
+        "summary": "Dezelfde bestandskiezer voor teams die documenten in Dropbox bewaren.",
+        "detail": "Kies een bestand uit Dropbox bij het toevoegen aan een project, in plaats van het te downloaden en opnieuw te uploaden.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. De bestandskiezer komt met het Dropbox-bijlagewerk."
+      },
+      "zoom": {
+        "summary": "Maak een vergaderlink aan als je een afspraak plant.",
+        "detail": "Bij het plannen van een agenda-afspraak kan tegelijk de Zoom-vergadering worden aangemaakt, zodat de deelnamelink er vanaf het begin bij staat.",
+        "comingSoon": "Verbinden slaat de autorisatie nu op. Links genereren bij afspraken komt met het Zoom-vergaderwerk."
+      },
+      "yuki": {
+        "summary": "Stuur facturen en journaalposten naar de Yuki-boekhouding.",
+        "detail": "Yuki heeft geen aanmeldflow voor externe apps, dus dit wordt verbonden met een API-sleutel uit je Yuki-administratie. De sleutel wordt versleuteld voordat hij wordt opgeslagen.",
+        "comingSoon": "Je gegevens worden nu opgeslagen. Facturen versturen en grootboekrekeningen lezen komt met het boekhoudwerk."
+      },
+      "perfectview": {
+        "summary": "Synchroniseer contacten en bedrijven met PerfectView CRM Online.",
+        "detail": "PerfectView werkt met een API-sleutel in plaats van een aanmelding, dus het wordt verbonden met gegevens uit je PerfectView-account. Ze worden versleuteld voordat ze worden opgeslagen.",
+        "comingSoon": "Je gegevens worden nu opgeslagen. Contacten in twee richtingen synchroniseren komt met het CRM-werk."
+      }
+    },
+    "state": {
+      "connected": "Verbonden",
+      "unavailable": "Niet beschikbaar op deze server",
+      "notConnected": "Niet verbonden"
+    },
+    "intro": "Verbind de tools die je al gebruikt. Kies er een om in te stellen —",
+    "checking": "controleren wat er verbonden is…",
+    "connectedCount": "{{count}} verbonden.",
+    "result": {
+      "connected": "Verbonden.",
+      "denied": "Niet verbonden — het toestemmingsverzoek is geweigerd.",
+      "error": "Er ging iets mis bij het verbinden. Probeer het opnieuw."
+    },
+    "notFound": "Deze integratie bestaat niet",
+    "notFoundDescription": "Deze integratie bestaat niet of wordt niet meer aangeboden.",
+    "all": "Alle integraties",
+    "loadFailed": "Deze integratie kon niet worden geladen.",
+    "loadFailedHint": "Blijft dit gebeuren, controleer dan of de FlowVantage-API draait en up-to-date is — integraties vereisen een serverversie met de connections-endpoints.",
+    "capabilities": {
+      "title": "Wat deze verbinding toestaat",
+      "messages": {
+        "read": "Recente berichten lezen",
+        "write": "Berichten versturen"
+      },
+      "channels": {
+        "read": "Kanalen weergeven",
+        "write": "Kanalen aanmaken"
+      },
+      "files": {
+        "read": "Bestanden weergeven",
+        "write": "Bestanden uploaden"
+      },
+      "meetings": {
+        "read": "Komende vergaderingen weergeven",
+        "write": "Vergaderingen aanmaken"
+      },
+      "contacts": {
+        "read": "Contacten lezen",
+        "write": "Contacten aanmaken en bijwerken"
+      },
+      "administrations": {
+        "read": "Administraties weergeven",
+        "write": "Administraties aanmaken"
+      },
+      "glAccounts": {
+        "read": "Rekeningschema lezen",
+        "write": "Grootboekrekeningen schrijven"
+      },
+      "salesInvoices": {
+        "read": "Verkoopfacturen lezen",
+        "write": "Verkoopfacturen versturen"
+      },
+      "genericRead": "{{resource}} lezen",
+      "genericWrite": "{{resource}} schrijven"
+    },
+    "connect": {
+      "startFailed": "Kan het aanmelden bij {{name}} niet starten",
+      "disconnected": "{{name}} ontkoppeld",
+      "disconnectFailed": "Kan {{name}} niet ontkoppelen",
+      "throughAccount": "Verbonden via je {{source}}-account.",
+      "throughAccountLabel": "Verbonden via je {{source}}-account ({{label}}).",
+      "partOf": "{{name}} hoort bij je {{source}}-account. {{source}} één keer verbinden dekt Agenda, Gmail en Drive samen.",
+      "manage": "{{name}} beheren of ontkoppelen",
+      "connectName": "{{name}} verbinden",
+      "connectedAs": "Verbonden als {{label}}.",
+      "reconnect": "Opnieuw verbinden",
+      "updateCredentials": "Gegevens bijwerken",
+      "disconnect": "Ontkoppelen",
+      "disconnectTitle": "{{name}} ontkoppelen?",
+      "disconnectDescription": "FlowVantage vergeet je {{name}}-autorisatie. Wat al geïmporteerd is, wordt niet verwijderd, en je kunt altijd opnieuw verbinden.",
+      "apiKeyIntro": "{{name}} biedt geen aanmelding voor andere apps, dus het wordt verbonden met gegevens uit je {{name}}-account. De volgende stap helpt je ze te vinden.",
+      "oauthIntro": "Je wordt naar {{name}} gestuurd om in te loggen en toegang te geven, en daarna direct teruggebracht. We zien je {{name}}-wachtwoord nooit.",
+      "redirecting": "Je wordt naar {{name}} gebracht…",
+      "connected": "{{name}} verbonden",
+      "credentialsFailed": "Kan deze gegevens niet opslaan",
+      "credentialsNote": "Deze worden versleuteld voordat ze worden opgeslagen en worden nooit meer getoond. Je kunt altijd ontkoppelen, waardoor ze worden verwijderd.",
+      "connecting": "Verbinden…"
+    },
+    "setup": {
+      "copy": "{{label}} kopiëren",
+      "intro": "{{name}} is nog niet beschikbaar op deze server — er zijn eerst {{name}}-appgegevens nodig voordat iemand kan verbinden. Zo maak je ze aan.",
+      "open": "{{console}} openen",
+      "enableFirst": "Eerst inschakelen:",
+      "values": "Waarden voor deze server",
+      "redirectUri": "Geautoriseerde redirect-URI — plak deze in de console van de leverancier",
+      "envVars": "Omgevingsvariabelen om op de API in te stellen, en daarna herstarten",
+      "scopes": "Gevraagde scopes"
+    }
+  },
+  "roles": {
+    "workspace": {
+      "owner": "Eigenaar",
+      "admin": "Beheerder",
+      "member": "Lid",
+      "guest": "Gast"
+    }
+  },
+  "workspaceSettings": {
+    "current": "Huidige werkruimte",
+    "guestNote": "{{subtitle}} — je ziet alleen de projecten waarvoor je bent uitgenodigd.",
+    "own": "Je eigen werkruimte.",
+    "orgRole": "Organisatie · je rol is {{role}}",
+    "all": "Al je werkruimtes"
   }
 }

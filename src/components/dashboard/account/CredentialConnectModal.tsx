@@ -10,6 +10,7 @@ import { useSaveConnectionCredentials } from '../../../hooks/useIntegrationsData
 import type { IntegrationConnection } from '../../../types/integrations'
 import type { IntegrationIconName } from './IntegrationIcon'
 import { showToast } from '../../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 interface CredentialConnectModalProps {
   connection: IntegrationConnection
@@ -26,6 +27,7 @@ interface CredentialConnectModalProps {
  * credentials behind a menu most users have never opened.
  */
 export function CredentialConnectModal({ connection, icon, onClose }: CredentialConnectModalProps) {
+  const { t } = useTranslation()
   const saveCredentials = useSaveConnectionCredentials(connection.id)
   const guide = CREDENTIAL_GUIDES[connection.id]
   const [values, setValues] = useState<Record<string, string>>({})
@@ -39,11 +41,11 @@ export function CredentialConnectModal({ connection, icon, onClose }: Credential
     setError(null)
     try {
       await saveCredentials.mutateAsync(values)
-      showToast('success', `${connection.name} connected`)
+      showToast('success', t('integrations.connect.connected', { name: connection.name }))
       onClose()
     } catch (caught) {
       // The server names the field that is wrong, which beats a generic toast.
-      setError(caught instanceof Error ? caught.message : 'Could not save these credentials')
+      setError(caught instanceof Error ? caught.message : t('integrations.connect.credentialsFailed'))
     }
   }
 
@@ -53,7 +55,7 @@ export function CredentialConnectModal({ connection, icon, onClose }: Credential
         <DialogHeader>
           <div className="flex items-center gap-3">
             <IntegrationIcon name={icon} />
-            <DialogTitle>Connect {connection.name}</DialogTitle>
+            <DialogTitle>{t('integrations.connect.connectName', { name: connection.name })}</DialogTitle>
           </div>
         </DialogHeader>
 
@@ -117,22 +119,23 @@ export function CredentialConnectModal({ connection, icon, onClose }: Credential
             ))}
 
             <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-500">
-              These are encrypted before they are stored, and are never shown again. You can disconnect at any time,
-              which deletes them.
+              {t('integrations.connect.credentialsNote')}
             </p>
 
             {error && <p className="text-sm text-rose-600">{error}</p>}
 
             <div className="mt-auto flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={onClose}>
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 type="submit"
                 loading={saveCredentials.isPending}
                 disabled={!allFilled || saveCredentials.isPending}
               >
-                {saveCredentials.isPending ? 'Connecting…' : `Connect ${connection.name}`}
+                {saveCredentials.isPending
+                  ? t('integrations.connect.connecting')
+                  : t('integrations.connect.connectName', { name: connection.name })}
               </Button>
             </div>
           </form>

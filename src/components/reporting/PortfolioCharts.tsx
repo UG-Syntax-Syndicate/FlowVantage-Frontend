@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Bar,
   BarChart,
@@ -60,6 +61,8 @@ interface PortfolioChartsProps {
 }
 
 export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsProps) {
+  const { t } = useTranslation()
+
   const statusBreakdown = useMemo(() => {
     const counts = new Map<ProjectStatus, number>()
     for (const project of projects) {
@@ -67,10 +70,12 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
     }
     return [...counts.entries()].map(([status, value]) => ({
       status,
-      name: PROJECT_STATUS_META[status].label,
+      name: t(`reporting.projectsByStatus.statuses.${status}`, {
+        defaultValue: PROJECT_STATUS_META[status].label,
+      }),
       value,
     }))
-  }, [projects])
+  }, [projects, t])
 
   const completionByProject = useMemo(() => {
     const byProject = new Map<string, { done: number; open: number; overdue: number }>()
@@ -114,21 +119,27 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
       }
     }
 
+    const unknownLabel = t('reporting.openWorkload.unknownAssignee')
+    const unassignedLabel = t('reporting.openWorkload.unassigned')
+
     const rows = [...counts.entries()]
-      .map(([id, open]) => ({ name: nameById.get(id) ?? 'Unknown', open }))
+      .map(([id, open]) => ({ name: nameById.get(id) ?? unknownLabel, open }))
       .sort((a, b) => b.open - a.open)
       .slice(0, 10)
 
-    if (unassigned > 0) rows.push({ name: 'Unassigned', open: unassigned })
+    if (unassigned > 0) rows.push({ name: unassignedLabel, open: unassigned })
     return rows
-  }, [members, tasks])
+  }, [members, tasks, t])
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-4">
-        <Panel title="Projects by status" subtitle="Across the active workspace.">
+        <Panel
+          title={t('reporting.projectsByStatus.title')}
+          subtitle={t('reporting.projectsByStatus.subtitle')}
+        >
           {statusBreakdown.length === 0 ? (
-            <EmptyPanel message="No projects yet." />
+            <EmptyPanel message={t('reporting.projectsByStatus.empty')} />
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -144,9 +155,12 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
           )}
         </Panel>
 
-        <Panel title="Open workload by assignee" subtitle="Tasks not yet done. A shared task counts for everyone on it.">
+        <Panel
+          title={t('reporting.openWorkload.title')}
+          subtitle={t('reporting.openWorkload.subtitle')}
+        >
           {workload.length === 0 ? (
-            <EmptyPanel message="Nothing outstanding." />
+            <EmptyPanel message={t('reporting.openWorkload.empty')} />
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={workload} layout="vertical" margin={{ left: 8, right: 16 }}>
@@ -154,7 +168,12 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
                 <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#94a3b8' }} />
                 <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11, fill: '#64748b' }} />
                 <Tooltip />
-                <Bar dataKey="open" name="Open tasks" fill="#ec721d" radius={[0, 6, 6, 0]} />
+                <Bar
+                  dataKey="open"
+                  name={t('reporting.openWorkload.openTasks')}
+                  fill="#ec721d"
+                  radius={[0, 6, 6, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -162,11 +181,11 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
       </div>
 
       <Panel
-        title="Task completion by project"
-        subtitle="The eight busiest projects. Overdue is split out of open, since it is the half that needs attention."
+        title={t('reporting.taskCompletion.title')}
+        subtitle={t('reporting.taskCompletion.subtitle')}
       >
         {completionByProject.length === 0 ? (
-          <EmptyPanel message="No tasks yet." />
+          <EmptyPanel message={t('reporting.taskCompletion.empty')} />
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={completionByProject} margin={{ left: 0, right: 16 }}>
@@ -175,9 +194,15 @@ export function PortfolioCharts({ projects, tasks, members }: PortfolioChartsPro
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#94a3b8' }} />
               <Tooltip />
               <Legend verticalAlign="top" align="right" iconType="circle" iconSize={8} />
-              <Bar dataKey="done" name="Done" stackId="tasks" fill="#10b981" />
-              <Bar dataKey="open" name="Open" stackId="tasks" fill="#38bdf8" />
-              <Bar dataKey="overdue" name="Overdue" stackId="tasks" fill="#f43f5e" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="done" name={t('reporting.taskCompletion.done')} stackId="tasks" fill="#10b981" />
+              <Bar dataKey="open" name={t('reporting.taskCompletion.open')} stackId="tasks" fill="#38bdf8" />
+              <Bar
+                dataKey="overdue"
+                name={t('reporting.taskCompletion.overdue')}
+                stackId="tasks"
+                fill="#f43f5e"
+                radius={[6, 6, 0, 0]}
+              />
             </BarChart>
           </ResponsiveContainer>
         )}

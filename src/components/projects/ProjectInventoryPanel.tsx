@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Package, PackageCheck, PackageX, Plus } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
@@ -26,6 +27,7 @@ interface ProjectInventoryPanelProps {
  * appearing to have spent money it has only earmarked.
  */
 export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps) {
+  const { t } = useTranslation()
   const { data: allocations = [], isLoading: allocationsLoading } = useProjectAllocations(projectId)
   const { data: consumption = [], isLoading: consumptionLoading } = useProjectConsumption(projectId)
   const { data: items = [] } = useInventoryItems()
@@ -41,18 +43,24 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
   async function consume(allocationId: string, label: string) {
     try {
       await consumeAllocation.mutateAsync(allocationId)
-      showToast('success', `${label} issued to this project`)
+      showToast('success', t('projectInventory.issuedToast', { label }))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not issue this stock')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('projectInventory.issueErrorToast'),
+      )
     }
   }
 
   async function release(allocationId: string, label: string) {
     try {
       await releaseAllocation.mutateAsync(allocationId)
-      showToast('success', `${label} released back to stock`)
+      showToast('success', t('projectInventory.releasedToast', { label }))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not release this reservation')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('projectInventory.releaseErrorToast'),
+      )
     }
   }
 
@@ -60,16 +68,18 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">Materials</h3>
+          <h3 className="text-sm font-semibold text-slate-900">{t('projectInventory.heading')}</h3>
           <p className="text-xs text-slate-400">
             {consumption.length > 0
-              ? `${formatMoneyMinor(totalCostMinor, currency)} consumed so far`
-              : 'Nothing consumed yet.'}
+              ? t('projectInventory.consumedSummary', {
+                  amount: formatMoneyMinor(totalCostMinor, currency),
+                })
+              : t('projectInventory.nothingConsumedYet')}
           </p>
         </div>
         <Button type="button" size="sm" variant="outline" onClick={() => setReserving(true)}>
           <Plus size={14} strokeWidth={2} />
-          Reserve stock
+          {t('projectInventory.reserveStock')}
         </Button>
       </div>
 
@@ -82,12 +92,13 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
         <>
           <section className="flex flex-col gap-2">
             <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
-              Reserved {reserved.length > 0 && <span className="font-normal normal-case">({reserved.length})</span>}
+              {t('projectInventory.reservedHeading')}{' '}
+              {reserved.length > 0 && <span className="font-normal normal-case">({reserved.length})</span>}
             </p>
 
             {reserved.length === 0 ? (
               <p className="rounded-xl border border-dashed border-line px-4 py-5 text-center text-sm text-slate-400">
-                Nothing reserved. Reserving earmarks stock so another project cannot plan to use the same of it.
+                {t('projectInventory.reservedEmpty')}
               </p>
             ) : (
               <ul className="flex flex-col gap-2">
@@ -118,7 +129,7 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
                           onClick={() => consume(allocation.id, label)}
                         >
                           <PackageCheck size={13} strokeWidth={2} />
-                          Issue
+                          {t('projectInventory.issue')}
                         </Button>
                         <Button
                           type="button"
@@ -128,7 +139,7 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
                           onClick={() => release(allocation.id, label)}
                         >
                           <PackageX size={13} strokeWidth={2} />
-                          Release
+                          {t('projectInventory.release')}
                         </Button>
                       </div>
                     </li>
@@ -139,21 +150,22 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
           </section>
 
           <section className="flex flex-col gap-2">
-            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Consumed</p>
+            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+              {t('projectInventory.consumedHeading')}
+            </p>
 
             {consumption.length === 0 ? (
               <p className="rounded-xl border border-dashed border-line px-4 py-5 text-center text-sm text-slate-400">
-                Issue a reservation, or record an issue movement against this project, and it appears here — and in the
-                project report.
+                {t('projectInventory.consumedEmpty')}
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[420px] text-sm">
                   <thead>
                     <tr className="border-b border-line text-left text-xs text-slate-400">
-                      <th className="py-2 font-medium">Item</th>
-                      <th className="py-2 text-right font-medium">Quantity</th>
-                      <th className="py-2 text-right font-medium">Cost</th>
+                      <th className="py-2 font-medium">{t('projectInventory.columns.item')}</th>
+                      <th className="py-2 text-right font-medium">{t('projectInventory.columns.quantity')}</th>
+                      <th className="py-2 text-right font-medium">{t('projectInventory.columns.cost')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -175,7 +187,7 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
                   <tfoot>
                     <tr>
                       <td className="pt-2 text-xs text-slate-400" colSpan={2}>
-                        Valued at the cost recorded on each movement, not today's price.
+                        {t('projectInventory.valuationNote')}
                       </td>
                       <td className="pt-2 text-right text-sm font-semibold text-slate-900">
                         {formatMoneyMinor(totalCostMinor, currency)}

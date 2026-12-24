@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, FolderPlus, Trash2 } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { FolderCard } from '../../components/projects/FolderCard'
@@ -20,6 +21,7 @@ import { staggerDelay } from '../../lib/motion'
 import { CardGridSkeleton } from '../../components/common/skeletons/CardGridSkeleton'
 
 export function ProjectsPage() {
+  const { t } = useTranslation()
   const { data: projects = [], isLoading } = useProjects()
   const { data: folders = [] } = useFolders()
   const [searchQuery, setSearchQuery] = useState('')
@@ -39,9 +41,9 @@ export function ProjectsPage() {
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <PageHeaderBar
-        title="Projects"
-        subtitle="Track projects, tasks, and timelines in one place."
-        searchPlaceholder="Search projects or tags..."
+        title={t('nav.projects')}
+        subtitle={t('projects.subtitle')}
+        searchPlaceholder={t('projects.searchPlaceholder')}
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
         actions={
@@ -52,7 +54,7 @@ export function ProjectsPage() {
               className="hidden items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:brightness-95 sm:flex"
             >
               <Plus size={16} strokeWidth={2} />
-              Add Project
+              {t('dashboard.addProject')}
             </button>
           ) : undefined
         }
@@ -62,14 +64,14 @@ export function ProjectsPage() {
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-900">Folders</h2>
+              <h2 className="text-sm font-semibold text-slate-900">{t('projects.folders')}</h2>
               <button
                 type="button"
                 onClick={() => setCreateFolderOpen(true)}
                 className="flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
               >
                 <FolderPlus size={14} />
-                Add Folder
+                {t('projects.addFolder')}
               </button>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -82,7 +84,7 @@ export function ProjectsPage() {
           </div>
 
           <div>
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Latest Projects</h2>
+            <h2 className="mb-3 text-sm font-semibold text-slate-900">{t('projects.latestProjects')}</h2>
             {isLoading ? (
               <CardGridSkeleton count={6} />
             ) : (
@@ -95,7 +97,7 @@ export function ProjectsPage() {
                         canDelete(project)
                           ? [
                               {
-                                label: 'Delete project',
+                                label: t('projects.deleteProject'),
                                 icon: <Trash2 size={14} strokeWidth={2} />,
                                 onSelect: () => setDeleting(project),
                                 danger: true,
@@ -107,7 +109,9 @@ export function ProjectsPage() {
                   </Reveal>
                 ))}
                 {visibleProjects.length === 0 && (
-                  <p className="col-span-full py-8 text-center text-sm text-slate-400">No projects match.</p>
+                  <p className="col-span-full py-8 text-center text-sm text-slate-400">
+                    {t('projects.noMatches')}
+                  </p>
                 )}
               </div>
             )}

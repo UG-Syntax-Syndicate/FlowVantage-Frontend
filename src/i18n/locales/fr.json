@@ -1,0 +1,584 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "search": "Rechercher",
+    "projects": "Projets",
+    "contacts": "Contacts",
+    "calendar": "Calendrier",
+    "email": "E-mail",
+    "notes": "Notes",
+    "aiAssistant": "Venon AI",
+    "inventory": "Inventaire",
+    "reporting": "Rapports",
+    "projectsSection": "Projets",
+    "openMenu": "Ouvrir le menu"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "loading": "Chargement…",
+    "language": "Langue"
+  },
+  "settingsNav": {
+    "generalSettings": "Paramètres généraux",
+    "integrations": "Intégrations",
+    "account": "Compte",
+    "notifications": "Notifications",
+    "languageAndRegion": "Langue et région",
+    "workspaceSettings": "Paramètres de l'espace de travail",
+    "general": "Général",
+    "members": "Membres",
+    "billing": "Facturation"
+  },
+  "account": {
+    "myProfile": "Mon profil",
+    "fullName": "Nom complet",
+    "nameRequired": "Le nom est requis",
+    "saveChanges": "Enregistrer les modifications",
+    "saving": "Enregistrement…",
+    "profileUpdated": "Profil mis à jour.",
+    "timeoutError": "Cela prend trop de temps. Vérifiez votre connexion et réessayez.",
+    "updateNameError": "Impossible de mettre à jour votre nom. Veuillez réessayer.",
+    "accountSecurity": "Sécurité du compte",
+    "email": "E-mail",
+    "changeEmail": "Modifier l'e-mail",
+    "password": "Mot de passe",
+    "changePassword": "Modifier le mot de passe",
+    "supportAccessTitle": "Accès au support",
+    "supportAccess": "Accès au support",
+    "supportAccessDesc": "Autorisez l'équipe d'assistance Flow Vantage à accéder à votre compte pour résoudre les problèmes. Bientôt disponible.",
+    "logOutAll": "Se déconnecter de tous les appareils",
+    "logOutAllDesc": "Déconnectez-vous partout où vous êtes actuellement connecté. Bientôt disponible.",
+    "logOut": "Se déconnecter",
+    "comingSoon": "Bientôt disponible"
+  },
+  "avatar": {
+    "changeImage": "+ Changer l'image",
+    "uploading": "Téléversement…",
+    "removeImage": "Supprimer l'image",
+    "removing": "Suppression…",
+    "hint": "PNG, JPEG, GIF ou WEBP de moins de 2 Mo — compression automatique",
+    "invalidType": "Veuillez choisir une image PNG, JPEG, GIF ou WEBP.",
+    "fileTooLarge": "L'image doit faire moins de 2 Mo.",
+    "updateError": "Impossible de mettre à jour votre photo. Veuillez réessayer."
+  },
+  "twoFactor": {
+    "title": "Vérification en 2 étapes",
+    "description": "Ajoutez une couche de sécurité supplémentaire à votre compte lors de la connexion.",
+    "toggleAria": "Activer ou désactiver l'authentification à deux facteurs",
+    "setupTitle": "Configurer l'application d'authentification",
+    "enabledToast": "Authentification à deux facteurs activée",
+    "disabledToast": "Authentification à deux facteurs désactivée",
+    "disableTitle": "Désactiver l'authentification à deux facteurs",
+    "disableDesc": "Saisissez un code actuel de votre application d'authentification pour confirmer.",
+    "invalidCode": "Ce code n'a pas fonctionné. Vérifiez votre application d'authentification et réessayez.",
+    "turnOff": "Désactiver",
+    "turningOff": "Désactivation…"
+  },
+  "deleteAccount": {
+    "title": "Supprimer mon compte",
+    "heading": "Supprimer le compte",
+    "buttonCompact": "Supprimer le compte",
+    "compactDesc": "Supprimez définitivement votre compte et toutes les données associées.",
+    "fullDesc": "Supprimez définitivement votre compte Flow Vantage et toutes les données associées. Cette action est irréversible.",
+    "confirmTitle": "Supprimer votre compte ?",
+    "confirmDesc": "Cela supprime définitivement votre profil, votre photo et l'accès à Flow Vantage. Saisissez votre e-mail pour confirmer.",
+    "confirmLabel": "Supprimer le compte",
+    "deletedToast": "Votre compte a été supprimé."
+  },
+  "dashboard": {
+    "loadingProjects": "Chargement de vos projets…",
+    "greetingName": "Bonjour {{name}} !",
+    "greetingDefault": "Bonjour !",
+    "subtitle": "Un aperçu rapide de vos tâches et des actualités de l'équipe.",
+    "invite": "Inviter",
+    "addProject": "Ajouter un projet",
+    "guestNoticePrefix": "Vous êtes invité dans",
+    "guestNoticeSuffix": ". Vous pouvez voir et gérer les projets auxquels vous avez été invité — rien d'autre dans cet espace de travail n'est partagé avec vous.",
+    "totalProjects": "Projets totaux",
+    "completedProjects": "Projets terminés",
+    "pendingProjects": "Projets en attente",
+    "overdueProjects": "Projets en retard",
+    "projectDeliveries": "Livraisons de projets",
+    "last6Weeks": "6 dernières semaines",
+    "teamCollaboration": "Collaboration d'équipe",
+    "addMember": "Ajouter un membre",
+    "nothingInProgress": "Rien en cours pour le moment.",
+    "projectAnalytics": "Analyses de projets"
+  },
+  "header": {
+    "searchDefaultPlaceholder": "Rechercher n'importe quoi...",
+    "searchWorkspaceAria": "Rechercher dans l'espace de travail",
+    "searchGlobalPlaceholder": "Rechercher projets, tâches, contacts...",
+    "accountFallback": "Compte",
+    "memberRole": "Membre"
+  },
+  "search": {
+    "subtitle": "Projets, tâches, contacts et notes, tout en même temps.",
+    "placeholder": "Tout rechercher…",
+    "emptyTitle": "Rechercher dans votre espace de travail",
+    "emptyDescription": "Commencez à saisir pour trouver des projets, des tâches, des contacts et des notes — y compris leur contenu et leurs tags.",
+    "noMatchesTitle": "Aucun résultat pour « {{query}} »",
+    "noMatchesDescription": "Essayez un mot plus court ou vérifiez l'espace de travail actif.",
+    "searchingNotes": "Recherche dans les notes…",
+    "tasksGroup": "Tâches",
+    "untitledNote": "Note sans titre"
+  },
+  "projects": {
+    "subtitle": "Suivez vos projets, tâches et calendriers au même endroit.",
+    "searchPlaceholder": "Rechercher des projets ou des tags...",
+    "folders": "Dossiers",
+    "addFolder": "Ajouter un dossier",
+    "latestProjects": "Derniers projets",
+    "deleteProject": "Supprimer le projet",
+    "noMatches": "Aucun projet correspondant."
+  },
+  "projectDetail": {
+    "heading": "Projet",
+    "folder": "Dossier",
+    "you": "Vous",
+    "unassigned": "Non assigné",
+    "export": "Exporter",
+    "exportPdf": "Exporter le rapport (PDF)",
+    "exportDocx": "Exporter le rapport (DOCX)",
+    "moreOptionsAria": "Plus d'options",
+    "changeCover": "Modifier l'image de couverture",
+    "addCover": "Ajouter une image de couverture",
+    "removeCover": "Supprimer l'image de couverture",
+    "projectSettings": "Paramètres du projet",
+    "coverUpdatedToast": "Image de couverture mise à jour",
+    "coverUpdateErrorToast": "Impossible de mettre à jour l'image de couverture",
+    "coverRemovedToast": "Image de couverture supprimée",
+    "coverRemoveErrorToast": "Impossible de supprimer l'image de couverture",
+    "reportDownloadedToast": "Rapport {{format}} téléchargé",
+    "reportErrorToast": "Impossible de générer ce rapport",
+    "tabs": {
+      "overview": "Aperçu",
+      "tasks": "Tâches",
+      "timeline": "Chronologie",
+      "team": "Équipe",
+      "documents": "Documents",
+      "notes": "Notes",
+      "emails": "E-mails",
+      "chat": "Chat",
+      "materials": "Matériaux",
+      "settings": "Paramètres"
+    },
+    "details": "Détails",
+    "createdAt": "Créé le",
+    "tags": "Tags",
+    "none": "Aucun",
+    "assign": "Assigner",
+    "removeFromFolderAria": "Retirer de {{folder}}",
+    "addToFolderAria": "Ajouter à un dossier",
+    "noMoreFolders": "Plus de dossiers",
+    "priority": "Priorité",
+    "status": "Statut",
+    "tracked": "Suivi",
+    "whatsapp": "WhatsApp"
+  },
+  "projectSettings": {
+    "notSet": "Non défini",
+    "general": {
+      "title": "Général",
+      "description": "Le nom, le statut et le calendrier du projet.",
+      "editDetails": "Modifier les détails"
+    },
+    "fields": {
+      "name": "Nom",
+      "status": "Statut",
+      "priority": "Priorité",
+      "visibility": "Visibilité",
+      "startDate": "Date de début",
+      "dueDate": "Date d'échéance",
+      "description": "Description"
+    },
+    "visibility": {
+      "workspace": "Tout le monde dans l'espace de travail",
+      "membersOnly": "Membres du projet uniquement"
+    },
+    "cover": {
+      "title": "Visuel / image de couverture du projet",
+      "description": "Affiché sur la carte du projet dans la liste des projets.",
+      "edit": "Modifier le visuel",
+      "add": "Ajouter un visuel",
+      "alt": "Visuel de {{name}}",
+      "empty": "Aucun visuel ajouté pour l'instant",
+      "formats": "PNG, JPEG, WebP ou GIF"
+    },
+    "members": {
+      "title": "Membres",
+      "manageDescription": "Invitez des personnes, modifiez leurs droits ou retirez-les du projet.",
+      "viewDescription": "Personnes participant à ce projet."
+    },
+    "danger": {
+      "title": "Zone de danger",
+      "deleteTitle": "Supprimer ce projet",
+      "deleteDescription": "Supprime le projet ainsi que ses tâches, tâches à faire, notes, documents et discussions pour tous les participants. Les membres sont notifiés. Cette action est irréversible."
+    },
+    "leave": {
+      "action": "Quitter le projet",
+      "confirmTitle": "Quitter ce projet ?",
+      "confirmDescription": "Vous perdrez l'accès à « {{name}} » jusqu'à ce qu'une personne vous ajoute à nouveau.",
+      "successToast": "Vous avez quitté {{name}}",
+      "errorToast": "Impossible de quitter ce projet"
+    }
+  },
+  "projectTeam": {
+    "heading": "Membres de l'équipe et collaborateurs",
+    "sortAria": "Trier les membres de l'équipe",
+    "sortBy": "Trier par",
+    "filterAria": "Filtrer les membres de l'équipe",
+    "show": "Afficher",
+    "onlyWithTasks": "Uniquement les personnes avec des tâches",
+    "addMember": "Ajouter un membre",
+    "exportAria": "Télécharger la liste de l'équipe au format CSV",
+    "exportTitle": "Télécharger en CSV",
+    "loading": "Chargement de l'équipe…",
+    "emptyNone": "Personne n'est encore sur ce projet",
+    "emptyFilter": "Personne ne correspond à ce filtre",
+    "addFirstMember": "Ajouter le premier membre",
+    "columns": {
+      "name": "Nom",
+      "email": "E-mail",
+      "progress": "Progression",
+      "role": "Rôle"
+    },
+    "csv": {
+      "tasksAssigned": "Tâches assignées",
+      "tasksCompleted": "Tâches terminées"
+    },
+    "projectOwner": "Responsable du projet",
+    "progressAria": "Progression de {{name}}",
+    "noTasks": "Aucune tâche",
+    "roles": {
+      "owner": "responsable",
+      "contributor": "contributeur",
+      "viewer": "lecteur"
+    },
+    "roleErrorToast": "Impossible de modifier le rôle",
+    "removeMemberAria": "Retirer {{name}}",
+    "invitedPending": "Invités, pas encore acceptés",
+    "pending": "en attente",
+    "inviteRevokedToast": "Invitation annulée",
+    "inviteRevokeErrorToast": "Impossible d'annuler l'invitation",
+    "revokeInviteTitle": "Annuler l'invitation",
+    "revokeInviteAria": "Annuler l'invitation pour {{email}}",
+    "removeConfirmTitle": "Retirer de ce projet ?",
+    "removeConfirmDescription": "{{name}} perdra l'accès à ce projet. Ses tâches restent conservées, mais sans assignation à l'équipe.",
+    "removedToast": "{{name}} retiré du projet",
+    "removeErrorToast": "Impossible de retirer cette personne"
+  },
+  "projectInventory": {
+    "heading": "Matériaux",
+    "consumedSummary": "{{amount}} consommés jusqu'ici",
+    "nothingConsumedYet": "Rien n'a encore été consommé.",
+    "reserveStock": "Réserver du stock",
+    "reservedHeading": "Réservé",
+    "reservedEmpty": "Rien de réservé. La réservation bloque du stock afin qu'un autre projet ne puisse pas prévoir de l'utiliser.",
+    "issue": "Attribuer",
+    "release": "Libérer",
+    "issuedToast": "{{label}} attribué à ce projet",
+    "issueErrorToast": "Impossible d'attribuer ce stock",
+    "releasedToast": "{{label}} remis en stock",
+    "releaseErrorToast": "Impossible de libérer cette réservation",
+    "consumedHeading": "Consommé",
+    "consumedEmpty": "Attribuez une réservation ou enregistrez une sortie sur ce projet pour qu'elle apparaisse ici — ainsi que dans le rapport du projet.",
+    "columns": {
+      "item": "Article",
+      "quantity": "Quantité",
+      "cost": "Coût"
+    },
+    "valuationNote": "Évalué au coût enregistré lors de chaque mouvement, pas au prix du jour."
+  },
+  "projectMessages": {
+    "heading": "Chat du projet",
+    "subtitle": "Tout le monde sur ce projet",
+    "loadError": "Impossible de charger cette conversation",
+    "empty": "Aucun message pour l'instant. Écrivez quelque chose — toute l'équipe du projet le verra.",
+    "deleted": "Message supprimé",
+    "edited": "modifié",
+    "placeholder": "Envoyer un message à l'équipe du projet…",
+    "charactersLeft": "{{count}} caractères restants",
+    "hint": "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne",
+    "send": "Envoyer",
+    "sendErrorToast": "Impossible d'envoyer ce message",
+    "editErrorToast": "Impossible d'enregistrer cette modification",
+    "deleteErrorToast": "Impossible de supprimer ce message"
+  },
+  "projectTaskWidget": {
+    "addTask": "Ajouter une tâche"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "subtitle": "Chaque client, fournisseur et partenaire au même endroit.",
+    "searchPlaceholder": "Rechercher un contact...",
+    "addContact": "Ajouter un contact",
+    "importContacts": "Importer des contacts",
+    "allNiches": "Toutes les niches",
+    "allProjects": "Tous les projets",
+    "count": "{{count}} contacts",
+    "singular": "contact",
+    "plural": "contacts",
+    "selectAllAria": "Tout sélectionner",
+    "noMatches": "Aucun contact ne correspond à vos filtres.",
+    "columns": {
+      "company": "Entreprise",
+      "name": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "status": "Statut",
+      "niche": "Niche",
+      "tags": "Tags",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "newClient": "Nouveau client"
+    },
+    "tags": {
+      "inProgress": "En cours"
+    },
+    "pageSize": "{{count}} lignes",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "selection": {
+      "selected": "{{count}} sélectionné(s)",
+      "deleteOne": "Supprimer le contact",
+      "deleteMany": "Supprimer {{count}} contacts",
+      "clear": "Effacer la sélection"
+    },
+    "bulkDelete": {
+      "titleOne": "Supprimer 1 contact ?",
+      "titleMany": "Supprimer {{count}} contacts ?",
+      "descOne": "Ce contact sera retiré de votre espace de travail. Cette action est irréversible.",
+      "descMany": "Ces contacts seront retirés de votre espace de travail. Cette action est irréversible.",
+      "deletedToast": "{{count}} {{noun}} supprimé(s)",
+      "skippedToast": "{{count}} n'ont pas pu être supprimés — ils ont peut-être déjà été retirés.",
+      "errorToast": "Impossible de supprimer ces {{noun}}"
+    },
+    "singleDelete": {
+      "title": "Supprimer ce contact ?",
+      "description": "{{name}} sera retiré de vos contacts. Cette action est irréversible.",
+      "confirmLabel": "Supprimer le contact",
+      "deletedToast": "Contact supprimé",
+      "errorToast": "Impossible de supprimer ce contact"
+    },
+    "errors": {
+      "checkConnection": "Vérifiez votre connexion et réessayez.",
+      "notFound": "Le serveur n'a pas reconnu cette requête. Il exécute peut-être une version antérieure à cette application.",
+      "unauthorized": "Votre session a peut-être expiré. Essayez de vous reconnecter."
+    }
+  },
+  "calendar": {
+    "title": "Calendrier",
+    "subtitle": "Tâches, tâches à faire, réunions et échéances de projets en un coup d'œil.",
+    "allProjects": "Tous les projets",
+    "allMembers": "Tous les membres",
+    "addEvent": "Ajouter un événement",
+    "addTask": "Ajouter une tâche"
+  },
+  "email": {
+    "welcomeBanner": "Bon retour !",
+    "welcomeUser": "Bon retour, {{name}} !",
+    "disconnectedNoticePrefix": "Aucune boîte mail n'est connectée, les messages sont donc enregistrés ici au lieu d'être envoyés. Connectez Gmail ou Outlook dans",
+    "disconnectedNoticeLink": "Paramètres → Intégrations",
+    "disconnectedNoticeSuffix": "pour envoyer et recevoir réellement.",
+    "heading": "Messagerie",
+    "labelsHeading": "Libellés",
+    "searchPlaceholder": "Rechercher des e-mails",
+    "newMail": "Nouveau message",
+    "folders": {
+      "inbox": "Boîte de réception",
+      "pendingEmails": "E-mails en attente",
+      "drafts": "Brouillons",
+      "sent": "Envoyés",
+      "spamming": "Spam",
+      "trash": "Corbeille",
+      "settings": "Paramètres"
+    },
+    "actions": {
+      "selectAll": "Tout sélectionner",
+      "forward": "Transférer",
+      "spam": "Spam",
+      "read": "Lu",
+      "label": "Libellé",
+      "folder": "Dossier"
+    },
+    "notices": {
+      "selectOneFirst": "Sélectionnez d'abord au moins un e-mail",
+      "settingsNotWired": "Les paramètres ne sont pas encore connectés",
+      "forwardNotWired": "Le transfert n'est pas encore connecté",
+      "labelNotWired": "L'ajout de libellés n'est pas encore connecté",
+      "folderNotWired": "Le déplacement de dossiers n'est pas encore connecté"
+    },
+    "empty": "Aucun message ici.",
+    "range": "{{start}} – {{end}} sur {{total}}"
+  },
+  "notes": {
+    "title": "Notes",
+    "allNotes": "Toutes les notes",
+    "allProjects": "Tous les projets",
+    "addNote": "Ajouter une note",
+    "searchPlaceholder": "Rechercher des notes...",
+    "empty": "Aucune note pour l'instant — ajoutez la première.",
+    "noMatches": "Aucune note ne correspond à vos filtres.",
+    "deletedToast": "Note supprimée",
+    "deleteErrorToast": "Impossible de supprimer cette note"
+  },
+  "inventory": {
+    "title": "Inventaire",
+    "subtitle": "Stock, mouvements et consommation de chaque projet.",
+    "searchAriaLabel": "Rechercher dans l'inventaire",
+    "perUnit": "par {{unit}}",
+    "reserved": "{{quantity}} réservé",
+    "noMatches": "Aucun article ne correspond à vos filtres.",
+    "kpi": {
+      "itemsInCatalogue": "Articles au catalogue",
+      "itemsLowOnStock": "Articles en stock faible",
+      "stockOnHandAtCost": "Stock disponible, au coût",
+      "matchingItems": "Articles correspondant au filtre",
+      "inCatalogue": "Articles au catalogue",
+      "matchingLowStock": "Articles correspondants en stock faible",
+      "lowStock": "Articles en stock faible",
+      "stockOnHandFiltered": "Stock disponible au coût (tous les articles)",
+      "stockOnHand": "Stock disponible, au coût"
+    },
+    "lowStock": {
+      "single": "{{name}} est au seuil de réapprovisionnement ou en dessous.",
+      "many": "{{count}} articles sont au seuil de réapprovisionnement ou en dessous :",
+      "andMore": "et {{count}} de plus"
+    },
+    "searchPlaceholder": "Rechercher articles, SKU, catégories, état...",
+    "allCategories": "Toutes les catégories",
+    "allConditions": "Tous les états",
+    "record": "Enregistrer",
+    "menu": {
+      "stockMovement": "Mouvement de stock",
+      "transferLocations": "Transférer entre emplacements",
+      "reserveProject": "Réserver pour un projet",
+      "locationsSuppliers": "Emplacements et fournisseurs"
+    },
+    "addItem": "Ajouter un article",
+    "showArchived": "Afficher les archivés",
+    "count": "{{count}} articles",
+    "columns": {
+      "item": "Article",
+      "sku": "SKU",
+      "category": "Catégorie",
+      "condition": "État",
+      "inHand": "En stock",
+      "available": "Disponible",
+      "unitCost": "Coût unitaire",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "archived": "Archivé",
+      "lowStock": "Stock faible",
+      "inStock": "En stock"
+    },
+    "rowActions": {
+      "edit": "Modifier",
+      "transfer": "Transférer",
+      "editItem": "Modifier l'article",
+      "archive": "Archiver"
+    },
+    "empty": {
+      "title": "Aucun article pour l'instant",
+      "description": "Ajoutez ce que vous gardez en stock avec la quantité actuelle. Les changements ultérieurs sont enregistrés comme mouvements pour conserver l'historique.",
+      "cta": "Ajouter votre premier article"
+    },
+    "archive": {
+      "title": "Archiver « {{name}} » ?",
+      "description": "Les articles archivés restent hors du catalogue mais conservent leur historique de mouvements afin que les anciens rapports restent reproductibles. Vous pouvez les réafficher avec l'option « Afficher les archivés ».",
+      "archivedToast": "« {{name}} » archivé",
+      "errorToast": "Impossible d'archiver cet article"
+    }
+  },
+  "reporting": {
+    "title": "Rapports",
+    "subtitle": "Analyses du portefeuille et rapport professionnel pour chaque projet.",
+    "searchPlaceholder": "Rechercher des rapports...",
+    "kpi": {
+      "activeProjects": "Projets actifs",
+      "tasksCompleted": "Tâches terminées",
+      "overdueTasks": "Tâches en retard"
+    },
+    "tabs": {
+      "portfolio": "Portefeuille",
+      "projectReport": "Rapport de projet"
+    },
+    "projectsByStatus": {
+      "title": "Projets par statut",
+      "subtitle": "Dans l'espace de travail actif.",
+      "planning": "Planification",
+      "empty": "Aucun projet pour l'instant.",
+      "statuses": {
+        "planning": "Planification",
+        "in_progress": "En cours",
+        "on_hold": "En pause",
+        "completed": "Termin?"
+      }
+    },
+    "openWorkload": {
+      "title": "Charge ouverte par assigné",
+      "subtitle": "Tâches non terminées. Une tâche partagée compte pour chaque personne assignée.",
+      "empty": "Rien en attente.",
+      "openTasks": "T?ches ouvertes",
+      "unknownAssignee": "Inconnu",
+      "unassigned": "Non assign?"
+    },
+    "taskCompletion": {
+      "title": "Achèvement des tâches par projet",
+      "subtitle": "Les huit projets les plus actifs. Les tâches en retard sont séparées des tâches ouvertes car elles demandent de l'attention.",
+      "empty": "Aucune tâche pour l'instant.",
+      "done": "Termin?",
+      "open": "Ouvert",
+      "overdue": "En retard"
+    },
+    "report": {
+      "pickProject": "Choisir un projet",
+      "docx": "DOCX",
+      "pdf": "PDF",
+      "downloadedToast": "Rapport {{format}} téléchargé",
+      "errorToast": "Impossible de générer ce rapport",
+      "noProjects": "Créez d'abord un projet — un rapport est généré à partir des tâches, matériaux et chronologie d'un projet.",
+      "loadError": "Impossible de charger les données du rapport de ce projet. Il a peut-être été supprimé ou vous n'en êtes plus membre."
+    },
+    "preview": {
+      "generatedMeta": "G?n?r? le {{date}} ? {{count}} {{memberLabel}}",
+      "memberSingular": "membre",
+      "memberPlural": "membres",
+      "rows": {
+        "status": "Statut",
+        "client": "Client",
+        "startDate": "Date de d?but",
+        "dueDate": "Date d'?ch?ance",
+        "tasks": "T?ches",
+        "checklist": "Liste de contr?le",
+        "overdueTasks": "T?ches en retard",
+        "trackedTime": "Temps suivi",
+        "documents": "Documents",
+        "notes": "Notes",
+        "materialsConsumed": "Mat?riaux consomm?s"
+      },
+      "sections": {
+        "materialsConsumed": "Mat?riaux consomm?s",
+        "stillReserved": "Encore r?serv?",
+        "tasks": "T?ches",
+        "timeline": "Chronologie"
+      },
+      "table": {
+        "item": "Article",
+        "quantity": "Quantit?",
+        "cost": "Co?t"
+      },
+      "truncatedTasks": "Le t?l?chargement contient les {{count}} ; cet aper?u affiche les 12 premiers.",
+      "footerNote": "Le document t?l?charg? inclut ?galement l'historique d'activit?, les notes, les documents et la mention ? Powered by FlowVantage ?."
+    }
+  }
+}

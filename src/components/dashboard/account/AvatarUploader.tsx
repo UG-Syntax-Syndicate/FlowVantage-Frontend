@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { updateProfile } from 'firebase/auth'
 import { updateBackendProfile } from '../../../lib/backendApi'
 import { logAuditEvent } from '../../../lib/auditLog'
@@ -16,17 +17,16 @@ const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
 // in principle hang instead of erroring, so this bounds the whole operation
 // so the loading state always resolves.
 const ACTION_TIMEOUT_MS = 20_000
-const TIMEOUT_MESSAGE = 'This is taking too long. Check your connection and try again.'
-
-function uploadErrorMessage(caught: unknown): string {
-  return caught instanceof Error ? caught.message : 'Could not update your photo. Please try again.'
-}
 
 export function AvatarUploader() {
+  const { t } = useTranslation()
   const { currentUser, userProfile, backendSessionToken, refreshUserProfile } = useAuth()
   const inputRef = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState<'uploading' | 'removing' | null>(null)
   const [error, setError] = useState('')
+
+  const uploadErrorMessage = (caught: unknown): string =>
+    caught instanceof Error ? caught.message : t('avatar.updateError')
 
   const handleSelect = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -34,11 +34,11 @@ export function AvatarUploader() {
     if (!file || !currentUser || !backendSessionToken) return
 
     if (!ALLOWED_TYPES.includes(file.type)) {
-      setError('Please choose a PNG, JPEG, GIF, or WEBP image.')
+      setError(t('avatar.invalidType'))
       return
     }
     if (file.size > MAX_SIZE_BYTES) {
-      setError('Image must be smaller than 2MB.')
+      setError(t('avatar.fileTooLarge'))
       return
     }
 
@@ -71,7 +71,7 @@ export function AvatarUploader() {
       )
     } catch (caught) {
       console.error('Avatar upload failed', caught)
-      setError(caught instanceof PromiseTimeoutError ? TIMEOUT_MESSAGE : uploadErrorMessage(caught))
+      setError(caught instanceof PromiseTimeoutError ? t('account.timeoutError') : uploadErrorMessage(caught))
     } finally {
       setBusy(null)
     }
@@ -99,7 +99,7 @@ export function AvatarUploader() {
       )
     } catch (caught) {
       console.error('Avatar removal failed', caught)
-      setError(caught instanceof PromiseTimeoutError ? TIMEOUT_MESSAGE : uploadErrorMessage(caught))
+      setError(caught instanceof PromiseTimeoutError ? t('account.timeoutError') : uploadErrorMessage(caught))
     } finally {
       setBusy(null)
     }
@@ -123,7 +123,7 @@ export function AvatarUploader() {
             disabled={busy !== null}
             onClick={() => inputRef.current?.click()}
           >
-            {busy === 'uploading' ? 'Uploading…' : '+ Change Image'}
+            {busy === 'uploading' ? t('avatar.uploading') : t('avatar.changeImage')}
           </Button>
           {hasCustomPhoto && (
             <Button
@@ -134,12 +134,12 @@ export function AvatarUploader() {
               disabled={busy !== null}
               onClick={handleRemove}
             >
-              {busy === 'removing' ? 'Removing…' : 'Remove Image'}
+              {busy === 'removing' ? t('avatar.removing') : t('avatar.removeImage')}
             </Button>
           )}
         </div>
         <p className="text-xs text-slate-500">
-          PNG, JPEG, GIF or WEBP under 2MB — we compress it automatically
+          {t('avatar.hint')}
         </p>
         {error && <p className="text-xs text-rose-600">{error}</p>}
         <input

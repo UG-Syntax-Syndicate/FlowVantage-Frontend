@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Menu } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useSessionTimeout } from '../../hooks/useSessionTimeout'
@@ -14,6 +15,7 @@ import { SessionExpiredScreen } from './SessionExpiredScreen'
 import { SidebarProvider, useSidebar } from '../animate-ui/components/radix/sidebar'
 
 function MobileHeader() {
+  const { t } = useTranslation()
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -21,8 +23,8 @@ function MobileHeader() {
       <button
         type="button"
         onClick={toggleSidebar}
-        title="Open menu"
-        aria-label="Open menu"
+        title={t('nav.openMenu')}
+        aria-label={t('nav.openMenu')}
         className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
       >
         <Menu size={20} strokeWidth={1.9} />

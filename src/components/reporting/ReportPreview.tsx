@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Skeleton } from '../ui/skeleton'
 import { formatMoneyMinor } from '../../lib/money'
 import { formatDateTime } from '../../lib/formatDate'
@@ -46,6 +47,7 @@ export function ReportPreviewSkeleton() {
 }
 
 export function ReportPreview({ data }: { data: ProjectReportData }) {
+  const { t } = useTranslation()
   const { summary, inventory } = data
 
   return (
@@ -53,33 +55,45 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
       <header>
         <h2 className="text-lg font-semibold text-slate-900">{data.project.name}</h2>
         <p className="text-xs text-slate-400">
-          Generated {formatDateTime(data.generatedAt)} · {summary.memberCount} member
-          {summary.memberCount === 1 ? '' : 's'}
+          {t('reporting.preview.generatedMeta', {
+            date: formatDateTime(data.generatedAt),
+            count: summary.memberCount,
+            memberLabel:
+              summary.memberCount === 1
+                ? t('reporting.preview.memberSingular')
+                : t('reporting.preview.memberPlural'),
+          })}
         </p>
       </header>
 
       <div className="grid gap-x-8 gap-y-0 sm:grid-cols-2">
-        <Row label="Status" value={summary.status} />
-        <Row label="Client" value={summary.client} />
-        <Row label="Start date" value={summary.startDate} />
-        <Row label="Due date" value={summary.dueDate} />
-        <Row label="Tasks" value={`${summary.tasksDone} / ${summary.taskCount} (${summary.taskCompletion}%)`} />
-        <Row label="Checklist" value={`${summary.todosDone} / ${summary.todoCount} (${summary.todoCompletion}%)`} />
-        <Row label="Overdue tasks" value={summary.overdueTasks} />
-        <Row label="Tracked time" value={summary.trackedTime} />
-        <Row label="Documents" value={summary.documentCount} />
-        <Row label="Notes" value={summary.noteCount} />
-        <Row label="Materials consumed" value={summary.inventoryCostFormatted} />
+        <Row label={t('reporting.preview.rows.status')} value={summary.status} />
+        <Row label={t('reporting.preview.rows.client')} value={summary.client} />
+        <Row label={t('reporting.preview.rows.startDate')} value={summary.startDate} />
+        <Row label={t('reporting.preview.rows.dueDate')} value={summary.dueDate} />
+        <Row
+          label={t('reporting.preview.rows.tasks')}
+          value={`${summary.tasksDone} / ${summary.taskCount} (${summary.taskCompletion}%)`}
+        />
+        <Row
+          label={t('reporting.preview.rows.checklist')}
+          value={`${summary.todosDone} / ${summary.todoCount} (${summary.todoCompletion}%)`}
+        />
+        <Row label={t('reporting.preview.rows.overdueTasks')} value={summary.overdueTasks} />
+        <Row label={t('reporting.preview.rows.trackedTime')} value={summary.trackedTime} />
+        <Row label={t('reporting.preview.rows.documents')} value={summary.documentCount} />
+        <Row label={t('reporting.preview.rows.notes')} value={summary.noteCount} />
+        <Row label={t('reporting.preview.rows.materialsConsumed')} value={summary.inventoryCostFormatted} />
       </div>
 
       {inventory.consumption.length > 0 && (
-        <Section title="Materials consumed" count={inventory.consumption.length}>
+        <Section title={t('reporting.preview.sections.materialsConsumed')} count={inventory.consumption.length}>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs text-slate-400">
-                <th className="py-1.5 font-medium">Item</th>
-                <th className="py-1.5 text-right font-medium">Quantity</th>
-                <th className="py-1.5 text-right font-medium">Cost</th>
+                <th className="py-1.5 font-medium">{t('reporting.preview.table.item')}</th>
+                <th className="py-1.5 text-right font-medium">{t('reporting.preview.table.quantity')}</th>
+                <th className="py-1.5 text-right font-medium">{t('reporting.preview.table.cost')}</th>
               </tr>
             </thead>
             <tbody>
@@ -103,7 +117,7 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
       )}
 
       {inventory.allocations.length > 0 && (
-        <Section title="Still reserved" count={inventory.allocations.length}>
+        <Section title={t('reporting.preview.sections.stillReserved')} count={inventory.allocations.length}>
           <ul className="flex flex-col gap-1 text-sm text-slate-600">
             {inventory.allocations.map((allocation) => (
               <li key={allocation.id}>
@@ -115,7 +129,7 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
       )}
 
       {data.tasks.length > 0 && (
-        <Section title="Tasks" count={data.tasks.length}>
+        <Section title={t('reporting.preview.sections.tasks')} count={data.tasks.length}>
           <ul className="flex flex-col gap-1 text-sm">
             {data.tasks.slice(0, 12).map((task) => (
               <li key={task.id} className="flex items-baseline justify-between gap-3">
@@ -130,14 +144,14 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
           </ul>
           {data.tasks.length > 12 && (
             <p className="text-xs text-slate-400">
-              The download lists all {data.tasks.length}; this preview shows the first 12.
+              {t('reporting.preview.truncatedTasks', { count: data.tasks.length })}
             </p>
           )}
         </Section>
       )}
 
       {data.milestones.length > 0 && (
-        <Section title="Timeline" count={data.milestones.length}>
+        <Section title={t('reporting.preview.sections.timeline')} count={data.milestones.length}>
           <ul className="flex flex-col gap-1 text-sm text-slate-600">
             {data.milestones.map((milestone, index) => (
               <li key={`${milestone.title}-${index}`}>
@@ -149,8 +163,7 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
       )}
 
       <p className="border-t border-line pt-3 text-xs text-slate-400">
-        The downloaded document also carries the activity trail, notes, documents and the “Powered by FlowVantage”
-        attribution.
+        {t('reporting.preview.footerNote')}
       </p>
     </div>
   )

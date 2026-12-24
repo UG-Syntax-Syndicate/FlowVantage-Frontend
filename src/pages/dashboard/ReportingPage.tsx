@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { BarChart3, CheckCircle2, FileDown, FileText, FolderKanban, TriangleAlert } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { StatCard } from '../../components/dashboard/StatCard'
@@ -18,8 +19,8 @@ import type { ReportFormat } from '../../types/report'
 /**
  * Two halves, because the data behind them is shaped differently.
  *
- * *Portfolio* is cross-project and computed client-side from the projects and
- * tasks the app already holds. *Project report* is per-project and comes from
+ * Portfolio is cross-project and computed client-side from the projects and
+ * tasks the app already holds. Project report is per-project and comes from
  * the reporting API, which generates the document server-side so the same bytes
  * reach every user and the attribution is always present.
  *
@@ -28,6 +29,7 @@ import type { ReportFormat } from '../../types/report'
  * inventing an aggregation endpoint for sums that are a filter over cached data.
  */
 export function ReportingPage() {
+  const { t } = useTranslation()
   const { data: projects = [], isLoading: projectsLoading } = useProjects()
   const { data: tasks = [] } = useTasks()
   const { data: members = [] } = useMembers()
@@ -58,9 +60,12 @@ export function ReportingPage() {
         format,
         fallbackName: selectedProject.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
       })
-      showToast('success', `${format.toUpperCase()} report downloaded`)
+      showToast('success', t('reporting.report.downloadedToast', { format: format.toUpperCase() }))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not generate this report')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('reporting.report.errorToast'),
+      )
     }
   }
 
@@ -69,29 +74,29 @@ export function ReportingPage() {
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <PageHeaderBar
-        title="Reporting"
-        subtitle="Portfolio analytics, and a professional report for any project."
-        searchPlaceholder="Search reports..."
+        title={t('reporting.title')}
+        subtitle={t('reporting.subtitle')}
+        searchPlaceholder={t('reporting.searchPlaceholder')}
       />
 
       <div className="flex flex-wrap gap-4">
         <StatCard
           icon={FolderKanban}
-          label="Active projects"
+          label={t('reporting.kpi.activeProjects')}
           value={projectStats.total - projectStats.completed}
           variant="primary"
           shadowClass="shadow-[0px_10px_30px_0px_rgba(236,114,29,0.28)]"
         />
         <StatCard
           icon={CheckCircle2}
-          label="Tasks completed"
+          label={t('reporting.kpi.tasksCompleted')}
           value={taskStats.completed}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"
         />
         <StatCard
           icon={TriangleAlert}
-          label="Overdue tasks"
+          label={t('reporting.kpi.overdueTasks')}
           value={taskStats.overdue}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"
@@ -102,11 +107,11 @@ export function ReportingPage() {
         <TabsList>
           <TabsTrigger value="portfolio">
             <BarChart3 size={14} strokeWidth={2} />
-            Portfolio
+            {t('reporting.tabs.portfolio')}
           </TabsTrigger>
           <TabsTrigger value="project">
             <FileText size={14} strokeWidth={2} />
-            Project report
+            {t('reporting.tabs.projectReport')}
           </TabsTrigger>
         </TabsList>
 
@@ -130,7 +135,7 @@ export function ReportingPage() {
                   disabled={projects.length === 0}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Pick a project" />
+                    <SelectValue placeholder={t('reporting.report.pickProject')} />
                   </SelectTrigger>
                   <SelectContent className="max-h-72">
                     {projects.map((project) => (
@@ -152,7 +157,7 @@ export function ReportingPage() {
                   onClick={() => download('docx')}
                 >
                   <FileDown size={14} strokeWidth={2} />
-                  DOCX
+                  {t('reporting.report.docx')}
                 </Button>
                 <Button
                   type="button"
@@ -162,7 +167,7 @@ export function ReportingPage() {
                   onClick={() => download('pdf')}
                 >
                   <FileDown size={14} strokeWidth={2} />
-                  PDF
+                  {t('reporting.report.pdf')}
                 </Button>
               </div>
             </div>
@@ -170,12 +175,11 @@ export function ReportingPage() {
             <div className="px-5 py-5">
               {projects.length === 0 ? (
                 <p className="py-10 text-center text-sm text-slate-400">
-                  Create a project first — a report is generated from one project's tasks, materials and timeline.
+                  {t('reporting.report.noProjects')}
                 </p>
               ) : reportFailed ? (
                 <Alert variant="error">
-                  Could not load this project's report data. It may have been deleted, or you may no longer be a member
-                  of it.
+                  {t('reporting.report.loadError')}
                 </Alert>
               ) : reportLoading || !reportData ? (
                 <ReportPreviewSkeleton />

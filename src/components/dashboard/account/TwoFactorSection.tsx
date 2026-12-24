@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../../../hooks/useAuth'
 import { fetchBackendMe, disableTwoFactor } from '../../../lib/backendApi'
@@ -13,6 +14,7 @@ import { TwoFactorSetup } from './TwoFactorSetup'
 const BACKEND_ME_QUERY_KEY = ['backend', 'me']
 
 function DisableTwoFactorDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useTranslation()
   const { backendSessionToken } = useAuth()
   const queryClient = useQueryClient()
   const [code, setCode] = useState('')
@@ -26,11 +28,11 @@ function DisableTwoFactorDialog({ open, onClose }: { open: boolean; onClose: () 
     try {
       await disableTwoFactor(backendSessionToken, code)
       await queryClient.invalidateQueries({ queryKey: BACKEND_ME_QUERY_KEY })
-      showToast('success', 'Two-factor authentication turned off')
+      showToast('success', t('twoFactor.disabledToast'))
       setCode('')
       onClose()
     } catch {
-      setError('That code didn’t work. Check your authenticator app and try again.')
+      setError(t('twoFactor.invalidCode'))
     } finally {
       setSubmitting(false)
     }
@@ -40,18 +42,18 @@ function DisableTwoFactorDialog({ open, onClose }: { open: boolean; onClose: () 
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Turn off two-factor authentication</DialogTitle>
-          <DialogDescription>Enter a current code from your authenticator app to confirm.</DialogDescription>
+          <DialogTitle>{t('twoFactor.disableTitle')}</DialogTitle>
+          <DialogDescription>{t('twoFactor.disableDesc')}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <OtpInput value={code} onChange={setCode} autoFocus />
           {error && <Alert variant="error">{error}</Alert>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="button" variant="destructive" onClick={handleSubmit} disabled={code.length !== 6 || submitting}>
-              {submitting ? 'Turning off…' : 'Turn off'}
+              {submitting ? t('twoFactor.turningOff') : t('twoFactor.turnOff')}
             </Button>
           </DialogFooter>
         </div>
@@ -61,6 +63,7 @@ function DisableTwoFactorDialog({ open, onClose }: { open: boolean; onClose: () 
 }
 
 export function TwoFactorSection() {
+  const { t } = useTranslation()
   const { backendSessionToken } = useAuth()
   const queryClient = useQueryClient()
   const [enableOpen, setEnableOpen] = useState(false)
@@ -77,24 +80,24 @@ export function TwoFactorSection() {
   return (
     <div className="flex items-start justify-between gap-4 py-4">
       <div>
-        <p className="text-sm font-medium text-slate-800">2-Step Verifications</p>
-        <p className="text-sm text-slate-500">Add an additional layer of security to your account during login.</p>
+        <p className="text-sm font-medium text-slate-800">{t('twoFactor.title')}</p>
+        <p className="text-sm text-slate-500">{t('twoFactor.description')}</p>
       </div>
       <Switch
         checked={twoFactorEnabled}
         disabled={!backendSessionToken || isLoading}
         onCheckedChange={(next) => (next ? setEnableOpen(true) : setDisableOpen(true))}
-        aria-label="Toggle two-factor authentication"
+        aria-label={t('twoFactor.toggleAria')}
       />
 
       <Dialog open={enableOpen} onOpenChange={setEnableOpen}>
         <DialogContent className="sm:max-w-md">
-          <DialogTitle className="sr-only">Setup Authenticator App</DialogTitle>
+          <DialogTitle className="sr-only">{t('twoFactor.setupTitle')}</DialogTitle>
           <TwoFactorSetup
             onCancel={() => setEnableOpen(false)}
             onEnabled={() => {
               queryClient.invalidateQueries({ queryKey: BACKEND_ME_QUERY_KEY })
-              showToast('success', 'Two-factor authentication enabled')
+              showToast('success', t('twoFactor.enabledToast'))
               setTimeout(() => setEnableOpen(false), 900)
             }}
           />

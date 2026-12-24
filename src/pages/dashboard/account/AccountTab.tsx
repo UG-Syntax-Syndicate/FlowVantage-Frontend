@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useTranslation } from 'react-i18next'
 import { updateProfile } from 'firebase/auth'
 import { updateBackendProfile } from '../../../lib/backendApi'
 import { logAuditEvent } from '../../../lib/auditLog'
@@ -19,21 +20,27 @@ import { ChangePasswordSection } from '../../../components/dashboard/account/Cha
 import { TwoFactorSection } from '../../../components/dashboard/account/TwoFactorSection'
 import { DeleteAccountSection } from '../../../components/dashboard/account/DeleteAccountSection'
 
-const nameSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-})
-
-type NameFormValues = z.infer<typeof nameSchema>
-
 // Same bound as AvatarUploader.tsx's upload/remove handlers - see
 // src/lib/promise.ts.
 const ACTION_TIMEOUT_MS = 20_000
-const TIMEOUT_MESSAGE = 'This is taking too long. Check your connection and try again.'
+
+type NameFormValues = {
+  name: string
+}
 
 function ProfileNameForm() {
+  const { t } = useTranslation()
   const { currentUser, userProfile, backendSessionToken, refreshUserProfile } = useAuth()
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  const nameSchema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(1, t('account.nameRequired')),
+      }),
+    [t],
+  )
 
   const {
     register,
@@ -58,15 +65,15 @@ function ProfileNameForm() {
         })(),
         ACTION_TIMEOUT_MS,
       )
-      setMessage('Profile updated.')
+      setMessage(t('account.profileUpdated'))
     } catch (caught) {
       console.error('Profile name update failed', caught)
       setError(
         caught instanceof PromiseTimeoutError
-          ? TIMEOUT_MESSAGE
+          ? t('account.timeoutError')
           : caught instanceof Error
             ? caught.message
-            : 'Could not update your name. Please try again.',
+            : t('account.updateNameError'),
       )
     }
   }
@@ -74,7 +81,7 @@ function ProfileNameForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="space-y-1.5 sm:col-span-2">
-        <Label htmlFor="name">Full name</Label>
+        <Label htmlFor="name">{t('account.fullName')}</Label>
         <Input id="name" type="text" {...register('name')} />
         {errors.name && <p className="text-sm text-rose-600">{errors.name.message}</p>}
       </div>
@@ -93,7 +100,7 @@ function ProfileNameForm() {
 
       <div className="sm:col-span-2">
         <Button type="submit" size="sm" loading={isSubmitting} disabled={!isDirty || isSubmitting}>
-          {isSubmitting ? 'Saving…' : 'Save changes'}
+          {isSubmitting ? t('account.saving') : t('account.saveChanges')}
         </Button>
       </div>
     </form>
@@ -101,6 +108,7 @@ function ProfileNameForm() {
 }
 
 export function AccountTab() {
+  const { t } = useTranslation()
   const { currentUser, userProfile } = useAuth()
   const [emailDialogOpen, setEmailDialogOpen] = useState(false)
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
@@ -110,7 +118,7 @@ export function AccountTab() {
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>My Profile</CardTitle>
+          <CardTitle>{t('account.myProfile')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <AvatarUploader />
@@ -120,27 +128,27 @@ export function AccountTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Account Security</CardTitle>
+          <CardTitle>{t('account.accountSecurity')}</CardTitle>
         </CardHeader>
         <CardContent className="divide-y divide-slate-100">
           <div className="flex items-center justify-between gap-4 py-4 first:pt-0">
             <div>
-              <p className="text-sm font-medium text-slate-800">Email</p>
+              <p className="text-sm font-medium text-slate-800">{t('account.email')}</p>
               <p className="text-sm text-slate-500">{userProfile?.email ?? currentUser?.email}</p>
             </div>
             <Button type="button" variant="outline" size="sm" onClick={() => setEmailDialogOpen(true)}>
-              Change email
+              {t('account.changeEmail')}
             </Button>
           </div>
 
           {isPasswordAccount && (
             <div className="flex items-center justify-between gap-4 py-4">
               <div>
-                <p className="text-sm font-medium text-slate-800">Password</p>
+                <p className="text-sm font-medium text-slate-800">{t('account.password')}</p>
                 <p className="text-sm tracking-widest text-slate-500">••••••••</p>
               </div>
               <Button type="button" variant="outline" size="sm" onClick={() => setPasswordDialogOpen(true)}>
-                Change password
+                {t('account.changePassword')}
               </Button>
             </div>
           )}
@@ -151,30 +159,28 @@ export function AccountTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Support Access</CardTitle>
+          <CardTitle>{t('account.supportAccessTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="divide-y divide-slate-100">
           <div className="flex items-center justify-between gap-4 py-4 first:pt-0">
             <div>
-              <p className="text-sm font-medium text-slate-800">Support access</p>
-              <p className="text-sm text-slate-500">
-                Let the Flow Vantage support team into your account to help troubleshoot issues. Coming soon.
-              </p>
+              <p className="text-sm font-medium text-slate-800">{t('account.supportAccess')}</p>
+              <p className="text-sm text-slate-500">{t('account.supportAccessDesc')}</p>
             </div>
             <div
               aria-disabled
-              title="Coming soon"
+              title={t('account.comingSoon')}
               className="h-5 w-9 shrink-0 rounded-full border border-transparent bg-input opacity-50"
             />
           </div>
 
           <div className="flex items-center justify-between gap-4 py-4">
             <div>
-              <p className="text-sm font-medium text-slate-800">Log out of all devices</p>
-              <p className="text-sm text-slate-500">Sign out everywhere you're currently signed in. Coming soon.</p>
+              <p className="text-sm font-medium text-slate-800">{t('account.logOutAll')}</p>
+              <p className="text-sm text-slate-500">{t('account.logOutAllDesc')}</p>
             </div>
-            <Button type="button" variant="outline" size="sm" disabled title="Coming soon">
-              Log out
+            <Button type="button" variant="outline" size="sm" disabled title={t('account.comingSoon')}>
+              {t('account.logOut')}
             </Button>
           </div>
         </CardContent>
@@ -189,7 +195,7 @@ export function AccountTab() {
       <Dialog open={emailDialogOpen} onOpenChange={setEmailDialogOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Change email</DialogTitle>
+            <DialogTitle>{t('account.changeEmail')}</DialogTitle>
           </DialogHeader>
           <ChangeEmailSection compact />
         </DialogContent>
@@ -198,7 +204,7 @@ export function AccountTab() {
       <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Change password</DialogTitle>
+            <DialogTitle>{t('account.changePassword')}</DialogTitle>
           </DialogHeader>
           <ChangePasswordSection compact />
         </DialogContent>

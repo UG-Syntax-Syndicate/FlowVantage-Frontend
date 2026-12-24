@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   ChevronRight,
   Calendar,
@@ -68,11 +69,6 @@ import type { ReportFormat } from '../../types/report'
 import type { Member } from '../../types/project'
 import { Skeleton } from '../../components/ui/skeleton'
 
-/**
-- The tabs, in the order they appear. `Overview` first because it is the
-- answer to "what is this project"; everything after it is a place you go to
-- do one specific thing.
- */
 const TABS = ['overview', 'tasks', 'timeline', 'team', 'documents', 'notes', 'emails', 'chat', 'materials', 'settings'] as const
 type TabValue = (typeof TABS)[number]
 
@@ -81,6 +77,7 @@ function isTabValue(value: string | null): value is TabValue {
 }
 
 export function ProjectDetailPage() {
+  const { t } = useTranslation()
   const { projectId } = useParams<{ projectId: string }>()
   const [searchParams, setSearchParams] = useSearchParams()
   const { data: projects = [], isLoading: projectsLoading } = useProjects()
@@ -114,9 +111,6 @@ export function ProjectDetailPage() {
   const assignee = members.find((m) => m.id === project?.memberIds[0])
   const unread = projectId ? (unreadCounts[projectId] ?? 0) : 0
 
-  // The widget wants the light `Member` shape; the project roster is the
-  // authoritative list of who is on this project, so it is preferred over the
-  // workspace-wide one for assignment.
   const widgetMembers = useMemo<Member[]>(
     () =>
       projectMembers.map((member) => ({
@@ -127,12 +121,6 @@ export function ProjectDetailPage() {
     [projectMembers],
   )
 
-  /**
-- Who may change the team and the project itself: a workspace owner/admin,
-- the project's creator, or whoever holds the `owner` role on the project.
-- Mirrors the backend's canManageProject, so the UI does not offer actions
-- the API will refuse.
-   */
   const canManage =
     workspaceRole === 'owner' ||
     workspaceRole === 'admin' ||
@@ -141,16 +129,14 @@ export function ProjectDetailPage() {
 
   const ownerName =
     projectMembers.find((member) => member.userId === project?.ownerId)?.name ??
-    (project?.ownerId === userProfile?.id ? (userProfile?.name ?? 'You') : 'Unassigned')
+    (project?.ownerId === userProfile?.id
+      ? (userProfile?.name ?? t('projectDetail.you'))
+      : t('projectDetail.unassigned'))
 
   const tabParam = searchParams.get('tab')
   const activeTab: TabValue = isTabValue(tabParam) ? tabParam : 'overview'
 
   function handleTabChange(value: string) {
-    // In the URL so a tab can be linked to and survives a reload - a
-    // notification that points at a project's chat is otherwise impossible to
-    // write. `replace` keeps the back button meaning "the previous page"
-    // rather than "the previous tab".
     const next = new URLSearchParams(searchParams)
     if (value === 'overview') next.delete('tab')
     else next.set('tab', value)
@@ -180,8 +166,6 @@ export function ProjectDetailPage() {
   const currentProjectId = project.id
   const currentProjectName = project.name
 
-  // "View all" on the todos panel sends you to the Tasks tab, which already
-  // shows the full task views at page height.
   function handleTodosViewAll() {
     handleTabChange('tasks')
   }
@@ -203,9 +187,9 @@ export function ProjectDetailPage() {
     try {
       const image = await convertImageToWebp(croppedFile)
       await updateProjectImage.mutateAsync({ projectId: currentProjectId, image })
-      showToast('success', 'Cover image updated')
+      showToast('success', t('projectDetail.coverUpdatedToast'))
     } catch {
-      showToast('error', 'Could not update cover image')
+      showToast('error', t('projectDetail.coverUpdateErrorToast'))
     }
   }
 
@@ -216,9 +200,9 @@ export function ProjectDetailPage() {
         format,
         fallbackName: currentProjectName.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
       })
-      showToast('success', `${format.toUpperCase()} report downloaded`)
+      showToast('success', t('projectDetail.reportDownloadedToast', { format: format.toUpperCase() }))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not generate this report')
+      showToast('error', error instanceof Error ? error.message : t('projectDetail.reportErrorToast'))
     }
   }
 
@@ -226,8 +210,8 @@ export function ProjectDetailPage() {
     updateProjectImage.mutate(
       { projectId: currentProjectId, image: null },
       {
-        onSuccess: () => showToast('success', 'Cover image removed'),
-        onError: () => showToast('error', 'Could not remove cover image'),
+        onSuccess: () => showToast('success', t('projectDetail.coverRemovedToast')),
+        onError: () => showToast('error', t('projectDetail.coverRemoveErrorToast')),
       },
     )
   }
@@ -236,7 +220,7 @@ export function ProjectDetailPage() {
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <nav className="flex items-center gap-1.5 text-sm text-slate-500">
         <Link to="/dashboard/projects" className="hover:text-slate-700">
-          Projects
+          {t('nav.projects')}
         </Link>
         <ChevronRight size={14} className="text-slate-300" />
         {folder ? (
@@ -244,33 +228,31 @@ export function ProjectDetailPage() {
             {folder.name}
           </Link>
         ) : (
-          <span>Folder</span>
+          <span>{t('projectDetail.folder')}</span>
         )}
         <ChevronRight size={14} className="text-slate-300" />
         <span className="font-medium text-slate-900">{project.category}</span>
       </nav>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="text-2xl font-bold text-slate-900">Project</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{t('projectDetail.heading')}</h1>
 
         <div className="flex items-center gap-2">
-          {/* Export lives here as well as on the Reporting page: this is where
-              someone looks for "give me this project as a document". */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button type="button" variant="outline" disabled={downloadReport.isPending}>
                 <FileDown size={15} strokeWidth={2} />
-                Export
+                {t('projectDetail.export')}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
               <DropdownMenuItem onClick={() => exportReport('pdf')}>
                 <FileDown size={14} strokeWidth={2} />
-                Export report (PDF)
+                {t('projectDetail.exportPdf')}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => exportReport('docx')}>
                 <FileDown size={14} strokeWidth={2} />
-                Export report (DOCX)
+                {t('projectDetail.exportDocx')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -278,22 +260,19 @@ export function ProjectDetailPage() {
           {canCreateProject && (
             <Button type="button" onClick={() => setCreatingProject(true)}>
               <Plus size={15} strokeWidth={2} />
-              Add Project
+              {t('dashboard.addProject')}
             </Button>
           )}
 
           {canManage && (
             <DropdownMenu>
               <DropdownMenuTrigger
-                aria-label="More options"
+                aria-label={t('projectDetail.moreOptionsAria')}
                 className="rounded-lg p-2 text-slate-400 outline-none hover:bg-slate-100 hover:text-slate-600"
               >
                 <MoreHorizontal size={18} />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">
-                {/* The banner these used to sit on is gone, but the cover
-                    image itself is not - ProjectCard still renders it on the
-                    projects list, so there has to be somewhere to set it. */}
                 <DropdownMenuItem
                   onClick={() => coverInputRef.current?.click()}
                   disabled={updateProjectImage.isPending}
@@ -303,24 +282,24 @@ export function ProjectDetailPage() {
                   ) : (
                     <ImagePlus size={14} strokeWidth={2} />
                   )}
-                  {project.image ? 'Change cover image' : 'Add a cover image'}
+                  {project.image ? t('projectDetail.changeCover') : t('projectDetail.addCover')}
                 </DropdownMenuItem>
                 {project.image && (
                   <DropdownMenuItem onClick={handleRemoveCover} disabled={updateProjectImage.isPending}>
                     <X size={14} strokeWidth={2} />
-                    Remove cover image
+                    {t('projectDetail.removeCover')}
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem onClick={() => handleTabChange('settings')}>
                   <Settings size={14} strokeWidth={2} />
-                  Project settings
+                  {t('projectDetail.projectSettings')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setConfirmingDelete(true)}
                   className="text-rose-600 focus:bg-rose-50 focus:text-rose-700"
                 >
                   <Trash2 size={14} strokeWidth={2} />
-                  Delete project
+                  {t('projects.deleteProject')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -329,18 +308,14 @@ export function ProjectDetailPage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={handleTabChange}>
-        {/* Scrolls rather than wraps: a wrapped tab bar changes height as the
-            active tab moves, which shifts the whole page under the cursor.
-            overflow-x alone forces overflow-y to auto too (CSS spec), which drew
-            a vertical scroll arrow; y is clipped and the bar itself hidden. */}
         <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <TabsTrigger value="overview">
             <LayoutDashboard size={14} strokeWidth={2} />
-            Overview
+            {t('projectDetail.tabs.overview')}
           </TabsTrigger>
           <TabsTrigger value="tasks">
             <ListChecks size={14} strokeWidth={2} />
-            Tasks
+            {t('projectDetail.tabs.tasks')}
             {projectTasks.length > 0 && (
               <span className="ml-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-slate-500">
                 {projectTasks.length}
@@ -349,11 +324,11 @@ export function ProjectDetailPage() {
           </TabsTrigger>
           <TabsTrigger value="timeline">
             <GanttChartSquare size={14} strokeWidth={2} />
-            Timeline
+            {t('projectDetail.tabs.timeline')}
           </TabsTrigger>
           <TabsTrigger value="team">
             <Users size={14} strokeWidth={2} />
-            Team
+            {t('projectDetail.tabs.team')}
             {projectMembers.length > 0 && (
               <span className="ml-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-slate-500">
                 {projectMembers.length}
@@ -362,19 +337,19 @@ export function ProjectDetailPage() {
           </TabsTrigger>
           <TabsTrigger value="documents">
             <Files size={14} strokeWidth={2} />
-            Documents
+            {t('projectDetail.tabs.documents')}
           </TabsTrigger>
           <TabsTrigger value="notes">
             <StickyNote size={14} strokeWidth={2} />
-            Notes
+            {t('projectDetail.tabs.notes')}
           </TabsTrigger>
           <TabsTrigger value="emails">
             <Mail size={14} strokeWidth={2} />
-            Emails
+            {t('projectDetail.tabs.emails')}
           </TabsTrigger>
           <TabsTrigger value="chat">
             <MessagesSquare size={14} strokeWidth={2} />
-            Chat
+            {t('projectDetail.tabs.chat')}
             {unread > 0 && (
               <span className="ml-1 rounded-full bg-primary px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                 {unread > 99 ? '99+' : unread}
@@ -383,11 +358,11 @@ export function ProjectDetailPage() {
           </TabsTrigger>
           <TabsTrigger value="materials">
             <Package size={14} strokeWidth={2} />
-            Materials
+            {t('projectDetail.tabs.materials')}
           </TabsTrigger>
           <TabsTrigger value="settings">
             <Settings size={14} strokeWidth={2} />
-            Settings
+            {t('projectDetail.tabs.settings')}
           </TabsTrigger>
         </TabsList>
 
@@ -418,35 +393,39 @@ export function ProjectDetailPage() {
               <ProjectTimelinePanel tasks={projectTasks} />
 
               <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 text-sm shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]">
-                <h2 className="text-base font-semibold text-slate-900">Details</h2>
+                <h2 className="text-base font-semibold text-slate-900">{t('projectDetail.details')}</h2>
                 <div className="flex items-center gap-3">
                   <Calendar size={16} className="shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Created At</span>
+                  <span className="text-slate-500">{t('projectDetail.createdAt')}</span>
                   <span className="ml-auto font-medium text-slate-900">{formatShortDate(project.createdAt)}</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Tag size={16} className="mt-0.5 shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Tags</span>
+                  <span className="text-slate-500">{t('projectDetail.tags')}</span>
                   <div className="ml-auto flex flex-wrap justify-end gap-1.5">
                     {project.tags.map((tag) => (
                       <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                         {tag}
                       </span>
                     ))}
-                    {project.tags.length === 0 && <span className="text-xs text-slate-300">None</span>}
+                    {project.tags.length === 0 && (
+                      <span className="text-xs text-slate-300">{t('projectDetail.none')}</span>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <UserRound size={16} className="shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Assign</span>
+                  <span className="text-slate-500">{t('projectDetail.assign')}</span>
                   <div className="ml-auto flex items-center gap-2">
                     <AvatarStack members={assignee ? [assignee] : []} size={22} max={1} />
-                    <span className="font-medium text-slate-900">{assignee?.name ?? 'Unassigned'}</span>
+                    <span className="font-medium text-slate-900">
+                      {assignee?.name ?? t('projectDetail.unassigned')}
+                    </span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <FolderKanban size={16} className="mt-0.5 shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Folders</span>
+                  <span className="text-slate-500">{t('projects.folders')}</span>
                   <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
                     {projectFolders.map((f) => (
                       <span
@@ -457,7 +436,7 @@ export function ProjectDetailPage() {
                         <button
                           type="button"
                           onClick={() => detachFolder.mutate({ projectId: project.id, folderId: f.id })}
-                          aria-label={`Remove from ${f.name}`}
+                          aria-label={t('projectDetail.removeFromFolderAria', { folder: f.name })}
                           className="flex h-3.5 w-3.5 items-center justify-center rounded-full hover:bg-slate-200"
                         >
                           <X size={9} />
@@ -466,7 +445,7 @@ export function ProjectDetailPage() {
                     ))}
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        aria-label="Add to a folder"
+                        aria-label={t('projectDetail.addToFolderAria')}
                         className="flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-slate-300 text-slate-400 outline-none hover:border-primary hover:text-primary"
                       >
                         <Plus size={11} />
@@ -480,7 +459,7 @@ export function ProjectDetailPage() {
                             </DropdownMenuItem>
                           ))}
                         {folders.every((f) => project.folderIds.includes(f.id)) && (
-                          <p className="px-2 py-1.5 text-xs text-slate-400">No more folders</p>
+                          <p className="px-2 py-1.5 text-xs text-slate-400">{t('projectDetail.noMoreFolders')}</p>
                         )}
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -488,24 +467,21 @@ export function ProjectDetailPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Flag size={16} className="shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Priority</span>
+                  <span className="text-slate-500">{t('projectDetail.priority')}</span>
                   <span className="ml-auto">
                     <PriorityBadge priority={project.priority} />
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock size={16} className="shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Status</span>
+                  <span className="text-slate-500">{t('projectDetail.status')}</span>
                   <span className="ml-auto">
                     <ProjectStatusBadge status={project.status} />
                   </span>
                 </div>
-                {/* Moved here from the banner, which is gone. The number was
-                    only ever shown there, and dropping the banner should not
-                    quietly drop a fact with it. */}
                 <div className="flex items-center gap-3">
                   <Timer size={16} className="shrink-0 text-slate-400" />
-                  <span className="text-slate-500">Tracked</span>
+                  <span className="text-slate-500">{t('projectDetail.tracked')}</span>
                   <span className="ml-auto font-medium text-slate-900">
                     {formatDuration(project.trackedSeconds)}
                   </span>
@@ -567,13 +543,10 @@ export function ProjectDetailPage() {
           <div className="rounded-2xl border border-line bg-white p-5 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]">
             <ProjectMessagesPanel projectId={project.id} canManage={canManage} />
           </div>
-          {/* The WhatsApp group sits with the in-app thread rather than in a
-              tab of its own: both answer "where does this project talk", and
-              a tab for one settings panel is a tab nobody opens twice. */}
           <div className="rounded-2xl border border-line bg-white p-5 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]">
             <div className="mb-4 flex items-center gap-2">
               <MessageCircle size={15} strokeWidth={2} className="text-slate-400" />
-              <h2 className="text-base font-semibold text-slate-900">WhatsApp</h2>
+              <h2 className="text-base font-semibold text-slate-900">{t('projectDetail.whatsapp')}</h2>
             </div>
             <ProjectWhatsAppPanel projectId={project.id} />
           </div>
@@ -601,8 +574,6 @@ export function ProjectDetailPage() {
         </TabsContent>
       </Tabs>
 
-      {/* Mounted at the page root, not inside a tab: the menu that triggers it
-          is always visible, so the input it clicks has to be too. */}
       <input
         ref={coverInputRef}
         type="file"
@@ -625,7 +596,6 @@ export function ProjectDetailPage() {
       <DeleteProjectDialog
         project={confirmingDelete ? project : null}
         onClose={() => setConfirmingDelete(false)}
-        // This page is about to render a project that no longer exists.
         onDeleted={() => navigate('/dashboard/projects')}
       />
     </div>

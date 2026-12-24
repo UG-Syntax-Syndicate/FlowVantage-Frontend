@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Mail,
   Search,
@@ -28,20 +29,21 @@ import type { Email, EmailFolder } from '../../types/project'
 import { showToast } from '../../lib/toast'
 import { ListRowsSkeleton } from '../../components/common/skeletons/ListRowsSkeleton'
 
-const FOLDER_NAV: { value: EmailFolder; label: string; icon: typeof Inbox }[] = [
-  { value: 'inbox', label: 'Inbox', icon: Inbox },
-  { value: 'pending', label: 'Pending Emails', icon: Send },
-  { value: 'drafts', label: 'Drafts', icon: FileEdit },
+const FOLDER_NAV: { value: EmailFolder; labelKey: string; icon: typeof Inbox }[] = [
+  { value: 'inbox', labelKey: 'email.folders.inbox', icon: Inbox },
+  { value: 'pending', labelKey: 'email.folders.pendingEmails', icon: Send },
+  { value: 'drafts', labelKey: 'email.folders.drafts', icon: FileEdit },
   // Arrived with real outbound mail: before sending existed, composing only
   // ever produced a draft and there was nothing to put here.
-  { value: 'sent', label: 'Sent', icon: SendHorizonal },
-  { value: 'spam', label: 'Spamming', icon: AlertOctagon },
-  { value: 'trash', label: 'Trash', icon: Trash2 },
+  { value: 'sent', labelKey: 'email.folders.sent', icon: SendHorizonal },
+  { value: 'spam', labelKey: 'email.folders.spamming', icon: AlertOctagon },
+  { value: 'trash', labelKey: 'email.folders.trash', icon: Trash2 },
 ]
 
 type Filter = { type: 'folder'; value: EmailFolder } | { type: 'project'; value: string }
 
 export function EmailPage() {
+  const { t } = useTranslation()
   const { userProfile } = useAuth()
   const { data: emails = [], isLoading } = useEmails()
   const { data: projects = [] } = useProjects()
@@ -107,23 +109,28 @@ export function EmailPage() {
 
   function withSelection(action: (ids: string[]) => void) {
     if (selectedIds.size === 0) {
-      showToast('info', 'Select at least one email first')
+      showToast('info', t('email.notices.selectOneFirst'))
       return
     }
     action([...selectedIds])
     setSelectedIds(new Set())
   }
 
+  const firstName = userProfile?.name?.split(' ')[0]
+  const headerTitle = firstName
+    ? t('email.welcomeUser', { name: firstName })
+    : t('email.welcomeBanner')
+
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
-      <PageHeaderBar title={`Welcome Back, ${userProfile?.name?.split(' ')[0] ?? 'there'}!`} showUserMeta />
+      <PageHeaderBar title={headerTitle} showUserMeta />
 
       <MailboxNotice />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
           <Mail size={20} strokeWidth={1.9} className="text-primary" />
-          Mail
+          {t('email.heading')}
         </h1>
         <div className="flex items-center gap-3">
           <label className="flex w-64 items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm text-slate-500">
@@ -132,7 +139,7 @@ export function EmailPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search mails"
+              placeholder={t('email.searchPlaceholder')}
               className="w-full bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none"
             />
           </label>
@@ -142,7 +149,7 @@ export function EmailPage() {
             className="flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-sm font-medium text-white hover:brightness-110"
           >
             <Plus size={16} strokeWidth={2} />
-            New Mail
+            {t('email.newMail')}
           </button>
         </div>
       </div>
@@ -156,7 +163,7 @@ export function EmailPage() {
               onValueChange={(value) => setFilter({ type: 'folder', value: value as EmailFolder })}
             >
               <TabsList className="h-fit w-full flex-col items-stretch gap-1 bg-transparent p-0">
-                {FOLDER_NAV.map(({ value, label, icon: Icon }) => (
+                {FOLDER_NAV.map(({ value, labelKey, icon: Icon }) => (
                   <TabsTrigger
                     key={value}
                     value={value}
@@ -164,7 +171,7 @@ export function EmailPage() {
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon size={16} strokeWidth={1.9} />
-                      {label}
+                      {t(labelKey)}
                     </span>
                     {folderCounts[value] > 0 && (
                       <span
@@ -183,16 +190,18 @@ export function EmailPage() {
             </Tabs>
             <button
               type="button"
-              onClick={() => showToast('info', 'Settings aren’t wired up yet')}
+              onClick={() => showToast('info', t('email.notices.settingsNotWired'))}
               className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
             >
               <Settings size={16} strokeWidth={1.9} />
-              Settings
+              {t('email.folders.settings')}
             </button>
           </nav>
 
           <div className="rounded-2xl border border-line bg-white p-3 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)]">
-            <p className="px-2 pb-2 text-xs font-medium tracking-wide text-slate-400 uppercase">Labels</p>
+            <p className="px-2 pb-2 text-xs font-medium tracking-wide text-slate-400 uppercase">
+              {t('email.labelsHeading')}
+            </p>
             <div className="flex flex-col gap-1">
               {projects.map((project) => (
                 <button
@@ -227,15 +236,15 @@ export function EmailPage() {
                 onChange={toggleSelectAll}
                 className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/40"
               />
-              Select All
+              {t('email.actions.selectAll')}
             </label>
             <button
               type="button"
-              onClick={() => showToast('info', 'Forwarding isn’t wired up yet')}
+              onClick={() => showToast('info', t('email.notices.forwardNotWired'))}
               className="flex items-center gap-1.5 hover:text-slate-700"
             >
               <Forward size={15} strokeWidth={1.9} />
-              Forward
+              {t('email.actions.forward')}
             </button>
             <button
               type="button"
@@ -243,7 +252,7 @@ export function EmailPage() {
               className="flex items-center gap-1.5 hover:text-slate-700"
             >
               <AlertOctagon size={15} strokeWidth={1.9} />
-              Spam
+              {t('email.actions.spam')}
             </button>
             <button
               type="button"
@@ -251,23 +260,23 @@ export function EmailPage() {
               className="flex items-center gap-1.5 hover:text-slate-700"
             >
               <CheckCheck size={15} strokeWidth={1.9} />
-              Read
+              {t('email.actions.read')}
             </button>
             <button
               type="button"
-              onClick={() => showToast('info', 'Labeling isn’t wired up yet')}
+              onClick={() => showToast('info', t('email.notices.labelNotWired'))}
               className="flex items-center gap-1.5 hover:text-slate-700"
             >
               <Tag size={15} strokeWidth={1.9} />
-              Label
+              {t('email.actions.label')}
             </button>
             <button
               type="button"
-              onClick={() => showToast('info', 'Moving folders isn’t wired up yet')}
+              onClick={() => showToast('info', t('email.notices.folderNotWired'))}
               className="flex items-center gap-1.5 hover:text-slate-700"
             >
               <FolderIcon size={15} strokeWidth={1.9} />
-              Folder
+              {t('email.actions.folder')}
             </button>
           </div>
 
@@ -286,12 +295,16 @@ export function EmailPage() {
                 />
               ))}
             {!isLoading && filteredEmails.length === 0 && (
-              <p className="px-4 py-10 text-center text-sm text-slate-400">No mail here.</p>
+              <p className="px-4 py-10 text-center text-sm text-slate-400">{t('email.empty')}</p>
             )}
           </div>
 
           <div className="border-t border-line px-4 py-3 text-right text-xs text-slate-400">
-            1 – {filteredEmails.length} of {emails.length}
+            {t('email.range', {
+              start: filteredEmails.length === 0 ? 0 : 1,
+              end: filteredEmails.length,
+              total: emails.length,
+            })}
           </div>
         </div>
       </div>

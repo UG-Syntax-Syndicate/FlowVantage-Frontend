@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   ArrowUpDown,
   ChevronDown,
@@ -47,7 +48,7 @@ import { showToast } from '../../lib/toast'
 import { formatQuantity } from '../../lib/quantity'
 import { ITEM_CONDITIONS, ITEM_CONDITION_LABELS, type InventoryItem, type ItemCondition } from '../../types/inventory'
 
-const ALL_CATEGORIES = 'All categories'
+const ALL_CATEGORIES = '__all_categories__'
 const ALL_CONDITIONS = 'all'
 
 const CONDITION_STYLES: Record<ItemCondition, string> = {
@@ -62,14 +63,14 @@ const CONDITION_STYLES: Record<ItemCondition, string> = {
 type SortField = 'name' | 'sku' | 'category' | 'condition' | 'onHand' | 'available' | 'unitCostMinor'
 type SortDir = 'asc' | 'desc'
 
-const COLUMNS: { key: SortField; label: string; numeric?: boolean }[] = [
-  { key: 'name', label: 'Item' },
-  { key: 'sku', label: 'SKU' },
-  { key: 'category', label: 'Category' },
-  { key: 'condition', label: 'Condition' },
-  { key: 'onHand', label: 'In hand', numeric: true },
-  { key: 'available', label: 'Available', numeric: true },
-  { key: 'unitCostMinor', label: 'Unit cost', numeric: true },
+const COLUMNS: { key: SortField; labelKey: string; numeric?: boolean }[] = [
+  { key: 'name', labelKey: 'inventory.columns.item' },
+  { key: 'sku', labelKey: 'inventory.columns.sku' },
+  { key: 'category', labelKey: 'inventory.columns.category' },
+  { key: 'condition', labelKey: 'inventory.columns.condition' },
+  { key: 'onHand', labelKey: 'inventory.columns.inHand', numeric: true },
+  { key: 'available', labelKey: 'inventory.columns.available', numeric: true },
+  { key: 'unitCostMinor', labelKey: 'inventory.columns.unitCost', numeric: true },
 ]
 
 /** Which modal is open. One piece of state rather than six booleans, so two cannot open at once. */
@@ -89,6 +90,7 @@ function compare(a: InventoryItem, b: InventoryItem, field: SortField): number {
 }
 
 export function InventoryPage() {
+  const { t } = useTranslation()
   const [includeArchived, setIncludeArchived] = useState(false)
   const { data: items = [], isLoading } = useInventoryItems(includeArchived)
   const { data: lowStock = [] } = useLowStock()
@@ -175,45 +177,47 @@ export function InventoryPage() {
     if (!archivingItem) return
     try {
       await archiveItem.mutateAsync(archivingItem.id)
-      showToast('success', `“${archivingItem.name}” archived`)
+      showToast('success', t('inventory.archive.archivedToast', { name: archivingItem.name }))
       // Closing the detail sheet too: it is showing a row that has just left
       // the default list.
       setViewingItemId(null)
     } catch {
-      showToast('error', 'Could not archive this item')
+      showToast('error', t('inventory.archive.errorToast'))
     } finally {
       setArchivingItem(null)
     }
   }
 
   const hasNoItems = !isLoading && items.length === 0
+  const allCategoriesLabel = t('inventory.allCategories')
+  const categoryLabel = categoryFilter === ALL_CATEGORIES ? allCategoriesLabel : categoryFilter
 
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <PageHeaderBar
-        title="Inventory"
-        subtitle="Stock, movements and what each project has consumed."
+        title={t('inventory.title')}
+        subtitle={t('inventory.subtitle')}
         showSearch={false}
       />
 
       <div className="flex flex-wrap gap-4">
         <StatCard
           icon={Package}
-          label={isFiltered ? 'Items matching filter' : 'Items in catalogue'}
+          label={isFiltered ? t('inventory.kpi.matchingItems') : t('inventory.kpi.inCatalogue')}
           value={itemCount}
           variant="primary"
           shadowClass="shadow-[0px_10px_30px_0px_rgba(236,114,29,0.28)]"
         />
         <StatCard
           icon={TriangleAlert}
-          label={isFiltered ? 'Matching items low on stock' : 'Items low on stock'}
+          label={isFiltered ? t('inventory.kpi.matchingLowStock') : t('inventory.kpi.lowStock')}
           value={lowStockCount}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"
         />
         <StatCard
           icon={PackagePlus}
-          label={isFiltered ? 'Stock on hand, at cost (all items)' : 'Stock on hand, at cost'}
+          label={isFiltered ? t('inventory.kpi.stockOnHandFiltered') : t('inventory.kpi.stockOnHand')}
           value={valuationLabel}
           variant="default"
           shadowClass="shadow-[0px_10px_40px_10px_rgba(152,150,163,0.16)]"
@@ -225,8 +229,8 @@ export function InventoryPage() {
           <TriangleAlert size={16} strokeWidth={2} className="shrink-0" />
           <span>
             {lowStock.length === 1
-              ? `${lowStock[0].name} is at or below its reorder threshold.`
-              : `${lowStock.length} items are at or below their reorder threshold:`}
+              ? t('inventory.lowStock.single', { name: lowStock[0].name })
+              : t('inventory.lowStock.many', { count: lowStock.length })}
           </span>
           {lowStock.length > 1 && (
             <span className="font-medium">
@@ -234,7 +238,9 @@ export function InventoryPage() {
                 .slice(0, 4)
                 .map((item) => item.name)
                 .join(', ')}
-              {lowStock.length > 4 ? ` and ${lowStock.length - 4} more` : ''}
+              {lowStock.length > 4
+                ? ` ${t('inventory.lowStock.andMore', { count: lowStock.length - 4 })}`
+                : ''}
             </span>
           )}
         </div>
@@ -247,8 +253,8 @@ export function InventoryPage() {
               <Search size={16} strokeWidth={1.9} className="shrink-0 text-slate-400" />
               <input
                 type="search"
-                aria-label="Search inventory"
-                placeholder="Search items, SKUs, categories, condition..."
+                aria-label={t('inventory.searchAriaLabel')}
+                placeholder={t('inventory.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(event) => updateFilters(() => setSearchQuery(event.target.value))}
                 className="w-full min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none"
@@ -259,7 +265,7 @@ export function InventoryPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" size="sm" variant="outline" className="max-w-[12rem]">
-                    <span className="truncate">{categoryFilter}</span>
+                    <span className="truncate">{categoryLabel}</span>
                     <ChevronDown size={14} strokeWidth={2} className="shrink-0" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -270,7 +276,7 @@ export function InventoryPage() {
                   >
                     {categories.map((category) => (
                       <DropdownMenuRadioItem key={category} value={category} className="px-2 py-1.5">
-                        {category}
+                        {category === ALL_CATEGORIES ? allCategoriesLabel : category}
                       </DropdownMenuRadioItem>
                     ))}
                   </DropdownMenuRadioGroup>
@@ -281,7 +287,7 @@ export function InventoryPage() {
                 <DropdownMenuTrigger asChild>
                   <Button type="button" size="sm" variant="outline">
                     {conditionFilter === ALL_CONDITIONS
-                      ? 'All conditions'
+                      ? t('inventory.allConditions')
                       : ITEM_CONDITION_LABELS[conditionFilter as ItemCondition]}
                     <ChevronDown size={14} strokeWidth={2} />
                   </Button>
@@ -292,7 +298,7 @@ export function InventoryPage() {
                     onValueChange={(value) => updateFilters(() => setConditionFilter(value))}
                   >
                     <DropdownMenuRadioItem value={ALL_CONDITIONS} className="px-2 py-1.5">
-                      All conditions
+                      {t('inventory.allConditions')}
                     </DropdownMenuRadioItem>
                     {ITEM_CONDITIONS.map((condition) => (
                       <DropdownMenuRadioItem key={condition} value={condition} className="px-2 py-1.5">
@@ -307,34 +313,34 @@ export function InventoryPage() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button type="button" size="sm" variant="outline">
-                      Record
+                      {t('inventory.record')}
                       <ChevronDown size={14} strokeWidth={2} />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-52">
                     <DropdownMenuItem onSelect={() => setModal({ kind: 'movement' })}>
                       <PackagePlus size={14} strokeWidth={2} />
-                      Stock movement
+                      {t('inventory.menu.stockMovement')}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setModal({ kind: 'transfer' })}>
                       <Repeat size={14} strokeWidth={2} />
-                      Transfer between locations
+                      {t('inventory.menu.transferLocations')}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setModal({ kind: 'reserve' })}>
                       <Package size={14} strokeWidth={2} />
-                      Reserve for a project
+                      {t('inventory.menu.reserveProject')}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onSelect={() => setModal({ kind: 'references' })}>
                       <MapPin size={14} strokeWidth={2} />
-                      Locations &amp; suppliers
+                      {t('inventory.menu.locationsSuppliers')}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
                 <Button type="button" size="sm" onClick={() => setModal({ kind: 'item', item: null })}>
                   <Plus size={14} strokeWidth={2} />
-                  Add item
+                  {t('inventory.addItem')}
                 </Button>
               </div>
             </div>
@@ -348,11 +354,11 @@ export function InventoryPage() {
                 onCheckedChange={(checked) => updateFilters(() => setIncludeArchived(checked))}
               />
               <Label htmlFor="include-archived" className="text-xs text-slate-500">
-                Show archived
+                {t('inventory.showArchived')}
               </Label>
             </div>
             <span className="text-xs text-slate-400" aria-live="polite">
-              {sorted.length} {sorted.length === 1 ? 'item' : 'items'}
+              {t('inventory.count', { count: sorted.length })}
             </span>
           </div>
         </div>
@@ -370,13 +376,13 @@ export function InventoryPage() {
                         column.numeric ? 'ml-auto' : ''
                       } ${sortField === column.key ? 'text-slate-700' : ''}`}
                     >
-                      {column.label}
+                      {t(column.labelKey)}
                       <ArrowUpDown size={12} strokeWidth={2} />
                     </button>
                   </TableHead>
                 ))}
-                <TableHead className="font-medium">Status</TableHead>
-                <TableHead className="font-medium">Actions</TableHead>
+                <TableHead className="font-medium">{t('inventory.columns.status')}</TableHead>
+                <TableHead className="font-medium">{t('inventory.columns.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -391,7 +397,9 @@ export function InventoryPage() {
                   >
                     <TableCell className="font-medium text-slate-900">
                       {item.name}
-                      <span className="block text-xs font-normal text-slate-400">per {item.unit}</span>
+                      <span className="block text-xs font-normal text-slate-400">
+                        {t('inventory.perUnit', { unit: item.unit })}
+                      </span>
                     </TableCell>
                     <TableCell className="text-slate-500">{item.sku || '—'}</TableCell>
                     <TableCell className="text-slate-500">{item.category || '—'}</TableCell>
@@ -409,7 +417,7 @@ export function InventoryPage() {
                       {formatQuantity(item.available)}
                       {item.allocated > 0 && (
                         <span className="block text-xs font-normal text-slate-400">
-                          {formatQuantity(item.allocated)} reserved
+                          {t('inventory.reserved', { quantity: formatQuantity(item.allocated) })}
                         </span>
                       )}
                     </TableCell>
@@ -419,15 +427,15 @@ export function InventoryPage() {
                     <TableCell>
                       {item.archivedAt ? (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
-                          Archived
+                          {t('inventory.status.archived')}
                         </span>
                       ) : item.lowStock ? (
                         <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600">
-                          Low stock
+                          {t('inventory.status.lowStock')}
                         </span>
                       ) : (
                         <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-600">
-                          In stock
+                          {t('inventory.status.inStock')}
                         </span>
                       )}
                     </TableCell>
@@ -442,28 +450,30 @@ export function InventoryPage() {
                           onClick={() => setModal({ kind: 'item', item })}
                         >
                           <Pencil size={13} strokeWidth={2} />
-                          Edit
+                          {t('inventory.rowActions.edit')}
                         </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger className="rounded-lg px-2 py-1 text-xs font-medium text-slate-500 outline-none hover:bg-slate-100">
-                            Actions
+                            {t('inventory.columns.actions')}
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-48">
                             <DropdownMenuItem onSelect={() => setModal({ kind: 'movement', itemId: item.id })}>
-                              Record movement
+                              {t('inventory.menu.stockMovement')}
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => setModal({ kind: 'reserve', itemId: item.id })}>
-                              Reserve for a project
+                              {t('inventory.menu.reserveProject')}
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => setModal({ kind: 'transfer', itemId: item.id })}>
-                              Transfer
+                              {t('inventory.rowActions.transfer')}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onSelect={() => setModal({ kind: 'item', item })}>
-                              Edit item
+                              {t('inventory.rowActions.editItem')}
                             </DropdownMenuItem>
                             {!item.archivedAt && (
-                              <DropdownMenuItem onSelect={() => setArchivingItem(item)}>Archive</DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => setArchivingItem(item)}>
+                                {t('inventory.rowActions.archive')}
+                              </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -481,21 +491,20 @@ export function InventoryPage() {
                 <Package size={24} strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-900">No items yet</p>
+                <p className="text-sm font-semibold text-slate-900">{t('inventory.empty.title')}</p>
                 <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
-                  Add what you keep in stock with the quantity you have now. Later changes are recorded as movements, so
-                  every figure has a history.
+                  {t('inventory.empty.description')}
                 </p>
               </div>
               <Button type="button" size="sm" onClick={() => setModal({ kind: 'item', item: null })}>
                 <Plus size={14} strokeWidth={2} />
-                Add your first item
+                {t('inventory.empty.cta')}
               </Button>
             </div>
           )}
 
           {!isLoading && items.length > 0 && pageItems.length === 0 && (
-            <p className="py-10 text-center text-sm text-slate-400">No items match your filters.</p>
+            <p className="py-10 text-center text-sm text-slate-400">{t('inventory.noMatches')}</p>
           )}
         </div>
 
@@ -534,9 +543,9 @@ export function InventoryPage() {
       {archivingItem && (
         <ConfirmDialog
           open
-          title={`Archive “${archivingItem.name}”?`}
-          description="Archived items stay out of the catalogue but keep their movement history, so past project reports stay reproducible. You can show them again with the “Show archived” toggle."
-          confirmLabel="Archive"
+          title={t('inventory.archive.title', { name: archivingItem.name })}
+          description={t('inventory.archive.description')}
+          confirmLabel={t('inventory.rowActions.archive')}
           loading={archiveItem.isPending}
           onConfirm={confirmArchive}
           onCancel={() => setArchivingItem(null)}

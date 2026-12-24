@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Search } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { Avatar } from '../common/Avatar'
@@ -22,13 +23,14 @@ interface PageHeaderBarProps {
 export function PageHeaderBar({
   title,
   subtitle,
-  searchPlaceholder = 'Search for anything...',
+  searchPlaceholder,
   searchValue,
   onSearchChange,
   actions,
   showUserMeta = false,
   showSearch = true,
 }: PageHeaderBarProps) {
+  const { t } = useTranslation()
   const { userProfile, currentUser } = useAuth()
   const navigate = useNavigate()
   // A page that does not filter its own content still gets a working search
@@ -36,6 +38,7 @@ export function PageHeaderBar({
   // these boxes accepted text and did nothing with it.
   const [globalQuery, setGlobalQuery] = useState('')
   const pageSearch = Boolean(onSearchChange)
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t('header.searchDefaultPlaceholder')
 
   return (
     <div className="flex flex-col gap-3 rounded-[20px] bg-white p-4 shadow-[0px_18px_37px_3px_rgba(90,82,128,0.24)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:p-5">
@@ -50,8 +53,8 @@ export function PageHeaderBar({
             <Search size={16} strokeWidth={1.9} className="shrink-0 text-slate-400" />
             <input
               type="search"
-              aria-label={pageSearch ? searchPlaceholder : 'Search the workspace'}
-              placeholder={pageSearch ? searchPlaceholder : 'Search projects, tasks, contacts...'}
+              aria-label={pageSearch ? resolvedSearchPlaceholder : t('header.searchWorkspaceAria')}
+              placeholder={pageSearch ? resolvedSearchPlaceholder : t('header.searchGlobalPlaceholder')}
               value={pageSearch ? searchValue : globalQuery}
               onChange={(e) => (pageSearch ? onSearchChange?.(e.target.value) : setGlobalQuery(e.target.value))}
               onKeyDown={(e) => {
@@ -74,9 +77,9 @@ export function PageHeaderBar({
           {showUserMeta && (
             <div className="hidden min-w-0 sm:block">
               <p className="truncate text-sm font-medium text-slate-900">
-                {userProfile?.name ?? currentUser?.displayName ?? 'Account'}
+                {userProfile?.name ?? currentUser?.displayName ?? t('header.accountFallback')}
               </p>
-              <p className="truncate text-xs text-slate-400 capitalize">{userProfile?.role ?? 'Member'}</p>
+              <p className="truncate text-xs text-slate-400 capitalize">{userProfile?.role ?? t('header.memberRole')}</p>
             </div>
           )}
         </UserMenu>

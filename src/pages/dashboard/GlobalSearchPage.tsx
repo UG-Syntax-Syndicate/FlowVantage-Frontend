@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { CheckSquare, FolderKanban, Loader2, Search, StickyNote, Users } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { EmptyState } from '../../components/common/EmptyState'
@@ -35,14 +36,15 @@ const rowClass =
   'flex items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2.5 text-left transition hover:border-slate-300 hover:bg-slate-50/60'
 
 /**
- * Search across projects, tasks, contacts and notes.
+- Search across projects, tasks, contacts and notes.
  *
- * Projects, tasks and contacts are already cached for the active workspace, so
- * those are matched in the browser. Notes go through the server instead
- * (`/notes/search`), because a note's body and tags are not all loaded up
- * front and matching only what a card shows would quietly miss them.
+- Projects, tasks and contacts are already cached for the active workspace, so
+- those are matched in the browser. Notes go through the server instead
+- (`/notes/search`), because a note's body and tags are not all loaded up
+- front and matching only what a card shows would quietly miss them.
  */
 export function GlobalSearchPage() {
+  const { t } = useTranslation()
   // Seeded from ?q= so a search typed into another page's header lands here
   // already filled in.
   const [searchParams] = useSearchParams()
@@ -85,9 +87,9 @@ export function GlobalSearchPage() {
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <PageHeaderBar
-        title="Search"
-        subtitle="Projects, tasks, contacts and notes, all at once."
-        searchPlaceholder="Search everything…"
+        title={t('nav.search')}
+        subtitle={t('search.subtitle')}
+        searchPlaceholder={t('search.placeholder')}
         searchValue={query}
         onSearchChange={setQuery}
       />
@@ -95,25 +97,25 @@ export function GlobalSearchPage() {
       {!trimmed ? (
         <EmptyState
           icon={Search}
-          title="Search across your workspace"
-          description="Start typing to find projects, tasks, contacts and notes — including note content and tags."
+          title={t('search.emptyTitle')}
+          description={t('search.emptyDescription')}
         />
       ) : total === 0 && !notesSearching ? (
         <EmptyState
           icon={Search}
-          title={`Nothing matches “${trimmed}”`}
-          description="Try a shorter word, or check which workspace you are in."
+          title={t('search.noMatchesTitle', { query: trimmed })}
+          description={t('search.noMatchesDescription')}
         />
       ) : (
         <div className="flex flex-col gap-7">
           {notesSearching && (
             <p className="flex items-center gap-2 text-xs text-slate-400">
               <Loader2 size={13} className="animate-spin" />
-              Searching notes…
+              {t('search.searchingNotes')}
             </p>
           )}
 
-          <ResultGroup icon={FolderKanban} label="Projects" count={matchedProjects.length}>
+          <ResultGroup icon={FolderKanban} label={t('nav.projects')} count={matchedProjects.length}>
             {matchedProjects.map((project) => (
               <Link key={project.id} to={`/dashboard/projects/${project.id}`} className={rowClass}>
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: project.color }} />
@@ -130,7 +132,7 @@ export function GlobalSearchPage() {
             ))}
           </ResultGroup>
 
-          <ResultGroup icon={CheckSquare} label="Tasks" count={matchedTasks.length}>
+          <ResultGroup icon={CheckSquare} label={t('search.tasksGroup')} count={matchedTasks.length}>
             {matchedTasks.map((task) => (
               <Link key={task.id} to={`/dashboard/projects/${task.projectId}`} className={rowClass}>
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: task.projectColor }} />
@@ -143,7 +145,7 @@ export function GlobalSearchPage() {
             ))}
           </ResultGroup>
 
-          <ResultGroup icon={Users} label="Contacts" count={matchedContacts.length}>
+          <ResultGroup icon={Users} label={t('nav.contacts')} count={matchedContacts.length}>
             {matchedContacts.map((contact) => (
               <Link key={contact.id} to="/dashboard/contacts" className={rowClass}>
                 <span className="min-w-0 flex-1">
@@ -157,12 +159,12 @@ export function GlobalSearchPage() {
             ))}
           </ResultGroup>
 
-          <ResultGroup icon={StickyNote} label="Notes" count={notes.length}>
+          <ResultGroup icon={StickyNote} label={t('nav.notes')} count={notes.length}>
             {notes.map((note) => (
               <Link key={note.id} to="/dashboard/notes" className={rowClass}>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-slate-800">
-                    {note.title || 'Untitled note'}
+                    {note.title || t('search.untitledNote')}
                   </span>
                   <span className="block truncate text-xs text-slate-400">{note.body}</span>
                 </span>

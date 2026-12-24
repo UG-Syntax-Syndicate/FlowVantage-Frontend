@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArrowDownUp, Download, Filter, Mail, UserPlus, Users, X } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table'
 import { Button } from '../ui/button'
@@ -37,14 +38,6 @@ interface MemberProgress {
   percent: number
 }
 
-/**
- * How far through their own share of the project each person is.
- *
- * Tasks assigned to them, not tasks they can see: a progress bar that counts
- * the whole project would read the same for everyone and tell you nothing.
- * Someone with no tasks shows a dash rather than 0%, which would imply they
- * are behind.
- */
 function progressByMember(tasks: Task[]): Map<string, MemberProgress> {
   const result = new Map<string, MemberProgress>()
 
@@ -61,12 +54,14 @@ function progressByMember(tasks: Task[]): Map<string, MemberProgress> {
   return result
 }
 
-function toCsv(members: ProjectMember[], progress: Map<string, MemberProgress>): string {
-  // Quoted and escaped: a display name containing a comma would otherwise
-  // shift every later column by one.
+function toCsv(
+  members: ProjectMember[],
+  progress: Map<string, MemberProgress>,
+  headers: [string, string, string, string, string, string],
+): string {
   const escape = (value: string) => `"${value.replace(/"/g, '""')}"`
   const rows = [
-    ['Name', 'Email', 'Role', 'Tasks assigned', 'Tasks completed', 'Progress'],
+    headers,
     ...members.map((member) => {
       const stats = progress.get(member.userId)
       return [
@@ -102,6 +97,7 @@ export function ProjectTeamTable({
   canManage,
   showInvites = false,
 }: ProjectTeamTableProps) {
+  const { t } = useTranslation()
   const { data: members = [], isLoading } = useProjectMembers(projectId)
   const { data: invites = [] } = usePendingInvites(showInvites && canManage ? workspaceId : undefined, projectId)
   const updateRole = useUpdateProjectMemberRole(projectId)
@@ -129,12 +125,18 @@ export function ProjectTeamTable({
     })
   }, [members, progress, sortKey, onlyWithTasks])
 
-  // Only invitations that were scoped to this project - the workspace list
-  // also carries invites for other projects and for the workspace alone.
   const projectInvites = invites.filter((invite) => invite.projectId === projectId)
 
   function handleExport() {
-    const blob = new Blob([toCsv(visibleMembers, progress)], { type: 'text/csv;charset=utf-8' })
+    const csv = toCsv(visibleMembers, progress, [
+      t('projectTeam.columns.name'),
+      t('projectTeam.columns.email'),
+      t('projectTeam.columns.role'),
+      t('projectTeam.csv.tasksAssigned'),
+      t('projectTeam.csv.tasksCompleted'),
+      t('projectTeam.columns.progress'),
+    ])
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -146,41 +148,41 @@ export function ProjectTeamTable({
   return (
     <section className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-slate-900">Team Members and Collaborators</h2>
+        <h2 className="text-base font-semibold text-slate-900">{t('projectTeam.heading')}</h2>
 
         <div className="flex items-center gap-1 text-slate-400">
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Sort team members"
+              aria-label={t('projectTeam.sortAria')}
               className="rounded-lg p-1.5 outline-none hover:bg-slate-100 hover:text-slate-600"
             >
               <ArrowDownUp size={15} strokeWidth={2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('projectTeam.sortBy')}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={sortKey} onValueChange={(value) => setSortKey(value as SortKey)}>
-                <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="progress">Progress</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="role">Role</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="name">{t('projectTeam.columns.name')}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="progress">{t('projectTeam.columns.progress')}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="role">{t('projectTeam.columns.role')}</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Filter team members"
+              aria-label={t('projectTeam.filterAria')}
               className="rounded-lg p-1.5 outline-none hover:bg-slate-100 hover:text-slate-600"
             >
               <Filter size={15} strokeWidth={2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Show</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('projectTeam.show')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuCheckboxItem
                 checked={onlyWithTasks}
                 onCheckedChange={(checked) => setOnlyWithTasks(Boolean(checked))}
               >
-                Only people with tasks
+                {t('projectTeam.onlyWithTasks')}
               </DropdownMenuCheckboxItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -188,7 +190,7 @@ export function ProjectTeamTable({
           {canManage && (
             <Button type="button" variant="outline" size="sm" onClick={() => setAdding(true)}>
               <UserPlus size={14} strokeWidth={2} />
-              Add member
+              {t('projectTeam.addMember')}
             </Button>
           )}
 
@@ -196,8 +198,8 @@ export function ProjectTeamTable({
             type="button"
             onClick={handleExport}
             disabled={visibleMembers.length === 0}
-            aria-label="Download the team list as CSV"
-            title="Download as CSV"
+            aria-label={t('projectTeam.exportAria')}
+            title={t('projectTeam.exportTitle')}
             className="rounded-lg p-1.5 hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Download size={15} strokeWidth={2} />
@@ -206,17 +208,17 @@ export function ProjectTeamTable({
       </header>
 
       {isLoading ? (
-        <p className="py-8 text-center text-sm text-slate-400">Loading the team…</p>
+        <p className="py-8 text-center text-sm text-slate-400">{t('projectTeam.loading')}</p>
       ) : visibleMembers.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-slate-50 px-4 py-10 text-center">
           <Users size={22} strokeWidth={1.8} className="text-slate-300" aria-hidden="true" />
           <p className="text-sm font-medium text-slate-600">
-            {members.length === 0 ? 'Nobody is on this project yet' : 'Nobody matches that filter'}
+            {members.length === 0 ? t('projectTeam.emptyNone') : t('projectTeam.emptyFilter')}
           </p>
           {canManage && members.length === 0 && (
             <Button type="button" variant="outline" size="sm" onClick={() => setAdding(true)}>
               <UserPlus size={14} strokeWidth={2} />
-              Add the first member
+              {t('projectTeam.addFirstMember')}
             </Button>
           )}
         </div>
@@ -225,10 +227,10 @@ export function ProjectTeamTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead className="w-40">Progress</TableHead>
-                <TableHead className="w-36">Role</TableHead>
+                <TableHead>{t('projectTeam.columns.name')}</TableHead>
+                <TableHead>{t('projectTeam.columns.email')}</TableHead>
+                <TableHead className="w-40">{t('projectTeam.columns.progress')}</TableHead>
+                <TableHead className="w-36">{t('projectTeam.columns.role')}</TableHead>
                 {canManage && <TableHead className="w-10" />}
               </TableRow>
             </TableHeader>
@@ -244,7 +246,7 @@ export function ProjectTeamTable({
                         <Avatar photoURL={member.photoURL} name={member.name} size={30} />
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-slate-800">{member.name}</p>
-                          {isOwner && <p className="text-[11px] text-slate-400">Project owner</p>}
+                          {isOwner && <p className="text-[11px] text-slate-400">{t('projectTeam.projectOwner')}</p>}
                         </div>
                       </div>
                     </TableCell>
@@ -260,7 +262,7 @@ export function ProjectTeamTable({
                             aria-valuenow={stats.percent}
                             aria-valuemin={0}
                             aria-valuemax={100}
-                            aria-label={`${member.name}'s progress`}
+                            aria-label={t('projectTeam.progressAria', { name: member.name })}
                           >
                             <div
                               className="h-full rounded-full bg-primary"
@@ -272,7 +274,7 @@ export function ProjectTeamTable({
                           </span>
                         </div>
                       ) : (
-                        <span className="text-xs text-slate-300">No tasks</span>
+                        <span className="text-xs text-slate-300">{t('projectTeam.noTasks')}</span>
                       )}
                     </TableCell>
 
@@ -287,7 +289,7 @@ export function ProjectTeamTable({
                                 onError: (error) =>
                                   showToast(
                                     'error',
-                                    error instanceof Error ? error.message : 'Could not change the role',
+                                    error instanceof Error ? error.message : t('projectTeam.roleErrorToast'),
                                   ),
                               },
                             )
@@ -299,30 +301,28 @@ export function ProjectTeamTable({
                           <SelectContent>
                             {PROJECT_ROLES.map((role) => (
                               <SelectItem key={role} value={role} className="capitalize">
-                                {role}
+                                {t(`projectTeam.roles.${role}`)}
                               </SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
                       ) : (
-                        <span className="text-sm text-slate-500 capitalize">{member.role}</span>
+                        <span className="text-sm text-slate-500 capitalize">
+                          {t(`projectTeam.roles.${member.role}`)}
+                        </span>
                       )}
                     </TableCell>
 
                     {canManage && (
                       <TableCell>
-                        {/* The project owner is not removable here: the row
-                            references projects.owner_id, and removing it
-                            would leave the project with an owner who is not
-                            on its team. */}
                         {!isOwner && (
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon-sm"
                             onClick={() => setRemoving(member)}
-                            title={`Remove ${member.name}`}
-                            aria-label={`Remove ${member.name}`}
+                            title={t('projectTeam.removeMemberAria', { name: member.name })}
+                            aria-label={t('projectTeam.removeMemberAria', { name: member.name })}
                           >
                             <X size={14} strokeWidth={2} />
                           </Button>
@@ -339,7 +339,7 @@ export function ProjectTeamTable({
 
       {showInvites && canManage && projectInvites.length > 0 && (
         <div className="rounded-xl border border-line bg-surface/60 p-4">
-          <h3 className="text-sm font-semibold text-slate-900">Invited, not yet accepted</h3>
+          <h3 className="text-sm font-semibold text-slate-900">{t('projectTeam.invitedPending')}</h3>
           <ul className="mt-2 divide-y divide-slate-100">
             {projectInvites.map((invite) => (
               <li key={invite.id} className="flex items-center justify-between gap-3 py-2.5">
@@ -350,7 +350,7 @@ export function ProjectTeamTable({
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-800">{invite.email}</p>
                     <p className="text-xs text-slate-400 capitalize">
-                      {invite.projectRole ?? 'contributor'} · pending
+                      {t(`projectTeam.roles.${invite.projectRole ?? 'contributor'}`)} · {t('projectTeam.pending')}
                     </p>
                   </div>
                 </div>
@@ -360,12 +360,12 @@ export function ProjectTeamTable({
                   size="icon-sm"
                   onClick={() =>
                     revokeInvite.mutate(invite.id, {
-                      onSuccess: () => showToast('success', 'Invite revoked'),
-                      onError: () => showToast('error', 'Could not revoke the invite'),
+                      onSuccess: () => showToast('success', t('projectTeam.inviteRevokedToast')),
+                      onError: () => showToast('error', t('projectTeam.inviteRevokeErrorToast')),
                     })
                   }
-                  title="Revoke invite"
-                  aria-label={`Revoke the invite to ${invite.email}`}
+                  title={t('projectTeam.revokeInviteTitle')}
+                  aria-label={t('projectTeam.revokeInviteAria', { email: invite.email })}
                 >
                   <X size={14} strokeWidth={2} />
                 </Button>
@@ -386,13 +386,11 @@ export function ProjectTeamTable({
 
       <ConfirmDialog
         open={removing !== null}
-        title="Remove from this project?"
+        title={t('projectTeam.removeConfirmTitle')}
         description={
-          removing
-            ? `${removing.name} will lose access to this project. Their tasks stay, but unassigned to anyone on the team.`
-            : ''
+          removing ? t('projectTeam.removeConfirmDescription', { name: removing.name }) : ''
         }
-        confirmLabel="Remove"
+        confirmLabel={t('common.remove')}
         danger
         loading={removeMember.isPending}
         onCancel={() => setRemoving(null)}
@@ -400,10 +398,13 @@ export function ProjectTeamTable({
           if (!removing) return
           try {
             await removeMember.mutateAsync(removing.userId)
-            showToast('success', `${removing.name} removed from the project`)
+            showToast('success', t('projectTeam.removedToast', { name: removing.name }))
             setRemoving(null)
           } catch (error) {
-            showToast('error', error instanceof Error ? error.message : 'Could not remove them')
+            showToast(
+              'error',
+              error instanceof Error ? error.message : t('projectTeam.removeErrorToast'),
+            )
           }
         }}
       />

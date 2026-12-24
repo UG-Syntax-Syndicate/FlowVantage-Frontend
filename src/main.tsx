@@ -5,6 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { Toaster } from 'sonner'
 import './index.css'
+import './i18n/index'
 import App from './App.tsx'
 import { AuthProvider } from './context/AuthProvider'
 import { WorkspaceProvider } from './context/WorkspaceProvider'
@@ -13,6 +14,7 @@ import { queryClient } from './lib/queryClient'
 import { AppErrorBoundary } from './components/common/AppErrorBoundary'
 import { initObservability } from './lib/observability'
 import { wakeBackend } from './lib/backendApi'
+
 
 // Before anything renders, so a failure during the first paint is still
 // reported. No-ops when VITE_SENTRY_DSN is unset.

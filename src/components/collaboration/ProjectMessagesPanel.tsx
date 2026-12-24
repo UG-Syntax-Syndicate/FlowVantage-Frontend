@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { MessagesSquare, Pencil, Send, Trash2 } from 'lucide-react'
 import { Avatar } from '../common/Avatar'
 import { Button } from '../ui/button'
@@ -36,6 +37,7 @@ interface ProjectMessagesPanelProps {
  * referring to nothing.
  */
 export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMessagesPanelProps) {
+  const { t } = useTranslation()
   const { currentUser, userProfile } = useAuth()
   const { data: messages = [], isLoading, error: loadError } = useProjectMessages(projectId)
   const { data: projectMembers = [] } = useProjectMembers(projectId)
@@ -52,17 +54,12 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
   markReadRef.current = markRead.mutate
 
   const myId = currentUser?.uid ?? null
-  // Matches the server: anyone who manages the project (its creator, an
-  // owner on it, or a workspace owner/admin) may remove others' messages.
   const canModerate = canManage || projectMembers.find((member) => member.userId === myId)?.role === 'owner'
 
-  // Opening the panel is reading the thread. Through a ref so a new mutate
-  // identity on each render cannot re-fire this.
   useEffect(() => {
     markReadRef.current(projectId)
   }, [projectId])
 
-  // Pin to the newest message, the way a chat opens.
   useEffect(() => {
     const element = scrollRef.current
     if (element) element.scrollTop = element.scrollHeight
@@ -75,7 +72,10 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
       await postMessage.mutateAsync(body)
       setDraft('')
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not send that message')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('projectMessages.sendErrorToast'),
+      )
     }
   }
 
@@ -86,7 +86,10 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
       await updateMessage.mutateAsync({ messageId: message.id, body })
       setEditingId(null)
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not save that edit')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('projectMessages.editErrorToast'),
+      )
     }
   }
 
@@ -94,7 +97,10 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
     try {
       await deleteMessage.mutateAsync(message.id)
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not delete that message')
+      showToast(
+        'error',
+        error instanceof Error ? error.message : t('projectMessages.deleteErrorToast'),
+      )
     }
   }
 
@@ -104,8 +110,8 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <MessagesSquare size={15} strokeWidth={2} className="text-slate-400" />
-        <h3 className="text-sm font-semibold text-slate-900">Project chat</h3>
-        <span className="text-xs text-slate-400">Everyone on this project</span>
+        <h3 className="text-sm font-semibold text-slate-900">{t('projectMessages.heading')}</h3>
+        <span className="text-xs text-slate-400">{t('projectMessages.subtitle')}</span>
       </div>
 
       {isLoading ? (
@@ -116,13 +122,13 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
         </div>
       ) : loadError ? (
         <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {loadError instanceof Error ? loadError.message : 'Could not load this conversation'}
+          {loadError instanceof Error ? loadError.message : t('projectMessages.loadError')}
         </p>
       ) : (
         <ol ref={scrollRef} className="flex max-h-96 min-h-32 flex-col gap-3 overflow-y-auto pr-1">
           {messages.length === 0 && (
             <li className="flex h-32 items-center justify-center text-sm text-slate-400">
-              No messages yet. Say something — everyone on this project will see it.
+              {t('projectMessages.empty')}
             </li>
           )}
 
@@ -133,7 +139,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
             if (message.deleted) {
               return (
                 <li key={message.id} className="pl-10 text-xs text-slate-400 italic">
-                  Message deleted
+                  {t('projectMessages.deleted')}
                 </li>
               )
             }
@@ -149,7 +155,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
                   <p className="flex flex-wrap items-baseline gap-x-2 text-xs text-slate-400">
                     <span className="font-medium text-slate-700">{message.authorName ?? message.authorEmail}</span>
                     {formatDateTime(message.createdAt)}
-                    {message.editedAt && <span className="italic">edited</span>}
+                    {message.editedAt && <span className="italic">{t('projectMessages.edited')}</span>}
                   </p>
 
                   {editing ? (
@@ -168,10 +174,10 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
                           loading={updateMessage.isPending}
                           onClick={() => saveEdit(message)}
                         >
-                          Save
+                          {t('common.save')}
                         </Button>
                         <Button type="button" size="sm" variant="ghost" onClick={() => setEditingId(null)}>
-                          Cancel
+                          {t('common.cancel')}
                         </Button>
                       </div>
                     </div>
@@ -190,7 +196,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
                               }}
                             >
                               <Pencil size={11} strokeWidth={2} />
-                              Edit
+                              {t('common.edit')}
                             </button>
                           )}
                           <button
@@ -200,7 +206,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
                             onClick={() => remove(message)}
                           >
                             <Trash2 size={11} strokeWidth={2} />
-                            Delete
+                            {t('common.delete')}
                           </button>
                         </div>
                       )}
@@ -224,7 +230,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
             value={draft}
             onChange={(event) => setDraft(event.target.value.slice(0, MAX_MESSAGE_LENGTH))}
             rows={2}
-            placeholder="Message the project team…"
+            placeholder={t('projectMessages.placeholder')}
             className="resize-none"
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey) {
@@ -235,7 +241,9 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
           />
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400">
-              {remaining < 200 ? `${remaining} characters left` : 'Enter to send · Shift+Enter for a new line'}
+              {remaining < 200
+                ? t('projectMessages.charactersLeft', { count: remaining })
+                : t('projectMessages.hint')}
             </span>
             <Button
               type="button"
@@ -245,7 +253,7 @@ export function ProjectMessagesPanel({ projectId, canManage = false }: ProjectMe
               onClick={send}
             >
               <Send size={13} strokeWidth={2} />
-              Send
+              {t('projectMessages.send')}
             </Button>
           </div>
         </div>

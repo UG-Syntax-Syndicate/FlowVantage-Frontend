@@ -14,7 +14,7 @@ import {
 
 export interface NavItem {
   to: string
-  label: string
+  labelKey: string
   icon: LucideIcon
   end?: boolean
   /** Stable selector for the onboarding product tour to anchor a step to. */
@@ -24,14 +24,14 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true, tourId: 'nav-dashboard' },
-  { to: '/dashboard/search', label: 'Search', icon: Search, tourId: 'nav-search' },
-  { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban, tourId: 'nav-projects' },
-  { to: '/dashboard/contacts', label: 'Contacts', icon: Users, tourId: 'nav-contacts' },
-  { to: '/dashboard/calendar', label: 'Calendar', icon: CalendarDays, tourId: 'nav-calendar' },
-  { to: '/dashboard/email', label: 'Email', icon: Mail, tourId: 'nav-email' },
-  { to: '/dashboard/notes', label: 'Notes', icon: StickyNote, tourId: 'nav-notes' },
-  { to: '/dashboard/ai-assistant', label: 'Venon AI', icon: Sparkles, tourId: 'nav-ai' },
-  { to: '/dashboard/inventory', label: 'Inventory', icon: Package, tourId: 'nav-inventory', staffOnly: true },
-  { to: '/dashboard/reporting', label: 'Reporting', icon: BarChart3, tourId: 'nav-reporting' },
+  { to: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true, tourId: 'nav-dashboard' },
+  { to: '/dashboard/search', labelKey: 'nav.search', icon: Search, tourId: 'nav-search' },
+  { to: '/dashboard/projects', labelKey: 'nav.projects', icon: FolderKanban, tourId: 'nav-projects' },
+  { to: '/dashboard/contacts', labelKey: 'nav.contacts', icon: Users, tourId: 'nav-contacts' },
+  { to: '/dashboard/calendar', labelKey: 'nav.calendar', icon: CalendarDays, tourId: 'nav-calendar' },
+  { to: '/dashboard/email', labelKey: 'nav.email', icon: Mail, tourId: 'nav-email' },
+  { to: '/dashboard/notes', labelKey: 'nav.notes', icon: StickyNote, tourId: 'nav-notes' },
+  { to: '/dashboard/ai-assistant', labelKey: 'nav.aiAssistant', icon: Sparkles, tourId: 'nav-ai' },
+  { to: '/dashboard/inventory', labelKey: 'nav.inventory', icon: Package, tourId: 'nav-inventory', staffOnly: true },
+  { to: '/dashboard/reporting', labelKey: 'nav.reporting', icon: BarChart3, tourId: 'nav-reporting' },
 ]

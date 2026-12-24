@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { ChevronDown, ArrowUpDown, Trash2, Upload, UserPlus, X } from 'lucide-react'
 import { PageHeaderBar } from '../../components/dashboard/PageHeaderBar'
 import { ContactRow } from '../../components/contacts/ContactRow'
@@ -33,15 +35,15 @@ import type { Contact } from '../../types/project'
  * problem or a dropped connection - so the one message that would have
  * identified the fault in seconds was the one message discarded.
  */
-function deleteErrorDescription(error: unknown): string | undefined {
+function deleteErrorDescription(error: unknown, t: TFunction): string | undefined {
   if (!(error instanceof ApiError)) {
-    return 'Check your connection and try again.'
+    return t('contacts.errors.checkConnection')
   }
   if (error.status === 404) {
-    return 'The server did not recognise this request. It may be running an older version than this app.'
+    return t('contacts.errors.notFound')
   }
   if (error.status === 401 || error.status === 403) {
-    return 'Your session may have expired. Try signing in again.'
+    return t('contacts.errors.unauthorized')
   }
   return error.message
 }
@@ -49,21 +51,24 @@ function deleteErrorDescription(error: unknown): string | undefined {
 type SortField = 'company' | 'contactName' | 'phone' | 'email' | 'status'
 type SortDir = 'asc' | 'desc'
 
-const COLUMNS: { key: SortField; label: string }[] = [
-  { key: 'company', label: 'Company' },
-  { key: 'contactName', label: 'Name' },
-  { key: 'phone', label: 'Phone' },
-  { key: 'email', label: 'Email' },
-  { key: 'status', label: 'Status' },
+const COLUMNS: { key: SortField; labelKey: string }[] = [
+  { key: 'company', labelKey: 'contacts.columns.company' },
+  { key: 'contactName', labelKey: 'contacts.columns.name' },
+  { key: 'phone', labelKey: 'contacts.columns.phone' },
+  { key: 'email', labelKey: 'contacts.columns.email' },
+  { key: 'status', labelKey: 'contacts.columns.status' },
 ]
 
 export function ContactsPage() {
+  const { t } = useTranslation()
   const { data: contacts = [], isLoading } = useContacts()
   const deleteContact = useDeleteContact()
   const bulkDeleteContacts = useBulkDeleteContacts()
 
+  const allNichesLabel = t('contacts.allNiches')
+
   const [searchQuery, setSearchQuery] = useState('')
-  const [nicheFilter, setNicheFilter] = useState<string>('All niches')
+  const [nicheFilter, setNicheFilter] = useState<string>('__all__')
   const [projectFilter, setProjectFilter] = useState<string>(ALL_PROJECTS)
   const [sortField, setSortField] = useState<SortField | null>(null)
   const [sortDir, setSortDir] = useState<SortDir>('asc')
@@ -77,12 +82,15 @@ export function ContactsPage() {
   const [emailingContact, setEmailingContact] = useState<Contact | null>(null)
   const [confirmingBulkDelete, setConfirmingBulkDelete] = useState(false)
 
-  const niches = useMemo(() => ['All niches', ...Array.from(new Set(contacts.map((c) => c.niche))).sort()], [contacts])
+  const niches = useMemo(() => {
+    const distinct = Array.from(new Set(contacts.map((c) => c.niche).filter(Boolean))).sort()
+    return ['__all__', ...distinct]
+  }, [contacts])
 
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     return contacts.filter((c) => {
-      if (nicheFilter !== 'All niches' && c.niche !== nicheFilter) return false
+      if (nicheFilter !== '__all__' && c.niche !== nicheFilter) return false
       if (projectFilter !== ALL_PROJECTS && c.projectId !== projectFilter) return false
       if (!query) return true
       return `${c.company} ${c.contactName} ${c.email}`.toLowerCase().includes(query)
@@ -138,23 +146,26 @@ export function ContactsPage() {
     })
   }
 
+  const bulkCount = selectedIds.size
+  const bulkNoun = bulkCount === 1 ? t('contacts.singular') : t('contacts.plural')
+
   return (
     <div className="flex flex-col gap-6 p-6 sm:p-8">
       <PageHeaderBar
-        title="Contacts"
-        subtitle="Every client, vendor, and partner in one place."
-        searchPlaceholder="Search for a contact..."
+        title={t('contacts.title')}
+        subtitle={t('contacts.subtitle')}
+        searchPlaceholder={t('contacts.searchPlaceholder')}
         searchValue={searchQuery}
         onSearchChange={(value) => updateFilters(() => setSearchQuery(value))}
         actions={
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" variant="outline" onClick={() => setEditingContact('new')}>
               <UserPlus size={14} strokeWidth={2} />
-              Add Contact
+              {t('contacts.addContact')}
             </Button>
             <Button type="button" size="sm" onClick={() => setImporting(true)}>
               <Upload size={14} strokeWidth={2} />
-              Import Contacts
+              {t('contacts.importContacts')}
             </Button>
           </div>
         }
@@ -165,14 +176,14 @@ export function ContactsPage() {
           <div className="flex items-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1.5 text-base font-semibold text-slate-900 outline-none">
-                {nicheFilter}
+                {nicheFilter === '__all__' ? allNichesLabel : nicheFilter}
                 <ChevronDown size={16} strokeWidth={2} className="text-slate-400" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-44">
                 <DropdownMenuRadioGroup value={nicheFilter} onValueChange={(value) => updateFilters(() => setNicheFilter(value))}>
                   {niches.map((niche) => (
                     <DropdownMenuRadioItem key={niche} value={niche} className="px-2 py-1.5">
-                      {niche}
+                      {niche === '__all__' ? allNichesLabel : niche}
                     </DropdownMenuRadioItem>
                   ))}
                 </DropdownMenuRadioGroup>
@@ -184,15 +195,15 @@ export function ContactsPage() {
               onChange={(value) => updateFilters(() => setProjectFilter(value))}
             />
           </div>
-          <span className="text-xs text-slate-400">{sorted.length} contacts</span>
+          <span className="text-xs text-slate-400">{t('contacts.count', { count: sorted.length })}</span>
         </div>
 
         {/* The checkboxes had no action behind them - selecting rows did
             nothing at all. This is where a selection becomes useful. */}
-        {selectedIds.size > 0 && (
+        {bulkCount > 0 && (
           <div className="flex flex-wrap items-center gap-3 border-b border-line bg-accent-50/60 px-5 py-3">
             <span className="text-sm font-medium text-slate-700">
-              {selectedIds.size} selected
+              {t('contacts.selection.selected', { count: bulkCount })}
             </span>
             <button
               type="button"
@@ -200,7 +211,9 @@ export function ContactsPage() {
               className="flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
             >
               <Trash2 size={13} strokeWidth={2} />
-              Delete {selectedIds.size === 1 ? 'contact' : `${selectedIds.size} contacts`}
+              {bulkCount === 1
+                ? t('contacts.selection.deleteOne')
+                : t('contacts.selection.deleteMany', { count: bulkCount })}
             </button>
             <button
               type="button"
@@ -208,7 +221,7 @@ export function ContactsPage() {
               className="flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-700"
             >
               <X size={13} strokeWidth={2} />
-              Clear selection
+              {t('contacts.selection.clear')}
             </button>
           </div>
         )}
@@ -218,7 +231,11 @@ export function ContactsPage() {
             <TableHeader>
               <TableRow className="border-b border-line text-left text-xs font-medium text-slate-400 hover:bg-transparent">
                 <TableHead className="w-10 pl-4">
-                  <Checkbox checked={allOnPageSelected} onCheckedChange={toggleSelectAllOnPage} aria-label="Select all" />
+                  <Checkbox
+                    checked={allOnPageSelected}
+                    onCheckedChange={toggleSelectAllOnPage}
+                    aria-label={t('contacts.selectAllAria')}
+                  />
                 </TableHead>
                 {COLUMNS.map((col) => (
                   <TableHead key={col.key}>
@@ -227,14 +244,14 @@ export function ContactsPage() {
                       onClick={() => toggleSort(col.key)}
                       className={`flex items-center gap-1 font-medium hover:text-slate-600 ${sortField === col.key ? 'text-slate-700' : ''}`}
                     >
-                      {col.label}
+                      {t(col.labelKey)}
                       <ArrowUpDown size={12} strokeWidth={2} />
                     </button>
                   </TableHead>
                 ))}
-                <TableHead className="font-medium">Niche</TableHead>
-                <TableHead className="font-medium">Tags</TableHead>
-                <TableHead className="font-medium">Actions</TableHead>
+                <TableHead className="font-medium">{t('contacts.columns.niche')}</TableHead>
+                <TableHead className="font-medium">{t('contacts.columns.tags')}</TableHead>
+                <TableHead className="font-medium">{t('contacts.columns.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -257,7 +274,7 @@ export function ContactsPage() {
             </TableBody>
           </Table>
           {!isLoading && pageItems.length === 0 && (
-            <p className="py-10 text-center text-sm text-slate-400">No contacts match your filters.</p>
+            <p className="py-10 text-center text-sm text-slate-400">{t('contacts.noMatches')}</p>
           )}
         </div>
 
@@ -309,9 +326,21 @@ export function ContactsPage() {
 
       <ConfirmDialog
         open={confirmingBulkDelete}
-        title={`Delete ${selectedIds.size} ${selectedIds.size === 1 ? 'contact' : 'contacts'}?`}
-        description={`${selectedIds.size === 1 ? 'This contact' : 'These contacts'} will be removed from your workspace. This cannot be undone.`}
-        confirmLabel={`Delete ${selectedIds.size === 1 ? 'contact' : 'contacts'}`}
+        title={
+          bulkCount === 1
+            ? t('contacts.bulkDelete.titleOne')
+            : t('contacts.bulkDelete.titleMany', { count: bulkCount })
+        }
+        description={
+          bulkCount === 1
+            ? t('contacts.bulkDelete.descOne')
+            : t('contacts.bulkDelete.descMany')
+        }
+        confirmLabel={
+          bulkCount === 1
+            ? t('contacts.selection.deleteOne')
+            : t('contacts.selection.deleteMany', { count: bulkCount })
+        }
         danger
         loading={bulkDeleteContacts.isPending}
         onCancel={() => setConfirmingBulkDelete(false)}
@@ -320,30 +349,35 @@ export function ContactsPage() {
             const result = await bulkDeleteContacts.mutateAsync([...selectedIds])
             // The server skips ids that were not the caller's or had already
             // gone, so report what actually happened rather than assuming.
+            const deletedNoun = result.deleted === 1 ? t('contacts.singular') : t('contacts.plural')
             showToast(
               'success',
-              `${result.deleted} ${result.deleted === 1 ? 'contact' : 'contacts'} deleted`,
+              t('contacts.bulkDelete.deletedToast', { count: result.deleted, noun: deletedNoun }),
               result.skipped > 0
-                ? `${result.skipped} could not be deleted — they may have been removed already.`
+                ? t('contacts.bulkDelete.skippedToast', { count: result.skipped })
                 : undefined,
             )
             setSelectedIds(new Set())
             setConfirmingBulkDelete(false)
           } catch (error) {
-            showToast('error', 'Could not delete these contacts', deleteErrorDescription(error))
+            showToast(
+              'error',
+              t('contacts.bulkDelete.errorToast', { noun: bulkNoun }),
+              deleteErrorDescription(error, t),
+            )
           }
         }}
       />
 
       <ConfirmDialog
         open={Boolean(deletingContact)}
-        title="Delete this contact?"
+        title={t('contacts.singleDelete.title')}
         description={
           deletingContact
-            ? `${deletingContact.contactName} will be removed from your contacts. This cannot be undone.`
+            ? t('contacts.singleDelete.description', { name: deletingContact.contactName })
             : ''
         }
-        confirmLabel="Delete contact"
+        confirmLabel={t('contacts.singleDelete.confirmLabel')}
         danger
         loading={deleteContact.isPending}
         onCancel={() => setDeletingContact(null)}
@@ -351,7 +385,7 @@ export function ContactsPage() {
           if (!deletingContact) return
           try {
             await deleteContact.mutateAsync(deletingContact.id)
-            showToast('success', 'Contact deleted')
+            showToast('success', t('contacts.singleDelete.deletedToast'))
             // Drop it from the selection too, or the count keeps counting it.
             setSelectedIds((prev) => {
               const next = new Set(prev)
@@ -360,7 +394,11 @@ export function ContactsPage() {
             })
             setDeletingContact(null)
           } catch (error) {
-            showToast('error', 'Could not delete this contact', deleteErrorDescription(error))
+            showToast(
+              'error',
+              t('contacts.singleDelete.errorToast'),
+              deleteErrorDescription(error, t),
+            )
           }
         }}
       />

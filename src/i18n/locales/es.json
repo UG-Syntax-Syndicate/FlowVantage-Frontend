@@ -303,12 +303,13 @@
     "deleted": "Mensaje eliminado",
     "edited": "editado",
     "placeholder": "Escribe un mensaje al equipo del proyecto…",
-    "charactersLeft": "Quedan {{count}} caracteres",
     "hint": "Enter para enviar · Shift+Enter para una nueva línea",
     "send": "Enviar",
     "sendErrorToast": "No se pudo enviar ese mensaje",
     "editErrorToast": "No se pudo guardar esa edición",
-    "deleteErrorToast": "No se pudo eliminar ese mensaje"
+    "deleteErrorToast": "No se pudo eliminar ese mensaje",
+    "charactersLeft_one": "Queda {{count}} carácter",
+    "charactersLeft_other": "Quedan {{count}} caracteres"
   },
   "projectTaskWidget": {
     "addTask": "Añadir tarea"
@@ -321,9 +322,6 @@
     "importContacts": "Importar contactos",
     "allNiches": "Todos los nichos",
     "allProjects": "Todos los proyectos",
-    "count": "{{count}} contactos",
-    "singular": "contacto",
-    "plural": "contactos",
     "selectAllAria": "Seleccionar todo",
     "noMatches": "Ningún contacto coincide con tus filtros.",
     "columns": {
@@ -356,9 +354,12 @@
       "titleMany": "¿Eliminar {{count}} contactos?",
       "descOne": "Este contacto se eliminará de tu espacio de trabajo. Esto no se puede deshacer.",
       "descMany": "Estos contactos se eliminarán de tu espacio de trabajo. Esto no se puede deshacer.",
-      "deletedToast": "{{count}} {{noun}} eliminados",
-      "skippedToast": "{{count}} no se pudieron eliminar; es posible que ya se hayan quitado.",
-      "errorToast": "No se pudieron eliminar estos {{noun}}"
+      "deletedToast_one": "{{count}} contacto eliminado",
+      "deletedToast_other": "{{count}} contactos eliminados",
+      "skippedToast_one": "{{count}} no se pudo eliminar; es posible que ya se haya quitado.",
+      "skippedToast_other": "{{count}} no se pudieron eliminar; es posible que ya se hayan quitado.",
+      "errorToast_one": "No se pudo eliminar este contacto",
+      "errorToast_other": "No se pudieron eliminar estos contactos"
     },
     "singleDelete": {
       "title": "¿Eliminar este contacto?",
@@ -371,7 +372,9 @@
       "checkConnection": "Comprueba tu conexión e inténtalo de nuevo.",
       "notFound": "El servidor no reconoció esta solicitud. Puede estar ejecutando una versión anterior a esta aplicación.",
       "unauthorized": "Tu sesión puede haber caducado. Intenta iniciar sesión de nuevo."
-    }
+    },
+    "count_one": "{{count}} contacto",
+    "count_other": "{{count}} contactos"
   },
   "calendar": {
     "title": "Calendario",
@@ -464,7 +467,6 @@
     },
     "addItem": "Añadir artículo",
     "showArchived": "Mostrar archivados",
-    "count": "{{count}} artículos",
     "columns": {
       "item": "Artículo",
       "sku": "SKU",
@@ -497,7 +499,9 @@
       "description": "Los artículos archivados salen del catálogo pero conservan su historial de movimientos para que los informes anteriores sigan siendo reproducibles. Puedes mostrarlos de nuevo con el interruptor «Mostrar archivados».",
       "archivedToast": "«{{name}}» archivado",
       "errorToast": "No se pudo archivar este artículo"
-    }
+    },
+    "count_one": "{{count}} artículo",
+    "count_other": "{{count}} artículos"
   },
   "reporting": {
     "title": "Informes",
@@ -518,7 +522,7 @@
       "planning": "Planificación",
       "empty": "Aún no hay proyectos.",
       "statuses": {
-        "planning": "Planificaci?n",
+        "planning": "Planificación",
         "in_progress": "En curso",
         "on_hold": "En pausa",
         "completed": "Completado"
@@ -550,16 +554,13 @@
       "loadError": "No se pudieron cargar los datos del informe de este proyecto. Es posible que se haya eliminado o que ya no seas miembro."
     },
     "preview": {
-      "generatedMeta": "Generado el {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "miembro",
-      "memberPlural": "miembros",
       "rows": {
         "status": "Estado",
         "client": "Cliente",
         "startDate": "Fecha de inicio",
         "dueDate": "Fecha de vencimiento",
         "tasks": "Tareas",
-        "checklist": "Lista de verificaci?n",
+        "checklist": "Lista de verificación",
         "overdueTasks": "Tareas vencidas",
         "trackedTime": "Tiempo registrado",
         "documents": "Documentos",
@@ -568,17 +569,19 @@
       },
       "sections": {
         "materialsConsumed": "Materiales consumidos",
-        "stillReserved": "A?n reservado",
+        "stillReserved": "Aún reservado",
         "tasks": "Tareas",
         "timeline": "Cronograma"
       },
       "table": {
-        "item": "Art?culo",
+        "item": "Artículo",
         "quantity": "Cantidad",
         "cost": "Coste"
       },
       "truncatedTasks": "La descarga incluye los {{count}}; esta vista previa muestra los primeros 12.",
-      "footerNote": "El documento descargado tambi?n incluye el registro de actividad, notas, documentos y la atribuci?n ?Powered by FlowVantage?."
+      "footerNote": "El documento descargado también incluye el registro de actividad, notas, documentos y la atribución «Powered by FlowVantage».",
+      "generatedMeta_one": "Generado el {{date}} · {{count}} miembro",
+      "generatedMeta_other": "Generado el {{date}} · {{count}} miembros"
     }
   }
 }

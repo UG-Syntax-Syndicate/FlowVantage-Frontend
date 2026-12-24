@@ -303,12 +303,13 @@
     "deleted": "Nachricht gelöscht",
     "edited": "bearbeitet",
     "placeholder": "Nachricht an das Projektteam…",
-    "charactersLeft": "Noch {{count}} Zeichen übrig",
     "hint": "Enter zum Senden · Umschalt+Enter für eine neue Zeile",
     "send": "Senden",
     "sendErrorToast": "Diese Nachricht konnte nicht gesendet werden",
     "editErrorToast": "Diese Änderung konnte nicht gespeichert werden",
-    "deleteErrorToast": "Diese Nachricht konnte nicht gelöscht werden"
+    "deleteErrorToast": "Diese Nachricht konnte nicht gelöscht werden",
+    "charactersLeft_one": "Noch {{count}} Zeichen übrig",
+    "charactersLeft_other": "Noch {{count}} Zeichen übrig"
   },
   "projectTaskWidget": {
     "addTask": "Aufgabe hinzufügen"
@@ -321,9 +322,6 @@
     "importContacts": "Kontakte importieren",
     "allNiches": "Alle Nischen",
     "allProjects": "Alle Projekte",
-    "count": "{{count}} Kontakte",
-    "singular": "Kontakt",
-    "plural": "Kontakte",
     "selectAllAria": "Alle auswählen",
     "noMatches": "Keine Kontakte entsprechen deinen Filtern.",
     "columns": {
@@ -356,9 +354,12 @@
       "titleMany": "{{count}} Kontakte löschen?",
       "descOne": "Dieser Kontakt wird aus deinem Workspace entfernt. Dies kann nicht rückgängig gemacht werden.",
       "descMany": "Diese Kontakte werden aus deinem Workspace entfernt. Dies kann nicht rückgängig gemacht werden.",
-      "deletedToast": "{{count}} {{noun}} gelöscht",
-      "skippedToast": "{{count}} konnten nicht gelöscht werden – sie wurden möglicherweise bereits entfernt.",
-      "errorToast": "Diese {{noun}} konnten nicht gelöscht werden"
+      "deletedToast_one": "{{count}} Kontakt gelöscht",
+      "deletedToast_other": "{{count}} Kontakte gelöscht",
+      "skippedToast_one": "{{count}} konnte nicht gelöscht werden – er wurde möglicherweise bereits entfernt.",
+      "skippedToast_other": "{{count}} konnten nicht gelöscht werden – sie wurden möglicherweise bereits entfernt.",
+      "errorToast_one": "Dieser Kontakt konnte nicht gelöscht werden",
+      "errorToast_other": "Diese Kontakte konnten nicht gelöscht werden"
     },
     "singleDelete": {
       "title": "Diesen Kontakt löschen?",
@@ -371,7 +372,9 @@
       "checkConnection": "Prüfe deine Verbindung und versuche es erneut.",
       "notFound": "Der Server hat diese Anfrage nicht erkannt. Möglicherweise läuft eine ältere Version als diese App.",
       "unauthorized": "Deine Sitzung ist möglicherweise abgelaufen. Versuche, dich erneut anzumelden."
-    }
+    },
+    "count_one": "{{count}} Kontakt",
+    "count_other": "{{count}} Kontakte"
   },
   "calendar": {
     "title": "Kalender",
@@ -464,7 +467,6 @@
     },
     "addItem": "Artikel hinzufügen",
     "showArchived": "Archivierte anzeigen",
-    "count": "{{count}} Artikel",
     "columns": {
       "item": "Artikel",
       "sku": "SKU",
@@ -497,7 +499,9 @@
       "description": "Archivierte Artikel bleiben aus dem Katalog heraus, behalten aber ihre Bewegungshistorie, damit frühere Projektberichte reproduzierbar bleiben. Du kannst sie über „Archivierte anzeigen“ wieder einblenden.",
       "archivedToast": "„{{name}}“ archiviert",
       "errorToast": "Dieser Artikel konnte nicht archiviert werden"
-    }
+    },
+    "count_one": "{{count}} Artikel",
+    "count_other": "{{count}} Artikel"
   },
   "reporting": {
     "title": "Berichte",
@@ -538,7 +542,7 @@
       "empty": "Noch keine Aufgaben.",
       "done": "Erledigt",
       "open": "Offen",
-      "overdue": "?berf?llig"
+      "overdue": "Überfällig"
     },
     "report": {
       "pickProject": "Projekt auswählen",
@@ -550,17 +554,14 @@
       "loadError": "Die Berichtsdaten dieses Projekts konnten nicht geladen werden. Es wurde möglicherweise gelöscht oder du bist kein Mitglied mehr."
     },
     "preview": {
-      "generatedMeta": "Erstellt am {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "Mitglied",
-      "memberPlural": "Mitglieder",
       "rows": {
         "status": "Status",
         "client": "Kunde",
         "startDate": "Startdatum",
-        "dueDate": "F?lligkeitsdatum",
+        "dueDate": "Fälligkeitsdatum",
         "tasks": "Aufgaben",
         "checklist": "Checkliste",
-        "overdueTasks": "?berf?llige Aufgaben",
+        "overdueTasks": "Überfällige Aufgaben",
         "trackedTime": "Erfasste Zeit",
         "documents": "Dokumente",
         "notes": "Notizen",
@@ -577,8 +578,10 @@
         "quantity": "Menge",
         "cost": "Kosten"
       },
-      "truncatedTasks": "Der Download enth?lt alle {{count}}; diese Vorschau zeigt die ersten 12.",
-      "footerNote": "Das heruntergeladene Dokument enth?lt au?erdem den Aktivit?tsverlauf, Notizen, Dokumente und den Hinweis ?Powered by FlowVantage?."
+      "truncatedTasks": "Der Download enthält alle {{count}}; diese Vorschau zeigt die ersten 12.",
+      "footerNote": "Das heruntergeladene Dokument enthält außerdem den Aktivitätsverlauf, Notizen, Dokumente und den Hinweis „Powered by FlowVantage“.",
+      "generatedMeta_one": "Erstellt am {{date}} · {{count}} Mitglied",
+      "generatedMeta_other": "Erstellt am {{date}} · {{count}} Mitglieder"
     }
   }
 }

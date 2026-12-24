@@ -303,12 +303,13 @@
     "deleted": "Bericht verwijderd",
     "edited": "bewerkt",
     "placeholder": "Stuur een bericht naar het projectteam…",
-    "charactersLeft": "Nog {{count}} tekens over",
     "hint": "Enter om te verzenden · Shift+Enter voor een nieuwe regel",
     "send": "Verzenden",
     "sendErrorToast": "Kan dat bericht niet verzenden",
     "editErrorToast": "Kan die bewerking niet opslaan",
-    "deleteErrorToast": "Kan dat bericht niet verwijderen"
+    "deleteErrorToast": "Kan dat bericht niet verwijderen",
+    "charactersLeft_one": "Nog {{count}} teken over",
+    "charactersLeft_other": "Nog {{count}} tekens over"
   },
   "projectTaskWidget": {
     "addTask": "Taak toevoegen"
@@ -321,9 +322,6 @@
     "importContacts": "Contacten importeren",
     "allNiches": "Alle niches",
     "allProjects": "Alle projecten",
-    "count": "{{count}} contacten",
-    "singular": "contact",
-    "plural": "contacten",
     "selectAllAria": "Alles selecteren",
     "noMatches": "Geen contacten komen overeen met je filters.",
     "columns": {
@@ -356,9 +354,12 @@
       "titleMany": "{{count}} contacten verwijderen?",
       "descOne": "Dit contact wordt uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
       "descMany": "Deze contacten worden uit je werkruimte verwijderd. Dit kan niet ongedaan worden gemaakt.",
-      "deletedToast": "{{count}} {{noun}} verwijderd",
-      "skippedToast": "{{count}} konden niet worden verwijderd — ze zijn mogelijk al verwijderd.",
-      "errorToast": "Kan deze {{noun}} niet verwijderen"
+      "deletedToast_one": "{{count}} contact verwijderd",
+      "deletedToast_other": "{{count}} contacten verwijderd",
+      "skippedToast_one": "{{count}} kon niet worden verwijderd — het is mogelijk al verwijderd.",
+      "skippedToast_other": "{{count}} konden niet worden verwijderd — ze zijn mogelijk al verwijderd.",
+      "errorToast_one": "Kan dit contact niet verwijderen",
+      "errorToast_other": "Kan deze contacten niet verwijderen"
     },
     "singleDelete": {
       "title": "Dit contact verwijderen?",
@@ -371,7 +372,9 @@
       "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
       "notFound": "De server herkende dit verzoek niet. Mogelijk draait er een oudere versie dan deze app.",
       "unauthorized": "Je sessie is mogelijk verlopen. Probeer opnieuw in te loggen."
-    }
+    },
+    "count_one": "{{count}} contact",
+    "count_other": "{{count}} contacten"
   },
   "calendar": {
     "title": "Agenda",
@@ -464,7 +467,6 @@
     },
     "addItem": "Item toevoegen",
     "showArchived": "Gearchiveerde tonen",
-    "count": "{{count}} items",
     "columns": {
       "item": "Item",
       "sku": "SKU",
@@ -497,7 +499,9 @@
       "description": "Gearchiveerde items blijven uit de catalogus maar behouden hun mutatiehistorie, zodat eerdere projectrapporten reproduceerbaar blijven. Je kunt ze weer tonen met de schakelaar “Gearchiveerde tonen”.",
       "archivedToast": "“{{name}}” gearchiveerd",
       "errorToast": "Kon dit item niet archiveren"
-    }
+    },
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items"
   },
   "reporting": {
     "title": "Rapportage",
@@ -550,9 +554,6 @@
       "loadError": "Kan de rapportgegevens van dit project niet laden. Het is mogelijk verwijderd of je bent geen lid meer."
     },
     "preview": {
-      "generatedMeta": "Gegenereerd op {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "lid",
-      "memberPlural": "leden",
       "rows": {
         "status": "Status",
         "client": "Klant",
@@ -578,7 +579,9 @@
         "cost": "Kosten"
       },
       "truncatedTasks": "De download bevat alle {{count}}; dit voorbeeld toont de eerste 12.",
-      "footerNote": "Het gedownloade document bevat ook de activiteitenlog, notities, documenten en de vermelding ?Powered by FlowVantage?."
+      "footerNote": "Het gedownloade document bevat ook de activiteitenlog, notities, documenten en de vermelding “Powered by FlowVantage”.",
+      "generatedMeta_one": "Gegenereerd op {{date}} · {{count}} lid",
+      "generatedMeta_other": "Gegenereerd op {{date}} · {{count}} leden"
     }
   }
 }

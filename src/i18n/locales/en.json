@@ -303,12 +303,13 @@
     "deleted": "Message deleted",
     "edited": "edited",
     "placeholder": "Message the project team…",
-    "charactersLeft": "{{count}} characters left",
     "hint": "Enter to send · Shift+Enter for a new line",
     "send": "Send",
     "sendErrorToast": "Could not send that message",
     "editErrorToast": "Could not save that edit",
-    "deleteErrorToast": "Could not delete that message"
+    "deleteErrorToast": "Could not delete that message",
+    "charactersLeft_one": "{{count}} character left",
+    "charactersLeft_other": "{{count}} characters left"
   },
   "projectTaskWidget": {
     "addTask": "Add Task"
@@ -321,9 +322,6 @@
     "importContacts": "Import Contacts",
     "allNiches": "All niches",
     "allProjects": "All projects",
-    "count": "{{count}} contacts",
-    "singular": "contact",
-    "plural": "contacts",
     "selectAllAria": "Select all",
     "noMatches": "No contacts match your filters.",
     "columns": {
@@ -356,9 +354,12 @@
       "titleMany": "Delete {{count}} contacts?",
       "descOne": "This contact will be removed from your workspace. This cannot be undone.",
       "descMany": "These contacts will be removed from your workspace. This cannot be undone.",
-      "deletedToast": "{{count}} {{noun}} deleted",
-      "skippedToast": "{{count}} could not be deleted — they may have been removed already.",
-      "errorToast": "Could not delete these {{noun}}"
+      "deletedToast_one": "{{count}} contact deleted",
+      "deletedToast_other": "{{count}} contacts deleted",
+      "skippedToast_one": "{{count}} could not be deleted — it may have been removed already.",
+      "skippedToast_other": "{{count}} could not be deleted — they may have been removed already.",
+      "errorToast_one": "Could not delete this contact",
+      "errorToast_other": "Could not delete these contacts"
     },
     "singleDelete": {
       "title": "Delete this contact?",
@@ -371,7 +372,9 @@
       "checkConnection": "Check your connection and try again.",
       "notFound": "The server did not recognise this request. It may be running an older version than this app.",
       "unauthorized": "Your session may have expired. Try signing in again."
-    }
+    },
+    "count_one": "{{count}} contact",
+    "count_other": "{{count}} contacts"
   },
   "calendar": {
     "title": "Calendar",
@@ -464,7 +467,6 @@
     },
     "addItem": "Add item",
     "showArchived": "Show archived",
-    "count": "{{count}} items",
     "columns": {
       "item": "Item",
       "sku": "SKU",
@@ -497,7 +499,9 @@
       "description": "Archived items stay out of the catalogue but keep their movement history, so past project reports stay reproducible. You can show them again with the “Show archived” toggle.",
       "archivedToast": "“{{name}}” archived",
       "errorToast": "Could not archive this item"
-    }
+    },
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items"
   },
   "reporting": {
     "title": "Reporting",
@@ -550,9 +554,6 @@
       "loadError": "Could not load this project's report data. It may have been deleted, or you may no longer be a member of it."
     },
     "preview": {
-      "generatedMeta": "Generated {{date}} ? {{count}} {{memberLabel}}",
-      "memberSingular": "member",
-      "memberPlural": "members",
       "rows": {
         "status": "Status",
         "client": "Client",
@@ -578,7 +579,9 @@
         "cost": "Cost"
       },
       "truncatedTasks": "The download lists all {{count}}; this preview shows the first 12.",
-      "footerNote": "The downloaded document also carries the activity trail, notes, documents and the ?Powered by FlowVantage? attribution."
+      "footerNote": "The downloaded document also carries the activity trail, notes, documents and the “Powered by FlowVantage” attribution.",
+      "generatedMeta_one": "Generated {{date}} · {{count}} member",
+      "generatedMeta_other": "Generated {{date}} · {{count}} members"
     }
   }
 }

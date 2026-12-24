@@ -58,10 +58,6 @@ export function ReportPreview({ data }: { data: ProjectReportData }) {
           {t('reporting.preview.generatedMeta', {
             date: formatDateTime(data.generatedAt),
             count: summary.memberCount,
-            memberLabel:
-              summary.memberCount === 1
-                ? t('reporting.preview.memberSingular')
-                : t('reporting.preview.memberPlural'),
           })}
         </p>
       </header>

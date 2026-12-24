@@ -48,6 +48,9 @@ const AccountTab = lazy(() =>
 const NotificationsTab = lazy(() =>
   import('./pages/dashboard/account/NotificationsTab').then((m) => ({ default: m.NotificationsTab })),
 )
+const LanguageRegionTab = lazy(() =>
+  import('./pages/dashboard/account/LanguageRegionTab').then((m) => ({ default: m.LanguageRegionTab })),
+)
 const WorkspaceGeneralTab = lazy(() =>
   import('./pages/dashboard/account/WorkspaceGeneralTab').then((m) => ({ default: m.WorkspaceGeneralTab })),
 )
@@ -270,10 +273,7 @@ function App() {
               path="language"
               element={
                 <Suspense fallback={<RouteFallback />}>
-                  <ComingSoonPage
-                    title="Language & Region"
-                    description="Choose your preferred language, timezone, and date format. Coming soon."
-                  />
+                  <LanguageRegionTab />
                 </Suspense>
               }
             />

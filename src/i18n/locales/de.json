@@ -583,5 +583,39 @@
       "generatedMeta_one": "Erstellt am {{date}} · {{count}} Mitglied",
       "generatedMeta_other": "Erstellt am {{date}} · {{count}} Mitglieder"
     }
+  },
+  "time": {
+    "today": "Heute",
+    "now": "jetzt",
+    "compactMinutes": "{{count}} Min.",
+    "compactHours": "{{count}} Std.",
+    "compactDays": "{{count}} T.",
+    "compactWeeks": "{{count}} W.",
+    "compactYears": "{{count}} J."
+  },
+  "language": {
+    "saveFailed": "Deine Sprache konnte nicht gespeichert werden",
+    "saveFailedHint": "Sie ist auf diesem Gerät eingestellt, andere Geräte behalten aber die alte."
+  },
+  "languageRegion": {
+    "languageTitle": "Sprache",
+    "languageDescription": "Die Sprache, in der Flow Vantage angezeigt wird. Sie wird in deinem Konto gespeichert und gilt so auch auf deinen anderen Geräten.",
+    "timezoneTitle": "Zeitzone",
+    "timezoneDescription": "Wird für Erinnerungen und zur Anzeige von Uhrzeiten an deinem Ort verwendet.",
+    "timezoneSaved": "Zeitzone gespeichert",
+    "timezoneSaveFailed": "Deine Zeitzone konnte nicht gespeichert werden",
+    "formatTitle": "Formate",
+    "formatDescription": "Datum, Uhrzeit und Zahlen richten sich nach deiner Sprache.",
+    "formatDate": "Datum",
+    "formatTime": "Uhrzeit",
+    "formatNumber": "Betrag"
+  },
+  "userMenu": {
+    "language": "Sprache und Region",
+    "account": "Konto",
+    "accountMenu": "Kontomenü",
+    "accountSettings": "Kontoeinstellungen",
+    "loggingOut": "Abmelden…",
+    "logOut": "Abmelden"
   }
 }

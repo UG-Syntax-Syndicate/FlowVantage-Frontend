@@ -583,5 +583,39 @@
       "generatedMeta_one": "Generado el {{date}} · {{count}} miembro",
       "generatedMeta_other": "Generado el {{date}} · {{count}} miembros"
     }
+  },
+  "time": {
+    "today": "Hoy",
+    "now": "ahora",
+    "compactMinutes": "{{count}} min",
+    "compactHours": "{{count}} h",
+    "compactDays": "{{count}} d",
+    "compactWeeks": "{{count}} sem",
+    "compactYears": "{{count}} a"
+  },
+  "language": {
+    "saveFailed": "No se pudo guardar tu idioma",
+    "saveFailedHint": "Está configurado en este dispositivo, pero los demás mantendrán el anterior."
+  },
+  "languageRegion": {
+    "languageTitle": "Idioma",
+    "languageDescription": "El idioma en que se muestra Flow Vantage. Se guarda en tu cuenta, así que te sigue a otros dispositivos.",
+    "timezoneTitle": "Zona horaria",
+    "timezoneDescription": "Se usa para los recordatorios y para mostrar las horas donde estás.",
+    "timezoneSaved": "Zona horaria guardada",
+    "timezoneSaveFailed": "No se pudo guardar tu zona horaria",
+    "formatTitle": "Formatos",
+    "formatDescription": "Las fechas, horas y números siguen tu idioma.",
+    "formatDate": "Fecha",
+    "formatTime": "Hora",
+    "formatNumber": "Importe"
+  },
+  "userMenu": {
+    "language": "Idioma y región",
+    "account": "Cuenta",
+    "accountMenu": "Menú de la cuenta",
+    "accountSettings": "Configuración de la cuenta",
+    "loggingOut": "Cerrando sesión…",
+    "logOut": "Cerrar sesión"
   }
 }

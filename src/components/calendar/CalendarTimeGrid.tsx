@@ -8,6 +8,7 @@ import { packIntervalsIntoLanes } from './intervalLanes'
 import { colorForTask, type CalendarColorMode } from './taskColor'
 import { formatShortDate, formatTime } from '../../lib/formatDate'
 import { TASK_STATUS_META } from '../../types/statusMeta'
+import { currentLocale } from '../../i18n'
 
 const PIXELS_PER_HOUR = 56
 const HOURS = Array.from({ length: 24 }, (_, i) => i)
@@ -89,7 +90,7 @@ export function CalendarTimeGrid({ days, events, colorMode, onTaskClick, onTodoC
                     </TooltipContent>
                   </Tooltip>
                 )}
-                <span className="text-[11px] font-medium text-slate-400">{day.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                <span className="text-[11px] font-medium text-slate-400">{day.toLocaleDateString(currentLocale(), { weekday: 'short' })}</span>
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold ${
                     isSameDay(day, today) ? 'bg-primary text-white' : 'text-slate-700'

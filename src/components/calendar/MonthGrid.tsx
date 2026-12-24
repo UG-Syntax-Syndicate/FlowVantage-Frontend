@@ -6,8 +6,8 @@ import { computeAllDayRowLayout, deadlineEventsForDay } from './monthLayout'
 import { colorForTask, type CalendarColorMode } from './taskColor'
 import { formatShortDate, formatTime } from '../../lib/formatDate'
 import { TASK_STATUS_META } from '../../types/statusMeta'
+import { weekdayLabels } from '../../i18n/dateLocale'
 
-const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MAX_LANES = 3
 const MAX_CHIPS_PER_DAY = 2
 const LANE_HEIGHT = 20
@@ -32,8 +32,8 @@ export function MonthGrid({ cursor, events, colorMode, onTaskClick, onTodoClick,
     <TooltipProvider openDelay={150}>
       <div className="flex h-full min-h-0 flex-col overflow-hidden">
         <div className="grid grid-cols-7 border-b border-line text-center text-xs font-medium text-slate-400">
-          {WEEKDAY_LABELS.map((label) => (
-            <div key={label} className="py-2">
+          {weekdayLabels('short').map((label, i) => (
+            <div key={i} className="py-2">
               {label}
             </div>
           ))}

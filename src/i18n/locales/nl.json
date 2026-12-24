@@ -583,5 +583,39 @@
       "generatedMeta_one": "Gegenereerd op {{date}} · {{count}} lid",
       "generatedMeta_other": "Gegenereerd op {{date}} · {{count}} leden"
     }
+  },
+  "time": {
+    "today": "Vandaag",
+    "now": "nu",
+    "compactMinutes": "{{count}}m",
+    "compactHours": "{{count}}u",
+    "compactDays": "{{count}}d",
+    "compactWeeks": "{{count}}w",
+    "compactYears": "{{count}}j"
+  },
+  "language": {
+    "saveFailed": "Je taal kon niet worden opgeslagen",
+    "saveFailedHint": "Hij is ingesteld op dit apparaat, maar andere apparaten houden de oude."
+  },
+  "languageRegion": {
+    "languageTitle": "Taal",
+    "languageDescription": "De taal waarin Flow Vantage wordt weergegeven. Hij wordt in je account opgeslagen, zodat hij je naar andere apparaten volgt.",
+    "timezoneTitle": "Tijdzone",
+    "timezoneDescription": "Gebruikt voor herinneringen en om tijden te tonen waar jij bent.",
+    "timezoneSaved": "Tijdzone opgeslagen",
+    "timezoneSaveFailed": "Je tijdzone kon niet worden opgeslagen",
+    "formatTitle": "Notaties",
+    "formatDescription": "Datums, tijden en getallen volgen je taal.",
+    "formatDate": "Datum",
+    "formatTime": "Tijd",
+    "formatNumber": "Bedrag"
+  },
+  "userMenu": {
+    "language": "Taal en regio",
+    "account": "Account",
+    "accountMenu": "Accountmenu",
+    "accountSettings": "Accountinstellingen",
+    "loggingOut": "Uitloggen…",
+    "logOut": "Uitloggen"
   }
 }

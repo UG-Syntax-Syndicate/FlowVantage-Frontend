@@ -1,3 +1,5 @@
+import { currentLocale } from '../i18n'
+
 /**
  * Money crosses the API as an integer number of minor units (cents), because a
  * float amount loses fractions once it is summed across a report. These are the
@@ -10,7 +12,7 @@ export function formatMoneyMinor(minor: number, currency = 'EUR'): string {
   const amount = (Number(minor) || 0) / 100
 
   try {
-    return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(amount)
+    return new Intl.NumberFormat(currentLocale(), { style: 'currency', currency }).format(amount)
   } catch {
     // An unrecognised currency code throws rather than degrading, and a
     // three-letter code the browser does not know is still worth showing.

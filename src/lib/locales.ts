@@ -7,8 +7,10 @@
  * list that will resolve correctly in that browser.
  */
 
+import { currentLocale } from '../i18n'
+
 /**
- * ISO 3166-1 alpha-2 codes with their English display names.
+ * ISO 3166-1 alpha-2 codes, named in the UI language by countryOptions().
  *
  * The codes are a static list because there is no Intl API that enumerates
  * countries - only one that names a code you already have. Sorted by display
@@ -32,25 +34,30 @@ export interface CountryOption {
   name: string
 }
 
-/** Lazily built and cached: the Intl lookup is cheap but not free, and this is rendered in a select. */
-let countryCache: CountryOption[] | null = null
+/**
+ * Lazily built and cached per locale: the Intl lookup is cheap but not free,
+ * and this is rendered in a select. Names follow the UI language.
+ */
+let countryCache: { locale: string; options: CountryOption[] } | null = null
 
 export function countryOptions(): CountryOption[] {
-  if (countryCache) return countryCache
+  const locale = currentLocale()
+  if (countryCache?.locale === locale) return countryCache.options
 
   let names: Intl.DisplayNames | null = null
   try {
-    names = new Intl.DisplayNames(['en'], { type: 'region' })
+    names = new Intl.DisplayNames([locale], { type: 'region' })
   } catch {
     // Intl.DisplayNames is widely supported, but falling back to the raw code
     // is better than an empty list.
     names = null
   }
 
-  countryCache = COUNTRY_CODES.map((code) => ({ code, name: names?.of(code) ?? code }))
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const options = COUNTRY_CODES.map((code) => ({ code, name: names?.of(code) ?? code }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale))
+  countryCache = { locale, options }
 
-  return countryCache
+  return options
 }
 
 /** The IANA timezone list the browser itself uses, so anything offered here will resolve. */

@@ -10,6 +10,7 @@ import { FileToProjectMenu } from '../../features/integrations/components/FileTo
 import { useFileItems } from '../../features/integrations/hooks'
 import { showToast } from '../../lib/toast'
 import type { Email, Project } from '../../types/project'
+import { currentLocale } from '../../i18n'
 
 interface EmailReaderProps {
   email: Email | null
@@ -68,7 +69,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
                     {content.data?.to ? `To ${content.data.to}` : null}
                     {content.data?.cc ? ` · Cc ${content.data.cc}` : null}
                   </SheetDescription>
-                  <p className="text-xs text-slate-400">{new Date(email.receivedAt).toLocaleString()}</p>
+                  <p className="text-xs text-slate-400">{new Date(email.receivedAt).toLocaleString(currentLocale())}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">

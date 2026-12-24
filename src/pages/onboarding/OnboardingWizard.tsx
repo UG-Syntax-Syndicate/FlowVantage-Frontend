@@ -20,7 +20,8 @@ import {
   readPendingAccountType,
   type AccountType,
 } from '../../lib/pendingAccountType'
-import { countryOptions, detectCountryCode, detectLocale, detectTimezone, TEAM_SIZES, timezoneOptions } from '../../lib/locales'
+import { countryOptions, detectCountryCode, detectTimezone, TEAM_SIZES, timezoneOptions } from '../../lib/locales'
+import { currentLocale } from '../../i18n'
 import { EASE_PREMIUM, slideVariants } from '../../lib/motion'
 import { showToast } from '../../lib/toast'
 
@@ -197,7 +198,9 @@ export function OnboardingWizard() {
         if (!valid) return
         await saveProfile({
           ...toProfileUpdate(where.getValues() as Record<string, string | undefined>),
-          locale: detectLocale(),
+          // The UI language the person is actually using, which may differ
+          // from the browser's if they changed it.
+          locale: currentLocale(),
         })
       }
 

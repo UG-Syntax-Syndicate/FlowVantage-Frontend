@@ -3,6 +3,7 @@ import type { EnrichedTask } from '../../hooks/useEnrichedTasks'
 import { TASK_STATUS_META } from '../../types/statusMeta'
 import { formatShortDate } from '../../lib/formatDate'
 import { EASE_PREMIUM, staggerDelay } from '../../lib/motion'
+import { currentLocale } from '../../i18n'
 
 interface GanttViewProps {
   tasks: EnrichedTask[]
@@ -43,7 +44,7 @@ export function GanttView({ tasks }: GanttViewProps) {
                     day.getDay() === 0 || day.getDay() === 6 ? 'bg-slate-100/60' : ''
                   }`}
                 >
-                  {day.getDate() === 1 || i === 0 ? day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : day.getDate()}
+                  {day.getDate() === 1 || i === 0 ? day.toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric' }) : day.getDate()}
                 </div>
               ))}
             </div>

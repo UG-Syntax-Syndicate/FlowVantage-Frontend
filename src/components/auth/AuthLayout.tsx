@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { EASE_PREMIUM } from '../../lib/motion'
 import { AuthHeroPanel } from './AuthHeroPanel'
+import { LanguageSwitcher } from '../common/LanguageSwitcher'
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -24,7 +25,12 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           >
             {children}
           </motion.div>
-          <p className="mt-10 text-center text-xs text-slate-400">© 2026 ALL RIGHTS RESERVED</p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-400">© 2026 ALL RIGHTS RESERVED</p>
+            {/* Signed-out visitors need a way to pick a language too. Once
+                they sign in, the language saved on their profile applies. */}
+            <LanguageSwitcher id="auth-language-select" />
+          </div>
         </div>
       </div>
 

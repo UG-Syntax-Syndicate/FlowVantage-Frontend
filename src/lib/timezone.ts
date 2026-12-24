@@ -1,3 +1,5 @@
+import { currentLocale } from '../i18n'
+
 /**
  * Native-Intl timezone helpers - no date/timezone library, matching the rest
  * of the codebase (see calendarDate.ts). Nothing here is persisted anywhere:
@@ -39,6 +41,7 @@ export function listIanaTimeZones(): string[] {
 export function zonedDateTimeToUtcIso(dateStr: string, timeStr: string, timeZone: string): string {
   const naive = new Date(`${dateStr}T${timeStr || '00:00'}:00Z`)
 
+  // Fixed to en-US on purpose: these parts are parsed as numbers, not shown.
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     year: 'numeric',
@@ -66,7 +69,7 @@ export function zonedDateTimeToUtcIso(dateStr: string, timeStr: string, timeZone
 
 /** A short "3:00 PM EDT" style label for `iso`'s instant as seen in `timeZone` - UX sugar, not used for any conversion. */
 export function formatInTimeZone(iso: string, timeZone: string): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(currentLocale(), {
     timeZone,
     hour: 'numeric',
     minute: '2-digit',

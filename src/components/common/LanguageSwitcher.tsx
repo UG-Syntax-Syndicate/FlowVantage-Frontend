@@ -1,25 +1,37 @@
 import { Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { SUPPORTED_LANGUAGES } from '../../i18n/index'
+import { isSupportedLanguage, SUPPORTED_LANGUAGES } from '../../i18n'
+import { useChangeLanguage } from '../../i18n/useLanguagePreference'
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  /** Distinguishes several switchers on one page, since the label is tied by id. */
+  id?: string
+  className?: string
+}
+
+export function LanguageSwitcher({ id = 'app-language-select', className = '' }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation()
+  const changeLanguage = useChangeLanguage()
   const currentLang = i18n.resolvedLanguage ?? 'en'
 
   return (
-    <div className="flex items-center gap-2">
-      <Globe size={16} className="text-slate-400" />
-      <label htmlFor="app-language-select" className="sr-only">
+    <div className={`flex items-center gap-2 ${className}`}>
+      <Globe size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+      <label htmlFor={id} className="sr-only">
         {t('common.language')}
       </label>
       <select
-        id="app-language-select"
+        id={id}
         value={currentLang}
-        onChange={(e) => i18n.changeLanguage(e.target.value)}
+        onChange={(e) => {
+          if (isSupportedLanguage(e.target.value)) void changeLanguage(e.target.value)
+        }}
         className="rounded-lg border border-line bg-white px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-primary"
       >
         {SUPPORTED_LANGUAGES.map((lang) => (
-          <option key={lang.code} value={lang.code}>
+          // Each language is named in itself, so someone who cannot read the
+          // current UI language can still find their own.
+          <option key={lang.code} value={lang.code} lang={lang.code}>
             {lang.label}
           </option>
         ))}

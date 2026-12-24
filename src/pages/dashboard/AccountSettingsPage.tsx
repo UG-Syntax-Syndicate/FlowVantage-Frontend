@@ -1,7 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SETTINGS_NAV_GROUPS } from '../../components/dashboard/account/settingsNav'
-import { LanguageSwitcher } from '../../components/common/LanguageSwitcher'
 
 export function AccountSettingsPage() {
   const { t } = useTranslation()
@@ -40,15 +39,6 @@ export function AccountSettingsPage() {
     </ul>
   </div>
 ))}
-
-        <div className="hidden border-t border-line pt-4 lg:block">
-          <p className="px-3 pb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
-            {t('common.language')}
-          </p>
-          <div className="px-3">
-            <LanguageSwitcher />
-          </div>
-        </div>
       </nav>
 
       <div className="min-w-0 flex-1">

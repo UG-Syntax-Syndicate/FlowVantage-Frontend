@@ -3,6 +3,7 @@ import { CalendarViewSwitcher, type CalendarViewMode } from './CalendarViewSwitc
 import type { CalendarColorMode } from './taskColor'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import { addDays, startOfWeek } from '../../lib/calendarDate'
+import { currentLocale } from '../../i18n'
 
 interface CalendarToolbarProps {
   cursor: Date
@@ -17,16 +18,16 @@ interface CalendarToolbarProps {
 
 function rangeLabel(cursor: Date, viewMode: CalendarViewMode): string {
   if (viewMode === 'day') {
-    return cursor.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })
+    return cursor.toLocaleDateString(currentLocale(), { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })
   }
   if (viewMode === 'week') {
     const start = startOfWeek(cursor)
     const end = addDays(start, 6)
-    const startLabel = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-    const endLabel = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    const startLabel = start.toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric' })
+    const endLabel = end.toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric', year: 'numeric' })
     return `${startLabel} – ${endLabel}`
   }
-  return cursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  return cursor.toLocaleDateString(currentLocale(), { month: 'long', year: 'numeric' })
 }
 
 function step(cursor: Date, viewMode: CalendarViewMode, direction: 1 | -1): Date {

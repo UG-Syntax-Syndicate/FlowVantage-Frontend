@@ -3,13 +3,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Project, Task } from '../../types/project'
 import { Card } from '../ui/card'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../animate-ui/components/animate/tooltip'
+import { currentLocale } from '../../i18n'
+import { weekdayLabels } from '../../i18n/dateLocale'
 
 interface MiniCalendarProps {
   tasks: Task[]
   projects: Project[]
 }
 
-const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 
 function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
@@ -34,7 +35,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
     <Card className="block rounded-2xl border border-line bg-white p-4 shadow-[0px_10px_32px_4px_rgba(152,150,163,0.12)] ring-0">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-900">
-          {cursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          {cursor.toLocaleDateString(currentLocale(), { month: 'long', year: 'numeric' })}
         </p>
         <div className="flex items-center gap-0.5">
           <button
@@ -58,7 +59,7 @@ export function MiniCalendar({ tasks, projects }: MiniCalendarProps) {
 
       <TooltipProvider openDelay={150}>
         <div className="grid grid-cols-7 gap-y-1.5 text-center text-[11px] text-slate-400">
-          {WEEKDAY_LABELS.map((label, i) => (
+          {weekdayLabels('narrow').map((label, i) => (
             <div key={i}>{label}</div>
           ))}
           {cells.map((date, i) => {

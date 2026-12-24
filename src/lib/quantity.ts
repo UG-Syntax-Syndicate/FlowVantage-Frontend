@@ -1,3 +1,5 @@
+import { currentLocale } from '../i18n'
+
 /**
  * Stock quantities can be fractional (metres of cable, kilos of cement), and
  * the backend stores them as exact decimals. Anything the browser derives
@@ -11,5 +13,5 @@ export function roundQuantity(value: number): number {
 
 /** A quantity for display: up to three decimals, thousands separated, no trailing zeros. */
 export function formatQuantity(value: number): string {
-  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }).format(roundQuantity(value))
+  return new Intl.NumberFormat(currentLocale(), { maximumFractionDigits: 3 }).format(roundQuantity(value))
 }

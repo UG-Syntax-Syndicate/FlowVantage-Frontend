@@ -13,6 +13,7 @@ import {
   useSyncGoogleCalendar,
 } from '../../../hooks/useIntegrationsData'
 import { showToast } from '../../../lib/toast'
+import { currentLocale } from '../../../i18n'
 
 /**
  * Google Calendar link.
@@ -122,7 +123,7 @@ export function GoogleCalendarSection() {
             <Alert variant="success">
               Connected. Events from Google are imported every few minutes, and events you create here are pushed to
               Google.
-              {status?.lastSyncedAt ? ` Last imported ${new Date(status.lastSyncedAt).toLocaleString()}.` : ' The first import is on its way.'}
+              {status?.lastSyncedAt ? ` Last imported ${new Date(status.lastSyncedAt).toLocaleString(currentLocale())}.` : ' The first import is on its way.'}
             </Alert>
           )}
           <div className="flex flex-wrap items-center gap-2">

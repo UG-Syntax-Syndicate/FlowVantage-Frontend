@@ -3,6 +3,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import { Calendar } from '../ui/calendar'
 import { Button } from '../ui/button'
 import { toDateOnly } from '../../lib/calendarDate'
+import { currentLocale } from '../../i18n'
+import { dateFnsLocale } from '../../i18n/dateLocale'
 
 interface DatePickerFieldProps {
   /** Current value as an ISO string; only the date portion is read/written - any time-of-day is preserved as local midnight. */
@@ -28,11 +30,12 @@ export function DatePickerField({ value, onChange, placeholder = 'Pick a date', 
           className="w-full justify-start text-left font-normal"
         >
           <CalendarIcon className="mr-2 size-4 shrink-0 text-muted-foreground" />
-          {selected ? selected.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : placeholder}
+          {selected ? selected.toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric', year: 'numeric' }) : placeholder}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
         <Calendar
+          locale={dateFnsLocale()}
           mode="single"
           selected={selected}
           defaultMonth={selected}

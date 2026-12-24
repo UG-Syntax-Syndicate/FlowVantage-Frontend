@@ -89,7 +89,8 @@
     "hint": "PNG, JPEG, GIF o WEBP de menos de 2 MB — la comprimimos automáticamente",
     "invalidType": "Elige una imagen PNG, JPEG, GIF o WEBP.",
     "fileTooLarge": "La imagen debe pesar menos de 2 MB.",
-    "updateError": "No se pudo actualizar tu foto. Inténtalo de nuevo."
+    "updateError": "No se pudo actualizar tu foto. Inténtalo de nuevo.",
+    "alt": "Avatar del usuario"
   },
   "twoFactor": {
     "title": "Verificación en 2 pasos",
@@ -885,7 +886,23 @@
     "invitedAddress": "la dirección invitada",
     "wrongAccount": "Has iniciado sesión como {{current}}. Inicia sesión como {{invited}} para aceptar esta invitación.",
     "switchAccount": "Cambiar de cuenta",
-    "accept": "Aceptar invitación"
+    "accept": "Aceptar invitación",
+    "roles": {
+      "contributor": "Colaborador: puede trabajar en tareas, documentos y chat",
+      "viewer": "Lector: solo puede ver"
+    },
+    "title": "Invitar personas",
+    "toProject": "A un proyecto",
+    "toWorkspace": "Al espacio de trabajo",
+    "noProjects": "Aún no hay proyectos a los que puedas invitar a gente. Crea un proyecto primero.",
+    "guestHint": "Se une como invitado: solo ve este proyecto, no tus otros proyectos, equipo ni inventario.",
+    "projectRole": "Rol en el proyecto",
+    "memberHint": "Un compañero completo: ve los proyectos compartidos y el equipo del espacio, y puede crear sus propios proyectos.",
+    "workspaceRole": "Rol en el espacio",
+    "adminOption": "Administrador: gestiona miembros y todos los proyectos",
+    "linkSent": "Invitación enviada a {{email}}. También puedes mandarle este enlace:",
+    "linkNotSent": "No se pudo enviar la invitación a {{email}}{{error}}. Envíale tú este enlace:",
+    "copy": "Copiar"
   },
   "notFound": {
     "home": "Inicio de FlowVantage",
@@ -939,7 +956,8 @@
     "ariaUnread_other": "Notificaciones, {{count}} sin leer",
     "markAllRead": "Marcar todo como leído",
     "caughtUp": "Estás al día",
-    "emptyHint": "Aquí aparecerán asignaciones, comentarios e invitaciones a tus proyectos."
+    "emptyHint": "Aquí aparecerán asignaciones, comentarios e invitaciones a tus proyectos.",
+    "view": "Ver"
   },
   "meetingCard": {
     "nextUpOn": "Lo siguiente en {{project}}",
@@ -1905,5 +1923,72 @@
   },
   "calendarGrid": {
     "deadline": "Fecha límite del proyecto"
+  },
+  "compose": {
+    "checkingSender": "Comprobando desde qué buzón se enviaría…",
+    "sendingAs": "Se enviará como <strong>{{address}}</strong> a través de {{provider}}. Aparecerá en tu carpeta de Enviados.",
+    "viaSmtp": "No hay ningún buzón conectado, así que se envía a través de {{provider}} con tu dirección en Responder a. Conecta uno en <settings>Configuración → Integraciones</settings> para enviar desde tu propia dirección.",
+    "noMailbox": "Aún no hay buzón para enviar, así que solo se puede guardar como borrador. Conecta uno en <settings>Configuración → Integraciones</settings>.",
+    "sent": "Enviado",
+    "sendFailed": "No se pudo enviar este correo",
+    "draftSaved": "Guardado en Borradores",
+    "draftFailed": "No se pudo guardar este borrador",
+    "newTitle": "Nuevo correo",
+    "to": "Para",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "saveDraft": "Guardar borrador",
+    "sending": "Enviando…",
+    "send": "Enviar"
+  },
+  "emailReader": {
+    "filed": "Archivado en el proyecto",
+    "unfiled": "Quitado del proyecto",
+    "fileFailed": "No se pudo archivar este correo",
+    "to": "Para {{to}}",
+    "starred": "Destacado",
+    "star": "Destacar",
+    "fileToProject": "Archivar en proyecto",
+    "openIn": "Abrir en {{provider}}",
+    "imagesHidden": "Las imágenes están ocultas para que el remitente no sepa cuándo abres este correo.",
+    "showImages": "Mostrar imágenes",
+    "openFailed": "No se pudo abrir este correo",
+    "frameTitle": "Correo: {{subject}}"
+  },
+  "mailRow": {
+    "select": "Seleccionar correo de {{name}}"
+  },
+  "comments": {
+    "postFailed": "No se pudo publicar ese comentario",
+    "editFailed": "No se pudo guardar esa edición",
+    "deleteFailed": "No se pudo eliminar ese comentario",
+    "title": "Comentarios",
+    "placeholder": "Añade un comentario…",
+    "submit": "Comentar"
+  },
+  "confirm": {
+    "typeToConfirm": "Escribe «{{phrase}}» para confirmar",
+    "wait": "Espera…",
+    "confirm": "Confirmar"
+  },
+  "timezone": {
+    "search": "Buscar zona horaria…",
+    "none": "No se encontró ninguna zona horaria."
+  },
+  "datePicker": {
+    "placeholder": "Elige una fecha"
+  },
+  "folderPage": {
+    "addProjects": "Añadir proyectos",
+    "remove": "Quitar de la carpeta",
+    "removed": "{{name}} quitado de {{folder}}",
+    "removeFailed": "No se pudo quitar {{name}} de esta carpeta"
+  },
+  "documentsPage": {
+    "title": "Documentos"
+  },
+  "billing": {
+    "title": "Facturación",
+    "description": "Gestiona tu plan y tus datos de pago. Próximamente."
   }
 }

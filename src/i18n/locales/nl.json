@@ -89,7 +89,8 @@
     "hint": "PNG, JPEG, GIF of WEBP onder 2 MB — we comprimeren het automatisch",
     "invalidType": "Kies een PNG-, JPEG-, GIF- of WEBP-afbeelding.",
     "fileTooLarge": "De afbeelding moet kleiner zijn dan 2 MB.",
-    "updateError": "Kan je foto niet bijwerken. Probeer het opnieuw."
+    "updateError": "Kan je foto niet bijwerken. Probeer het opnieuw.",
+    "alt": "Gebruikersavatar"
   },
   "twoFactor": {
     "title": "Tweestapsverificatie",
@@ -885,7 +886,23 @@
     "invitedAddress": "het uitgenodigde adres",
     "wrongAccount": "Je bent ingelogd als {{current}}. Log in als {{invited}} om deze uitnodiging te accepteren.",
     "switchAccount": "Ander account",
-    "accept": "Uitnodiging accepteren"
+    "accept": "Uitnodiging accepteren",
+    "roles": {
+      "contributor": "Bijdrager — kan werken aan taken, documenten en chat",
+      "viewer": "Kijker — kan alleen meekijken"
+    },
+    "title": "Mensen uitnodigen",
+    "toProject": "Voor een project",
+    "toWorkspace": "Voor de werkruimte",
+    "noProjects": "Er zijn hier nog geen projecten waarvoor je mensen kunt uitnodigen. Maak eerst een project aan.",
+    "guestHint": "Ze doen mee als gast: ze zien alleen dit project, niet je andere projecten, team of voorraad.",
+    "projectRole": "Rol in het project",
+    "memberHint": "Een volwaardige teamgenoot: ziet de gedeelde projecten en het team van de werkruimte en kan zelf projecten starten.",
+    "workspaceRole": "Rol in werkruimte",
+    "adminOption": "Beheerder — kan leden en alle projecten beheren",
+    "linkSent": "Uitnodiging gemaild naar {{email}}. Je kunt ook deze link sturen:",
+    "linkNotSent": "De uitnodiging aan {{email}} kon niet worden verstuurd{{error}}. Stuur deze link zelf:",
+    "copy": "Kopiëren"
   },
   "notFound": {
     "home": "FlowVantage-startpagina",
@@ -939,7 +956,8 @@
     "ariaUnread_other": "Meldingen, {{count}} ongelezen",
     "markAllRead": "Alles als gelezen markeren",
     "caughtUp": "Je bent helemaal bij",
-    "emptyHint": "Toewijzingen, reacties en uitnodigingen voor je projecten verschijnen hier."
+    "emptyHint": "Toewijzingen, reacties en uitnodigingen voor je projecten verschijnen hier.",
+    "view": "Bekijken"
   },
   "meetingCard": {
     "nextUpOn": "Volgende bij {{project}}",
@@ -1905,5 +1923,72 @@
   },
   "calendarGrid": {
     "deadline": "Projectdeadline"
+  },
+  "compose": {
+    "checkingSender": "Controleren vanaf welke mailbox dit wordt verstuurd…",
+    "sendingAs": "Verzenden als <strong>{{address}}</strong> via {{provider}}. Het verschijnt in je eigen map Verzonden.",
+    "viaSmtp": "Er is geen mailbox verbonden, dus dit wordt verstuurd via {{provider}} met jouw adres als Reply-To. Verbind er een via <settings>Instellingen → Integraties</settings> om vanaf je eigen adres te versturen.",
+    "noMailbox": "Er is nog geen mailbox om via te versturen, dus dit kan alleen als concept worden opgeslagen. Verbind er een via <settings>Instellingen → Integraties</settings>.",
+    "sent": "Verzonden",
+    "sendFailed": "Kan deze e-mail niet versturen",
+    "draftSaved": "Opgeslagen in Concepten",
+    "draftFailed": "Kan dit concept niet opslaan",
+    "newTitle": "Nieuwe e-mail",
+    "to": "Aan",
+    "subject": "Onderwerp",
+    "message": "Bericht",
+    "saveDraft": "Concept opslaan",
+    "sending": "Versturen…",
+    "send": "Versturen"
+  },
+  "emailReader": {
+    "filed": "Opgeslagen bij het project",
+    "unfiled": "Verwijderd uit het project",
+    "fileFailed": "Kan deze e-mail niet opslaan",
+    "to": "Aan {{to}}",
+    "starred": "Met ster",
+    "star": "Ster",
+    "fileToProject": "Opslaan bij project",
+    "openIn": "Openen in {{provider}}",
+    "imagesHidden": "Afbeeldingen zijn verborgen zodat de afzender niet ziet wanneer je deze e-mail opent.",
+    "showImages": "Afbeeldingen tonen",
+    "openFailed": "Kan deze e-mail niet openen",
+    "frameTitle": "E-mail: {{subject}}"
+  },
+  "mailRow": {
+    "select": "E-mail van {{name}} selecteren"
+  },
+  "comments": {
+    "postFailed": "Kan die reactie niet plaatsen",
+    "editFailed": "Kan die wijziging niet opslaan",
+    "deleteFailed": "Kan die reactie niet verwijderen",
+    "title": "Reacties",
+    "placeholder": "Reactie toevoegen…",
+    "submit": "Reageren"
+  },
+  "confirm": {
+    "typeToConfirm": "Typ \"{{phrase}}\" om te bevestigen",
+    "wait": "Even geduld…",
+    "confirm": "Bevestigen"
+  },
+  "timezone": {
+    "search": "Tijdzone zoeken…",
+    "none": "Geen tijdzone gevonden."
+  },
+  "datePicker": {
+    "placeholder": "Kies een datum"
+  },
+  "folderPage": {
+    "addProjects": "Projecten toevoegen",
+    "remove": "Uit map verwijderen",
+    "removed": "{{name}} verwijderd uit {{folder}}",
+    "removeFailed": "Kan {{name}} niet uit deze map verwijderen"
+  },
+  "documentsPage": {
+    "title": "Documenten"
+  },
+  "billing": {
+    "title": "Facturatie",
+    "description": "Beheer je abonnement en betaalgegevens. Binnenkort beschikbaar."
   }
 }

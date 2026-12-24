@@ -89,7 +89,8 @@
     "hint": "PNG, JPEG, GIF ou WEBP de moins de 2 Mo — compression automatique",
     "invalidType": "Veuillez choisir une image PNG, JPEG, GIF ou WEBP.",
     "fileTooLarge": "L'image doit faire moins de 2 Mo.",
-    "updateError": "Impossible de mettre à jour votre photo. Veuillez réessayer."
+    "updateError": "Impossible de mettre à jour votre photo. Veuillez réessayer.",
+    "alt": "Avatar de l'utilisateur"
   },
   "twoFactor": {
     "title": "Vérification en 2 étapes",
@@ -885,7 +886,23 @@
     "invitedAddress": "l'adresse invitée",
     "wrongAccount": "Vous êtes connecté en tant que {{current}}. Connectez-vous en tant que {{invited}} pour accepter cette invitation.",
     "switchAccount": "Changer de compte",
-    "accept": "Accepter l'invitation"
+    "accept": "Accepter l'invitation",
+    "roles": {
+      "contributor": "Contributeur — peut travailler sur les tâches, documents et discussions",
+      "viewer": "Lecteur — consultation uniquement"
+    },
+    "title": "Inviter des personnes",
+    "toProject": "À un projet",
+    "toWorkspace": "À l'espace de travail",
+    "noProjects": "Il n'y a encore aucun projet auquel inviter des personnes. Créez d'abord un projet.",
+    "guestHint": "La personne rejoint en tant qu'invitée : elle ne voit que ce projet, pas vos autres projets, votre équipe ni votre inventaire.",
+    "projectRole": "Rôle dans le projet",
+    "memberHint": "Un collègue à part entière : il voit les projets partagés et l'équipe de l'espace, et peut lancer ses propres projets.",
+    "workspaceRole": "Rôle dans l'espace",
+    "adminOption": "Administrateur — gère les membres et tous les projets",
+    "linkSent": "Invitation envoyée à {{email}}. Vous pouvez aussi lui envoyer ce lien :",
+    "linkNotSent": "L'invitation à {{email}} n'a pas pu être envoyée{{error}}. Envoyez-lui ce lien vous-même :",
+    "copy": "Copier"
   },
   "notFound": {
     "home": "Accueil FlowVantage",
@@ -939,7 +956,8 @@
     "ariaUnread_other": "Notifications, {{count}} non lues",
     "markAllRead": "Tout marquer comme lu",
     "caughtUp": "Vous êtes à jour",
-    "emptyHint": "Les attributions, commentaires et invitations à vos projets apparaîtront ici."
+    "emptyHint": "Les attributions, commentaires et invitations à vos projets apparaîtront ici.",
+    "view": "Voir"
   },
   "meetingCard": {
     "nextUpOn": "Prochainement sur {{project}}",
@@ -1905,5 +1923,72 @@
   },
   "calendarGrid": {
     "deadline": "Échéance du projet"
+  },
+  "compose": {
+    "checkingSender": "Vérification de la boîte d'envoi…",
+    "sendingAs": "Envoi en tant que <strong>{{address}}</strong> via {{provider}}. Le message apparaîtra dans vos éléments envoyés.",
+    "viaSmtp": "Aucune boîte n'est connectée : l'envoi passe par {{provider}} avec votre adresse en Reply-To. Connectez-en une dans <settings>Paramètres → Intégrations</settings> pour envoyer depuis votre propre adresse.",
+    "noMailbox": "Aucune boîte d'envoi pour l'instant : ce message ne peut être enregistré qu'en brouillon. Connectez-en une dans <settings>Paramètres → Intégrations</settings>.",
+    "sent": "Envoyé",
+    "sendFailed": "Impossible d'envoyer cet e-mail",
+    "draftSaved": "Enregistré dans les brouillons",
+    "draftFailed": "Impossible d'enregistrer ce brouillon",
+    "newTitle": "Nouveau message",
+    "to": "À",
+    "subject": "Objet",
+    "message": "Message",
+    "saveDraft": "Enregistrer le brouillon",
+    "sending": "Envoi…",
+    "send": "Envoyer"
+  },
+  "emailReader": {
+    "filed": "Classé dans le projet",
+    "unfiled": "Retiré du projet",
+    "fileFailed": "Impossible de classer cet e-mail",
+    "to": "À {{to}}",
+    "starred": "Suivi",
+    "star": "Suivre",
+    "fileToProject": "Classer dans un projet",
+    "openIn": "Ouvrir dans {{provider}}",
+    "imagesHidden": "Les images sont masquées pour que l'expéditeur ne sache pas quand vous ouvrez cet e-mail.",
+    "showImages": "Afficher les images",
+    "openFailed": "Impossible d'ouvrir cet e-mail",
+    "frameTitle": "E-mail : {{subject}}"
+  },
+  "mailRow": {
+    "select": "Sélectionner l'e-mail de {{name}}"
+  },
+  "comments": {
+    "postFailed": "Impossible de publier ce commentaire",
+    "editFailed": "Impossible d'enregistrer cette modification",
+    "deleteFailed": "Impossible de supprimer ce commentaire",
+    "title": "Commentaires",
+    "placeholder": "Ajouter un commentaire…",
+    "submit": "Commenter"
+  },
+  "confirm": {
+    "typeToConfirm": "Saisissez « {{phrase}} » pour confirmer",
+    "wait": "Veuillez patienter…",
+    "confirm": "Confirmer"
+  },
+  "timezone": {
+    "search": "Rechercher un fuseau horaire…",
+    "none": "Aucun fuseau horaire trouvé."
+  },
+  "datePicker": {
+    "placeholder": "Choisissez une date"
+  },
+  "folderPage": {
+    "addProjects": "Ajouter des projets",
+    "remove": "Retirer du dossier",
+    "removed": "{{name}} retiré de {{folder}}",
+    "removeFailed": "Impossible de retirer {{name}} de ce dossier"
+  },
+  "documentsPage": {
+    "title": "Documents"
+  },
+  "billing": {
+    "title": "Facturation",
+    "description": "Gérez votre offre et vos informations de paiement. Bientôt disponible."
   }
 }

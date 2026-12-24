@@ -11,6 +11,7 @@ import { useFileItems } from '../../features/integrations/hooks'
 import { showToast } from '../../lib/toast'
 import type { Email, Project } from '../../types/project'
 import { currentLocale } from '../../i18n'
+import { useTranslation } from 'react-i18next'
 
 interface EmailReaderProps {
   email: Email | null
@@ -28,6 +29,7 @@ function formatSize(bytes: number | null): string {
 
 /** The full message, opened from a row in the mail list. */
 export function EmailReader({ email, project, onClose, onToggleStar }: EmailReaderProps) {
+  const { t } = useTranslation()
   const content = useEmailContent(email?.id ?? null)
   // Remote images are shown per email, on request: keyed by id, so opening
   // the next email starts blocked again.
@@ -41,8 +43,8 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
     fileItems.mutate(
       { items: [{ kind: 'email', id: email.id }], projectId },
       {
-        onSuccess: () => showToast('success', projectId ? 'Filed to the project' : 'Removed from the project'),
-        onError: (error) => showToast('error', 'Could not file this email', error instanceof Error ? error.message : undefined),
+        onSuccess: () => showToast('success', projectId ? t('emailReader.filed') : t('emailReader.unfiled')),
+        onError: (error) => showToast('error', t('emailReader.fileFailed'), error instanceof Error ? error.message : undefined),
       },
     )
   }
@@ -66,7 +68,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
                     )}
                   </p>
                   <SheetDescription className="truncate text-xs text-slate-500">
-                    {content.data?.to ? `To ${content.data.to}` : null}
+                    {content.data?.to ? t('emailReader.to', { to: content.data.to }) : null}
                     {content.data?.cc ? ` · Cc ${content.data.cc}` : null}
                   </SheetDescription>
                   <p className="text-xs text-slate-400">{new Date(email.receivedAt).toLocaleString(currentLocale())}</p>
@@ -75,7 +77,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
               <div className="flex flex-wrap items-center gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => onToggleStar(email.id)}>
                   <Star size={14} className={email.starred ? 'fill-amber-400 text-amber-400' : ''} />
-                  {email.starred ? 'Starred' : 'Star'}
+                  {email.starred ? t('emailReader.starred') : t('emailReader.star')}
                 </Button>
                 <FileToProjectMenu
                   canUnfile={Boolean(email.projectId)}
@@ -84,7 +86,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
                   trigger={
                     <Button type="button" variant="outline" size="sm">
                       <FolderInput size={14} />
-                      {project ? project.name : 'File to project'}
+                      {project ? project.name : t('emailReader.fileToProject')}
                     </Button>
                   }
                 />
@@ -92,7 +94,7 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
                   <Button type="button" variant="ghost" size="sm" asChild>
                     <a href={content.data.webUrl} target="_blank" rel="noreferrer noopener">
                       <ExternalLink size={14} />
-                      Open in {email.source === 'outlook' ? 'Outlook' : 'Gmail'}
+                      {t('emailReader.openIn', { provider: email.source === 'outlook' ? 'Outlook' : 'Gmail' })}
                     </a>
                   </Button>
                 )}
@@ -102,13 +104,13 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
             {imagesBlocked && email && (
               <div className="flex items-center gap-2 border-b border-line bg-slate-50 px-6 py-2 text-xs text-slate-600">
                 <ImageOff size={14} className="shrink-0 text-slate-400" />
-                <span className="flex-1">Images are hidden so the sender can't tell when you open this email.</span>
+                <span className="flex-1">{t('emailReader.imagesHidden')}</span>
                 <button
                   type="button"
                   onClick={() => setImagesShownFor(email.id)}
                   className="font-medium text-primary hover:underline"
                 >
-                  Show images
+                  {t('emailReader.showImages')}
                 </button>
               </div>
             )}
@@ -146,12 +148,12 @@ export function EmailReader({ email, project, onClose, onToggleStar }: EmailRead
               )}
               {content.isError && (
                 <p className="p-6 text-sm text-rose-600">
-                  {content.error instanceof Error ? content.error.message : 'Could not open this email'}
+                  {content.error instanceof Error ? content.error.message : t('emailReader.openFailed')}
                 </p>
               )}
               {content.data && (
                 <iframe
-                  title={`Email: ${email.subject}`}
+                  title={t('emailReader.frameTitle', { subject: email.subject })}
                   // No allow-scripts, no allow-same-origin: the sender's HTML
                   // can render but never run code or reach this app.
                   sandbox="allow-popups allow-popups-to-escape-sandbox"

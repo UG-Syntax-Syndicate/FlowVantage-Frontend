@@ -89,7 +89,8 @@
     "hint": "PNG, JPEG, GIF oder WEBP unter 2 MB — wird automatisch komprimiert",
     "invalidType": "Bitte wähle ein PNG-, JPEG-, GIF- oder WEBP-Bild.",
     "fileTooLarge": "Das Bild muss kleiner als 2 MB sein.",
-    "updateError": "Dein Foto konnte nicht aktualisiert werden. Bitte versuche es erneut."
+    "updateError": "Dein Foto konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+    "alt": "Benutzeravatar"
   },
   "twoFactor": {
     "title": "2-Stufen-Verifizierung",
@@ -885,7 +886,23 @@
     "invitedAddress": "die eingeladene Adresse",
     "wrongAccount": "Du bist als {{current}} angemeldet. Melde dich als {{invited}} an, um die Einladung anzunehmen.",
     "switchAccount": "Konto wechseln",
-    "accept": "Einladung annehmen"
+    "accept": "Einladung annehmen",
+    "roles": {
+      "contributor": "Mitwirkende – können an Aufgaben, Dokumenten und Chat arbeiten",
+      "viewer": "Betrachtende – können nur ansehen"
+    },
+    "title": "Personen einladen",
+    "toProject": "Zu einem Projekt",
+    "toWorkspace": "Zum Workspace",
+    "noProjects": "Hier gibt es noch keine Projekte, zu denen du einladen kannst. Erstelle zuerst ein Projekt.",
+    "guestHint": "Die Person tritt als Gast bei: Sie sieht nur dieses Projekt, nicht deine anderen Projekte, dein Team oder Inventar.",
+    "projectRole": "Rolle im Projekt",
+    "memberHint": "Ein vollwertiges Teammitglied: sieht die geteilten Projekte und das Team des Workspace und kann eigene Projekte starten.",
+    "workspaceRole": "Workspace-Rolle",
+    "adminOption": "Admin – verwaltet Mitglieder und alle Projekte",
+    "linkSent": "Einladung an {{email}} gesendet. Du kannst auch diesen Link schicken:",
+    "linkNotSent": "Die Einladung an {{email}} konnte nicht gesendet werden{{error}}. Schicke diesen Link selbst:",
+    "copy": "Kopieren"
   },
   "notFound": {
     "home": "FlowVantage-Startseite",
@@ -939,7 +956,8 @@
     "ariaUnread_other": "Benachrichtigungen, {{count}} ungelesen",
     "markAllRead": "Alle als gelesen markieren",
     "caughtUp": "Du bist auf dem neuesten Stand",
-    "emptyHint": "Zuweisungen, Kommentare und Einladungen zu deinen Projekten erscheinen hier."
+    "emptyHint": "Zuweisungen, Kommentare und Einladungen zu deinen Projekten erscheinen hier.",
+    "view": "Ansehen"
   },
   "meetingCard": {
     "nextUpOn": "Als Nächstes bei {{project}}",
@@ -1905,5 +1923,72 @@
   },
   "calendarGrid": {
     "deadline": "Projektfrist"
+  },
+  "compose": {
+    "checkingSender": "Wird geprüft, über welches Postfach gesendet wird…",
+    "sendingAs": "Wird als <strong>{{address}}</strong> über {{provider}} gesendet. Es erscheint in deinem eigenen Ordner „Gesendet“.",
+    "viaSmtp": "Kein Postfach verbunden, daher geht dies über {{provider}} mit deiner Adresse als Reply-To raus. Verbinde eines unter <settings>Einstellungen → Integrationen</settings>, um von deiner eigenen Adresse zu senden.",
+    "noMailbox": "Noch kein Postfach zum Senden vorhanden, daher kann dies nur als Entwurf gespeichert werden. Verbinde eines unter <settings>Einstellungen → Integrationen</settings>.",
+    "sent": "Gesendet",
+    "sendFailed": "E-Mail konnte nicht gesendet werden",
+    "draftSaved": "In Entwürfen gespeichert",
+    "draftFailed": "Entwurf konnte nicht gespeichert werden",
+    "newTitle": "Neue E-Mail",
+    "to": "An",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "saveDraft": "Entwurf speichern",
+    "sending": "Wird gesendet…",
+    "send": "Senden"
+  },
+  "emailReader": {
+    "filed": "Im Projekt abgelegt",
+    "unfiled": "Aus dem Projekt entfernt",
+    "fileFailed": "E-Mail konnte nicht abgelegt werden",
+    "to": "An {{to}}",
+    "starred": "Markiert",
+    "star": "Markieren",
+    "fileToProject": "In Projekt ablegen",
+    "openIn": "In {{provider}} öffnen",
+    "imagesHidden": "Bilder sind ausgeblendet, damit der Absender nicht erkennt, wann du diese E-Mail öffnest.",
+    "showImages": "Bilder anzeigen",
+    "openFailed": "E-Mail konnte nicht geöffnet werden",
+    "frameTitle": "E-Mail: {{subject}}"
+  },
+  "mailRow": {
+    "select": "E-Mail von {{name}} auswählen"
+  },
+  "comments": {
+    "postFailed": "Kommentar konnte nicht gepostet werden",
+    "editFailed": "Änderung konnte nicht gespeichert werden",
+    "deleteFailed": "Kommentar konnte nicht gelöscht werden",
+    "title": "Kommentare",
+    "placeholder": "Kommentar hinzufügen…",
+    "submit": "Kommentieren"
+  },
+  "confirm": {
+    "typeToConfirm": "Gib „{{phrase}}“ zur Bestätigung ein",
+    "wait": "Bitte warten…",
+    "confirm": "Bestätigen"
+  },
+  "timezone": {
+    "search": "Zeitzone suchen…",
+    "none": "Keine Zeitzone gefunden."
+  },
+  "datePicker": {
+    "placeholder": "Datum wählen"
+  },
+  "folderPage": {
+    "addProjects": "Projekte hinzufügen",
+    "remove": "Aus Ordner entfernen",
+    "removed": "{{name}} aus {{folder}} entfernt",
+    "removeFailed": "{{name}} konnte nicht aus diesem Ordner entfernt werden"
+  },
+  "documentsPage": {
+    "title": "Dokumente"
+  },
+  "billing": {
+    "title": "Abrechnung",
+    "description": "Verwalte deinen Tarif und deine Zahlungsdaten. Demnächst verfügbar."
   }
 }

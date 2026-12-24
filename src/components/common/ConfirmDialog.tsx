@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from '../ui/alert-dialog'
 import { Input } from '../ui/input'
+import { useTranslation } from 'react-i18next'
 
 interface ConfirmDialogProps {
   open: boolean
@@ -29,7 +30,7 @@ export function ConfirmDialog({
   open,
   title,
   description,
-  confirmLabel = 'Confirm',
+  confirmLabel,
   confirmationPhrase,
   danger = false,
   loading = false,
@@ -37,6 +38,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation()
   const [typedPhrase, setTypedPhrase] = useState('')
 
   const phraseMatches = !confirmationPhrase || typedPhrase === confirmationPhrase
@@ -54,21 +56,21 @@ export function ConfirmDialog({
             type="text"
             value={typedPhrase}
             onChange={(event) => setTypedPhrase(event.target.value)}
-            placeholder={`Type "${confirmationPhrase}" to confirm`}
+            placeholder={t('confirm.typeToConfirm', { phrase: confirmationPhrase })}
           />
         )}
 
         {error && <p className="text-sm text-rose-600">{error}</p>}
 
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel onClick={onCancel}>{t('common.cancel')}</AlertDialogCancel>
           <AlertDialogAction
             disabled={!phraseMatches || loading}
             onClick={onConfirm}
             className={`inline-flex items-center gap-1.5 ${danger ? 'bg-rose-600 text-white hover:bg-rose-500' : ''}`}
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
-            {loading ? 'Please wait…' : confirmLabel}
+            {loading ? t('confirm.wait') : (confirmLabel ?? t('confirm.confirm'))}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

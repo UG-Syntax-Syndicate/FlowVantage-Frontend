@@ -2,6 +2,7 @@ import { Copy } from 'lucide-react'
 import { Button } from '../ui/button'
 import { showToast } from '../../lib/toast'
 import type { Invitation } from '../../types/workspace'
+import { useTranslation } from 'react-i18next'
 
 /**
  * What happened to an invitation just created, with its link.
@@ -11,6 +12,7 @@ import type { Invitation } from '../../types/workspace'
  * the link into a chat is the one route that always works.
  */
 export function InviteLinkNotice({ invite }: { invite: Invitation }) {
+  const { t } = useTranslation()
   if (!invite.inviteLink) return null
   const link = invite.inviteLink
   const sent = invite.emailSent === true
@@ -19,8 +21,8 @@ export function InviteLinkNotice({ invite }: { invite: Invitation }) {
     <div className={`rounded-xl border px-4 py-3 ${sent ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`}>
       <p className={`text-xs font-medium ${sent ? 'text-emerald-900' : 'text-amber-900'}`}>
         {sent
-          ? `Invitation emailed to ${invite.email}. You can also send them this link:`
-          : `The invitation email to ${invite.email} could not be sent${invite.emailError ? ` (${invite.emailError})` : ''}. Send them this link yourself:`}
+          ? t('invite.linkSent', { email: invite.email })
+          : t('invite.linkNotSent', { email: invite.email, error: invite.emailError ? ` (${invite.emailError})` : '' })}
       </p>
       {invite.notifiedInApp && (
         <p className="mt-1 text-xs text-slate-600">They already have an account, so it is also waiting in their notifications.</p>
@@ -39,7 +41,7 @@ export function InviteLinkNotice({ invite }: { invite: Invitation }) {
           }}
         >
           <Copy size={13} strokeWidth={2} />
-          Copy
+          {t('invite.copy')}
         </Button>
       </div>
     </div>

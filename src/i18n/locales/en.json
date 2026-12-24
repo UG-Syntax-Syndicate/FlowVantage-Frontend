@@ -89,7 +89,8 @@
     "hint": "PNG, JPEG, GIF or WEBP under 2MB — we compress it automatically",
     "invalidType": "Please choose a PNG, JPEG, GIF, or WEBP image.",
     "fileTooLarge": "Image must be smaller than 2MB.",
-    "updateError": "Could not update your photo. Please try again."
+    "updateError": "Could not update your photo. Please try again.",
+    "alt": "User avatar"
   },
   "twoFactor": {
     "title": "2-Step Verifications",
@@ -885,7 +886,23 @@
     "invitedAddress": "the invited address",
     "wrongAccount": "You're signed in as {{current}}. Sign in as {{invited}} to accept this invitation.",
     "switchAccount": "Switch account",
-    "accept": "Accept invite"
+    "accept": "Accept invite",
+    "roles": {
+      "contributor": "Contributor — can work on tasks, docs and chat",
+      "viewer": "Viewer — can only look"
+    },
+    "title": "Invite people",
+    "toProject": "To a project",
+    "toWorkspace": "To the workspace",
+    "noProjects": "There are no projects here you can invite people to yet. Create a project first.",
+    "guestHint": "They join as a guest: they see this project only, not your other projects, team or inventory.",
+    "projectRole": "Role on the project",
+    "memberHint": "A full teammate: they can see the workspace's shared projects and team, and start projects of their own.",
+    "workspaceRole": "Workspace role",
+    "adminOption": "Admin — can manage members and every project",
+    "linkSent": "Invitation emailed to {{email}}. You can also send them this link:",
+    "linkNotSent": "The invitation email to {{email}} could not be sent{{error}}. Send them this link yourself:",
+    "copy": "Copy"
   },
   "notFound": {
     "home": "FlowVantage home",
@@ -939,7 +956,8 @@
     "ariaUnread_other": "Notifications, {{count}} unread",
     "markAllRead": "Mark all read",
     "caughtUp": "You're all caught up",
-    "emptyHint": "Assignments, comments and invitations to your projects will show up here."
+    "emptyHint": "Assignments, comments and invitations to your projects will show up here.",
+    "view": "View"
   },
   "meetingCard": {
     "nextUpOn": "Next up on {{project}}",
@@ -1905,5 +1923,72 @@
   },
   "calendarGrid": {
     "deadline": "Project deadline"
+  },
+  "compose": {
+    "checkingSender": "Checking which mailbox this would send from…",
+    "sendingAs": "Sending as <strong>{{address}}</strong> through {{provider}}. It will appear in your own Sent folder.",
+    "viaSmtp": "No mailbox is connected, so this goes out through {{provider}} with your address in Reply-To. Connect one under <settings>Settings → Integrations</settings> to send from your own address.",
+    "noMailbox": "There is no mailbox to send through yet, so this can only be saved as a draft. Connect one under <settings>Settings → Integrations</settings>.",
+    "sent": "Sent",
+    "sendFailed": "Could not send this email",
+    "draftSaved": "Saved to Drafts",
+    "draftFailed": "Could not save this draft",
+    "newTitle": "New mail",
+    "to": "To",
+    "subject": "Subject",
+    "message": "Message",
+    "saveDraft": "Save draft",
+    "sending": "Sending…",
+    "send": "Send"
+  },
+  "emailReader": {
+    "filed": "Filed to the project",
+    "unfiled": "Removed from the project",
+    "fileFailed": "Could not file this email",
+    "to": "To {{to}}",
+    "starred": "Starred",
+    "star": "Star",
+    "fileToProject": "File to project",
+    "openIn": "Open in {{provider}}",
+    "imagesHidden": "Images are hidden so the sender can't tell when you open this email.",
+    "showImages": "Show images",
+    "openFailed": "Could not open this email",
+    "frameTitle": "Email: {{subject}}"
+  },
+  "mailRow": {
+    "select": "Select email from {{name}}"
+  },
+  "comments": {
+    "postFailed": "Could not post that comment",
+    "editFailed": "Could not save that edit",
+    "deleteFailed": "Could not delete that comment",
+    "title": "Comments",
+    "placeholder": "Add a comment…",
+    "submit": "Comment"
+  },
+  "confirm": {
+    "typeToConfirm": "Type \"{{phrase}}\" to confirm",
+    "wait": "Please wait…",
+    "confirm": "Confirm"
+  },
+  "timezone": {
+    "search": "Search timezone…",
+    "none": "No timezone found."
+  },
+  "datePicker": {
+    "placeholder": "Pick a date"
+  },
+  "folderPage": {
+    "addProjects": "Add projects",
+    "remove": "Remove from folder",
+    "removed": "{{name}} removed from {{folder}}",
+    "removeFailed": "Could not remove {{name}} from this folder"
+  },
+  "documentsPage": {
+    "title": "Documents"
+  },
+  "billing": {
+    "title": "Billing",
+    "description": "Manage your plan and payment details. Coming soon."
   }
 }

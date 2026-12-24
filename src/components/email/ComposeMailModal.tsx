@@ -10,6 +10,9 @@ import { Input } from '../ui/input'
 import { Textarea } from '../ui/textarea'
 import { Label } from '../ui/label'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
+import i18n from '../../i18n'
+import { Trans } from 'react-i18next'
 
 interface ComposeMailModalProps {
   /** Prefills the recipient, e.g. when composing from a contact. */
@@ -29,14 +32,17 @@ function senderNotice(
   onClose: () => void,
 ) {
   if (!sender) {
-    return <span className="text-slate-400">Checking which mailbox this would send from…</span>
+    return <span className="text-slate-400">{i18n.t('compose.checkingSender')}</span>
   }
 
   if (sender.via === 'gmail' || sender.via === 'outlook') {
     return (
       <>
-        Sending as <span className="font-medium text-slate-700">{sender.address ?? sender.name}</span> through{' '}
-        {sender.name}. It will appear in your own Sent folder.
+        <Trans
+          i18nKey="compose.sendingAs"
+          values={{ address: sender.address ?? sender.name, provider: sender.name }}
+          components={{ strong: <span className="font-medium text-slate-700" /> }}
+        />
       </>
     )
   }
@@ -44,23 +50,29 @@ function senderNotice(
   if (sender.via === 'smtp') {
     return (
       <>
-        No mailbox is connected, so this goes out through {sender.name} with your address in Reply-To. Connect
-        one under{' '}
-        <Link to="/dashboard/account/integrations" onClick={onClose} className="font-medium text-primary hover:underline">
-          Settings → Integrations
-        </Link>{' '}
-        to send from your own address.
+        <Trans
+          i18nKey="compose.viaSmtp"
+          values={{ provider: sender.name }}
+          components={{
+            settings: (
+              <Link to="/dashboard/account/integrations" onClick={onClose} className="font-medium text-primary hover:underline" />
+            ),
+          }}
+        />
       </>
     )
   }
 
   return (
     <>
-      There is no mailbox to send through yet, so this can only be saved as a draft. Connect one under{' '}
-      <Link to="/dashboard/account/integrations" onClick={onClose} className="font-medium text-primary hover:underline">
-        Settings → Integrations
-      </Link>
-      .
+      <Trans
+        i18nKey="compose.noMailbox"
+        components={{
+          settings: (
+            <Link to="/dashboard/account/integrations" onClick={onClose} className="font-medium text-primary hover:underline" />
+          ),
+        }}
+      />
     </>
   )
 }
@@ -72,6 +84,7 @@ export function ComposeMailModal({
   projectId = null,
   onClose,
 }: ComposeMailModalProps) {
+  const { t } = useTranslation()
   const composeEmail = useComposeEmail()
   const sendEmail = useSendEmail()
   const { data: sender } = useEmailSender()
@@ -92,13 +105,13 @@ export function ComposeMailModal({
   const onSubmit = handleSubmit(async (values) => {
     try {
       await sendEmail.mutateAsync({ ...values, contactId, projectId })
-      showToast('success', 'Sent')
+      showToast('success', t('compose.sent'))
       onClose()
     } catch (error) {
       // The server distinguishes "nothing to send through" from "the provider
       // rejected it", and both are things the user can act on, so its message
       // is shown rather than a generic one.
-      showToast('error', error instanceof Error ? error.message : 'Could not send this email')
+      showToast('error', error instanceof Error ? error.message : t('compose.sendFailed'))
     }
   })
 
@@ -108,10 +121,10 @@ export function ComposeMailModal({
     if (!(await trigger('to'))) return
     try {
       await composeEmail.mutateAsync(getValues())
-      showToast('success', 'Saved to Drafts')
+      showToast('success', t('compose.draftSaved'))
       onClose()
     } catch {
-      showToast('error', 'Could not save this draft')
+      showToast('error', t('compose.draftFailed'))
     }
   }
 
@@ -119,23 +132,23 @@ export function ComposeMailModal({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{contactName ? `Email ${contactName}` : 'New Mail'}</DialogTitle>
+          <DialogTitle>{contactName ? t('contactForm.emailName', { name: contactName }) : t('compose.newTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>To</Label>
+            <Label>{t('compose.to')}</Label>
             <Input {...register('to')} className="mt-1" placeholder="name@company.com" />
             {errors.to && <p className="mt-1 text-xs text-rose-600">{errors.to.message}</p>}
           </div>
 
           <div>
-            <Label>Subject</Label>
+            <Label>{t('compose.subject')}</Label>
             <Input {...register('subject')} className="mt-1" placeholder="What is this about?" />
             {errors.subject && <p className="mt-1 text-xs text-rose-600">{errors.subject.message}</p>}
           </div>
 
           <div>
-            <Label>Message</Label>
+            <Label>{t('compose.message')}</Label>
             <Textarea {...register('snippet')} rows={4} className="mt-1 resize-none" placeholder="Write your message…" />
           </div>
 
@@ -147,14 +160,14 @@ export function ComposeMailModal({
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="button" variant="outline" onClick={saveDraft} loading={composeEmail.isPending} disabled={busy}>
-              Save draft
+              {t('compose.saveDraft')}
             </Button>
             <Button type="submit" loading={sendEmail.isPending} disabled={busy || sender?.canSend === false}>
               <Send size={14} strokeWidth={2} />
-              {sendEmail.isPending ? 'Sending…' : 'Send'}
+              {sendEmail.isPending ? t('compose.sending') : t('compose.send')}
             </Button>
           </div>
         </form>

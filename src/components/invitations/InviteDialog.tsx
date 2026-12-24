@@ -15,10 +15,11 @@ import { useAuth } from '../../hooks/useAuth'
 import { useProjects } from '../../features/projects/hooks'
 import { workspaceLabel } from '../../lib/workspaceDisplay'
 import type { Invitation, ProjectRole } from '../../types/workspace'
+import { useTranslation } from 'react-i18next'
 
 const PROJECT_ROLE_LABELS: Record<Exclude<ProjectRole, 'owner'>, string> = {
-  contributor: 'Contributor — can work on tasks, docs and chat',
-  viewer: 'Viewer — can only look',
+  contributor: 'invite.roles.contributor',
+  viewer: 'invite.roles.viewer',
 }
 
 interface InviteDialogProps {
@@ -37,6 +38,7 @@ interface InviteDialogProps {
  * - "To the workspace" makes them a full teammate. Owners and admins only.
  */
 export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
+  const { t } = useTranslation()
   const { activeWorkspace } = useWorkspace()
   const { userProfile } = useAuth()
   const { role, canInviteToWorkspace } = useWorkspacePermissions()
@@ -70,11 +72,11 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
     try {
       const invite = await createInvite.mutateAsync(input)
       setLastInvite(invite)
-      if (invite.emailSent) showToast('success', 'Invite sent', `${input.email} will get an email with a link to join.`)
-      else showToast('info', 'Invite created', 'The email could not be sent, so share the link below.')
+      if (invite.emailSent) showToast('success', t('members.inviteSent'), t('members.inviteSentHint', { email: input.email }))
+      else showToast('info', t('members.inviteCreated'), t('members.inviteCreatedHint'))
       reset()
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not send the invite')
+      showToast('error', error instanceof Error ? error.message : t('members.inviteFailed'))
     }
   }
 
@@ -94,7 +96,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Invite people</DialogTitle>
+          <DialogTitle>{t('invite.title')}</DialogTitle>
           <DialogDescription>Invite someone to {workspaceName} by email.</DialogDescription>
         </DialogHeader>
 
@@ -102,12 +104,12 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
           <TabsList>
             <TabsTrigger value="project">
               <FolderKanban size={14} strokeWidth={2} />
-              To a project
+              {t('invite.toProject')}
             </TabsTrigger>
             {canInviteToWorkspace && !activeWorkspace?.isPersonal && (
               <TabsTrigger value="workspace">
                 <Building2 size={14} strokeWidth={2} />
-                To the workspace
+                {t('invite.toWorkspace')}
               </TabsTrigger>
             )}
           </TabsList>
@@ -115,18 +117,18 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
           <TabsContent value="project" className="mt-4 flex flex-col gap-4">
             {shareableProjects.length === 0 ? (
               <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
-                There are no projects here you can invite people to yet. Create a project first.
+                {t('invite.noProjects')}
               </p>
             ) : (
               <>
                 <p className="text-xs text-slate-500">
-                  They join as a guest: they see this project only, not your other projects, team or inventory.
+                  {t('invite.guestHint')}
                 </p>
                 <div>
-                  <Label>Project</Label>
+                  <Label>{t('taskDetail.project')}</Label>
                   <Select value={projectId} onValueChange={setProjectId}>
                     <SelectTrigger className="mt-1 w-full">
-                      <SelectValue placeholder="Choose a project" />
+                      <SelectValue placeholder={t('addTaskFlow.choose')} />
                     </SelectTrigger>
                     <SelectContent>
                       {shareableProjects.map((project) => (
@@ -138,7 +140,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="invite-project-email">Email</Label>
+                  <Label htmlFor="invite-project-email">{t('auth.email')}</Label>
                   <Input
                     id="invite-project-email"
                     type="email"
@@ -151,7 +153,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                   />
                 </div>
                 <div>
-                  <Label>Role on the project</Label>
+                  <Label>{t('invite.projectRole')}</Label>
                   <Select value={projectRole} onValueChange={(v) => setProjectRole(v as 'contributor' | 'viewer')}>
                     <SelectTrigger className="mt-1 w-full">
                       <SelectValue />
@@ -159,7 +161,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                     <SelectContent>
                       {(Object.keys(PROJECT_ROLE_LABELS) as Array<keyof typeof PROJECT_ROLE_LABELS>).map((value) => (
                         <SelectItem key={value} value={value}>
-                          {PROJECT_ROLE_LABELS[value]}
+                          {t(PROJECT_ROLE_LABELS[value])}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -172,7 +174,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                     loading={createInvite.isPending}
                     disabled={createInvite.isPending || !projectId || projectEmail.trim().length === 0}
                   >
-                    Send invite
+                    {t('members.sendInvite')}
                   </Button>
                 </div>
               </>
@@ -182,10 +184,10 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
           {canInviteToWorkspace && !activeWorkspace?.isPersonal && (
             <TabsContent value="workspace" className="mt-4 flex flex-col gap-4">
               <p className="text-xs text-slate-500">
-                A full teammate: they can see the workspace's shared projects and team, and start projects of their own.
+                {t('invite.memberHint')}
               </p>
               <div>
-                <Label htmlFor="invite-workspace-email">Email</Label>
+                <Label htmlFor="invite-workspace-email">{t('auth.email')}</Label>
                 <Input
                   id="invite-workspace-email"
                   type="email"
@@ -197,14 +199,14 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                 />
               </div>
               <div>
-                <Label>Workspace role</Label>
+                <Label>{t('invite.workspaceRole')}</Label>
                 <Select value={workspaceRole} onValueChange={(v) => setWorkspaceRole(v as 'member' | 'admin')}>
                   <SelectTrigger className="mt-1 w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="member">Member</SelectItem>
-                    <SelectItem value="admin">Admin — can manage members and every project</SelectItem>
+                    <SelectItem value="member">{t('roles.workspace.member')}</SelectItem>
+                    <SelectItem value="admin">{t('invite.adminOption')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -215,7 +217,7 @@ export function InviteDialog({ onClose, defaultProjectId }: InviteDialogProps) {
                   loading={createInvite.isPending}
                   disabled={createInvite.isPending || workspaceEmail.trim().length === 0}
                 >
-                  Send invite
+                  {t('members.sendInvite')}
                 </Button>
               </div>
             </TabsContent>

@@ -15,6 +15,7 @@ import { SetupTwoFactorPage } from './pages/auth/SetupTwoFactorPage'
 
 import { DashboardLayout } from './components/dashboard/DashboardLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { useTranslation } from 'react-i18next'
 
 // Route-level code-splitting: each dashboard module ships as its own chunk
 // instead of inflating the single bundle every auth-only visitor downloads.
@@ -91,6 +92,7 @@ function RootRedirect() {
 }
 
 function App() {
+  const { t } = useTranslation()
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
@@ -297,7 +299,7 @@ function App() {
               path="workspace/billing"
               element={
                 <Suspense fallback={<RouteFallback />}>
-                  <ComingSoonPage title="Billing" description="Manage your plan and payment details. Coming soon." />
+                  <ComingSoonPage title={t('billing.title')} description={t('billing.description')} />
                 </Suspense>
               }
             />

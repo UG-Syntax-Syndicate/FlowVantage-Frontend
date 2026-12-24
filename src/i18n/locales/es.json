@@ -42,7 +42,9 @@
     "confirm": "Confirmar",
     "copiedShort": "Copiado",
     "updating": "Actualizando…",
-    "saveChanges": "Guardar cambios"
+    "saveChanges": "Guardar cambios",
+    "openNamed": "Abrir {{name}}",
+    "noSubject": "(sin asunto)"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -1487,5 +1489,48 @@
     "start": "Inicio",
     "due": "Vence",
     "add": "Añadir tarea"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Etiqueta de Gmail",
+      "gmailLabelHint": "El id de la etiqueta, que aparece en la URL de Gmail con la etiqueta abierta.",
+      "outlookCategory": "Categoría de Outlook",
+      "outlookCategoryHint": "El nombre de la categoría, tal como aparece en el mensaje.",
+      "slackChannel": "Canal de Slack",
+      "slackChannelHint": "El id del canal, al final del panel de detalles del canal.",
+      "zoomAccount": "Cuenta de Zoom",
+      "zoomAccountPlaceholder": "tu cuenta o id de usuario de Zoom",
+      "zoomAccountHint": "Las reuniones de esta cuenta se archivan en este proyecto.",
+      "dropboxFolder": "Carpeta de Dropbox",
+      "dropboxFolderHint": "La ruta de la carpeta, tal como la muestra Dropbox."
+    },
+    "linked": "Fuente vinculada",
+    "linkedHint": "Los nuevos elementos se archivarán en este proyecto.",
+    "linkFailed": "No se pudo vincular esa fuente",
+    "dialogTitle": "Vincular una fuente a este proyecto",
+    "dialogDescription": "Todo lo que llegue desde ella se archiva aquí. Sin vínculo, un elemento solo llega a un proyecto si alguien implicado es contacto o miembro de exactamente uno.",
+    "noProvider": "Aún no hay ningún proveedor compatible conectado. Conecta uno en Configuración → Integraciones.",
+    "provider": "Proveedor",
+    "chooseProvider": "Elige un proveedor",
+    "nameOptional": "Nombre (opcional)",
+    "namePlaceholder": "p. ej. #rediseño-checkout",
+    "nameHint": "Solo se muestra aquí; la coincidencia siempre usa el id.",
+    "link": "Vincular fuente",
+    "linkA": "Vincular una fuente",
+    "syncHint": "Los elementos nuevos aparecen a medida que llegan.",
+    "syncFailed": "No se pudo sincronizar ese proveedor",
+    "title": "Fuentes conectadas",
+    "emptyTitle": "No hay nada vinculado a este proyecto",
+    "emptyBody": "El correo, las reuniones y los mensajes siguen llegando si alguien implicado es contacto solo de este proyecto. Vincular una etiqueta o un canal lo garantiza.",
+    "unlinked": "Fuente desvinculada",
+    "unlinkFailed": "No se pudo desvincular esa fuente",
+    "unlinkNamed": "Desvincular {{name}}",
+    "unlink": "Desvincular",
+    "syncNowLabel": "Sincronizar ahora:",
+    "synced": "Sincronizado en este proyecto",
+    "fileMore": "Archivar más desde Correo",
+    "syncedEmpty": "Aún no hay nada archivado aquí desde una app conectada. Los elementos que coinciden con una fuente vinculada o un contacto del proyecto llegan solos; el resto puedes archivarlo desde Correo.",
+    "skipped": "No se pudieron guardar ({{count}})",
+    "skippedHint": "Elementos de una app conectada que no se pudieron guardar, con el motivo. Se conservan {{days}} días."
   }
 }

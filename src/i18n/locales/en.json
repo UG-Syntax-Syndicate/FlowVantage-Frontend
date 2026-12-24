@@ -42,7 +42,9 @@
     "confirm": "Confirm",
     "copiedShort": "Copied",
     "updating": "Updating…",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "openNamed": "Open {{name}}",
+    "noSubject": "(no subject)"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -1487,5 +1489,48 @@
     "start": "Start",
     "due": "Due",
     "add": "Add task"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Gmail label",
+      "gmailLabelHint": "The label id, which appears in the Gmail URL while that label is open.",
+      "outlookCategory": "Outlook category",
+      "outlookCategoryHint": "The category name, exactly as it appears on the message.",
+      "slackChannel": "Slack channel",
+      "slackChannelHint": "The channel id, at the bottom of the channel details panel.",
+      "zoomAccount": "Zoom account",
+      "zoomAccountPlaceholder": "your Zoom account or user id",
+      "zoomAccountHint": "Meetings hosted on this account are filed against this project.",
+      "dropboxFolder": "Dropbox folder",
+      "dropboxFolderHint": "The folder path, as Dropbox shows it."
+    },
+    "linked": "Source linked",
+    "linkedHint": "New items from it will be filed against this project.",
+    "linkFailed": "Could not link that source",
+    "dialogTitle": "Link a source to this project",
+    "dialogDescription": "Anything arriving from it is filed here. Without a link, an item only lands on a project when someone involved is a contact or member on exactly one.",
+    "noProvider": "No provider that supports linking is connected yet. Connect one under Settings → Integrations.",
+    "provider": "Provider",
+    "chooseProvider": "Choose a provider",
+    "nameOptional": "Name it (optional)",
+    "namePlaceholder": "e.g. #checkout-redesign",
+    "nameHint": "Shown here only; matching always uses the id.",
+    "link": "Link source",
+    "linkA": "Link a source",
+    "syncHint": "New items appear as they arrive.",
+    "syncFailed": "Could not sync that provider",
+    "title": "Connected sources",
+    "emptyTitle": "Nothing is linked to this project",
+    "emptyBody": "Mail, meetings and messages still arrive if someone involved is a contact on this project and no other. Linking a mailbox label or a channel makes it certain.",
+    "unlinked": "Source unlinked",
+    "unlinkFailed": "Could not unlink that source",
+    "unlinkNamed": "Unlink {{name}}",
+    "unlink": "Unlink",
+    "syncNowLabel": "Sync now:",
+    "synced": "Synced into this project",
+    "fileMore": "File more from Email",
+    "syncedEmpty": "Nothing from a connected app is filed here yet. Items that match a linked source or a project contact arrive automatically; you can file the rest from Email.",
+    "skipped": "Could not be stored ({{count}})",
+    "skippedHint": "Items a connected app offered that failed to save, with the reason. Kept for {{days}} days."
   }
 }

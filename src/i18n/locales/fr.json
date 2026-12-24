@@ -42,7 +42,9 @@
     "confirm": "Confirmer",
     "copiedShort": "Copié",
     "updating": "Mise à jour…",
-    "saveChanges": "Enregistrer"
+    "saveChanges": "Enregistrer",
+    "openNamed": "Ouvrir {{name}}",
+    "noSubject": "(sans objet)"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -1487,5 +1489,48 @@
     "start": "Début",
     "due": "Échéance",
     "add": "Ajouter la tâche"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Libellé Gmail",
+      "gmailLabelHint": "L'identifiant du libellé, visible dans l'URL de Gmail quand il est ouvert.",
+      "outlookCategory": "Catégorie Outlook",
+      "outlookCategoryHint": "Le nom de la catégorie, exactement comme sur le message.",
+      "slackChannel": "Canal Slack",
+      "slackChannelHint": "L'identifiant du canal, en bas du panneau de détails du canal.",
+      "zoomAccount": "Compte Zoom",
+      "zoomAccountPlaceholder": "votre compte ou identifiant Zoom",
+      "zoomAccountHint": "Les réunions de ce compte sont classées dans ce projet.",
+      "dropboxFolder": "Dossier Dropbox",
+      "dropboxFolderHint": "Le chemin du dossier, tel que Dropbox l'affiche."
+    },
+    "linked": "Source liée",
+    "linkedHint": "Les nouveaux éléments seront classés dans ce projet.",
+    "linkFailed": "Impossible de lier cette source",
+    "dialogTitle": "Lier une source à ce projet",
+    "dialogDescription": "Tout ce qui en provient est classé ici. Sans lien, un élément n'arrive dans un projet que si une personne concernée est contact ou membre d'un seul projet.",
+    "noProvider": "Aucun fournisseur compatible n'est encore connecté. Connectez-en un dans Paramètres → Intégrations.",
+    "provider": "Fournisseur",
+    "chooseProvider": "Choisissez un fournisseur",
+    "nameOptional": "Nom (facultatif)",
+    "namePlaceholder": "ex. #refonte-paiement",
+    "nameHint": "Affiché ici uniquement ; la correspondance utilise toujours l'identifiant.",
+    "link": "Lier la source",
+    "linkA": "Lier une source",
+    "syncHint": "Les nouveaux éléments apparaissent à leur arrivée.",
+    "syncFailed": "Impossible de synchroniser ce fournisseur",
+    "title": "Sources connectées",
+    "emptyTitle": "Rien n'est lié à ce projet",
+    "emptyBody": "Les e-mails, réunions et messages arrivent quand même si une personne concernée est contact de ce seul projet. Lier un libellé ou un canal le garantit.",
+    "unlinked": "Source dissociée",
+    "unlinkFailed": "Impossible de dissocier cette source",
+    "unlinkNamed": "Dissocier {{name}}",
+    "unlink": "Dissocier",
+    "syncNowLabel": "Synchroniser :",
+    "synced": "Synchronisé dans ce projet",
+    "fileMore": "Classer davantage depuis la messagerie",
+    "syncedEmpty": "Rien d'une application connectée n'est encore classé ici. Les éléments correspondant à une source liée ou à un contact du projet arrivent automatiquement ; vous pouvez classer le reste depuis la messagerie.",
+    "skipped": "Impossible à enregistrer ({{count}})",
+    "skippedHint": "Éléments proposés par une application connectée qui n'ont pas pu être enregistrés, avec la raison. Conservés {{days}} jours."
   }
 }

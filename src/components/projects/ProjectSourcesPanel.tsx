@@ -16,6 +16,7 @@ import {
   useSyncSkips,
 } from '../../hooks/useIntegrationsData'
 import { useInbox, useRequestSync } from '../../features/integrations/hooks'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Which kind of thing can be linked, per provider.
@@ -31,41 +32,41 @@ const SOURCE_KINDS: Record<
   gmail: [
     {
       kind: 'label',
-      label: 'Gmail label',
+      label: 'sources.kinds.gmailLabel',
       placeholder: 'Label_12',
-      hint: 'The label id, which appears in the Gmail URL while that label is open.',
+      hint: 'sources.kinds.gmailLabelHint',
     },
   ],
   outlook: [
     {
       kind: 'category',
-      label: 'Outlook category',
+      label: 'sources.kinds.outlookCategory',
       placeholder: 'Checkout',
-      hint: 'The category name, exactly as it appears on the message.',
+      hint: 'sources.kinds.outlookCategoryHint',
     },
   ],
   slack: [
     {
       kind: 'channel',
-      label: 'Slack channel',
+      label: 'sources.kinds.slackChannel',
       placeholder: 'C04AB12CD',
-      hint: 'The channel id, at the bottom of the channel details panel.',
+      hint: 'sources.kinds.slackChannelHint',
     },
   ],
   zoom: [
     {
       kind: 'calendar',
-      label: 'Zoom account',
-      placeholder: 'your Zoom account or user id',
-      hint: 'Meetings hosted on this account are filed against this project.',
+      label: 'sources.kinds.zoomAccount',
+      placeholder: 'sources.kinds.zoomAccountPlaceholder',
+      hint: 'sources.kinds.zoomAccountHint',
     },
   ],
   dropbox: [
     {
       kind: 'folder',
-      label: 'Dropbox folder',
+      label: 'sources.kinds.dropboxFolder',
       placeholder: '/Clients/Acme',
-      hint: 'The folder path, as Dropbox shows it.',
+      hint: 'sources.kinds.dropboxFolderHint',
     },
   ],
 }
@@ -84,6 +85,7 @@ const PROVIDER_NAMES: Record<string, string> = {
 /** Providers that have something to pull on demand. */
 
 function AddSourceDialog({ projectId, onClose }: { projectId: string; onClose: () => void }) {
+  const { t } = useTranslation()
   const { data: connections = [] } = useConnections()
   const createLink = useCreateProjectLink(projectId)
 
@@ -104,10 +106,10 @@ function AddSourceDialog({ projectId, onClose }: { projectId: string; onClose: (
         sourceId: sourceId.trim(),
         sourceLabel: sourceLabel.trim() || null,
       })
-      showToast('success', 'Source linked', 'New items from it will be filed against this project.')
+      showToast('success', t('sources.linked'), t('sources.linkedHint'))
       onClose()
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not link that source')
+      showToast('error', error instanceof Error ? error.message : t('sources.linkFailed'))
     }
   }
 
@@ -115,24 +117,23 @@ function AddSourceDialog({ projectId, onClose }: { projectId: string; onClose: (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Link a source to this project</DialogTitle>
+          <DialogTitle>{t('sources.dialogTitle')}</DialogTitle>
           <DialogDescription>
-            Anything arriving from it is filed here. Without a link, an item only lands on a project when
-            someone involved is a contact or member on exactly one.
+            {t('sources.dialogDescription')}
           </DialogDescription>
         </DialogHeader>
 
         {connected.length === 0 ? (
           <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
-            No provider that supports linking is connected yet. Connect one under Settings → Integrations.
+            {t('sources.noProvider')}
           </p>
         ) : (
           <div className="flex flex-col gap-4">
             <div>
-              <Label>Provider</Label>
+              <Label>{t('sources.provider')}</Label>
               <Select value={provider} onValueChange={setProvider}>
                 <SelectTrigger className="mt-1 w-full">
-                  <SelectValue placeholder="Choose a provider" />
+                  <SelectValue placeholder={t('sources.chooseProvider')} />
                 </SelectTrigger>
                 <SelectContent>
                   {connected.map((connection) => (
@@ -147,34 +148,34 @@ function AddSourceDialog({ projectId, onClose }: { projectId: string; onClose: (
             {kind && (
               <>
                 <div>
-                  <Label>{kind.label}</Label>
+                  <Label>{t(kind.label)}</Label>
                   <Input
                     value={sourceId}
                     onChange={(event) => setSourceId(event.target.value)}
                     className="mt-1"
-                    placeholder={kind.placeholder}
+                    placeholder={t(kind.placeholder)}
                   />
-                  <p className="mt-1 text-xs text-slate-400">{kind.hint}</p>
+                  <p className="mt-1 text-xs text-slate-400">{t(kind.hint)}</p>
                 </div>
 
                 <div>
-                  <Label>Name it (optional)</Label>
+                  <Label>{t('sources.nameOptional')}</Label>
                   <Input
                     value={sourceLabel}
                     onChange={(event) => setSourceLabel(event.target.value)}
                     className="mt-1"
-                    placeholder="e.g. #checkout-redesign"
+                    placeholder={t('sources.namePlaceholder')}
                   />
                   {/* Stored for display only. Matching is by id, so renaming
                       the channel at the vendor does not break the link. */}
-                  <p className="mt-1 text-xs text-slate-400">Shown here only; matching always uses the id.</p>
+                  <p className="mt-1 text-xs text-slate-400">{t('sources.nameHint')}</p>
                 </div>
               </>
             )}
 
             <div className="mt-1 flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={onClose}>
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 type="button"
@@ -182,7 +183,7 @@ function AddSourceDialog({ projectId, onClose }: { projectId: string; onClose: (
                 loading={createLink.isPending}
                 disabled={createLink.isPending || !sourceId.trim()}
               >
-                Link source
+                {t('sources.link')}
               </Button>
             </div>
           </div>
@@ -206,6 +207,7 @@ interface ProjectSourcesPanelProps {
  * nobody can inspect is indistinguishable from a broken import.
  */
 export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPanelProps) {
+  const { t } = useTranslation()
   const { data: links = [], isLoading } = useProjectSourceLinks(projectId)
   const { data: skipsResult } = useSyncSkips(20)
   const deleteLink = useDeleteProjectLink(projectId)
@@ -222,9 +224,9 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
   async function sync(provider: string) {
     try {
       await runSync.mutateAsync(provider)
-      showToast('success', `${PROVIDER_NAMES[provider] ?? provider} sync started`, 'New items appear as they arrive.')
+      showToast('success', t('sync.started', { name: PROVIDER_NAMES[provider] ?? provider }), t('sources.syncHint'))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not sync that provider')
+      showToast('error', error instanceof Error ? error.message : t('sources.syncFailed'))
     }
   }
 
@@ -233,25 +235,24 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Plug size={15} strokeWidth={2} className="text-slate-400" aria-hidden="true" />
-          <h2 className="text-base font-semibold text-slate-900">Connected sources</h2>
+          <h2 className="text-base font-semibold text-slate-900">{t('sources.title')}</h2>
         </div>
         {canManage && (
           <Button type="button" variant="outline" size="sm" onClick={() => setAdding(true)}>
             <Plus size={14} strokeWidth={2} />
-            Link a source
+            {t('sources.linkA')}
           </Button>
         )}
       </header>
 
       {isLoading ? (
-        <p className="py-6 text-center text-sm text-slate-400">Loading…</p>
+        <p className="py-6 text-center text-sm text-slate-400">{t('common.loading')}</p>
       ) : links.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-slate-50 px-4 py-8 text-center">
           <Link2 size={20} strokeWidth={1.8} className="text-slate-300" aria-hidden="true" />
-          <p className="text-sm font-medium text-slate-600">Nothing is linked to this project</p>
+          <p className="text-sm font-medium text-slate-600">{t('sources.emptyTitle')}</p>
           <p className="max-w-sm text-xs text-slate-400">
-            Mail, meetings and messages still arrive if someone involved is a contact on this project and no
-            other. Linking a mailbox label or a channel makes it certain.
+            {t('sources.emptyBody')}
           </p>
         </div>
       ) : (
@@ -274,12 +275,12 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
                   size="icon-sm"
                   onClick={() =>
                     deleteLink.mutate(link.id, {
-                      onSuccess: () => showToast('success', 'Source unlinked'),
-                      onError: () => showToast('error', 'Could not unlink that source'),
+                      onSuccess: () => showToast('success', t('sources.unlinked')),
+                      onError: () => showToast('error', t('sources.unlinkFailed')),
                     })
                   }
-                  aria-label={`Unlink ${link.source_label || link.source_id}`}
-                  title="Unlink"
+                  aria-label={t('sources.unlinkNamed', { name: link.source_label || link.source_id })}
+                  title={t('sources.unlink')}
                 >
                   <Trash2 size={14} strokeWidth={2} />
                 </Button>
@@ -291,7 +292,7 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
 
       {providers.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-          <span className="text-xs text-slate-400">Sync now:</span>
+          <span className="text-xs text-slate-400">{t('sources.syncNowLabel')}</span>
           {providers.map((provider) => (
             <Button
               key={provider}
@@ -311,16 +312,15 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
 
       <div className="flex flex-col gap-2 border-t border-line pt-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-medium text-slate-700">Synced into this project</h3>
+          <h3 className="text-sm font-medium text-slate-700">{t('sources.synced')}</h3>
           <Link to="/dashboard/email" className="flex items-center gap-1 text-xs font-medium text-accent-600 hover:underline">
             <Mail size={12} strokeWidth={2} />
-            File more from Email
+            {t('sources.fileMore')}
           </Link>
         </div>
         {syncedItems.length === 0 ? (
           <p className="text-xs text-slate-400">
-            Nothing from a connected app is filed here yet. Items that match a linked source or a project contact
-            arrive automatically; you can file the rest from Email.
+            {t('sources.syncedEmpty')}
           </p>
         ) : (
           <ul className="flex flex-col gap-1">
@@ -329,7 +329,7 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
                 <span className="w-14 shrink-0 text-[11px] uppercase tracking-wide text-slate-400">{item.kind}</span>
                 <span className="min-w-0 flex-1 truncate text-slate-700">{item.title}</span>
                 {item.url && (
-                  <a href={item.url} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-600" aria-label={`Open ${item.title}`}>
+                  <a href={item.url} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-600" aria-label={t('common.openNamed', { name: item.title })}>
                     <ExternalLink size={12} />
                   </a>
                 )}
@@ -343,11 +343,10 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
       {skips.length > 0 && (
         <details className="border-t border-line pt-4">
           <summary className="cursor-pointer text-sm font-medium text-slate-700">
-            Could not be stored ({skips.length})
+            {t('sources.skipped', { count: skips.length })}
           </summary>
           <p className="mt-2 text-xs text-slate-400">
-            Items a connected app offered that failed to save, with the reason. Kept for{' '}
-            {skipsResult?.retentionDays ?? 30} days.
+            {t('sources.skippedHint', { days: skipsResult?.retentionDays ?? 30 })}
           </p>
           <ul className="mt-3 flex flex-col gap-2">
             {skips.map((skip) => (
@@ -355,7 +354,7 @@ export function ProjectSourcesPanel({ projectId, canManage }: ProjectSourcesPane
                 <TriangleAlert size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-amber-500" aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="truncate text-xs font-medium text-slate-700">
-                    {skip.summary || skip.external_id || '(no subject)'}
+                    {skip.summary || skip.external_id || t('common.noSubject')}
                   </p>
                   <p className="text-[11px] text-slate-400">
                     {skip.detail ?? skip.reason} · {formatCompactAgo(skip.created_at)}

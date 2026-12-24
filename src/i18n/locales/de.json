@@ -42,7 +42,9 @@
     "confirm": "Bestätigen",
     "copiedShort": "Kopiert",
     "updating": "Wird aktualisiert…",
-    "saveChanges": "Änderungen speichern"
+    "saveChanges": "Änderungen speichern",
+    "openNamed": "{{name}} öffnen",
+    "noSubject": "(kein Betreff)"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -1487,5 +1489,48 @@
     "start": "Start",
     "due": "Fällig",
     "add": "Aufgabe hinzufügen"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Gmail-Label",
+      "gmailLabelHint": "Die Label-ID, die in der Gmail-URL steht, während das Label geöffnet ist.",
+      "outlookCategory": "Outlook-Kategorie",
+      "outlookCategoryHint": "Der Kategoriename, genau wie er an der Nachricht steht.",
+      "slackChannel": "Slack-Kanal",
+      "slackChannelHint": "Die Kanal-ID, unten im Detailbereich des Kanals.",
+      "zoomAccount": "Zoom-Konto",
+      "zoomAccountPlaceholder": "dein Zoom-Konto oder deine Benutzer-ID",
+      "zoomAccountHint": "Meetings dieses Kontos werden diesem Projekt zugeordnet.",
+      "dropboxFolder": "Dropbox-Ordner",
+      "dropboxFolderHint": "Der Ordnerpfad, wie Dropbox ihn anzeigt."
+    },
+    "linked": "Quelle verknüpft",
+    "linkedHint": "Neue Elemente daraus werden diesem Projekt zugeordnet.",
+    "linkFailed": "Quelle konnte nicht verknüpft werden",
+    "dialogTitle": "Eine Quelle mit diesem Projekt verknüpfen",
+    "dialogDescription": "Alles, was von dort kommt, wird hier abgelegt. Ohne Verknüpfung landet ein Element nur dann in einem Projekt, wenn eine beteiligte Person Kontakt oder Mitglied in genau einem ist.",
+    "noProvider": "Noch kein Anbieter mit Verknüpfungsfunktion verbunden. Verbinde einen unter Einstellungen → Integrationen.",
+    "provider": "Anbieter",
+    "chooseProvider": "Anbieter wählen",
+    "nameOptional": "Name (optional)",
+    "namePlaceholder": "z. B. #checkout-redesign",
+    "nameHint": "Nur hier angezeigt; abgeglichen wird immer über die ID.",
+    "link": "Quelle verknüpfen",
+    "linkA": "Quelle verknüpfen",
+    "syncHint": "Neue Elemente erscheinen, sobald sie eintreffen.",
+    "syncFailed": "Anbieter konnte nicht synchronisiert werden",
+    "title": "Verbundene Quellen",
+    "emptyTitle": "Mit diesem Projekt ist nichts verknüpft",
+    "emptyBody": "E-Mails, Meetings und Nachrichten kommen trotzdem an, wenn eine beteiligte Person nur bei diesem Projekt Kontakt ist. Ein verknüpftes Label oder ein Kanal macht es sicher.",
+    "unlinked": "Quelle getrennt",
+    "unlinkFailed": "Quelle konnte nicht getrennt werden",
+    "unlinkNamed": "{{name}} trennen",
+    "unlink": "Trennen",
+    "syncNowLabel": "Jetzt synchronisieren:",
+    "synced": "In dieses Projekt synchronisiert",
+    "fileMore": "Mehr aus E-Mail ablegen",
+    "syncedEmpty": "Hier ist noch nichts aus einer verbundenen App abgelegt. Elemente, die zu einer verknüpften Quelle oder einem Projektkontakt passen, kommen automatisch; den Rest kannst du aus E-Mail ablegen.",
+    "skipped": "Konnte nicht gespeichert werden ({{count}})",
+    "skippedHint": "Elemente einer verbundenen App, die nicht gespeichert werden konnten, mit Grund. Sie werden {{days}} Tage aufbewahrt."
   }
 }

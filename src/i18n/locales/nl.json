@@ -42,7 +42,9 @@
     "confirm": "Bevestigen",
     "copiedShort": "Gekopieerd",
     "updating": "Bijwerken…",
-    "saveChanges": "Wijzigingen opslaan"
+    "saveChanges": "Wijzigingen opslaan",
+    "openNamed": "{{name}} openen",
+    "noSubject": "(geen onderwerp)"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -1487,5 +1489,48 @@
     "start": "Start",
     "due": "Einde",
     "add": "Taak toevoegen"
+  },
+  "sources": {
+    "kinds": {
+      "gmailLabel": "Gmail-label",
+      "gmailLabelHint": "Het label-id, dat in de Gmail-URL staat als dat label open is.",
+      "outlookCategory": "Outlook-categorie",
+      "outlookCategoryHint": "De categorienaam, precies zoals die op het bericht staat.",
+      "slackChannel": "Slack-kanaal",
+      "slackChannelHint": "Het kanaal-id, onderaan het detailpaneel van het kanaal.",
+      "zoomAccount": "Zoom-account",
+      "zoomAccountPlaceholder": "je Zoom-account of gebruikers-id",
+      "zoomAccountHint": "Vergaderingen op dit account worden aan dit project gekoppeld.",
+      "dropboxFolder": "Dropbox-map",
+      "dropboxFolderHint": "Het pad van de map, zoals Dropbox het toont."
+    },
+    "linked": "Bron gekoppeld",
+    "linkedHint": "Nieuwe items hieruit worden aan dit project gekoppeld.",
+    "linkFailed": "Kan die bron niet koppelen",
+    "dialogTitle": "Een bron aan dit project koppelen",
+    "dialogDescription": "Alles wat hiervandaan komt, wordt hier opgeslagen. Zonder koppeling komt een item alleen bij een project terecht als iemand die erbij betrokken is contact of lid is van precies één project.",
+    "noProvider": "Er is nog geen provider verbonden die koppelen ondersteunt. Verbind er een via Instellingen → Integraties.",
+    "provider": "Provider",
+    "chooseProvider": "Kies een provider",
+    "nameOptional": "Naam (optioneel)",
+    "namePlaceholder": "bijv. #checkout-redesign",
+    "nameHint": "Alleen hier getoond; koppelen gebeurt altijd op het id.",
+    "link": "Bron koppelen",
+    "linkA": "Een bron koppelen",
+    "syncHint": "Nieuwe items verschijnen zodra ze binnenkomen.",
+    "syncFailed": "Kan die provider niet synchroniseren",
+    "title": "Gekoppelde bronnen",
+    "emptyTitle": "Er is niets aan dit project gekoppeld",
+    "emptyBody": "Mail, vergaderingen en berichten komen nog steeds binnen als iemand die erbij betrokken is contact is van dit project en geen ander. Een mailboxlabel of kanaal koppelen maakt het zeker.",
+    "unlinked": "Bron ontkoppeld",
+    "unlinkFailed": "Kan die bron niet ontkoppelen",
+    "unlinkNamed": "{{name}} ontkoppelen",
+    "unlink": "Ontkoppelen",
+    "syncNowLabel": "Nu synchroniseren:",
+    "synced": "In dit project gesynchroniseerd",
+    "fileMore": "Meer opslaan vanuit E-mail",
+    "syncedEmpty": "Er is hier nog niets uit een verbonden app opgeslagen. Items die bij een gekoppelde bron of projectcontact horen komen vanzelf binnen; de rest kun je vanuit E-mail opslaan.",
+    "skipped": "Kon niet worden opgeslagen ({{count}})",
+    "skippedHint": "Items van een verbonden app die niet konden worden opgeslagen, met de reden. Ze worden {{days}} dagen bewaard."
   }
 }

@@ -17,6 +17,7 @@ import { formatDateTime } from '../../lib/formatDate'
 import { isTaskOverdue } from '../../lib/taskStats'
 import type { TaskStatus } from '../../types/project'
 import type { EnrichedTask } from '../../hooks/useEnrichedTasks'
+import { useTranslation } from 'react-i18next'
 
 interface TaskDetailModalProps {
   task: EnrichedTask
@@ -41,6 +42,7 @@ function Field({ icon: Icon, label, children }: { icon: typeof CalendarDays; lab
  * thread, shipped with a complete backend, had nowhere to live.
  */
 export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
+  const { t } = useTranslation()
   const updateTaskStatus = useUpdateTaskStatus()
   const deleteTask = useDeleteTask()
   const { data: members = [] } = useMembers()
@@ -51,11 +53,11 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
   async function handleDelete() {
     try {
       await deleteTask.mutateAsync(task.id)
-      showToast('success', 'Task deleted')
+      showToast('success', t('taskDetail.deleted'))
       // The task is gone, so the modal showing it has to close with it.
       onClose()
     } catch {
-      showToast('error', 'Could not delete this task')
+      showToast('error', t('taskDetail.deleteFailed'))
     }
   }
 
@@ -77,32 +79,32 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900">{task.title}</DialogTitle>
           <DialogDescription className="text-xs text-slate-400">
-            Created {formatDateTime(task.createdAt)}
+            {t('taskDetail.created', { date: formatDateTime(task.createdAt) })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-3">
-          <Field icon={FolderKanban} label="Project">
+          <Field icon={FolderKanban} label={t('taskDetail.project')}>
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: task.projectColor }} aria-hidden />
             {task.projectName}
           </Field>
-          <Field icon={Users} label="Assignees">
+          <Field icon={Users} label={t('taskDetail.assignees')}>
             {task.assignees.length > 0 ? (
               <AvatarStack members={task.assignees} size={22} />
             ) : (
-              <span className="text-slate-400">Unassigned</span>
+              <span className="text-slate-400">{t('taskDetail.unassigned')}</span>
             )}
           </Field>
-          <Field icon={Flag} label="Priority">
+          <Field icon={Flag} label={t('projectForm.priority')}>
             <PriorityBadge priority={task.priority} />
           </Field>
-          <Field icon={CalendarDays} label="Due">
+          <Field icon={CalendarDays} label={t('taskForm.due')}>
             <span className={overdue ? 'font-medium text-rose-600' : undefined}>{formatDateTime(task.dueDate)}</span>
           </Field>
 
           <div className="flex items-center gap-3 text-sm">
             <span className={`h-2 w-2 shrink-0 rounded-full ${TASK_STATUS_META[task.status].dotClass}`} aria-hidden />
-            <span className="text-slate-500">Status</span>
+            <span className="text-slate-500">{t('projectForm.status')}</span>
             <div className="ml-auto w-40">
               <Select
                 value={task.status}
@@ -126,7 +128,7 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
         <div className="flex items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Pencil size={14} strokeWidth={2} />
-            Edit task
+            {t('taskForm.editTitle')}
           </Button>
           <Button
             type="button"
@@ -136,7 +138,7 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
             className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
           >
             <Trash2 size={14} strokeWidth={2} />
-            Delete
+            {t('common.delete')}
           </Button>
         </div>
 
@@ -146,9 +148,9 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
 
         <ConfirmDialog
           open={confirmingDelete}
-          title="Delete this task?"
-          description={`"${task.title}" and its comments will be removed. This cannot be undone.`}
-          confirmLabel="Delete task"
+          title={t('taskDetail.deleteTitle')}
+          description={t('taskDetail.deleteDescription', { title: task.title })}
+          confirmLabel={t('taskDetail.deleteConfirm')}
           danger
           loading={deleteTask.isPending}
           onCancel={() => setConfirmingDelete(false)}

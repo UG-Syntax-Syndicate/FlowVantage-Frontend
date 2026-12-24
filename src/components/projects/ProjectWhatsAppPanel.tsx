@@ -13,16 +13,17 @@ import {
 import { formatDateTime } from '../../lib/formatDate'
 import { showToast } from '../../lib/toast'
 import type { NotificationStatus } from '../../types/integrations'
+import { useTranslation } from 'react-i18next'
 
 interface ProjectWhatsAppPanelProps {
   projectId: string
 }
 
 const STATUS_META: Record<NotificationStatus, { label: string; className: string; Icon: typeof CheckCircle2 }> = {
-  sent: { label: 'Delivered', className: 'text-emerald-600', Icon: CheckCircle2 },
-  pending: { label: 'Queued', className: 'text-amber-600', Icon: Clock },
-  failed: { label: 'Failed', className: 'text-rose-600', Icon: XCircle },
-  skipped: { label: 'Skipped', className: 'text-slate-400', Icon: XCircle },
+  sent: { label: 'projectWhatsApp.status.sent', className: 'text-emerald-600', Icon: CheckCircle2 },
+  pending: { label: 'projectWhatsApp.status.pending', className: 'text-amber-600', Icon: Clock },
+  failed: { label: 'projectWhatsApp.status.failed', className: 'text-rose-600', Icon: XCircle },
+  skipped: { label: 'projectWhatsApp.status.skipped', className: 'text-slate-400', Icon: XCircle },
 }
 
 /**
@@ -37,6 +38,7 @@ const STATUS_META: Record<NotificationStatus, { label: string; className: string
  * notification feature without one is a feature nobody can trust.
  */
 export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
+  const { t } = useTranslation()
   const { data: group, isLoading: groupLoading } = useProjectWhatsAppGroup(projectId)
   const { data: log = [], isLoading: logLoading } = useProjectNotifications(projectId)
   const linkGroup = useLinkProjectWhatsAppGroup(projectId)
@@ -61,9 +63,9 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
       // The API returns a warning when group messaging is still switched off.
       // Surfacing it is the difference between "saved" and "saved, but nothing
       // will be sent yet".
-      showToast(result.warning ? 'info' : 'success', result.warning ?? 'WhatsApp group linked')
+      showToast(result.warning ? 'info' : 'success', result.warning ?? t('projectWhatsApp.linked'))
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not link this group')
+      showToast('error', error instanceof Error ? error.message : t('projectWhatsApp.linkFailed'))
     }
   }
 
@@ -75,10 +77,9 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
             <MessageCircle size={18} strokeWidth={1.9} />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">WhatsApp group</h3>
+            <h3 className="text-sm font-semibold text-slate-900">{t('projectWhatsApp.group')}</h3>
             <p className="text-xs text-slate-400">
-              Optional. Each member who has verified their own number already gets these updates directly — a group is
-              for having one shared thread as well.
+              {t('projectWhatsApp.groupHint')}
             </p>
           </div>
         </div>
@@ -88,7 +89,7 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
         ) : (
           <div className="flex max-w-md flex-col gap-3 rounded-xl border border-line p-4">
             <div>
-              <Label htmlFor="whatsapp-group-id">Group ID</Label>
+              <Label htmlFor="whatsapp-group-id">{t('projectWhatsApp.groupId')}</Label>
               <Input
                 id="whatsapp-group-id"
                 value={groupId}
@@ -98,7 +99,7 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
               />
             </div>
             <div>
-              <Label htmlFor="whatsapp-invite-link">Invite link</Label>
+              <Label htmlFor="whatsapp-invite-link">{t('projectWhatsApp.inviteLink')}</Label>
               <Input
                 id="whatsapp-invite-link"
                 value={inviteLink}
@@ -107,7 +108,7 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
                 className="mt-1"
               />
               <p className="mt-1 text-xs text-slate-400">
-                Members join by this link — there is no API to add them, which is also why a group caps at 8 people.
+                {t('projectWhatsApp.inviteLinkHint')}
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -119,16 +120,16 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
                 onClick={save}
               >
                 <Link2 size={14} strokeWidth={2} />
-                {group ? 'Update link' : 'Link group'}
+                {group ? t('projectWhatsApp.updateLink') : t('projectWhatsApp.linkGroup')}
               </Button>
-              {group && <span className="text-xs text-slate-400">Updated {formatDateTime(group.updatedAt)}</span>}
+              {group && <span className="text-xs text-slate-400">{t('projectWhatsApp.updated', { date: formatDateTime(group.updatedAt) })}</span>}
             </div>
           </div>
         )}
       </section>
 
       <section className="flex flex-col gap-2">
-        <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Delivery log</p>
+        <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">{t('projectWhatsApp.log')}</p>
 
         {logLoading ? (
           <div className="flex flex-col gap-2">
@@ -137,8 +138,7 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
           </div>
         ) : log.length === 0 ? (
           <Alert variant="info">
-            Nothing sent for this project yet. Change its status, or post a message, and anything queued appears here —
-            including why it failed, if it did.
+            {t('projectWhatsApp.logEmpty')}
           </Alert>
         ) : (
           <ul className="flex flex-col gap-1.5">
@@ -148,14 +148,14 @@ export function ProjectWhatsAppPanel({ projectId }: ProjectWhatsAppPanelProps) {
                 <li key={entry.id} className="flex items-start gap-3 rounded-xl border border-line px-3 py-2.5">
                   <meta.Icon size={15} strokeWidth={2} className={`mt-0.5 shrink-0 ${meta.className}`} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm text-slate-900">{entry.summary ?? entry.template ?? 'Notification'}</p>
+                    <p className="truncate text-sm text-slate-900">{entry.summary ?? entry.template ?? t('projectWhatsApp.notification')}</p>
                     <p className="truncate text-xs text-slate-400">
                       {[
-                        meta.label,
-                        entry.channel === 'whatsapp_group' ? 'group' : 'direct',
+                        t(meta.label),
+                        entry.channel === 'whatsapp_group' ? t('projectWhatsApp.channelGroup') : t('projectWhatsApp.channelDirect'),
                         entry.recipient,
                         formatDateTime(entry.sentAt ?? entry.createdAt),
-                        entry.attempts > 1 ? `${entry.attempts} attempts` : null,
+                        entry.attempts > 1 ? t('projectWhatsApp.attempts', { count: entry.attempts }) : null,
                       ]
                         .filter(Boolean)
                         .join(' · ')}

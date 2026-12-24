@@ -1532,5 +1532,79 @@
     "syncedEmpty": "Er is hier nog niets uit een verbonden app opgeslagen. Items die bij een gekoppelde bron of projectcontact horen komen vanzelf binnen; de rest kun je vanuit E-mail opslaan.",
     "skipped": "Kon niet worden opgeslagen ({{count}})",
     "skippedHint": "Items van een verbonden app die niet konden worden opgeslagen, met de reden. Ze worden {{days}} dagen bewaard."
+  },
+  "timeline": {
+    "completed": "Voltooid",
+    "overdue": "Achterstallig",
+    "inProgress": "Bezig",
+    "notStarted": "Niet gestart",
+    "sort": "Fasen sorteren",
+    "sortBy": "Sorteren op",
+    "progress": "Voortgang",
+    "filter": "Fasen filteren",
+    "show": "Tonen",
+    "hideCompleted": "Voltooide fasen verbergen",
+    "noTasks": "Nog geen taken",
+    "allComplete": "Alle fasen zijn voltooid",
+    "noTasksHint": "Voeg taken toe aan dit project en geef ze tags; elke tag wordt hier een fase.",
+    "allCompleteHint": "Wis het filter om de afgeronde fasen weer te zien.",
+    "phaseProgress": "Voortgang {{name}}",
+    "done": "{{done}} van {{total}} klaar",
+    "ends": "eindigt {{date}}",
+    "untagged": "Zonder tag"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Bezorgd",
+      "pending": "In wachtrij",
+      "failed": "Mislukt",
+      "skipped": "Overgeslagen"
+    },
+    "linked": "WhatsApp-groep gekoppeld",
+    "linkFailed": "Kan deze groep niet koppelen",
+    "group": "WhatsApp-groep",
+    "groupHint": "Optioneel. Elk lid met een geverifieerd nummer krijgt deze updates al rechtstreeks — een groep is voor één gedeeld gesprek erbij.",
+    "groupId": "Groeps-id",
+    "inviteLink": "Uitnodigingslink",
+    "inviteLinkHint": "Leden doen mee via deze link — er is geen API om ze toe te voegen, en daarom is een groep ook beperkt tot 8 personen.",
+    "updateLink": "Link bijwerken",
+    "linkGroup": "Groep koppelen",
+    "updated": "Bijgewerkt {{date}}",
+    "log": "Bezorglogboek",
+    "logEmpty": "Nog niets verstuurd voor dit project. Wijzig de status of plaats een bericht; alles in de wachtrij verschijnt hier, inclusief de reden als het mislukt.",
+    "notification": "Melding",
+    "channelGroup": "groep",
+    "channelDirect": "direct",
+    "attempts_one": "{{count}} poging",
+    "attempts_other": "{{count}} pogingen"
+  },
+  "addMember": {
+    "added": "Toegevoegd aan het project",
+    "addFailed": "Kan deze persoon niet aan het project toevoegen",
+    "title": "Teamlid toevoegen",
+    "description": "Voeg iemand uit deze werkruimte toe of nodig een nieuwe persoon uit per e-mail.",
+    "fromWorkspace": "Uit werkruimte",
+    "everyoneOn": "Iedereen in deze werkruimte zit al in het project. Nodig iemand nieuw uit via het andere tabblad.",
+    "projectRole": "Projectrol",
+    "addToProject": "Aan project toevoegen",
+    "inviteHint": "Na acceptatie worden ze lid van de werkruimte en van dit project met de rol hierboven. De uitnodiging verloopt na zeven dagen."
+  },
+  "taskDetail": {
+    "deleted": "Taak verwijderd",
+    "deleteFailed": "Kan deze taak niet verwijderen",
+    "created": "Aangemaakt {{date}}",
+    "project": "Project",
+    "assignees": "Toegewezen aan",
+    "unassigned": "Niet toegewezen",
+    "deleteTitle": "Deze taak verwijderen?",
+    "deleteDescription": "\"{{title}}\" en de reacties worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "Taak verwijderen"
+  },
+  "imageCrop": {
+    "loadFailed": "Dit afbeeldingsbestand kon niet worden geladen. Probeer een andere PNG of JPG.",
+    "readFailed": "Kan het gekozen bestand niet lezen.",
+    "cropFailed": "Kan deze afbeelding niet bijsnijden.",
+    "title": "Omslagafbeelding aanpassen",
+    "zoom": "Zoomen"
   }
 }

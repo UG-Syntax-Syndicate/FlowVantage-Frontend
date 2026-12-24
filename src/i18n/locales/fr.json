@@ -1532,5 +1532,79 @@
     "syncedEmpty": "Rien d'une application connectée n'est encore classé ici. Les éléments correspondant à une source liée ou à un contact du projet arrivent automatiquement ; vous pouvez classer le reste depuis la messagerie.",
     "skipped": "Impossible à enregistrer ({{count}})",
     "skippedHint": "Éléments proposés par une application connectée qui n'ont pas pu être enregistrés, avec la raison. Conservés {{days}} jours."
+  },
+  "timeline": {
+    "completed": "Terminée",
+    "overdue": "En retard",
+    "inProgress": "En cours",
+    "notStarted": "Pas commencée",
+    "sort": "Trier les phases",
+    "sortBy": "Trier par",
+    "progress": "Progression",
+    "filter": "Filtrer les phases",
+    "show": "Afficher",
+    "hideCompleted": "Masquer les phases terminées",
+    "noTasks": "Aucune tâche pour l'instant",
+    "allComplete": "Toutes les phases sont terminées",
+    "noTasksHint": "Ajoutez des tâches à ce projet et étiquetez-les : chaque étiquette devient une phase ici.",
+    "allCompleteHint": "Retirez le filtre pour revoir les phases terminées.",
+    "phaseProgress": "Progression de {{name}}",
+    "done": "{{done}} sur {{total}} terminées",
+    "ends": "se termine le {{date}}",
+    "untagged": "Sans étiquette"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Remis",
+      "pending": "En file d'attente",
+      "failed": "Échec",
+      "skipped": "Ignoré"
+    },
+    "linked": "Groupe WhatsApp lié",
+    "linkFailed": "Impossible de lier ce groupe",
+    "group": "Groupe WhatsApp",
+    "groupHint": "Facultatif. Chaque membre ayant vérifié son numéro reçoit déjà ces mises à jour directement — un groupe sert à avoir aussi un fil commun.",
+    "groupId": "ID du groupe",
+    "inviteLink": "Lien d'invitation",
+    "inviteLinkHint": "Les membres rejoignent via ce lien — aucune API ne permet de les ajouter, c'est aussi pourquoi un groupe est limité à 8 personnes.",
+    "updateLink": "Mettre à jour le lien",
+    "linkGroup": "Lier le groupe",
+    "updated": "Mis à jour le {{date}}",
+    "log": "Journal d'envoi",
+    "logEmpty": "Rien n'a encore été envoyé pour ce projet. Changez son statut ou publiez un message : tout ce qui est en file apparaîtra ici, avec la raison d'un éventuel échec.",
+    "notification": "Notification",
+    "channelGroup": "groupe",
+    "channelDirect": "direct",
+    "attempts_one": "{{count}} tentative",
+    "attempts_other": "{{count}} tentatives"
+  },
+  "addMember": {
+    "added": "Ajouté au projet",
+    "addFailed": "Impossible d'ajouter cette personne au projet",
+    "title": "Ajouter un membre",
+    "description": "Ajoutez une personne de cet espace ou invitez-en une nouvelle par e-mail.",
+    "fromWorkspace": "Depuis l'espace",
+    "everyoneOn": "Tout l'espace participe déjà au projet. Invitez quelqu'un de nouveau depuis l'autre onglet.",
+    "projectRole": "Rôle dans le projet",
+    "addToProject": "Ajouter au projet",
+    "inviteHint": "Après acceptation, la personne rejoindra l'espace comme membre et ce projet avec le rôle ci-dessus. L'invitation expire au bout de sept jours."
+  },
+  "taskDetail": {
+    "deleted": "Tâche supprimée",
+    "deleteFailed": "Impossible de supprimer cette tâche",
+    "created": "Créée le {{date}}",
+    "project": "Projet",
+    "assignees": "Assignée à",
+    "unassigned": "Non assignée",
+    "deleteTitle": "Supprimer cette tâche ?",
+    "deleteDescription": "« {{title}} » et ses commentaires seront supprimés. Action irréversible.",
+    "deleteConfirm": "Supprimer la tâche"
+  },
+  "imageCrop": {
+    "loadFailed": "Impossible de charger cette image. Essayez un autre PNG ou JPG.",
+    "readFailed": "Impossible de lire le fichier choisi.",
+    "cropFailed": "Impossible de recadrer cette image.",
+    "title": "Ajuster l'image de couverture",
+    "zoom": "Zoom"
   }
 }

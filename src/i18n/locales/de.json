@@ -1532,5 +1532,79 @@
     "syncedEmpty": "Hier ist noch nichts aus einer verbundenen App abgelegt. Elemente, die zu einer verknüpften Quelle oder einem Projektkontakt passen, kommen automatisch; den Rest kannst du aus E-Mail ablegen.",
     "skipped": "Konnte nicht gespeichert werden ({{count}})",
     "skippedHint": "Elemente einer verbundenen App, die nicht gespeichert werden konnten, mit Grund. Sie werden {{days}} Tage aufbewahrt."
+  },
+  "timeline": {
+    "completed": "Abgeschlossen",
+    "overdue": "Überfällig",
+    "inProgress": "In Bearbeitung",
+    "notStarted": "Nicht begonnen",
+    "sort": "Phasen sortieren",
+    "sortBy": "Sortieren nach",
+    "progress": "Fortschritt",
+    "filter": "Phasen filtern",
+    "show": "Anzeigen",
+    "hideCompleted": "Abgeschlossene Phasen ausblenden",
+    "noTasks": "Noch keine Aufgaben",
+    "allComplete": "Alle Phasen sind abgeschlossen",
+    "noTasksHint": "Füge diesem Projekt Aufgaben hinzu und versieh sie mit Tags – jeder Tag wird hier zu einer Phase.",
+    "allCompleteHint": "Entferne den Filter, um die fertigen Phasen wieder zu sehen.",
+    "phaseProgress": "Fortschritt {{name}}",
+    "done": "{{done}} von {{total}} erledigt",
+    "ends": "endet am {{date}}",
+    "untagged": "Ohne Tag"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Zugestellt",
+      "pending": "In Warteschlange",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Übersprungen"
+    },
+    "linked": "WhatsApp-Gruppe verknüpft",
+    "linkFailed": "Gruppe konnte nicht verknüpft werden",
+    "group": "WhatsApp-Gruppe",
+    "groupHint": "Optional. Alle Mitglieder mit bestätigter Nummer erhalten diese Updates bereits direkt – eine Gruppe ist für einen zusätzlichen gemeinsamen Verlauf.",
+    "groupId": "Gruppen-ID",
+    "inviteLink": "Einladungslink",
+    "inviteLinkHint": "Mitglieder treten über diesen Link bei – es gibt keine API zum Hinzufügen, deshalb ist eine Gruppe auch auf 8 Personen begrenzt.",
+    "updateLink": "Link aktualisieren",
+    "linkGroup": "Gruppe verknüpfen",
+    "updated": "Aktualisiert {{date}}",
+    "log": "Zustellprotokoll",
+    "logEmpty": "Für dieses Projekt wurde noch nichts gesendet. Ändere den Status oder schreibe eine Nachricht – alles in der Warteschlange erscheint hier, auch der Grund für einen Fehler.",
+    "notification": "Benachrichtigung",
+    "channelGroup": "Gruppe",
+    "channelDirect": "direkt",
+    "attempts_one": "{{count}} Versuch",
+    "attempts_other": "{{count}} Versuche"
+  },
+  "addMember": {
+    "added": "Zum Projekt hinzugefügt",
+    "addFailed": "Person konnte nicht zum Projekt hinzugefügt werden",
+    "title": "Teammitglied hinzufügen",
+    "description": "Füge jemanden aus diesem Workspace hinzu oder lade eine neue Person per E-Mail ein.",
+    "fromWorkspace": "Aus dem Workspace",
+    "everyoneOn": "Alle im Workspace sind bereits im Projekt. Lade über den anderen Tab jemand Neues ein.",
+    "projectRole": "Projektrolle",
+    "addToProject": "Zum Projekt hinzufügen",
+    "inviteHint": "Nach der Annahme tritt die Person dem Workspace als Mitglied und diesem Projekt mit der obigen Rolle bei. Die Einladung läuft nach sieben Tagen ab."
+  },
+  "taskDetail": {
+    "deleted": "Aufgabe gelöscht",
+    "deleteFailed": "Aufgabe konnte nicht gelöscht werden",
+    "created": "Erstellt {{date}}",
+    "project": "Projekt",
+    "assignees": "Zuständig",
+    "unassigned": "Nicht zugewiesen",
+    "deleteTitle": "Diese Aufgabe löschen?",
+    "deleteDescription": "„{{title}}“ und die Kommentare werden entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "Aufgabe löschen"
+  },
+  "imageCrop": {
+    "loadFailed": "Diese Bilddatei konnte nicht geladen werden. Versuche ein anderes PNG oder JPG.",
+    "readFailed": "Die ausgewählte Datei konnte nicht gelesen werden.",
+    "cropFailed": "Das Bild konnte nicht zugeschnitten werden.",
+    "title": "Titelbild anpassen",
+    "zoom": "Zoom"
   }
 }

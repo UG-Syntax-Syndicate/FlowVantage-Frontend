@@ -11,6 +11,7 @@ import { showToast } from '../../lib/toast'
 import { useAddProjectMember, useCreateInvite, useWorkspaceMembers } from '../../hooks/useWorkspacesData'
 import type { Invitation, ProjectMember, ProjectRole } from '../../types/workspace'
 import { InviteLinkNotice } from '../invitations/InviteLinkNotice'
+import { useTranslation } from 'react-i18next'
 
 const PROJECT_ROLES: ProjectRole[] = ['contributor', 'viewer', 'owner']
 
@@ -39,6 +40,7 @@ export function AddProjectMemberModal({
   currentMembers,
   onClose,
 }: AddProjectMemberModalProps) {
+  const { t } = useTranslation()
   const { data: workspaceMembers = [], isLoading } = useWorkspaceMembers(workspaceId)
   const addMember = useAddProjectMember(projectId)
   const createInvite = useCreateInvite(workspaceId)
@@ -58,10 +60,10 @@ export function AddProjectMemberModal({
     if (!selectedUserId) return
     try {
       await addMember.mutateAsync({ userId: selectedUserId, role })
-      showToast('success', 'Added to the project')
+      showToast('success', t('addMember.added'))
       onClose()
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not add them to the project')
+      showToast('error', error instanceof Error ? error.message : t('addMember.addFailed'))
     }
   }
 
@@ -78,11 +80,11 @@ export function AddProjectMemberModal({
       // Stays open to show the link either way: an email can be filtered or
       // fail to send, and the link is the fallback that always works.
       setLastInvite(invite)
-      if (invite.emailSent) showToast('success', 'Invite sent', `${trimmed} will get an email with a link to join.`)
-      else showToast('info', 'Invite created', 'The email could not be sent, so share the link below.')
+      if (invite.emailSent) showToast('success', t('members.inviteSent'), t('members.inviteSentHint', { email: trimmed }))
+      else showToast('info', t('members.inviteCreated'), t('members.inviteCreatedHint'))
       setEmail('')
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not send the invite')
+      showToast('error', error instanceof Error ? error.message : t('members.inviteFailed'))
     }
   }
 
@@ -90,9 +92,9 @@ export function AddProjectMemberModal({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add a team member</DialogTitle>
+          <DialogTitle>{t('addMember.title')}</DialogTitle>
           <DialogDescription>
-            Add someone already in this workspace, or invite a new person by email.
+            {t('addMember.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -100,21 +102,20 @@ export function AddProjectMemberModal({
           <TabsList>
             <TabsTrigger value="existing">
               <UserPlus size={14} strokeWidth={2} />
-              From workspace
+              {t('addMember.fromWorkspace')}
             </TabsTrigger>
             <TabsTrigger value="invite">
               <Mail size={14} strokeWidth={2} />
-              Invite by email
+              {t('members.inviteByEmail')}
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="existing" className="mt-4 flex flex-col gap-4">
             {isLoading ? (
-              <p className="py-6 text-center text-sm text-slate-400">Loading…</p>
+              <p className="py-6 text-center text-sm text-slate-400">{t('common.loading')}</p>
             ) : available.length === 0 ? (
               <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
-                Everyone in this workspace is already on the project. Invite someone new from the
-                other tab.
+                {t('addMember.everyoneOn')}
               </p>
             ) : (
               <>
@@ -146,15 +147,15 @@ export function AddProjectMemberModal({
 
                 <div className="flex items-end gap-3">
                   <div className="flex-1">
-                    <Label>Project role</Label>
+                    <Label>{t('addMember.projectRole')}</Label>
                     <Select value={role} onValueChange={(value) => setRole(value as ProjectRole)}>
-                      <SelectTrigger className="mt-1 w-full capitalize">
+                      <SelectTrigger className="mt-1 w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         {PROJECT_ROLES.map((projectRole) => (
-                          <SelectItem key={projectRole} value={projectRole} className="capitalize">
-                            {projectRole}
+                          <SelectItem key={projectRole} value={projectRole}>
+                            {t(`projectTeam.roles.${projectRole}`)}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -166,7 +167,7 @@ export function AddProjectMemberModal({
                     loading={addMember.isPending}
                     disabled={addMember.isPending || !selectedUserId}
                   >
-                    Add to project
+                    {t('addMember.addToProject')}
                   </Button>
                 </div>
               </>
@@ -175,27 +176,27 @@ export function AddProjectMemberModal({
 
           <TabsContent value="invite" className="mt-4 flex flex-col gap-4">
             <div>
-              <Label>Email address</Label>
+              <Label>{t('changeEmail.title')}</Label>
               <Input
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="teammate@company.com"
+                placeholder={t('members.emailPlaceholder')}
                 className="mt-1"
               />
             </div>
 
             <div className="flex items-end gap-3">
               <div className="flex-1">
-                <Label>Project role</Label>
+                <Label>{t('addMember.projectRole')}</Label>
                 <Select value={inviteRole} onValueChange={(value) => setInviteRole(value as ProjectRole)}>
-                  <SelectTrigger className="mt-1 w-full capitalize">
+                  <SelectTrigger className="mt-1 w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {PROJECT_ROLES.map((projectRole) => (
-                      <SelectItem key={projectRole} value={projectRole} className="capitalize">
-                        {projectRole}
+                      <SelectItem key={projectRole} value={projectRole}>
+                        {t(`projectTeam.roles.${projectRole}`)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -207,13 +208,12 @@ export function AddProjectMemberModal({
                 loading={createInvite.isPending}
                 disabled={createInvite.isPending || email.trim().length === 0}
               >
-                Send invite
+                {t('members.sendInvite')}
               </Button>
             </div>
 
             <p className="text-xs text-slate-400">
-              They will join the workspace as a member and this project in the role above, once they
-              accept. The invitation expires after seven days.
+              {t('addMember.inviteHint')}
             </p>
 
             {lastInvite && <InviteLinkNotice invite={lastInvite} />}

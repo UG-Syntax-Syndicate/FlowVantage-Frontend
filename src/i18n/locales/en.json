@@ -279,9 +279,9 @@
     "progressAria": "{{name}}'s progress",
     "noTasks": "No tasks",
     "roles": {
-      "owner": "owner",
-      "contributor": "contributor",
-      "viewer": "viewer"
+      "owner": "Owner",
+      "contributor": "Contributor",
+      "viewer": "Viewer"
     },
     "roleErrorToast": "Could not change the role",
     "removeMemberAria": "Remove {{name}}",
@@ -1532,5 +1532,79 @@
     "syncedEmpty": "Nothing from a connected app is filed here yet. Items that match a linked source or a project contact arrive automatically; you can file the rest from Email.",
     "skipped": "Could not be stored ({{count}})",
     "skippedHint": "Items a connected app offered that failed to save, with the reason. Kept for {{days}} days."
+  },
+  "timeline": {
+    "completed": "Completed",
+    "overdue": "Overdue",
+    "inProgress": "In progress",
+    "notStarted": "Not started",
+    "sort": "Sort phases",
+    "sortBy": "Sort by",
+    "progress": "Progress",
+    "filter": "Filter phases",
+    "show": "Show",
+    "hideCompleted": "Hide completed phases",
+    "noTasks": "No tasks yet",
+    "allComplete": "Every phase is complete",
+    "noTasksHint": "Add tasks to this project and tag them, and each tag becomes a phase here.",
+    "allCompleteHint": "Clear the filter to see the finished phases again.",
+    "phaseProgress": "{{name}} progress",
+    "done": "{{done}} of {{total}} done",
+    "ends": "ends {{date}}",
+    "untagged": "Untagged"
+  },
+  "projectWhatsApp": {
+    "status": {
+      "sent": "Delivered",
+      "pending": "Queued",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "linked": "WhatsApp group linked",
+    "linkFailed": "Could not link this group",
+    "group": "WhatsApp group",
+    "groupHint": "Optional. Each member who has verified their own number already gets these updates directly — a group is for having one shared thread as well.",
+    "groupId": "Group ID",
+    "inviteLink": "Invite link",
+    "inviteLinkHint": "Members join by this link — there is no API to add them, which is also why a group caps at 8 people.",
+    "updateLink": "Update link",
+    "linkGroup": "Link group",
+    "updated": "Updated {{date}}",
+    "log": "Delivery log",
+    "logEmpty": "Nothing sent for this project yet. Change its status, or post a message, and anything queued appears here — including why it failed, if it did.",
+    "notification": "Notification",
+    "channelGroup": "group",
+    "channelDirect": "direct",
+    "attempts_one": "{{count}} attempt",
+    "attempts_other": "{{count}} attempts"
+  },
+  "addMember": {
+    "added": "Added to the project",
+    "addFailed": "Could not add them to the project",
+    "title": "Add a team member",
+    "description": "Add someone already in this workspace, or invite a new person by email.",
+    "fromWorkspace": "From workspace",
+    "everyoneOn": "Everyone in this workspace is already on the project. Invite someone new from the other tab.",
+    "projectRole": "Project role",
+    "addToProject": "Add to project",
+    "inviteHint": "They will join the workspace as a member and this project in the role above, once they accept. The invitation expires after seven days."
+  },
+  "taskDetail": {
+    "deleted": "Task deleted",
+    "deleteFailed": "Could not delete this task",
+    "created": "Created {{date}}",
+    "project": "Project",
+    "assignees": "Assignees",
+    "unassigned": "Unassigned",
+    "deleteTitle": "Delete this task?",
+    "deleteDescription": "\"{{title}}\" and its comments will be removed. This cannot be undone.",
+    "deleteConfirm": "Delete task"
+  },
+  "imageCrop": {
+    "loadFailed": "This image file could not be loaded. Try another PNG or JPG.",
+    "readFailed": "Failed to read the selected file.",
+    "cropFailed": "Could not crop this image.",
+    "title": "Adjust cover image",
+    "zoom": "Zoom"
   }
 }

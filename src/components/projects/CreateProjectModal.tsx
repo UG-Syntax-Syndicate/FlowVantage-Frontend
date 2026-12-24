@@ -26,6 +26,7 @@ import { TimeZoneCombobox } from '../common/TimeZoneCombobox'
 import { showToast } from '../../lib/toast'
 import { convertImageToWebp, validateImageFile } from '../../lib/images'
 import { getBrowserTimeZone, zonedDateTimeToUtcIso } from '../../lib/timezone'
+import { useTranslation } from 'react-i18next'
 
 interface CreateProjectModalProps {
   onClose: () => void
@@ -34,6 +35,7 @@ interface CreateProjectModalProps {
 }
 
 export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalProps) {
+  const { t } = useTranslation()
   const { currentUser } = useAuth()
   const { activeWorkspace } = useWorkspace()
   const { data: workspaceMembers = [] } = useWorkspaceMembers(activeWorkspace?.id)
@@ -114,7 +116,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
     try {
       setValue('image', await convertImageToWebp(file))
     } catch {
-      showToast('error', 'Could not read that image')
+      showToast('error', t('projectForm.imageReadFailed'))
     }
   }
 
@@ -130,7 +132,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
       if (scheduleMeeting) {
         postCreateWork.push(
           createMeeting.mutateAsync({
-            title: meetingTitle.trim() || `${project.name} kickoff`,
+            title: meetingTitle.trim() || t('projectForm.kickoffDefault', { name: project.name }),
             location: meetingLocation.trim() || undefined,
             startTime: zonedDateTimeToUtcIso(meetingDateStr, meetingStartTimeStr, meetingTimeZone),
             endTime: zonedDateTimeToUtcIso(meetingDateStr, meetingEndTimeStr, meetingTimeZone),
@@ -139,11 +141,11 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
         )
       }
       await Promise.all(postCreateWork)
-      showToast('success', 'Project created')
+      showToast('success', t('projectForm.created'))
       onCreated?.()
       onClose()
     } catch {
-      showToast('error', 'Could not create project')
+      showToast('error', t('projectForm.createFailed'))
     }
   })
 
@@ -162,40 +164,40 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>New project</DialogTitle>
+          <DialogTitle>{t('projectForm.newTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Name</Label>
-            <Input {...register('name')} className="mt-1" placeholder="e.g. Website Relaunch" />
-            {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+            <Label>{t('projectForm.name')}</Label>
+            <Input {...register('name')} className="mt-1" placeholder={t('projectForm.namePlaceholder')} />
+            {errors.name && <p className="mt-1 text-xs text-rose-600">{t(errors.name.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Description</Label>
+            <Label>{t('projectForm.description')}</Label>
             <Textarea
               {...register('description')}
               rows={2}
               className="mt-1 resize-none"
-              placeholder="What is this project about?"
+              placeholder={t('projectForm.descriptionPlaceholder')}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Priority</Label>
+              <Label>{t('projectForm.priority')}</Label>
               <div className="mt-2">
                 <PriorityToggleGroup value={priority} onChange={(next) => setValue('priority', next)} />
               </div>
             </div>
             <div>
-              <Label>Client</Label>
+              <Label>{t('projectForm.client')}</Label>
               <Popover open={clientPopoverOpen && clientSuggestions.length > 0} onOpenChange={setClientPopoverOpen}>
                 <PopoverAnchor asChild>
                   <Input
                     {...register('client')}
                     className="mt-1"
-                    placeholder="e.g. Acme Inc."
+                    placeholder={t('projectForm.clientPlaceholder')}
                     autoComplete="off"
                     onFocus={() => setClientPopoverOpen(true)}
                     onBlur={() => setTimeout(() => setClientPopoverOpen(false), 120)}
@@ -230,14 +232,14 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
           </div>
 
           <div>
-            <Label>Cover image</Label>
+            <Label>{t('projectForm.cover')}</Label>
             {selectedImage ? (
               <div className="relative mt-2 h-28 w-full overflow-hidden rounded-lg">
-                <img src={selectedImage} alt="Cover preview" className="h-full w-full object-cover" />
+                <img src={selectedImage} alt={t('projectForm.coverPreview')} className="h-full w-full object-cover" />
                 <button
                   type="button"
                   onClick={() => setValue('image', null)}
-                  aria-label="Remove image"
+                  aria-label={t('projectForm.removeImage')}
                   className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
                 >
                   <X size={13} />
@@ -246,7 +248,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
             ) : (
               <label className="mt-2 flex h-28 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-input text-muted-foreground hover:border-primary hover:text-primary">
                 <ImagePlus size={20} strokeWidth={1.7} />
-                <span className="text-xs font-medium">Upload a cover image</span>
+                <span className="text-xs font-medium">{t('projectForm.uploadCover')}</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif"
@@ -257,15 +259,14 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
             )}
             {!selectedImage && (
               <p className="mt-1 text-xs text-slate-400">
-                PNG, JPEG, GIF, or WEBP. Max 5MB — converted to WEBP. No image? We&apos;ll assign a default gradient
-                cover.
+                {t('projectForm.coverHint')}
               </p>
             )}
           </div>
 
           {otherMembers.length > 0 && (
             <div>
-              <Label>Members</Label>
+              <Label>{t('settingsNav.members')}</Label>
               <div className="mt-2 flex flex-wrap gap-2">
                 {otherMembers.map((member) => (
                   <button
@@ -287,7 +288,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
 
           {workspaceFolders.length > 0 && (
             <div>
-              <Label>Folders</Label>
+              <Label>{t('projectForm.folders')}</Label>
               <div className="mt-2 flex flex-wrap gap-2">
                 {workspaceFolders.map((f) => (
                   <button
@@ -309,7 +310,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
 
           {!activeWorkspace?.isPersonal && (
             <div>
-              <Label>Visibility</Label>
+              <Label>{t('projectForm.visibility')}</Label>
               <RadioGroup
                 value={visibility}
                 onValueChange={(next) => setValue('visibility', next as CreateProjectInput['visibility'])}
@@ -322,9 +323,9 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
                 >
                   <span className="flex items-center gap-1.5">
                     <RadioGroupItem value="private" />
-                    Private
+                    {t('projectForm.private')}
                   </span>
-                  <span className="font-normal text-slate-400">Only invited members can see it</span>
+                  <span className="font-normal text-slate-400">{t('projectForm.privateHint')}</span>
                 </label>
                 <label
                   className={`flex cursor-pointer flex-col gap-1 rounded-lg border px-3 py-2 text-left text-xs font-medium transition ${
@@ -333,9 +334,9 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
                 >
                   <span className="flex items-center gap-1.5">
                     <RadioGroupItem value="workspace" />
-                    Workspace
+                    {t('projectForm.workspace')}
                   </span>
-                  <span className="font-normal text-slate-400">Anyone in the workspace can see it</span>
+                  <span className="font-normal text-slate-400">{t('projectForm.workspaceHint')}</span>
                 </label>
               </RadioGroup>
             </div>
@@ -343,13 +344,13 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Start date</Label>
+              <Label>{t('projectForm.startDate')}</Label>
               <div className="mt-1">
                 <DatePickerField value={watch('startDate')} onChange={(iso) => setValue('startDate', iso)} />
               </div>
             </div>
             <div>
-              <Label>Due date</Label>
+              <Label>{t('projectForm.dueDate')}</Label>
               <div className="mt-1">
                 <DatePickerField
                   value={watch('dueDate')}
@@ -363,8 +364,8 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
           <div className="rounded-lg border border-input p-3">
             <label className="flex items-center justify-between gap-3">
               <span>
-                <span className="block text-sm font-medium">Also schedule a kickoff meeting</span>
-                <span className="block text-xs text-slate-400">Adds an event to the calendar, linked to this project.</span>
+                <span className="block text-sm font-medium">{t('projectForm.kickoff')}</span>
+                <span className="block text-xs text-slate-400">{t('projectForm.kickoffHint')}</span>
               </span>
               <Switch checked={scheduleMeeting} onCheckedChange={setScheduleMeeting} />
             </label>
@@ -372,25 +373,25 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
             {scheduleMeeting && (
               <div className="mt-3 flex flex-col gap-3">
                 <div>
-                  <Label>Meeting title</Label>
+                  <Label>{t('projectForm.meetingTitle')}</Label>
                   <Input
                     value={meetingTitle}
                     onChange={(e) => setMeetingTitle(e.target.value)}
-                    placeholder={projectName ? `${projectName} kickoff` : 'Kickoff meeting'}
+                    placeholder={projectName ? t('projectForm.kickoffDefault', { name: projectName }) : t('projectForm.kickoffMeeting')}
                     className="mt-1"
                   />
                 </div>
                 <div>
-                  <Label>Location</Label>
+                  <Label>{t('projectForm.location')}</Label>
                   <Input
                     value={meetingLocation}
                     onChange={(e) => setMeetingLocation(e.target.value)}
-                    placeholder="e.g. Zoom link or room name (optional)"
+                    placeholder={t('projectForm.locationPlaceholder')}
                     className="mt-1"
                   />
                 </div>
                 <div>
-                  <Label>Date</Label>
+                  <Label>{t('languageRegion.formatDate')}</Label>
                   <div className="mt-1">
                     <DatePickerField
                       value={new Date(`${meetingDateStr}T00:00:00`).toISOString()}
@@ -400,7 +401,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Start time</Label>
+                    <Label>{t('projectForm.startTime')}</Label>
                     <Input
                       type="time"
                       value={meetingStartTimeStr}
@@ -409,7 +410,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
                     />
                   </div>
                   <div>
-                    <Label>End time</Label>
+                    <Label>{t('projectForm.endTime')}</Label>
                     <Input
                       type="time"
                       value={meetingEndTimeStr}
@@ -419,7 +420,7 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
                   </div>
                 </div>
                 <div>
-                  <Label>Timezone</Label>
+                  <Label>{t('onboarding.fields.timezone')}</Label>
                   <div className="mt-1">
                     <TimeZoneCombobox value={meetingTimeZone} onChange={setMeetingTimeZone} />
                   </div>
@@ -430,14 +431,14 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               type="submit"
               loading={createProject.isPending || createMeeting.isPending}
               disabled={createProject.isPending || createMeeting.isPending}
             >
-              {createProject.isPending ? 'Creating…' : 'Create project'}
+              {createProject.isPending ? t('projectForm.creating') : t('projectForm.create')}
             </Button>
           </div>
         </form>

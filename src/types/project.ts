@@ -120,9 +120,9 @@ export type UpdateFolderInput = z.infer<typeof UpdateFolderInputSchema>
 // single assigneeId (matching the backend's one-assignee FK), while
 // TaskSchema.assigneeIds stays an array for the read/board/calendar side.
 export const CreateTaskInputSchema = z.object({
-  title: z.string().min(1, 'Title is required'),
+  title: z.string().min(1, 'validation.titleRequired'),
   priority: PrioritySchema,
-  assigneeId: z.string().min(1, 'Assignee is required'),
+  assigneeId: z.string().min(1, 'validation.assigneeRequired'),
   tags: z.array(z.string()),
   startDate: z.string(),
   dueDate: z.string(),
@@ -263,7 +263,7 @@ export const ContactSchema = z.object({
 export type Contact = z.infer<typeof ContactSchema>
 
 export const ContactInputSchema = z.object({
-  firstName: z.string().min(1, 'First name is required'),
+  firstName: z.string().min(1, 'validation.firstNameRequired'),
   lastName: z.string().optional(),
   email: z.string().optional(),
   phone: z.string().optional(),
@@ -333,11 +333,11 @@ export type Meeting = z.infer<typeof MeetingSchema>
  */
 export const MeetingInputSchema = z
   .object({
-    title: z.string().trim().min(1, 'Give the event a title').max(200, 'Title is too long'),
-    startTime: z.string().min(1, 'Pick a start time'),
-    endTime: z.string().min(1, 'Pick an end time'),
-    location: z.string().max(200, 'Location is too long').nullable().optional(),
-    description: z.string().max(2000, 'Description is too long').nullable().optional(),
+    title: z.string().trim().min(1, 'validation.eventTitleRequired').max(200, 'validation.titleTooLong'),
+    startTime: z.string().min(1, 'validation.startTimeRequired'),
+    endTime: z.string().min(1, 'validation.endTimeRequired'),
+    location: z.string().max(200, 'validation.locationTooLong').nullable().optional(),
+    description: z.string().max(2000, 'validation.descriptionTooLong').nullable().optional(),
     projectId: z.string().nullable().optional(),
     /**
      * Validated as a URL rather than free text, because it is rendered as an
@@ -353,7 +353,7 @@ export const MeetingInputSchema = z
       .or(z.literal('')),
   })
   .refine((input) => new Date(input.endTime) >= new Date(input.startTime), {
-    message: 'The event cannot end before it starts',
+    message: 'validation.endBeforeStart',
     path: ['endTime'],
   })
 export type MeetingInput = z.infer<typeof MeetingInputSchema>

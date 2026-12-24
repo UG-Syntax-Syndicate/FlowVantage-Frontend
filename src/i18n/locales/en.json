@@ -41,7 +41,8 @@
     "copied": "Copied to clipboard",
     "confirm": "Confirm",
     "copiedShort": "Copied",
-    "updating": "Updating…"
+    "updating": "Updating…",
+    "saveChanges": "Save changes"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -1357,5 +1358,134 @@
   "fileToProject": {
     "none": "No projects in this workspace yet",
     "backToInbox": "Back to inbox"
+  },
+  "status": {
+    "task": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "in_review": "In review",
+      "done": "Done"
+    },
+    "project": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "on_hold": "On hold",
+      "completed": "Completed"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "contact": {
+      "new_client": "New client",
+      "potential_client": "Potential client",
+      "old_client": "Old client",
+      "blacklist": "Blacklist"
+    },
+    "stage": {
+      "in_progress": "In progress",
+      "proposal_sent": "Proposal sent",
+      "completed": "Completed",
+      "rejected": "Rejected"
+    }
+  },
+  "files": {
+    "imageType": "Please choose a PNG, JPEG, GIF, or WEBP image.",
+    "imageSize": "Image must be smaller than {{size}}MB.",
+    "documentType": "Please choose a PDF, Word document, CSV, or image file.",
+    "documentSize": "File must be smaller than {{size}}MB."
+  },
+  "validation": {
+    "titleRequired": "Title is required",
+    "assigneeRequired": "Assignee is required",
+    "firstNameRequired": "First name is required",
+    "eventTitleRequired": "Give the event a title",
+    "titleTooLong": "Title is too long",
+    "startTimeRequired": "Pick a start time",
+    "endTimeRequired": "Pick an end time",
+    "locationTooLong": "Location is too long",
+    "descriptionTooLong": "Description is too long",
+    "endBeforeStart": "The event cannot end before it starts",
+    "unitRequired": "Unit is required",
+    "costNegative": "Cost cannot be negative",
+    "currencyCode": "Use a 3-letter currency code",
+    "quantityNegative": "Quantity cannot be negative",
+    "pickItem": "Pick an item",
+    "quantityZero": "Quantity must not be zero",
+    "pickFrom": "Pick where the stock is now",
+    "pickTo": "Pick where it is going",
+    "differentLocations": "Pick two different locations",
+    "pickProject": "Pick a project"
+  },
+  "projectForm": {
+    "kickoffDefault": "{{name}} kickoff",
+    "kickoffMeeting": "Kickoff meeting",
+    "imageReadFailed": "Could not read that image",
+    "created": "Project created",
+    "createFailed": "Could not create project",
+    "newTitle": "New project",
+    "editTitle": "Edit project",
+    "name": "Name",
+    "namePlaceholder": "e.g. Website relaunch",
+    "description": "Description",
+    "descriptionPlaceholder": "What is this project about?",
+    "priority": "Priority",
+    "client": "Client",
+    "clientPlaceholder": "e.g. Acme Inc.",
+    "cover": "Cover image",
+    "coverPreview": "Cover preview",
+    "removeImage": "Remove image",
+    "uploadCover": "Upload a cover image",
+    "coverHint": "PNG, JPEG, GIF, or WEBP. Max 5MB — converted to WEBP. No image? We'll assign a default gradient cover.",
+    "folders": "Folders",
+    "visibility": "Visibility",
+    "private": "Private",
+    "privateHint": "Only invited members can see it",
+    "workspace": "Workspace",
+    "workspaceHint": "Anyone in the workspace can see it",
+    "startDate": "Start date",
+    "dueDate": "Due date",
+    "kickoff": "Also schedule a kickoff meeting",
+    "kickoffHint": "Adds an event to the calendar, linked to this project.",
+    "meetingTitle": "Meeting title",
+    "location": "Location",
+    "locationPlaceholder": "e.g. Zoom link or room name (optional)",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "creating": "Creating…",
+    "create": "Create project",
+    "updated": "Project updated",
+    "saveFailed": "Could not save this project",
+    "tagline": "Tagline",
+    "taglinePlaceholder": "One line describing this project",
+    "status": "Status",
+    "category": "Category",
+    "categoryPlaceholder": "e.g. Marketing",
+    "tags": "Tags",
+    "removeTag": "Remove tag {{tag}}",
+    "tagsPlaceholder": "e.g. launch, q4…",
+    "onlyMe": "Only me",
+    "everyone": "Everyone in this workspace"
+  },
+  "taskForm": {
+    "updated": "Task updated",
+    "added": "Task added",
+    "saveFailed": "Could not save this task",
+    "addFailed": "Could not add task",
+    "editTitle": "Edit task",
+    "newTitle": "New task",
+    "title": "Title",
+    "titlePlaceholder": "e.g. Write launch announcement",
+    "assignee": "Assignee",
+    "chooseAssignee": "Choose an assignee",
+    "tagsHint": "Tags color-code this task on the calendar, separately from its project or assignee.",
+    "tagsPlaceholder": "e.g. design, launch…",
+    "scheduleTime": "Schedule at a specific time",
+    "scheduleTimeHint": "Shows on the calendar like a meeting.",
+    "start": "Start",
+    "due": "Due",
+    "add": "Add task"
   }
 }

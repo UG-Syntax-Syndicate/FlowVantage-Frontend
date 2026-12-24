@@ -41,7 +41,8 @@
     "copied": "In die Zwischenablage kopiert",
     "confirm": "Bestätigen",
     "copiedShort": "Kopiert",
-    "updating": "Wird aktualisiert…"
+    "updating": "Wird aktualisiert…",
+    "saveChanges": "Änderungen speichern"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -1357,5 +1358,134 @@
   "fileToProject": {
     "none": "Noch keine Projekte in diesem Workspace",
     "backToInbox": "Zurück zum Posteingang"
+  },
+  "status": {
+    "task": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Bearbeitung",
+      "in_review": "In Prüfung",
+      "done": "Erledigt"
+    },
+    "project": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "on_hold": "Pausiert",
+      "completed": "Abgeschlossen"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    },
+    "contact": {
+      "new_client": "Neukunde",
+      "potential_client": "Potenzieller Kunde",
+      "old_client": "Ehemaliger Kunde",
+      "blacklist": "Sperrliste"
+    },
+    "stage": {
+      "in_progress": "In Bearbeitung",
+      "proposal_sent": "Angebot gesendet",
+      "completed": "Abgeschlossen",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "files": {
+    "imageType": "Wähle ein PNG-, JPEG-, GIF- oder WEBP-Bild.",
+    "imageSize": "Das Bild muss kleiner als {{size}} MB sein.",
+    "documentType": "Wähle eine PDF-, Word-, CSV- oder Bilddatei.",
+    "documentSize": "Die Datei muss kleiner als {{size}} MB sein."
+  },
+  "validation": {
+    "titleRequired": "Titel ist erforderlich",
+    "assigneeRequired": "Zuständige Person ist erforderlich",
+    "firstNameRequired": "Vorname ist erforderlich",
+    "eventTitleRequired": "Gib dem Termin einen Titel",
+    "titleTooLong": "Der Titel ist zu lang",
+    "startTimeRequired": "Wähle eine Startzeit",
+    "endTimeRequired": "Wähle eine Endzeit",
+    "locationTooLong": "Der Ort ist zu lang",
+    "descriptionTooLong": "Die Beschreibung ist zu lang",
+    "endBeforeStart": "Der Termin kann nicht vor seinem Beginn enden",
+    "unitRequired": "Einheit ist erforderlich",
+    "costNegative": "Kosten dürfen nicht negativ sein",
+    "currencyCode": "Verwende einen 3-stelligen Währungscode",
+    "quantityNegative": "Die Menge darf nicht negativ sein",
+    "pickItem": "Wähle einen Artikel",
+    "quantityZero": "Die Menge darf nicht null sein",
+    "pickFrom": "Wähle, wo der Bestand jetzt ist",
+    "pickTo": "Wähle, wohin er geht",
+    "differentLocations": "Wähle zwei verschiedene Lagerorte",
+    "pickProject": "Wähle ein Projekt"
+  },
+  "projectForm": {
+    "kickoffDefault": "Kick-off {{name}}",
+    "kickoffMeeting": "Kick-off-Meeting",
+    "imageReadFailed": "Das Bild konnte nicht gelesen werden",
+    "created": "Projekt erstellt",
+    "createFailed": "Projekt konnte nicht erstellt werden",
+    "newTitle": "Neues Projekt",
+    "editTitle": "Projekt bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "z. B. Website-Relaunch",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Worum geht es in diesem Projekt?",
+    "priority": "Priorität",
+    "client": "Kunde",
+    "clientPlaceholder": "z. B. Acme GmbH",
+    "cover": "Titelbild",
+    "coverPreview": "Vorschau des Titelbilds",
+    "removeImage": "Bild entfernen",
+    "uploadCover": "Titelbild hochladen",
+    "coverHint": "PNG, JPEG, GIF oder WEBP. Max. 5 MB – wird in WEBP umgewandelt. Kein Bild? Dann gibt es einen Standard-Farbverlauf.",
+    "folders": "Ordner",
+    "visibility": "Sichtbarkeit",
+    "private": "Privat",
+    "privateHint": "Nur eingeladene Mitglieder sehen es",
+    "workspace": "Workspace",
+    "workspaceHint": "Alle im Workspace sehen es",
+    "startDate": "Startdatum",
+    "dueDate": "Fälligkeitsdatum",
+    "kickoff": "Auch ein Kick-off-Meeting planen",
+    "kickoffHint": "Fügt einen mit diesem Projekt verknüpften Kalendertermin hinzu.",
+    "meetingTitle": "Meeting-Titel",
+    "location": "Ort",
+    "locationPlaceholder": "z. B. Zoom-Link oder Raumname (optional)",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
+    "creating": "Wird erstellt…",
+    "create": "Projekt erstellen",
+    "updated": "Projekt aktualisiert",
+    "saveFailed": "Projekt konnte nicht gespeichert werden",
+    "tagline": "Slogan",
+    "taglinePlaceholder": "Eine Zeile, die dieses Projekt beschreibt",
+    "status": "Status",
+    "category": "Kategorie",
+    "categoryPlaceholder": "z. B. Marketing",
+    "tags": "Tags",
+    "removeTag": "Tag {{tag}} entfernen",
+    "tagsPlaceholder": "z. B. Launch, Q4…",
+    "onlyMe": "Nur ich",
+    "everyone": "Alle in diesem Workspace"
+  },
+  "taskForm": {
+    "updated": "Aufgabe aktualisiert",
+    "added": "Aufgabe hinzugefügt",
+    "saveFailed": "Aufgabe konnte nicht gespeichert werden",
+    "addFailed": "Aufgabe konnte nicht hinzugefügt werden",
+    "editTitle": "Aufgabe bearbeiten",
+    "newTitle": "Neue Aufgabe",
+    "title": "Titel",
+    "titlePlaceholder": "z. B. Launch-Ankündigung schreiben",
+    "assignee": "Zuständig",
+    "chooseAssignee": "Person auswählen",
+    "tagsHint": "Tags färben diese Aufgabe im Kalender ein, unabhängig von Projekt oder zuständiger Person.",
+    "tagsPlaceholder": "z. B. Design, Launch…",
+    "scheduleTime": "Zu einer bestimmten Uhrzeit planen",
+    "scheduleTimeHint": "Erscheint im Kalender wie ein Meeting.",
+    "start": "Start",
+    "due": "Fällig",
+    "add": "Aufgabe hinzufügen"
   }
 }

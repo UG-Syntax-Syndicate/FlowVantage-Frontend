@@ -41,7 +41,8 @@
     "copied": "Gekopieerd naar klembord",
     "confirm": "Bevestigen",
     "copiedShort": "Gekopieerd",
-    "updating": "Bijwerken…"
+    "updating": "Bijwerken…",
+    "saveChanges": "Wijzigingen opslaan"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -1357,5 +1358,134 @@
   "fileToProject": {
     "none": "Nog geen projecten in deze werkruimte",
     "backToInbox": "Terug naar inbox"
+  },
+  "status": {
+    "task": {
+      "todo": "Te doen",
+      "in_progress": "Bezig",
+      "in_review": "In review",
+      "done": "Klaar"
+    },
+    "project": {
+      "planning": "Planning",
+      "in_progress": "Bezig",
+      "on_hold": "Gepauzeerd",
+      "completed": "Voltooid"
+    },
+    "priority": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "urgent": "Urgent"
+    },
+    "contact": {
+      "new_client": "Nieuwe klant",
+      "potential_client": "Potentiële klant",
+      "old_client": "Oude klant",
+      "blacklist": "Zwarte lijst"
+    },
+    "stage": {
+      "in_progress": "Bezig",
+      "proposal_sent": "Voorstel verstuurd",
+      "completed": "Voltooid",
+      "rejected": "Afgewezen"
+    }
+  },
+  "files": {
+    "imageType": "Kies een PNG-, JPEG-, GIF- of WEBP-afbeelding.",
+    "imageSize": "Afbeelding moet kleiner zijn dan {{size}} MB.",
+    "documentType": "Kies een PDF, Word-document, CSV of afbeelding.",
+    "documentSize": "Bestand moet kleiner zijn dan {{size}} MB."
+  },
+  "validation": {
+    "titleRequired": "Titel is verplicht",
+    "assigneeRequired": "Toegewezen persoon is verplicht",
+    "firstNameRequired": "Voornaam is verplicht",
+    "eventTitleRequired": "Geef de afspraak een titel",
+    "titleTooLong": "Titel is te lang",
+    "startTimeRequired": "Kies een begintijd",
+    "endTimeRequired": "Kies een eindtijd",
+    "locationTooLong": "Locatie is te lang",
+    "descriptionTooLong": "Beschrijving is te lang",
+    "endBeforeStart": "De afspraak kan niet eindigen voordat hij begint",
+    "unitRequired": "Eenheid is verplicht",
+    "costNegative": "Kosten kunnen niet negatief zijn",
+    "currencyCode": "Gebruik een valutacode van 3 letters",
+    "quantityNegative": "Aantal kan niet negatief zijn",
+    "pickItem": "Kies een artikel",
+    "quantityZero": "Aantal mag niet nul zijn",
+    "pickFrom": "Kies waar de voorraad nu is",
+    "pickTo": "Kies waar het naartoe gaat",
+    "differentLocations": "Kies twee verschillende locaties",
+    "pickProject": "Kies een project"
+  },
+  "projectForm": {
+    "kickoffDefault": "Kick-off {{name}}",
+    "kickoffMeeting": "Kick-offvergadering",
+    "imageReadFailed": "Kan die afbeelding niet lezen",
+    "created": "Project aangemaakt",
+    "createFailed": "Kan project niet aanmaken",
+    "newTitle": "Nieuw project",
+    "editTitle": "Project bewerken",
+    "name": "Naam",
+    "namePlaceholder": "bijv. Nieuwe website",
+    "description": "Beschrijving",
+    "descriptionPlaceholder": "Waar gaat dit project over?",
+    "priority": "Prioriteit",
+    "client": "Klant",
+    "clientPlaceholder": "bijv. Acme bv",
+    "cover": "Omslagafbeelding",
+    "coverPreview": "Voorbeeld van omslag",
+    "removeImage": "Afbeelding verwijderen",
+    "uploadCover": "Omslagafbeelding uploaden",
+    "coverHint": "PNG, JPEG, GIF of WEBP. Max. 5 MB — omgezet naar WEBP. Geen afbeelding? Dan krijgt het project een standaardverloop.",
+    "folders": "Mappen",
+    "visibility": "Zichtbaarheid",
+    "private": "Privé",
+    "privateHint": "Alleen uitgenodigde leden kunnen het zien",
+    "workspace": "Werkruimte",
+    "workspaceHint": "Iedereen in de werkruimte kan het zien",
+    "startDate": "Startdatum",
+    "dueDate": "Einddatum",
+    "kickoff": "Plan ook een kick-offvergadering",
+    "kickoffHint": "Voegt een afspraak aan de agenda toe, gekoppeld aan dit project.",
+    "meetingTitle": "Titel van de vergadering",
+    "location": "Locatie",
+    "locationPlaceholder": "bijv. Zoom-link of ruimtenaam (optioneel)",
+    "startTime": "Begintijd",
+    "endTime": "Eindtijd",
+    "creating": "Aanmaken…",
+    "create": "Project aanmaken",
+    "updated": "Project bijgewerkt",
+    "saveFailed": "Kan dit project niet opslaan",
+    "tagline": "Slogan",
+    "taglinePlaceholder": "Eén regel die dit project beschrijft",
+    "status": "Status",
+    "category": "Categorie",
+    "categoryPlaceholder": "bijv. Marketing",
+    "tags": "Tags",
+    "removeTag": "Tag {{tag}} verwijderen",
+    "tagsPlaceholder": "bijv. lancering, q4…",
+    "onlyMe": "Alleen ik",
+    "everyone": "Iedereen in deze werkruimte"
+  },
+  "taskForm": {
+    "updated": "Taak bijgewerkt",
+    "added": "Taak toegevoegd",
+    "saveFailed": "Kan deze taak niet opslaan",
+    "addFailed": "Kan taak niet toevoegen",
+    "editTitle": "Taak bewerken",
+    "newTitle": "Nieuwe taak",
+    "title": "Titel",
+    "titlePlaceholder": "bijv. Lanceringsbericht schrijven",
+    "assignee": "Toegewezen aan",
+    "chooseAssignee": "Kies iemand",
+    "tagsHint": "Tags geven deze taak een kleur in de agenda, los van het project of de toegewezen persoon.",
+    "tagsPlaceholder": "bijv. design, lancering…",
+    "scheduleTime": "Op een specifiek tijdstip plannen",
+    "scheduleTimeHint": "Verschijnt in de agenda als een vergadering.",
+    "start": "Start",
+    "due": "Einde",
+    "add": "Taak toevoegen"
   }
 }

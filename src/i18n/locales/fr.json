@@ -41,7 +41,8 @@
     "copied": "Copié dans le presse-papiers",
     "confirm": "Confirmer",
     "copiedShort": "Copié",
-    "updating": "Mise à jour…"
+    "updating": "Mise à jour…",
+    "saveChanges": "Enregistrer"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -1357,5 +1358,134 @@
   "fileToProject": {
     "none": "Aucun projet dans cet espace pour l'instant",
     "backToInbox": "Retour à la boîte de réception"
+  },
+  "status": {
+    "task": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "in_review": "En revue",
+      "done": "Terminé"
+    },
+    "project": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "on_hold": "En pause",
+      "completed": "Terminé"
+    },
+    "priority": {
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute",
+      "urgent": "Urgente"
+    },
+    "contact": {
+      "new_client": "Nouveau client",
+      "potential_client": "Client potentiel",
+      "old_client": "Ancien client",
+      "blacklist": "Liste noire"
+    },
+    "stage": {
+      "in_progress": "En cours",
+      "proposal_sent": "Proposition envoyée",
+      "completed": "Terminé",
+      "rejected": "Refusé"
+    }
+  },
+  "files": {
+    "imageType": "Choisissez une image PNG, JPEG, GIF ou WEBP.",
+    "imageSize": "L'image doit faire moins de {{size}} Mo.",
+    "documentType": "Choisissez un PDF, un document Word, un CSV ou une image.",
+    "documentSize": "Le fichier doit faire moins de {{size}} Mo."
+  },
+  "validation": {
+    "titleRequired": "Le titre est obligatoire",
+    "assigneeRequired": "La personne assignée est obligatoire",
+    "firstNameRequired": "Le prénom est obligatoire",
+    "eventTitleRequired": "Donnez un titre à l'événement",
+    "titleTooLong": "Le titre est trop long",
+    "startTimeRequired": "Choisissez une heure de début",
+    "endTimeRequired": "Choisissez une heure de fin",
+    "locationTooLong": "Le lieu est trop long",
+    "descriptionTooLong": "La description est trop longue",
+    "endBeforeStart": "L'événement ne peut pas se terminer avant de commencer",
+    "unitRequired": "L'unité est obligatoire",
+    "costNegative": "Le coût ne peut pas être négatif",
+    "currencyCode": "Utilisez un code de devise à 3 lettres",
+    "quantityNegative": "La quantité ne peut pas être négative",
+    "pickItem": "Choisissez un article",
+    "quantityZero": "La quantité ne doit pas être nulle",
+    "pickFrom": "Choisissez où se trouve le stock",
+    "pickTo": "Choisissez la destination",
+    "differentLocations": "Choisissez deux emplacements différents",
+    "pickProject": "Choisissez un projet"
+  },
+  "projectForm": {
+    "kickoffDefault": "Lancement de {{name}}",
+    "kickoffMeeting": "Réunion de lancement",
+    "imageReadFailed": "Impossible de lire cette image",
+    "created": "Projet créé",
+    "createFailed": "Impossible de créer le projet",
+    "newTitle": "Nouveau projet",
+    "editTitle": "Modifier le projet",
+    "name": "Nom",
+    "namePlaceholder": "ex. Refonte du site",
+    "description": "Description",
+    "descriptionPlaceholder": "De quoi parle ce projet ?",
+    "priority": "Priorité",
+    "client": "Client",
+    "clientPlaceholder": "ex. Acme SAS",
+    "cover": "Image de couverture",
+    "coverPreview": "Aperçu de la couverture",
+    "removeImage": "Retirer l'image",
+    "uploadCover": "Importer une image de couverture",
+    "coverHint": "PNG, JPEG, GIF ou WEBP. 5 Mo max. — converti en WEBP. Pas d'image ? Nous attribuerons un dégradé par défaut.",
+    "folders": "Dossiers",
+    "visibility": "Visibilité",
+    "private": "Privé",
+    "privateHint": "Seuls les membres invités peuvent le voir",
+    "workspace": "Espace de travail",
+    "workspaceHint": "Tout l'espace de travail peut le voir",
+    "startDate": "Date de début",
+    "dueDate": "Échéance",
+    "kickoff": "Planifier aussi une réunion de lancement",
+    "kickoffHint": "Ajoute un événement à l'agenda, lié à ce projet.",
+    "meetingTitle": "Titre de la réunion",
+    "location": "Lieu",
+    "locationPlaceholder": "ex. lien Zoom ou nom de salle (facultatif)",
+    "startTime": "Heure de début",
+    "endTime": "Heure de fin",
+    "creating": "Création…",
+    "create": "Créer le projet",
+    "updated": "Projet mis à jour",
+    "saveFailed": "Impossible d'enregistrer ce projet",
+    "tagline": "Accroche",
+    "taglinePlaceholder": "Une ligne qui décrit ce projet",
+    "status": "Statut",
+    "category": "Catégorie",
+    "categoryPlaceholder": "ex. Marketing",
+    "tags": "Étiquettes",
+    "removeTag": "Retirer l'étiquette {{tag}}",
+    "tagsPlaceholder": "ex. lancement, T4…",
+    "onlyMe": "Moi uniquement",
+    "everyone": "Tout l'espace de travail"
+  },
+  "taskForm": {
+    "updated": "Tâche mise à jour",
+    "added": "Tâche ajoutée",
+    "saveFailed": "Impossible d'enregistrer cette tâche",
+    "addFailed": "Impossible d'ajouter la tâche",
+    "editTitle": "Modifier la tâche",
+    "newTitle": "Nouvelle tâche",
+    "title": "Titre",
+    "titlePlaceholder": "ex. Rédiger l'annonce de lancement",
+    "assignee": "Assignée à",
+    "chooseAssignee": "Choisissez une personne",
+    "tagsHint": "Les étiquettes colorent cette tâche dans l'agenda, indépendamment de son projet ou de la personne assignée.",
+    "tagsPlaceholder": "ex. design, lancement…",
+    "scheduleTime": "Planifier à une heure précise",
+    "scheduleTimeHint": "Apparaît dans l'agenda comme une réunion.",
+    "start": "Début",
+    "due": "Échéance",
+    "add": "Ajouter la tâche"
   }
 }

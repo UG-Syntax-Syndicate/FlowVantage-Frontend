@@ -17,6 +17,7 @@ import { DateTimeInputRow } from '../common/DateTimeInputRow'
 import { TimeZoneCombobox } from '../common/TimeZoneCombobox'
 import { showToast } from '../../lib/toast'
 import { getBrowserTimeZone, zonedDateTimeToUtcIso } from '../../lib/timezone'
+import { useTranslation } from 'react-i18next'
 
 /** Reads an ISO string back as a local `hh:mm`, for reopening a timed task. */
 function localTime(iso: string): string {
@@ -38,6 +39,7 @@ interface CreateTaskModalProps {
  * list and the task detail modal rather than here.
  */
 export function CreateTaskModal({ projectId, members, task, onClose }: CreateTaskModalProps) {
+  const { t } = useTranslation()
   const createTask = useCreateTask()
   const updateTask = useUpdateTask()
   const isEditing = Boolean(task)
@@ -121,14 +123,14 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
     try {
       if (task) {
         await updateTask.mutateAsync({ taskId: task.id, input: values })
-        showToast('success', 'Task updated')
+        showToast('success', t('taskForm.updated'))
       } else {
         await createTask.mutateAsync({ projectId, input: values })
-        showToast('success', 'Task added')
+        showToast('success', t('taskForm.added'))
       }
       onClose()
     } catch {
-      showToast('error', task ? 'Could not save this task' : 'Could not add task')
+      showToast('error', task ? t('taskForm.saveFailed') : t('taskForm.addFailed'))
     }
   })
 
@@ -162,27 +164,27 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit task' : 'New task'}</DialogTitle>
+          <DialogTitle>{isEditing ? t('taskForm.editTitle') : t('taskForm.newTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Title</Label>
-            <Input {...register('title')} className="mt-1" placeholder="e.g. Write launch announcement" />
-            {errors.title && <p className="mt-1 text-xs text-rose-600">{errors.title.message}</p>}
+            <Label>{t('taskForm.title')}</Label>
+            <Input {...register('title')} className="mt-1" placeholder={t('taskForm.titlePlaceholder')} />
+            {errors.title && <p className="mt-1 text-xs text-rose-600">{t(errors.title.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Priority</Label>
+            <Label>{t('projectForm.priority')}</Label>
             <div className="mt-2">
               <PriorityToggleGroup value={selectedPriority} onChange={(next) => setValue('priority', next)} />
             </div>
           </div>
 
           <div>
-            <Label>Assignee</Label>
+            <Label>{t('taskForm.assignee')}</Label>
             <Select value={selectedAssigneeId} onValueChange={(next) => setValue('assigneeId', next)}>
               <SelectTrigger className="mt-1 w-full">
-                <SelectValue placeholder="Choose an assignee" />
+                <SelectValue placeholder={t('taskForm.chooseAssignee')} />
               </SelectTrigger>
               <SelectContent>
                 {members.map((member) => (
@@ -192,13 +194,13 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
                 ))}
               </SelectContent>
             </Select>
-            {errors.assigneeId && <p className="mt-1 text-xs text-rose-600">{errors.assigneeId.message}</p>}
+            {errors.assigneeId && <p className="mt-1 text-xs text-rose-600">{t(errors.assigneeId.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Tags</Label>
+            <Label>{t('projectForm.tags')}</Label>
             <p className="mt-1 text-xs text-slate-400">
-              Tags color-code this task on the calendar, separately from its project or assignee.
+              {t('taskForm.tagsHint')}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-input px-2 py-1.5">
               {selectedTags.map((tag) => (
@@ -207,7 +209,7 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
                   <button
                     type="button"
                     onClick={() => removeTag(tag)}
-                    aria-label={`Remove tag ${tag}`}
+                    aria-label={t('projectForm.removeTag', { tag })}
                     className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-primary/10"
                   >
                     <X size={11} />
@@ -219,7 +221,7 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
                 onChange={(e) => setTagDraft(e.target.value)}
                 onKeyDown={handleTagKeyDown}
                 onBlur={addTag}
-                placeholder={selectedTags.length === 0 ? 'e.g. design, launch…' : ''}
+                placeholder={selectedTags.length === 0 ? t('taskForm.tagsPlaceholder') : ''}
                 className="min-w-[6rem] flex-1 bg-transparent py-0.5 text-sm outline-none placeholder:text-slate-400"
               />
             </div>
@@ -228,13 +230,13 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
           {!timed && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Start date</Label>
+                <Label>{t('projectForm.startDate')}</Label>
                 <div className="mt-1">
                   <DatePickerField value={new Date(`${startDateStr}T00:00:00`).toISOString()} onChange={(iso) => updateStartDate(iso.slice(0, 10))} />
                 </div>
               </div>
               <div>
-                <Label>Due date</Label>
+                <Label>{t('projectForm.dueDate')}</Label>
                 <div className="mt-1">
                   <DatePickerField
                     value={new Date(`${dueDateStr}T00:00:00`).toISOString()}
@@ -248,8 +250,8 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
 
           <label className="flex items-center justify-between gap-3 rounded-lg border border-input p-3">
             <span>
-              <span className="block text-sm font-medium">Schedule at a specific time</span>
-              <span className="block text-xs text-slate-400">Shows on the calendar like a meeting.</span>
+              <span className="block text-sm font-medium">{t('taskForm.scheduleTime')}</span>
+              <span className="block text-xs text-slate-400">{t('taskForm.scheduleTimeHint')}</span>
             </span>
             <Switch checked={timed} onCheckedChange={updateTimed} />
           </label>
@@ -257,20 +259,20 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
           {timed && (
             <div className="flex flex-col gap-3">
               <div>
-                <Label>Timezone</Label>
+                <Label>{t('onboarding.fields.timezone')}</Label>
                 <div className="mt-1">
                   <TimeZoneCombobox value={timeZone} onChange={updateTimeZone} />
                 </div>
               </div>
               <DateTimeInputRow
-                label="Start"
+                label={t('taskForm.start')}
                 dateValue={new Date(`${startDateStr}T00:00:00`).toISOString()}
                 timeValue={startTimeStr}
                 onDateChange={(iso) => updateStartDate(iso.slice(0, 10))}
                 onTimeChange={updateStartTime}
               />
               <DateTimeInputRow
-                label="Due"
+                label={t('taskForm.due')}
                 dateValue={new Date(`${dueDateStr}T00:00:00`).toISOString()}
                 timeValue={dueTimeStr}
                 onDateChange={(iso) => updateDueDate(iso.slice(0, 10))}
@@ -282,10 +284,10 @@ export function CreateTaskModal({ projectId, members, task, onClose }: CreateTas
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={isPending} disabled={isPending}>
-              {isPending ? 'Saving…' : isEditing ? 'Save Changes' : 'Add task'}
+              {isPending ? t('common.saving') : isEditing ? t('common.saveChanges') : t('taskForm.add')}
             </Button>
           </div>
         </form>

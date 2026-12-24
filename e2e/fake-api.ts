@@ -15,6 +15,8 @@ interface Row {
 export interface FakeApi {
   projects: Row[]
   tasks: Row[]
+  messages: Row[]
+  readMarks: string[]
   unhandled: string[]
 }
 
@@ -22,7 +24,7 @@ const now = () => new Date().toISOString()
 
 export async function installFakeApi(page: Page, user: { uid: string; email: string }): Promise<FakeApi> {
   const workspace = { id: 'ws-personal', name: 'Personal', is_personal: true, member_role: 'owner', created_at: now() }
-  const state: FakeApi = { projects: [], tasks: [], unhandled: [] }
+  const state: FakeApi = { projects: [], tasks: [], messages: [], readMarks: [], unhandled: [] }
   let nextId = 1
 
   const sessionUser = {
@@ -123,6 +125,63 @@ export async function installFakeApi(page: Page, user: { uid: string; email: str
         }
         state.tasks.unshift(task)
         return { success: true, data: task }
+      },
+    ],
+    // The Chat tab also shows the project's WhatsApp panel. With nothing
+    // linked the real backend answers null, not an empty list.
+    ['GET', /^\/integrations\/projects\/[^/]+\/whatsapp-group$/, () => ({ success: true, data: null })],
+    ['GET', /^\/integrations\/projects\/[^/]+\/notifications$/, () => ({ success: true, data: [] })],
+    // Project chat. Rows carry the author fields the backend joins in, and a
+    // deleted message comes back as a tombstone with its body blanked.
+    [
+      'GET',
+      /^\/projects\/([^/]+)\/messages$/,
+      (_route, match) => ({ success: true, data: state.messages.filter((m) => m.project_id === match[1]) }),
+    ],
+    [
+      'POST',
+      /^\/projects\/([^/]+)\/messages$/,
+      (_route, match, body) => {
+        const message = {
+          id: `m${nextId++}`,
+          project_id: match[1],
+          author_id: user.uid,
+          author_name: 'E2E User',
+          author_avatar_url: null,
+          author_email: user.email,
+          body: String(body.body ?? '').trim(),
+          created_at: now(),
+          edited_at: null,
+          deleted_at: null,
+        }
+        state.messages.push(message)
+        return { success: true, data: message }
+      },
+    ],
+    [
+      'POST',
+      /^\/projects\/([^/]+)\/messages\/read$/,
+      (_route, match) => {
+        state.readMarks.push(match[1])
+        return { success: true }
+      },
+    ],
+    [
+      'PUT',
+      /^\/messages\/([^/]+)$/,
+      (_route, match, body) => {
+        const message = state.messages.find((m) => m.id === match[1]) as Row
+        Object.assign(message, { body: String(body.body ?? '').trim(), edited_at: now() })
+        return { success: true, data: message }
+      },
+    ],
+    [
+      'DELETE',
+      /^\/messages\/([^/]+)$/,
+      (_route, match) => {
+        const message = state.messages.find((m) => m.id === match[1]) as Row
+        Object.assign(message, { body: null, deleted: true, deleted_at: now() })
+        return { success: true, data: message }
       },
     ],
   ]

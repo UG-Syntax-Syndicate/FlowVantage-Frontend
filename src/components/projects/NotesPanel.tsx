@@ -6,6 +6,7 @@ import { useProjects } from '../../features/projects/hooks'
 import { ViewNoteModal } from '../notes/ViewNoteModal'
 import type { Note } from '../../types/project'
 import { Card } from '../ui/card'
+import { useTranslation } from 'react-i18next'
 
 interface NotesPanelProps {
   projectId?: string
@@ -14,6 +15,7 @@ interface NotesPanelProps {
 }
 
 export function NotesPanel({ projectId, variant = 'card' }: NotesPanelProps) {
+  const { t } = useTranslation()
   const { data: notes = [] } = useNotes()
   const { data: projects = [] } = useProjects()
   const [viewingNote, setViewingNote] = useState<Note | null>(null)
@@ -32,7 +34,7 @@ export function NotesPanel({ projectId, variant = 'card' }: NotesPanelProps) {
           Notes ({visibleNotes.length})
         </div>
         <Link to="/dashboard/notes" className="text-xs font-medium text-primary hover:underline">
-          View all
+          {t('common.viewAll')}
         </Link>
       </div>
       <div className={variant === 'full' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3' : 'flex max-h-[360px] flex-col gap-2.5 overflow-y-auto pr-1'}>

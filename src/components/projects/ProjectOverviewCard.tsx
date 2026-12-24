@@ -10,6 +10,7 @@ import { showToast } from '../../lib/toast'
 import { useUpdateProject } from '../../features/projects/hooks'
 import type { Project } from '../../types/project'
 import type { ProjectMember } from '../../types/workspace'
+import { useTranslation } from 'react-i18next'
 
 const MAX_OBJECTIVES = 20
 
@@ -30,6 +31,7 @@ function ObjectivesEditor({
   initial: string[]
   onDone: () => void
 }) {
+  const { t } = useTranslation()
   // Always at least one row, so an empty list still offers somewhere to type.
   const [draft, setDraft] = useState<string[]>(initial.length > 0 ? initial : [''])
   const updateProject = useUpdateProject()
@@ -42,10 +44,10 @@ function ObjectivesEditor({
     const cleaned = draft.map((item) => item.trim()).filter(Boolean)
     try {
       await updateProject.mutateAsync({ projectId, input: { objectives: cleaned } })
-      showToast('success', 'Objectives saved')
+      showToast('success', t('overview.objectivesSaved'))
       onDone()
     } catch (error) {
-      showToast('error', error instanceof Error ? error.message : 'Could not save the objectives')
+      showToast('error', error instanceof Error ? error.message : t('overview.objectivesFailed'))
     }
   }
 
@@ -57,7 +59,7 @@ function ObjectivesEditor({
           <Input
             value={objective}
             onChange={(event) => update(index, event.target.value)}
-            placeholder="e.g. Reduce cart abandonment by 20% this quarter"
+            placeholder={t('overview.objectivePlaceholder')}
             maxLength={300}
           />
           <Button
@@ -65,7 +67,7 @@ function ObjectivesEditor({
             variant="ghost"
             size="icon-sm"
             onClick={() => setDraft((current) => current.filter((_, i) => i !== index))}
-            aria-label={`Remove objective ${index + 1}`}
+            aria-label={t('overview.removeObjective', { number: index + 1 })}
           >
             <Trash2 size={14} strokeWidth={2} />
           </Button>
@@ -81,12 +83,12 @@ function ObjectivesEditor({
           onClick={() => setDraft((current) => [...current, ''])}
         >
           <Plus size={14} strokeWidth={2} />
-          Add objective
+          {t('overview.addObjective')}
         </Button>
 
         <div className="flex gap-2">
           <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             type="button"
@@ -96,7 +98,7 @@ function ObjectivesEditor({
             disabled={updateProject.isPending}
           >
             <Check size={14} strokeWidth={2} />
-            Save
+            {t('common.save')}
           </Button>
         </div>
       </div>
@@ -119,6 +121,7 @@ export function ProjectOverviewCard({
   canManage,
   onEdit,
 }: ProjectOverviewCardProps) {
+  const { t } = useTranslation()
   const [editingObjectives, setEditingObjectives] = useState(false)
 
   const visible = members.slice(0, 5)
@@ -158,7 +161,7 @@ export function ProjectOverviewCard({
             <button
               type="button"
               onClick={onEdit}
-              aria-label="Edit project"
+              aria-label={t('projectForm.editTitle')}
               className="rounded-lg border border-line p-2 text-slate-400 hover:bg-slate-50 hover:text-slate-600"
             >
               <Pencil size={14} strokeWidth={2} />
@@ -170,15 +173,15 @@ export function ProjectOverviewCard({
       <h1 className="text-xl font-bold text-slate-900">{project.name}</h1>
 
       <div>
-        <h2 className="text-sm font-semibold text-slate-900">Description :</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{t('overview.description')}</h2>
         {project.description ? (
           <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.description}</p>
         ) : (
           <p className="mt-2 text-sm text-slate-400">
-            No description yet.{' '}
+            {t('overview.noDescription')}{' '}
             {canManage && (
               <button type="button" onClick={onEdit} className="text-primary hover:underline">
-                Add one
+                {t('overview.addOne')}
               </button>
             )}
           </p>
@@ -187,12 +190,12 @@ export function ProjectOverviewCard({
 
       <div>
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-slate-900">Key Objectives :</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{t('overview.objectives')}</h2>
           {canManage && !editingObjectives && (
             <button
               type="button"
               onClick={() => setEditingObjectives(true)}
-              aria-label="Edit key objectives"
+              aria-label={t('overview.editObjectives')}
               className="rounded p-1 text-slate-300 hover:bg-slate-100 hover:text-slate-500"
             >
               <Pencil size={12} strokeWidth={2.2} />
@@ -217,14 +220,14 @@ export function ProjectOverviewCard({
             <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3">
               <ListChecks size={16} strokeWidth={1.9} className="shrink-0 text-slate-300" aria-hidden="true" />
               <p className="text-sm text-slate-500">
-                No objectives set.{' '}
+                {t('overview.noObjectives')}{' '}
                 {canManage && (
                   <button
                     type="button"
                     onClick={() => setEditingObjectives(true)}
                     className="font-medium text-primary hover:underline"
                   >
-                    Add what this project is for
+                    {t('overview.addPurpose')}
                   </button>
                 )}
               </p>

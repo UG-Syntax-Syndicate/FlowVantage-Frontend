@@ -44,7 +44,9 @@
     "updating": "Bijwerken…",
     "saveChanges": "Wijzigingen opslaan",
     "openNamed": "{{name}} openen",
-    "noSubject": "(geen onderwerp)"
+    "noSubject": "(geen onderwerp)",
+    "close": "Sluiten",
+    "rename": "Hernoemen"
   },
   "settingsNav": {
     "generalSettings": "Algemene instellingen",
@@ -316,7 +318,8 @@
       "quantity": "Aantal",
       "cost": "Kosten"
     },
-    "valuationNote": "Gewaar­deerd tegen de kosten die bij elke beweging zijn vastgelegd, niet de prijs van vandaag."
+    "valuationNote": "Gewaar­deerd tegen de kosten die bij elke beweging zijn vastgelegd, niet de prijs van vandaag.",
+    "allocationLabel": "{{quantity}} {{unit}} {{item}}"
   },
   "projectMessages": {
     "heading": "Projectchat",
@@ -1606,5 +1609,87 @@
     "cropFailed": "Kan deze afbeelding niet bijsnijden.",
     "title": "Omslagafbeelding aanpassen",
     "zoom": "Zoomen"
+  },
+  "todos": {
+    "renameFailed": "Kan deze to-do niet hernoemen",
+    "deleted": "To-do verwijderd",
+    "deleteFailed": "Kan deze to-do niet verwijderen",
+    "saveTitle": "Titel opslaan",
+    "deleteTitle": "Deze to-do verwijderen?",
+    "deleteDescription": "\"{{title}}\" wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "To-do verwijderen",
+    "addFailed": "Kan deze to-do niet toevoegen",
+    "started": "Taak verplaatst naar Bezig",
+    "markStarted": "Markeren als gestart",
+    "addPlaceholder": "To-do toevoegen…",
+    "add": "To-do toevoegen",
+    "all": "Alle to-do's"
+  },
+  "overview": {
+    "objectivesSaved": "Doelen opgeslagen",
+    "objectivesFailed": "Kan de doelen niet opslaan",
+    "objectivePlaceholder": "bijv. Verlaten winkelwagens dit kwartaal met 20% verminderen",
+    "removeObjective": "Doel {{number}} verwijderen",
+    "addObjective": "Doel toevoegen",
+    "description": "Beschrijving:",
+    "noDescription": "Nog geen beschrijving.",
+    "addOne": "Toevoegen",
+    "objectives": "Belangrijkste doelen:",
+    "editObjectives": "Belangrijkste doelen bewerken",
+    "noObjectives": "Geen doelen ingesteld.",
+    "addPurpose": "Voeg toe waar dit project voor is"
+  },
+  "folders": {
+    "added_one": "{{count}} project toegevoegd aan {{folder}}",
+    "added_other": "{{count}} projecten toegevoegd aan {{folder}}",
+    "aProject": "een project",
+    "addFailed_one": "Kan {{names}} niet toevoegen. Mogelijk heb je geen toestemming om het te wijzigen.",
+    "addFailed_other": "Kan {{names}} niet toevoegen. Mogelijk heb je geen toestemming om ze te wijzigen.",
+    "addTitle": "Projecten toevoegen aan {{folder}}",
+    "allIn": "Alle projecten staan al in deze map.",
+    "search": "Projecten zoeken",
+    "searchPlaceholder": "Projecten zoeken…",
+    "noMatch": "Geen projecten gevonden voor “{{query}}”.",
+    "selected": "{{count}} geselecteerd",
+    "addCount_one": "{{count}} aan map toevoegen",
+    "addCount_other": "{{count}} aan map toevoegen",
+    "addToFolder": "Aan map toevoegen",
+    "created": "Map aangemaakt",
+    "createFailed": "Kan map niet aanmaken",
+    "newTitle": "Nieuwe map",
+    "icon": "Pictogram",
+    "color": "Kleur",
+    "colorNamed": "Kleur {{color}}",
+    "create": "Map aanmaken"
+  },
+  "taskViews": {
+    "noMatch": "Geen taken gevonden.",
+    "list": "Lijst",
+    "board": "Bord",
+    "gantt": "Gantt",
+    "restore": "Weergave herstellen",
+    "expand": "Weergave vergroten",
+    "dropHere": "Sleep een taak hierheen"
+  },
+  "documents": {
+    "download": "Document downloaden",
+    "delete": "Document verwijderen",
+    "noPreview": "Voor dit bestandstype is geen voorbeeld beschikbaar.",
+    "openNewTab": "Openen in nieuw tabblad",
+    "uploaded": "Document geüpload",
+    "uploadFailed": "Kan dat bestand niet uploaden",
+    "deleted": "Document verwijderd",
+    "deleteFailed": "Kan dit document niet verwijderen",
+    "upload": "Uploaden"
+  },
+  "deleteProject": {
+    "title": "Dit project verwijderen?",
+    "description": "Als je \"{{name}}\" verwijdert, worden ook de taken, to-do's, notities en documenten verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "confirm": "Project verwijderen",
+    "deleted": "{{name}} verwijderd",
+    "failed": "Kan dit project niet verwijderen"
+  },
+  "projectCard": {
+    "actions": "Acties voor {{name}}"
   }
 }

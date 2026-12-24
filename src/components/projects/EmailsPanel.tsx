@@ -9,6 +9,7 @@ import { pickAvatar } from '../../lib/avatars'
 import { Avatar } from '../common/Avatar'
 import { Card } from '../ui/card'
 import type { Email } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface EmailsPanelProps {
   projectId?: string
@@ -17,6 +18,7 @@ interface EmailsPanelProps {
 }
 
 export function EmailsPanel({ projectId, variant = 'card' }: EmailsPanelProps) {
+  const { t } = useTranslation()
   const { data: emails = [] } = useEmails()
   const { data: projects = [] } = useProjects()
   const toggleStar = useToggleEmailStar()
@@ -37,7 +39,7 @@ export function EmailsPanel({ projectId, variant = 'card' }: EmailsPanelProps) {
           Emails ({visibleEmails.length})
         </div>
         <Link to="/dashboard/email" className="text-xs font-medium text-primary hover:underline">
-          View all
+          {t('common.viewAll')}
         </Link>
       </div>
       <div className={variant === 'full' ? 'flex flex-col gap-1' : 'flex max-h-[360px] flex-col gap-1 overflow-y-auto pr-1'}>
@@ -76,7 +78,7 @@ export function EmailsPanel({ projectId, variant = 'card' }: EmailsPanelProps) {
                   e.stopPropagation()
                   toggleStar.mutate(email.id)
                 }}
-                aria-label={email.starred ? 'Unstar email' : 'Star email'}
+                aria-label={email.starred ? t('emailSlider.unstar') : t('emailSlider.star')}
                 className="mt-0.5 shrink-0 text-slate-300 hover:text-amber-400"
               >
                 <Star size={13} className={email.starred ? 'fill-amber-400 text-amber-400' : ''} />

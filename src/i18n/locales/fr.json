@@ -44,7 +44,9 @@
     "updating": "Mise à jour…",
     "saveChanges": "Enregistrer",
     "openNamed": "Ouvrir {{name}}",
-    "noSubject": "(sans objet)"
+    "noSubject": "(sans objet)",
+    "close": "Fermer",
+    "rename": "Renommer"
   },
   "settingsNav": {
     "generalSettings": "Paramètres généraux",
@@ -316,7 +318,8 @@
       "quantity": "Quantité",
       "cost": "Coût"
     },
-    "valuationNote": "Évalué au coût enregistré lors de chaque mouvement, pas au prix du jour."
+    "valuationNote": "Évalué au coût enregistré lors de chaque mouvement, pas au prix du jour.",
+    "allocationLabel": "{{quantity}} {{unit}} de {{item}}"
   },
   "projectMessages": {
     "heading": "Chat du projet",
@@ -1606,5 +1609,87 @@
     "cropFailed": "Impossible de recadrer cette image.",
     "title": "Ajuster l'image de couverture",
     "zoom": "Zoom"
+  },
+  "todos": {
+    "renameFailed": "Impossible de renommer cette tâche",
+    "deleted": "Tâche supprimée",
+    "deleteFailed": "Impossible de supprimer cette tâche",
+    "saveTitle": "Enregistrer le titre",
+    "deleteTitle": "Supprimer cette tâche ?",
+    "deleteDescription": "« {{title}} » sera supprimée. Action irréversible.",
+    "deleteConfirm": "Supprimer la tâche",
+    "addFailed": "Impossible d'ajouter cette tâche",
+    "started": "Tâche passée en cours",
+    "markStarted": "Marquer comme commencée",
+    "addPlaceholder": "Ajouter une tâche…",
+    "add": "Ajouter une tâche",
+    "all": "Toutes les tâches"
+  },
+  "overview": {
+    "objectivesSaved": "Objectifs enregistrés",
+    "objectivesFailed": "Impossible d'enregistrer les objectifs",
+    "objectivePlaceholder": "ex. Réduire de 20 % les paniers abandonnés ce trimestre",
+    "removeObjective": "Retirer l'objectif {{number}}",
+    "addObjective": "Ajouter un objectif",
+    "description": "Description :",
+    "noDescription": "Pas encore de description.",
+    "addOne": "En ajouter une",
+    "objectives": "Objectifs clés :",
+    "editObjectives": "Modifier les objectifs clés",
+    "noObjectives": "Aucun objectif défini.",
+    "addPurpose": "Indiquez à quoi sert ce projet"
+  },
+  "folders": {
+    "added_one": "{{count}} projet ajouté à {{folder}}",
+    "added_other": "{{count}} projets ajoutés à {{folder}}",
+    "aProject": "un projet",
+    "addFailed_one": "Impossible d'ajouter {{names}}. Vous n'avez peut-être pas le droit de le modifier.",
+    "addFailed_other": "Impossible d'ajouter {{names}}. Vous n'avez peut-être pas le droit de les modifier.",
+    "addTitle": "Ajouter des projets à {{folder}}",
+    "allIn": "Tous les projets sont déjà dans ce dossier.",
+    "search": "Rechercher des projets",
+    "searchPlaceholder": "Rechercher des projets…",
+    "noMatch": "Aucun projet ne correspond à « {{query}} ».",
+    "selected": "{{count}} sélectionné(s)",
+    "addCount_one": "Ajouter {{count}} au dossier",
+    "addCount_other": "Ajouter {{count}} au dossier",
+    "addToFolder": "Ajouter au dossier",
+    "created": "Dossier créé",
+    "createFailed": "Impossible de créer le dossier",
+    "newTitle": "Nouveau dossier",
+    "icon": "Icône",
+    "color": "Couleur",
+    "colorNamed": "Couleur {{color}}",
+    "create": "Créer le dossier"
+  },
+  "taskViews": {
+    "noMatch": "Aucune tâche ne correspond à votre recherche.",
+    "list": "Liste",
+    "board": "Tableau",
+    "gantt": "Gantt",
+    "restore": "Restaurer la vue",
+    "expand": "Agrandir la vue",
+    "dropHere": "Déposez une tâche ici"
+  },
+  "documents": {
+    "download": "Télécharger le document",
+    "delete": "Supprimer le document",
+    "noPreview": "L'aperçu n'est pas disponible pour ce type de fichier.",
+    "openNewTab": "Ouvrir dans un nouvel onglet",
+    "uploaded": "Document importé",
+    "uploadFailed": "Impossible d'importer ce fichier",
+    "deleted": "Document supprimé",
+    "deleteFailed": "Impossible de supprimer ce document",
+    "upload": "Importer"
+  },
+  "deleteProject": {
+    "title": "Supprimer ce projet ?",
+    "description": "Supprimer « {{name}} » supprime aussi ses tâches, notes et documents. Action irréversible.",
+    "confirm": "Supprimer le projet",
+    "deleted": "{{name}} supprimé",
+    "failed": "Impossible de supprimer ce projet"
+  },
+  "projectCard": {
+    "actions": "Actions pour {{name}}"
   }
 }

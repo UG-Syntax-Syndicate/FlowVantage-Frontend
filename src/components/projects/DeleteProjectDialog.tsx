@@ -2,6 +2,7 @@ import { ConfirmDialog } from '../common/ConfirmDialog'
 import { useDeleteProject } from '../../features/projects/hooks'
 import { showToast } from '../../lib/toast'
 import type { Project } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface DeleteProjectDialogProps {
   /** The project to delete; null keeps the dialog closed. */
@@ -17,6 +18,7 @@ interface DeleteProjectDialogProps {
  * so the person types the project's name to confirm.
  */
 export function DeleteProjectDialog({ project, onClose, onDeleted }: DeleteProjectDialogProps) {
+  const { t } = useTranslation()
   const deleteProject = useDeleteProject()
 
   return (
@@ -24,13 +26,13 @@ export function DeleteProjectDialog({ project, onClose, onDeleted }: DeleteProje
       // Keyed so the typed name does not carry over from one project to the next.
       key={project?.id ?? 'none'}
       open={project !== null}
-      title="Delete this project?"
+      title={t('deleteProject.title')}
       description={
         project
-          ? `Deleting "${project.name}" also deletes its tasks, todos, notes and documents. This cannot be undone.`
+          ? t('deleteProject.description', { name: project.name })
           : ''
       }
-      confirmLabel="Delete project"
+      confirmLabel={t('deleteProject.confirm')}
       confirmationPhrase={project?.name}
       danger
       loading={deleteProject.isPending}
@@ -39,11 +41,11 @@ export function DeleteProjectDialog({ project, onClose, onDeleted }: DeleteProje
         if (!project) return
         try {
           await deleteProject.mutateAsync(project.id)
-          showToast('success', `${project.name} deleted`)
+          showToast('success', t('deleteProject.deleted', { name: project.name }))
           onClose()
           onDeleted?.()
         } catch (error) {
-          showToast('error', error instanceof Error ? error.message : 'Could not delete this project')
+          showToast('error', error instanceof Error ? error.message : t('deleteProject.failed'))
         }
       }}
     />

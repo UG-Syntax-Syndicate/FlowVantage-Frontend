@@ -4,6 +4,7 @@ import { formatDateTime } from '../../lib/formatDate'
 import { pickAvatar } from '../../lib/avatars'
 import { Avatar } from '../common/Avatar'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
+import { useTranslation } from 'react-i18next'
 
 interface EmailDetailModalProps {
   email: Email
@@ -13,6 +14,7 @@ interface EmailDetailModalProps {
 }
 
 export function EmailDetailModal({ email, projectName, onClose, onToggleStar }: EmailDetailModalProps) {
+  const { t } = useTranslation()
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent showCloseButton={false} className="sm:max-w-lg">
@@ -29,7 +31,7 @@ export function EmailDetailModal({ email, projectName, onClose, onToggleStar }: 
               <button
                 type="button"
                 onClick={onToggleStar}
-                aria-label={email.starred ? 'Unstar email' : 'Star email'}
+                aria-label={email.starred ? t('emailSlider.unstar') : t('emailSlider.star')}
                 className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-amber-500"
               >
                 <Star size={15} className={email.starred ? 'fill-amber-400 text-amber-400' : ''} />
@@ -37,7 +39,7 @@ export function EmailDetailModal({ email, projectName, onClose, onToggleStar }: 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t('common.close')}
                 className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-slate-700"
               >
                 <X size={16} />

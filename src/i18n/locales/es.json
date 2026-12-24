@@ -44,7 +44,9 @@
     "updating": "Actualizando…",
     "saveChanges": "Guardar cambios",
     "openNamed": "Abrir {{name}}",
-    "noSubject": "(sin asunto)"
+    "noSubject": "(sin asunto)",
+    "close": "Cerrar",
+    "rename": "Cambiar nombre"
   },
   "settingsNav": {
     "generalSettings": "Configuración general",
@@ -316,7 +318,8 @@
       "quantity": "Cantidad",
       "cost": "Coste"
     },
-    "valuationNote": "Valorado al coste registrado en cada movimiento, no al precio de hoy."
+    "valuationNote": "Valorado al coste registrado en cada movimiento, no al precio de hoy.",
+    "allocationLabel": "{{quantity}} {{unit}} de {{item}}"
   },
   "projectMessages": {
     "heading": "Chat del proyecto",
@@ -1606,5 +1609,87 @@
     "cropFailed": "No se pudo recortar esta imagen.",
     "title": "Ajustar imagen de portada",
     "zoom": "Zoom"
+  },
+  "todos": {
+    "renameFailed": "No se pudo renombrar esta tarea pendiente",
+    "deleted": "Tarea pendiente eliminada",
+    "deleteFailed": "No se pudo eliminar esta tarea pendiente",
+    "saveTitle": "Guardar título",
+    "deleteTitle": "¿Eliminar esta tarea pendiente?",
+    "deleteDescription": "Se eliminará «{{title}}». No se puede deshacer.",
+    "deleteConfirm": "Eliminar tarea pendiente",
+    "addFailed": "No se pudo añadir esta tarea pendiente",
+    "started": "Tarea movida a En curso",
+    "markStarted": "Marcar como empezada",
+    "addPlaceholder": "Añadir una tarea pendiente…",
+    "add": "Añadir tarea pendiente",
+    "all": "Todas las tareas pendientes"
+  },
+  "overview": {
+    "objectivesSaved": "Objetivos guardados",
+    "objectivesFailed": "No se pudieron guardar los objetivos",
+    "objectivePlaceholder": "p. ej. Reducir un 20 % los carritos abandonados este trimestre",
+    "removeObjective": "Quitar objetivo {{number}}",
+    "addObjective": "Añadir objetivo",
+    "description": "Descripción:",
+    "noDescription": "Aún no hay descripción.",
+    "addOne": "Añadir una",
+    "objectives": "Objetivos clave:",
+    "editObjectives": "Editar objetivos clave",
+    "noObjectives": "No hay objetivos definidos.",
+    "addPurpose": "Añade para qué sirve este proyecto"
+  },
+  "folders": {
+    "added_one": "{{count}} proyecto añadido a {{folder}}",
+    "added_other": "{{count}} proyectos añadidos a {{folder}}",
+    "aProject": "un proyecto",
+    "addFailed_one": "No se pudo añadir {{names}}. Puede que no tengas permiso para modificarlo.",
+    "addFailed_other": "No se pudieron añadir {{names}}. Puede que no tengas permiso para modificarlos.",
+    "addTitle": "Añadir proyectos a {{folder}}",
+    "allIn": "Todos los proyectos ya están en esta carpeta.",
+    "search": "Buscar proyectos",
+    "searchPlaceholder": "Buscar proyectos…",
+    "noMatch": "Ningún proyecto coincide con «{{query}}».",
+    "selected": "{{count}} seleccionados",
+    "addCount_one": "Añadir {{count}} a la carpeta",
+    "addCount_other": "Añadir {{count}} a la carpeta",
+    "addToFolder": "Añadir a la carpeta",
+    "created": "Carpeta creada",
+    "createFailed": "No se pudo crear la carpeta",
+    "newTitle": "Nueva carpeta",
+    "icon": "Icono",
+    "color": "Color",
+    "colorNamed": "Color {{color}}",
+    "create": "Crear carpeta"
+  },
+  "taskViews": {
+    "noMatch": "Ninguna tarea coincide con tu búsqueda.",
+    "list": "Lista",
+    "board": "Tablero",
+    "gantt": "Gantt",
+    "restore": "Restaurar vista",
+    "expand": "Ampliar vista",
+    "dropHere": "Suelta una tarea aquí"
+  },
+  "documents": {
+    "download": "Descargar documento",
+    "delete": "Eliminar documento",
+    "noPreview": "La vista previa no está disponible para este tipo de archivo.",
+    "openNewTab": "Abrir en una pestaña nueva",
+    "uploaded": "Documento subido",
+    "uploadFailed": "No se pudo subir ese archivo",
+    "deleted": "Documento eliminado",
+    "deleteFailed": "No se pudo eliminar este documento",
+    "upload": "Subir"
+  },
+  "deleteProject": {
+    "title": "¿Eliminar este proyecto?",
+    "description": "Al eliminar «{{name}}» también se eliminan sus tareas, pendientes, notas y documentos. No se puede deshacer.",
+    "confirm": "Eliminar proyecto",
+    "deleted": "{{name}} eliminado",
+    "failed": "No se pudo eliminar este proyecto"
+  },
+  "projectCard": {
+    "actions": "Acciones de {{name}}"
   }
 }

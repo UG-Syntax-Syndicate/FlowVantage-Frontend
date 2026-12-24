@@ -5,6 +5,7 @@ import { formatDateTime } from '../../lib/formatDate'
 import { formatFileSize, getDocumentIcon, getDocumentIconColor, parseCsvText } from '../../lib/documents'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table'
+import { useTranslation } from 'react-i18next'
 
 interface DocumentPreviewModalProps {
   document: ProjectDocument
@@ -13,6 +14,7 @@ interface DocumentPreviewModalProps {
 }
 
 export function DocumentPreviewModal({ document, onClose, onDelete }: DocumentPreviewModalProps) {
+  const { t } = useTranslation()
   const Icon = getDocumentIcon(document.mimeType)
   const iconColor = getDocumentIconColor(document.mimeType)
 
@@ -35,7 +37,7 @@ export function DocumentPreviewModal({ document, onClose, onDelete }: DocumentPr
             <a
               href={document.url}
               download={document.name}
-              aria-label="Download document"
+              aria-label={t('documents.download')}
               className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-slate-700"
             >
               <Download size={15} />
@@ -43,7 +45,7 @@ export function DocumentPreviewModal({ document, onClose, onDelete }: DocumentPr
             <button
               type="button"
               onClick={onDelete}
-              aria-label="Delete document"
+              aria-label={t('documents.delete')}
               className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-rose-50 hover:text-rose-600"
             >
               <Trash2 size={15} />
@@ -51,7 +53,7 @@ export function DocumentPreviewModal({ document, onClose, onDelete }: DocumentPr
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 hover:text-slate-700"
             >
               <X size={16} />
@@ -68,6 +70,7 @@ export function DocumentPreviewModal({ document, onClose, onDelete }: DocumentPr
 }
 
 function DocumentPreviewBody({ document }: { document: ProjectDocument }) {
+  const { t } = useTranslation()
   if (document.mimeType.startsWith('image/')) {
     return <img src={document.url} alt={document.name} className="mx-auto max-h-[60vh] rounded-lg" />
   }
@@ -82,9 +85,9 @@ function DocumentPreviewBody({ document }: { document: ProjectDocument }) {
 
   return (
     <div className="flex flex-col items-center gap-2 py-12 text-center text-sm text-slate-400">
-      <p>Preview isn&apos;t available for this file type.</p>
+      <p>{t('documents.noPreview')}</p>
       <a href={document.url} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">
-        Open in a new tab
+        {t('documents.openNewTab')}
       </a>
     </div>
   )

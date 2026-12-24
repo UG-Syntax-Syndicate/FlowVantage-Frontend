@@ -103,7 +103,7 @@ export function ProjectInventoryPanel({ projectId }: ProjectInventoryPanelProps)
             ) : (
               <ul className="flex flex-col gap-2">
                 {reserved.map((allocation) => {
-                  const label = `${allocation.quantity} ${allocation.unit} of ${allocation.itemName}`
+                  const label = t('projectInventory.allocationLabel', { quantity: allocation.quantity, unit: allocation.unit, item: allocation.itemName })
                   return (
                     <li
                       key={allocation.id}

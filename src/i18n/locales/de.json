@@ -44,7 +44,9 @@
     "updating": "Wird aktualisiert…",
     "saveChanges": "Änderungen speichern",
     "openNamed": "{{name}} öffnen",
-    "noSubject": "(kein Betreff)"
+    "noSubject": "(kein Betreff)",
+    "close": "Schließen",
+    "rename": "Umbenennen"
   },
   "settingsNav": {
     "generalSettings": "Allgemeine Einstellungen",
@@ -316,7 +318,8 @@
       "quantity": "Menge",
       "cost": "Kosten"
     },
-    "valuationNote": "Bewertet zu den bei jeder Bewegung erfassten Kosten, nicht zum heutigen Preis."
+    "valuationNote": "Bewertet zu den bei jeder Bewegung erfassten Kosten, nicht zum heutigen Preis.",
+    "allocationLabel": "{{quantity}} {{unit}} {{item}}"
   },
   "projectMessages": {
     "heading": "Projektchat",
@@ -1606,5 +1609,87 @@
     "cropFailed": "Das Bild konnte nicht zugeschnitten werden.",
     "title": "Titelbild anpassen",
     "zoom": "Zoom"
+  },
+  "todos": {
+    "renameFailed": "To-do konnte nicht umbenannt werden",
+    "deleted": "To-do gelöscht",
+    "deleteFailed": "To-do konnte nicht gelöscht werden",
+    "saveTitle": "Titel speichern",
+    "deleteTitle": "Dieses To-do löschen?",
+    "deleteDescription": "„{{title}}“ wird entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "To-do löschen",
+    "addFailed": "To-do konnte nicht hinzugefügt werden",
+    "started": "Aufgabe nach „In Bearbeitung“ verschoben",
+    "markStarted": "Als begonnen markieren",
+    "addPlaceholder": "To-do hinzufügen…",
+    "add": "To-do hinzufügen",
+    "all": "Alle To-dos"
+  },
+  "overview": {
+    "objectivesSaved": "Ziele gespeichert",
+    "objectivesFailed": "Ziele konnten nicht gespeichert werden",
+    "objectivePlaceholder": "z. B. Warenkorbabbrüche in diesem Quartal um 20 % senken",
+    "removeObjective": "Ziel {{number}} entfernen",
+    "addObjective": "Ziel hinzufügen",
+    "description": "Beschreibung:",
+    "noDescription": "Noch keine Beschreibung.",
+    "addOne": "Hinzufügen",
+    "objectives": "Wichtigste Ziele:",
+    "editObjectives": "Wichtigste Ziele bearbeiten",
+    "noObjectives": "Keine Ziele festgelegt.",
+    "addPurpose": "Füge hinzu, wofür dieses Projekt ist"
+  },
+  "folders": {
+    "added_one": "{{count}} Projekt zu {{folder}} hinzugefügt",
+    "added_other": "{{count}} Projekte zu {{folder}} hinzugefügt",
+    "aProject": "ein Projekt",
+    "addFailed_one": "{{names}} konnte nicht hinzugefügt werden. Möglicherweise darfst du es nicht ändern.",
+    "addFailed_other": "{{names}} konnten nicht hinzugefügt werden. Möglicherweise darfst du sie nicht ändern.",
+    "addTitle": "Projekte zu {{folder}} hinzufügen",
+    "allIn": "Alle Projekte sind bereits in diesem Ordner.",
+    "search": "Projekte suchen",
+    "searchPlaceholder": "Projekte suchen…",
+    "noMatch": "Keine Projekte passen zu „{{query}}“.",
+    "selected": "{{count}} ausgewählt",
+    "addCount_one": "{{count}} zum Ordner hinzufügen",
+    "addCount_other": "{{count}} zum Ordner hinzufügen",
+    "addToFolder": "Zum Ordner hinzufügen",
+    "created": "Ordner erstellt",
+    "createFailed": "Ordner konnte nicht erstellt werden",
+    "newTitle": "Neuer Ordner",
+    "icon": "Symbol",
+    "color": "Farbe",
+    "colorNamed": "Farbe {{color}}",
+    "create": "Ordner erstellen"
+  },
+  "taskViews": {
+    "noMatch": "Keine Aufgaben passen zu deiner Suche.",
+    "list": "Liste",
+    "board": "Board",
+    "gantt": "Gantt",
+    "restore": "Ansicht wiederherstellen",
+    "expand": "Ansicht vergrößern",
+    "dropHere": "Aufgabe hier ablegen"
+  },
+  "documents": {
+    "download": "Dokument herunterladen",
+    "delete": "Dokument löschen",
+    "noPreview": "Für diesen Dateityp ist keine Vorschau verfügbar.",
+    "openNewTab": "In neuem Tab öffnen",
+    "uploaded": "Dokument hochgeladen",
+    "uploadFailed": "Datei konnte nicht hochgeladen werden",
+    "deleted": "Dokument gelöscht",
+    "deleteFailed": "Dokument konnte nicht gelöscht werden",
+    "upload": "Hochladen"
+  },
+  "deleteProject": {
+    "title": "Dieses Projekt löschen?",
+    "description": "Beim Löschen von „{{name}}“ werden auch Aufgaben, To-dos, Notizen und Dokumente gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "confirm": "Projekt löschen",
+    "deleted": "{{name}} gelöscht",
+    "failed": "Projekt konnte nicht gelöscht werden"
+  },
+  "projectCard": {
+    "actions": "Aktionen für {{name}}"
   }
 }

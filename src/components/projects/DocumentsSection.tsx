@@ -15,6 +15,7 @@ import { prepareDocumentUpload } from '../../lib/documentUpload'
 import { showToast } from '../../lib/toast'
 import { ListRowsSkeleton } from '../common/skeletons/ListRowsSkeleton'
 import type { ProjectDocument } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface DocumentsSectionProps {
   projectId: string
@@ -23,6 +24,7 @@ interface DocumentsSectionProps {
 const COMPACT_COUNT = 3
 
 export function DocumentsSection({ projectId }: DocumentsSectionProps) {
+  const { t } = useTranslation()
   const { data: documents = [], isLoading } = useDocuments()
   const uploadDocument = useUploadDocument()
   const deleteDocument = useDeleteDocument()
@@ -48,19 +50,19 @@ export function DocumentsSection({ projectId }: DocumentsSectionProps) {
     }
     try {
       await uploadDocument.mutateAsync(await prepareDocumentUpload(file, projectId))
-      showToast('success', 'Document uploaded')
+      showToast('success', t('documents.uploaded'))
     } catch {
-      showToast('error', 'Could not upload that file')
+      showToast('error', t('documents.uploadFailed'))
     }
   }
 
   async function handleDelete(documentId: string) {
     try {
       await deleteDocument.mutateAsync(documentId)
-      showToast('success', 'Document deleted')
+      showToast('success', t('documents.deleted'))
       setPreviewingDoc(null)
     } catch {
-      showToast('error', 'Could not delete this document')
+      showToast('error', t('documents.deleteFailed'))
     }
   }
 
@@ -77,7 +79,7 @@ export function DocumentsSection({ projectId }: DocumentsSectionProps) {
               to={`/dashboard/projects/${projectId}/documents`}
               className="text-xs font-medium text-primary hover:underline"
             >
-              View all
+              {t('common.viewAll')}
             </Link>
           )}
           <button
@@ -91,7 +93,7 @@ export function DocumentsSection({ projectId }: DocumentsSectionProps) {
             ) : (
               <Upload size={13} strokeWidth={2} />
             )}
-            {uploadDocument.isPending ? 'Uploading…' : 'Upload'}
+            {uploadDocument.isPending ? t('avatar.uploading') : t('documents.upload')}
           </button>
           <input
             ref={fileInputRef}

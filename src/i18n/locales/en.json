@@ -44,7 +44,9 @@
     "updating": "Updating…",
     "saveChanges": "Save changes",
     "openNamed": "Open {{name}}",
-    "noSubject": "(no subject)"
+    "noSubject": "(no subject)",
+    "close": "Close",
+    "rename": "Rename"
   },
   "settingsNav": {
     "generalSettings": "General settings",
@@ -316,7 +318,8 @@
       "quantity": "Quantity",
       "cost": "Cost"
     },
-    "valuationNote": "Valued at the cost recorded on each movement, not today's price."
+    "valuationNote": "Valued at the cost recorded on each movement, not today's price.",
+    "allocationLabel": "{{quantity}} {{unit}} of {{item}}"
   },
   "projectMessages": {
     "heading": "Project chat",
@@ -1606,5 +1609,87 @@
     "cropFailed": "Could not crop this image.",
     "title": "Adjust cover image",
     "zoom": "Zoom"
+  },
+  "todos": {
+    "renameFailed": "Could not rename this todo",
+    "deleted": "Todo deleted",
+    "deleteFailed": "Could not delete this todo",
+    "saveTitle": "Save title",
+    "deleteTitle": "Delete this todo?",
+    "deleteDescription": "\"{{title}}\" will be removed. This cannot be undone.",
+    "deleteConfirm": "Delete todo",
+    "addFailed": "Could not add this todo",
+    "started": "Task moved to In progress",
+    "markStarted": "Mark as started",
+    "addPlaceholder": "Add a todo…",
+    "add": "Add todo",
+    "all": "All todos"
+  },
+  "overview": {
+    "objectivesSaved": "Objectives saved",
+    "objectivesFailed": "Could not save the objectives",
+    "objectivePlaceholder": "e.g. Reduce cart abandonment by 20% this quarter",
+    "removeObjective": "Remove objective {{number}}",
+    "addObjective": "Add objective",
+    "description": "Description:",
+    "noDescription": "No description yet.",
+    "addOne": "Add one",
+    "objectives": "Key objectives:",
+    "editObjectives": "Edit key objectives",
+    "noObjectives": "No objectives set.",
+    "addPurpose": "Add what this project is for"
+  },
+  "folders": {
+    "added_one": "{{count}} project added to {{folder}}",
+    "added_other": "{{count}} projects added to {{folder}}",
+    "aProject": "a project",
+    "addFailed_one": "Could not add {{names}}. You may not have permission to change it.",
+    "addFailed_other": "Could not add {{names}}. You may not have permission to change them.",
+    "addTitle": "Add projects to {{folder}}",
+    "allIn": "Every project is already in this folder.",
+    "search": "Search projects",
+    "searchPlaceholder": "Search projects…",
+    "noMatch": "No projects match “{{query}}”.",
+    "selected": "{{count}} selected",
+    "addCount_one": "Add {{count}} to folder",
+    "addCount_other": "Add {{count}} to folder",
+    "addToFolder": "Add to folder",
+    "created": "Folder created",
+    "createFailed": "Could not create folder",
+    "newTitle": "New folder",
+    "icon": "Icon",
+    "color": "Color",
+    "colorNamed": "Color {{color}}",
+    "create": "Create folder"
+  },
+  "taskViews": {
+    "noMatch": "No tasks match your search.",
+    "list": "List",
+    "board": "Board",
+    "gantt": "Gantt",
+    "restore": "Restore view",
+    "expand": "Expand view",
+    "dropHere": "Drop a task here"
+  },
+  "documents": {
+    "download": "Download document",
+    "delete": "Delete document",
+    "noPreview": "Preview isn't available for this file type.",
+    "openNewTab": "Open in a new tab",
+    "uploaded": "Document uploaded",
+    "uploadFailed": "Could not upload that file",
+    "deleted": "Document deleted",
+    "deleteFailed": "Could not delete this document",
+    "upload": "Upload"
+  },
+  "deleteProject": {
+    "title": "Delete this project?",
+    "description": "Deleting \"{{name}}\" also deletes its tasks, todos, notes and documents. This cannot be undone.",
+    "confirm": "Delete project",
+    "deleted": "{{name}} deleted",
+    "failed": "Could not delete this project"
+  },
+  "projectCard": {
+    "actions": "Actions for {{name}}"
   }
 }

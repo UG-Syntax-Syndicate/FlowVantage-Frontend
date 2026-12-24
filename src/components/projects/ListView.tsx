@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table'
 import { EASE_PREMIUM, fadeInUp, staggerDelay } from '../../lib/motion'
 import { TaskDetailModal } from './TaskDetailModal'
+import { useTranslation } from 'react-i18next'
 
 const MotionTableRow = motion.create(TableRow)
 
@@ -20,6 +21,7 @@ interface ListViewProps {
 }
 
 export function ListView({ tasks }: ListViewProps) {
+  const { t } = useTranslation()
   const updateTaskStatus = useUpdateTaskStatus()
   const [openTaskId, setOpenTaskId] = useState<string | null>(null)
 
@@ -103,7 +105,7 @@ export function ListView({ tasks }: ListViewProps) {
           {tasks.length === 0 && (
             <TableRow>
               <TableCell colSpan={6} className="px-5 py-12 text-center text-sm text-slate-400">
-                No tasks match your search.
+                {t('taskViews.noMatch')}
               </TableCell>
             </TableRow>
           )}

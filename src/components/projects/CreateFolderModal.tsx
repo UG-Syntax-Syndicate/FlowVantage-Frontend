@@ -11,6 +11,7 @@ import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { showToast } from '../../lib/toast'
 import { FOLDER_ICONS } from '../../lib/folderIcons'
+import { useTranslation } from 'react-i18next'
 
 const ICON_OPTIONS = Object.keys(FOLDER_ICONS) as FolderIcon[]
 
@@ -19,6 +20,7 @@ interface CreateFolderModalProps {
 }
 
 export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
+  const { t } = useTranslation()
   const createFolder = useCreateFolder()
   const { activeWorkspace } = useWorkspace()
 
@@ -47,10 +49,10 @@ export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await createFolder.mutateAsync(values)
-      showToast('success', 'Folder created')
+      showToast('success', t('folders.created'))
       onClose()
     } catch {
-      showToast('error', 'Could not create folder')
+      showToast('error', t('folders.createFailed'))
     }
   })
 
@@ -58,17 +60,17 @@ export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>New folder</DialogTitle>
+          <DialogTitle>{t('folders.newTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Name</Label>
-            <Input {...register('name')} className="mt-1" placeholder="e.g. Marketing" />
-            {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
+            <Label>{t('projectForm.name')}</Label>
+            <Input {...register('name')} className="mt-1" placeholder={t('projectForm.categoryPlaceholder')} />
+            {errors.name && <p className="mt-1 text-xs text-rose-600">{t(errors.name.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Icon</Label>
+            <Label>{t('folders.icon')}</Label>
             <div className="mt-2 flex flex-wrap gap-2">
               {ICON_OPTIONS.map((icon) => {
                 const Icon = FOLDER_ICONS[icon]
@@ -91,7 +93,7 @@ export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
           </div>
 
           <div>
-            <Label>Color</Label>
+            <Label>{t('folders.color')}</Label>
             <div className="mt-2 flex gap-2">
               {FOLDER_COLOR_PALETTE.map((color) => (
                 <button
@@ -99,7 +101,7 @@ export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
                   type="button"
                   onClick={() => setValue('color', color)}
                   style={{ backgroundColor: color }}
-                  aria-label={`Color ${color}`}
+                  aria-label={t('folders.colorNamed', { color })}
                   className={`h-7 w-7 rounded-full transition ${
                     selectedColor === color ? 'ring-2 ring-slate-900 ring-offset-2' : ''
                   }`}
@@ -110,10 +112,10 @@ export function CreateFolderModal({ onClose }: CreateFolderModalProps) {
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={createFolder.isPending} disabled={createFolder.isPending}>
-              {createFolder.isPending ? 'Creating…' : 'Create folder'}
+              {createFolder.isPending ? t('projectForm.creating') : t('folders.create')}
             </Button>
           </div>
         </form>

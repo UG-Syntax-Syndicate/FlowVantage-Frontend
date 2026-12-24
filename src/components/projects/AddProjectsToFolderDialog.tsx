@@ -6,6 +6,7 @@ import { Checkbox } from '../ui/checkbox'
 import { useAttachProjectToFolder } from '../../features/folders/hooks'
 import { showToast } from '../../lib/toast'
 import type { Folder, Project } from '../../types/project'
+import { useTranslation } from 'react-i18next'
 
 interface AddProjectsToFolderDialogProps {
   folder: Folder
@@ -22,6 +23,7 @@ interface AddProjectsToFolderDialogProps {
  * that project) does not lose the others - the toast says which failed.
  */
 export function AddProjectsToFolderDialog({ folder, projects, onClose }: AddProjectsToFolderDialogProps) {
+  const { t } = useTranslation()
   const attach = useAttachProjectToFolder()
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string[]>([])
@@ -53,11 +55,11 @@ export function AddProjectsToFolderDialog({ folder, projects, onClose }: AddProj
     const failed = selected.filter((_, index) => results[index].status === 'rejected')
     const added = selected.length - failed.length
     if (added > 0) {
-      showToast('success', `${added} project${added === 1 ? '' : 's'} added to ${folder.name}`)
+      showToast('success', t('folders.added', { count: added, folder: folder.name }))
     }
     if (failed.length > 0) {
-      const names = failed.map((id) => projects.find((project) => project.id === id)?.name ?? 'a project')
-      showToast('error', `Could not add ${names.join(', ')}. You may not have permission to change ${failed.length === 1 ? 'it' : 'them'}.`)
+      const names = failed.map((id) => projects.find((project) => project.id === id)?.name ?? t('folders.aProject'))
+      showToast('error', t('folders.addFailed', { count: failed.length, names: names.join(', ') }))
       setSelected(failed)
       return
     }
@@ -68,22 +70,22 @@ export function AddProjectsToFolderDialog({ folder, projects, onClose }: AddProj
     <Dialog open onOpenChange={(open) => !open && !saving && onClose()}>
       <DialogContent className="flex max-h-[85dvh] flex-col gap-4 sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add projects to {folder.name}</DialogTitle>
+          <DialogTitle>{t('folders.addTitle', { folder: folder.name })}</DialogTitle>
           <DialogDescription>
             A project can sit in more than one folder; adding it here keeps it in any others.
           </DialogDescription>
         </DialogHeader>
 
         {noneLeft ? (
-          <p className="py-6 text-center text-sm text-slate-500">Every project is already in this folder.</p>
+          <p className="py-6 text-center text-sm text-slate-500">{t('folders.allIn')}</p>
         ) : (
           <>
             <label className="flex items-center gap-2 rounded-xl bg-slate-100 px-3.5 py-2 text-sm focus-within:bg-slate-200/70">
               <Search size={16} strokeWidth={1.9} className="shrink-0 text-slate-400" />
               <input
                 type="search"
-                aria-label="Search projects"
-                placeholder="Search projects..."
+                aria-label={t('folders.search')}
+                placeholder={t('folders.searchPlaceholder')}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 className="w-full min-w-0 bg-transparent text-slate-700 placeholder:text-slate-400 focus:outline-none"
@@ -114,20 +116,20 @@ export function AddProjectsToFolderDialog({ folder, projects, onClose }: AddProj
                 )
               })}
               {candidates.length === 0 && (
-                <li className="py-6 text-center text-sm text-slate-400">No projects match “{query}”.</li>
+                <li className="py-6 text-center text-sm text-slate-400">{t('folders.noMatch', { query })}</li>
               )}
             </ul>
           </>
         )}
 
         <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
-          <span className="text-xs text-slate-400">{selected.length > 0 ? `${selected.length} selected` : ''}</span>
+          <span className="text-xs text-slate-400">{selected.length > 0 ? t('folders.selected', { count: selected.length }) : ''}</span>
           <div className="flex gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={saving}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="button" onClick={save} loading={saving} disabled={saving || selected.length === 0}>
-              Add {selected.length > 0 ? selected.length : ''} to folder
+              {selected.length > 0 ? t('folders.addCount', { count: selected.length }) : t('folders.addToFolder')}
             </Button>
           </div>
         </div>

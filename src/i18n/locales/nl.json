@@ -790,7 +790,8 @@
       "noLink": "Geen link ontvangen?",
       "resendIn": "Opnieuw versturen ({{seconds}}s)",
       "resend": "Opnieuw versturen"
-    }
+    },
+    "passwordPlaceholderLogin": "Je wachtwoord"
   },
   "onboarding": {
     "steps": {

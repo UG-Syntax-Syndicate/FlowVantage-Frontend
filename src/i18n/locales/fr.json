@@ -790,7 +790,8 @@
       "noLink": "Vous n'avez pas reçu le lien ?",
       "resendIn": "Renvoyer ({{seconds}} s)",
       "resend": "Renvoyer"
-    }
+    },
+    "passwordPlaceholderLogin": "Votre mot de passe"
   },
   "onboarding": {
     "steps": {

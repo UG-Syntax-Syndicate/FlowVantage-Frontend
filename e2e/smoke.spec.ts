@@ -23,7 +23,7 @@ test('sign in, create a project, add a task', async ({ page, request }) => {
 
   await page.goto('/login')
   await page.getByPlaceholder('Example@email.com').fill(user.email)
-  await page.getByPlaceholder('at least 8 characters').fill(user.password)
+  await page.locator('input[type="password"]').fill(user.password)
   await page.locator('button[type="submit"]').click()
 
   await expect(page).toHaveURL(/\/dashboard$/)

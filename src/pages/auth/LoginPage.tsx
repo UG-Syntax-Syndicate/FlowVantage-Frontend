@@ -104,7 +104,7 @@ export function LoginPage() {
             id="password"
             autoComplete="current-password"
             {...register('password')}
-            placeholder={t('auth.passwordPlaceholder')}
+            placeholder={t('auth.passwordPlaceholderLogin')}
           />
           {errors.password && <p className="text-sm text-rose-600">{t(errors.password.message ?? '')}</p>}
           <div className="text-right">

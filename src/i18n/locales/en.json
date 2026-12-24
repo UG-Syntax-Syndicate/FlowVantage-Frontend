@@ -1439,7 +1439,8 @@
     "pickFrom": "Pick where the stock is now",
     "pickTo": "Pick where it is going",
     "differentLocations": "Pick two different locations",
-    "pickProject": "Pick a project"
+    "pickProject": "Pick a project",
+    "notALink": "That does not look like a link"
   },
   "projectForm": {
     "kickoffDefault": "{{name}} kickoff",
@@ -1850,5 +1851,59 @@
     "delete": "Delete note",
     "pin": "Pin note",
     "unpin": "Unpin note"
+  },
+  "eventForm": {
+    "updated": "Event updated",
+    "added": "Event added",
+    "saveFailed": "Could not save this event",
+    "addFailed": "Could not add this event",
+    "editTitle": "Edit event",
+    "newTitle": "New event",
+    "starts": "Starts",
+    "ends": "Ends",
+    "link": "Meeting link",
+    "descriptionPlaceholder": "Agenda, dial-in details, anything worth having to hand…"
+  },
+  "calendarToolbar": {
+    "previous": "Previous",
+    "next": "Next",
+    "colorBy": "Color tasks by",
+    "byProject": "Color by project",
+    "byAssignee": "Color by assignee",
+    "byTag": "Color by tag"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{formatted}} hour",
+    "hours_other": "{{formatted}} hours",
+    "twoNames": "{{first}} and {{second}}",
+    "moreNames": "{{names}} +{{count}} more",
+    "noLocation": "No location set",
+    "syncedFrom": "Synced from",
+    "join": "Join meeting",
+    "noLink": "No meeting link on this event.",
+    "addLinkHint": "Add one when you edit it.",
+    "deleteTitle": "Delete this event?",
+    "deleteDescription": "\"{{title}}\" will be removed from your calendar, and from Google Calendar if it is linked.",
+    "deleteConfirm": "Delete event",
+    "deleted": "Event deleted",
+    "deleteFailed": "Could not delete this event"
+  },
+  "calendarViews": {
+    "day": "Day",
+    "week": "Week",
+    "month": "Month"
+  },
+  "addTaskFlow": {
+    "choose": "Choose a project",
+    "noMatch": "No projects match."
+  },
+  "calendarGrid": {
+    "deadline": "Project deadline"
   }
 }

@@ -1439,7 +1439,8 @@
     "pickFrom": "Wähle, wo der Bestand jetzt ist",
     "pickTo": "Wähle, wohin er geht",
     "differentLocations": "Wähle zwei verschiedene Lagerorte",
-    "pickProject": "Wähle ein Projekt"
+    "pickProject": "Wähle ein Projekt",
+    "notALink": "Das sieht nicht nach einem Link aus"
   },
   "projectForm": {
     "kickoffDefault": "Kick-off {{name}}",
@@ -1850,5 +1851,59 @@
     "delete": "Notiz löschen",
     "pin": "Notiz anheften",
     "unpin": "Notiz lösen"
+  },
+  "eventForm": {
+    "updated": "Termin aktualisiert",
+    "added": "Termin hinzugefügt",
+    "saveFailed": "Termin konnte nicht gespeichert werden",
+    "addFailed": "Termin konnte nicht hinzugefügt werden",
+    "editTitle": "Termin bearbeiten",
+    "newTitle": "Neuer Termin",
+    "starts": "Beginnt",
+    "ends": "Endet",
+    "link": "Meeting-Link",
+    "descriptionPlaceholder": "Agenda, Einwahldaten, alles, was nützlich ist…"
+  },
+  "calendarToolbar": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "colorBy": "Aufgaben einfärben nach",
+    "byProject": "Nach Projekt einfärben",
+    "byAssignee": "Nach zuständiger Person einfärben",
+    "byTag": "Nach Tag einfärben"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} Mitglied",
+    "members_other": "{{count}} Mitglieder"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} Min.",
+    "minutes_other": "{{count}} Min.",
+    "hours_one": "{{formatted}} Stunde",
+    "hours_other": "{{formatted}} Stunden",
+    "twoNames": "{{first}} und {{second}}",
+    "moreNames": "{{names}} +{{count}} weitere",
+    "noLocation": "Kein Ort angegeben",
+    "syncedFrom": "Synchronisiert aus",
+    "join": "Meeting beitreten",
+    "noLink": "Dieser Termin hat keinen Meeting-Link.",
+    "addLinkHint": "Füge beim Bearbeiten einen hinzu.",
+    "deleteTitle": "Diesen Termin löschen?",
+    "deleteDescription": "„{{title}}“ wird aus deinem Kalender entfernt, und aus Google Kalender, falls verknüpft.",
+    "deleteConfirm": "Termin löschen",
+    "deleted": "Termin gelöscht",
+    "deleteFailed": "Termin konnte nicht gelöscht werden"
+  },
+  "calendarViews": {
+    "day": "Tag",
+    "week": "Woche",
+    "month": "Monat"
+  },
+  "addTaskFlow": {
+    "choose": "Projekt auswählen",
+    "noMatch": "Keine passenden Projekte."
+  },
+  "calendarGrid": {
+    "deadline": "Projektfrist"
   }
 }

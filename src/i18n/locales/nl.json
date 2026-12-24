@@ -1439,7 +1439,8 @@
     "pickFrom": "Kies waar de voorraad nu is",
     "pickTo": "Kies waar het naartoe gaat",
     "differentLocations": "Kies twee verschillende locaties",
-    "pickProject": "Kies een project"
+    "pickProject": "Kies een project",
+    "notALink": "Dat lijkt geen link"
   },
   "projectForm": {
     "kickoffDefault": "Kick-off {{name}}",
@@ -1850,5 +1851,59 @@
     "delete": "Notitie verwijderen",
     "pin": "Notitie vastzetten",
     "unpin": "Notitie losmaken"
+  },
+  "eventForm": {
+    "updated": "Afspraak bijgewerkt",
+    "added": "Afspraak toegevoegd",
+    "saveFailed": "Kan deze afspraak niet opslaan",
+    "addFailed": "Kan deze afspraak niet toevoegen",
+    "editTitle": "Afspraak bewerken",
+    "newTitle": "Nieuwe afspraak",
+    "starts": "Begint",
+    "ends": "Eindigt",
+    "link": "Vergaderlink",
+    "descriptionPlaceholder": "Agenda, inbelgegevens, alles wat handig is om bij de hand te hebben…"
+  },
+  "calendarToolbar": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "colorBy": "Taken kleuren op",
+    "byProject": "Kleuren op project",
+    "byAssignee": "Kleuren op persoon",
+    "byTag": "Kleuren op tag"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} leden"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{formatted}} uur",
+    "hours_other": "{{formatted}} uur",
+    "twoNames": "{{first}} en {{second}}",
+    "moreNames": "{{names}} +{{count}} meer",
+    "noLocation": "Geen locatie ingesteld",
+    "syncedFrom": "Gesynchroniseerd vanuit",
+    "join": "Deelnemen aan vergadering",
+    "noLink": "Deze afspraak heeft geen vergaderlink.",
+    "addLinkHint": "Voeg er een toe als je hem bewerkt.",
+    "deleteTitle": "Deze afspraak verwijderen?",
+    "deleteDescription": "\"{{title}}\" wordt uit je agenda verwijderd, en uit Google Agenda als die gekoppeld is.",
+    "deleteConfirm": "Afspraak verwijderen",
+    "deleted": "Afspraak verwijderd",
+    "deleteFailed": "Kan deze afspraak niet verwijderen"
+  },
+  "calendarViews": {
+    "day": "Dag",
+    "week": "Week",
+    "month": "Maand"
+  },
+  "addTaskFlow": {
+    "choose": "Kies een project",
+    "noMatch": "Geen projecten gevonden."
+  },
+  "calendarGrid": {
+    "deadline": "Projectdeadline"
   }
 }

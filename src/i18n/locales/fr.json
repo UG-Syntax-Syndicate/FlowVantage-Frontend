@@ -1439,7 +1439,8 @@
     "pickFrom": "Choisissez où se trouve le stock",
     "pickTo": "Choisissez la destination",
     "differentLocations": "Choisissez deux emplacements différents",
-    "pickProject": "Choisissez un projet"
+    "pickProject": "Choisissez un projet",
+    "notALink": "Cela ne ressemble pas à un lien"
   },
   "projectForm": {
     "kickoffDefault": "Lancement de {{name}}",
@@ -1850,5 +1851,59 @@
     "delete": "Supprimer la note",
     "pin": "Épingler la note",
     "unpin": "Désépingler la note"
+  },
+  "eventForm": {
+    "updated": "Événement mis à jour",
+    "added": "Événement ajouté",
+    "saveFailed": "Impossible d'enregistrer cet événement",
+    "addFailed": "Impossible d'ajouter cet événement",
+    "editTitle": "Modifier l'événement",
+    "newTitle": "Nouvel événement",
+    "starts": "Début",
+    "ends": "Fin",
+    "link": "Lien de la réunion",
+    "descriptionPlaceholder": "Ordre du jour, informations de connexion, tout ce qui est utile…"
+  },
+  "calendarToolbar": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "colorBy": "Colorer les tâches par",
+    "byProject": "Colorer par projet",
+    "byAssignee": "Colorer par personne assignée",
+    "byTag": "Colorer par étiquette"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} membre",
+    "members_other": "{{count}} membres"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{formatted}} heure",
+    "hours_other": "{{formatted}} heures",
+    "twoNames": "{{first}} et {{second}}",
+    "moreNames": "{{names}} +{{count}} autres",
+    "noLocation": "Aucun lieu indiqué",
+    "syncedFrom": "Synchronisé depuis",
+    "join": "Rejoindre la réunion",
+    "noLink": "Cet événement n'a pas de lien de réunion.",
+    "addLinkHint": "Ajoutez-en un en le modifiant.",
+    "deleteTitle": "Supprimer cet événement ?",
+    "deleteDescription": "« {{title}} » sera retiré de votre agenda, et de Google Agenda s'il est lié.",
+    "deleteConfirm": "Supprimer l'événement",
+    "deleted": "Événement supprimé",
+    "deleteFailed": "Impossible de supprimer cet événement"
+  },
+  "calendarViews": {
+    "day": "Jour",
+    "week": "Semaine",
+    "month": "Mois"
+  },
+  "addTaskFlow": {
+    "choose": "Choisissez un projet",
+    "noMatch": "Aucun projet ne correspond."
+  },
+  "calendarGrid": {
+    "deadline": "Échéance du projet"
   }
 }

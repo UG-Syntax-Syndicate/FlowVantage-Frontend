@@ -1439,7 +1439,8 @@
     "pickFrom": "Elige dónde está ahora el stock",
     "pickTo": "Elige adónde va",
     "differentLocations": "Elige dos ubicaciones distintas",
-    "pickProject": "Elige un proyecto"
+    "pickProject": "Elige un proyecto",
+    "notALink": "Eso no parece un enlace"
   },
   "projectForm": {
     "kickoffDefault": "Inicio de {{name}}",
@@ -1850,5 +1851,59 @@
     "delete": "Eliminar nota",
     "pin": "Fijar nota",
     "unpin": "Desfijar nota"
+  },
+  "eventForm": {
+    "updated": "Evento actualizado",
+    "added": "Evento añadido",
+    "saveFailed": "No se pudo guardar este evento",
+    "addFailed": "No se pudo añadir este evento",
+    "editTitle": "Editar evento",
+    "newTitle": "Nuevo evento",
+    "starts": "Empieza",
+    "ends": "Termina",
+    "link": "Enlace de la reunión",
+    "descriptionPlaceholder": "Orden del día, datos de conexión, cualquier cosa útil…"
+  },
+  "calendarToolbar": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "colorBy": "Colorear tareas por",
+    "byProject": "Colorear por proyecto",
+    "byAssignee": "Colorear por persona asignada",
+    "byTag": "Colorear por etiqueta"
+  },
+  "calendarFilter": {
+    "members_one": "{{count}} miembro",
+    "members_other": "{{count}} miembros"
+  },
+  "eventDetail": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{formatted}} hora",
+    "hours_other": "{{formatted}} horas",
+    "twoNames": "{{first}} y {{second}}",
+    "moreNames": "{{names}} y {{count}} más",
+    "noLocation": "Sin ubicación",
+    "syncedFrom": "Sincronizado desde",
+    "join": "Unirse a la reunión",
+    "noLink": "Este evento no tiene enlace de reunión.",
+    "addLinkHint": "Añádelo al editarlo.",
+    "deleteTitle": "¿Eliminar este evento?",
+    "deleteDescription": "«{{title}}» se eliminará de tu calendario y de Google Calendar si está vinculado.",
+    "deleteConfirm": "Eliminar evento",
+    "deleted": "Evento eliminado",
+    "deleteFailed": "No se pudo eliminar este evento"
+  },
+  "calendarViews": {
+    "day": "Día",
+    "week": "Semana",
+    "month": "Mes"
+  },
+  "addTaskFlow": {
+    "choose": "Elige un proyecto",
+    "noMatch": "Ningún proyecto coincide."
+  },
+  "calendarGrid": {
+    "deadline": "Fecha límite del proyecto"
   }
 }

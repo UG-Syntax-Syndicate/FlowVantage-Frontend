@@ -7,6 +7,7 @@ import { colorForTask, type CalendarColorMode } from './taskColor'
 import { formatShortDate, formatTime } from '../../lib/formatDate'
 import { TASK_STATUS_META } from '../../types/statusMeta'
 import { weekdayLabels } from '../../i18n/dateLocale'
+import { useTranslation } from 'react-i18next'
 
 const MAX_LANES = 3
 const MAX_CHIPS_PER_DAY = 2
@@ -25,6 +26,7 @@ interface MonthGridProps {
 }
 
 export function MonthGrid({ cursor, events, colorMode, onTaskClick, onTodoClick, onMeetingClick, onDeadlineClick, onOverflowClick }: MonthGridProps) {
+  const { t } = useTranslation()
   const weeks = getMonthGridWeeks(cursor)
   const today = new Date()
 
@@ -61,7 +63,7 @@ export function MonthGrid({ cursor, events, colorMode, onTaskClick, onTodoClick,
                               type="button"
                               onClick={() => onDeadlineClick(deadlines[0].project.id)}
                               className="absolute inset-y-0 left-0 w-1 rounded-r bg-rose-500"
-                              aria-label="Project deadline"
+                              aria-label={t('calendarGrid.deadline')}
                             />
                           </TooltipTrigger>
                           <TooltipContent>

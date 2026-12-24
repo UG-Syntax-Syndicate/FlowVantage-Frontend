@@ -347,7 +347,7 @@ export const MeetingInputSchema = z
     joinUrl: z
       .string()
       .trim()
-      .url('That does not look like a link')
+      .url('validation.notALink')
       .nullable()
       .optional()
       .or(z.literal('')),

@@ -9,7 +9,9 @@ import {
 } from '../ui/dropdown-menu'
 import type { Project } from '../../types/project'
 import type { WorkspaceMember } from '../../types/workspace'
+import { useTranslation } from 'react-i18next'
 
+/** Filter value meaning "no project filter"; the label is translated where it is shown. */
 export const ALL_PROJECTS = 'All projects'
 
 interface CalendarFilterBarProps {
@@ -29,13 +31,18 @@ export function CalendarFilterBar({
   memberFilter,
   onMemberFilterChange,
 }: CalendarFilterBarProps) {
-  const projectLabel = projectFilter === ALL_PROJECTS ? ALL_PROJECTS : (projects.find((p) => p.id === projectFilter)?.name ?? ALL_PROJECTS)
+  const { t } = useTranslation()
+  const allProjectsLabel = t('calendar.allProjects')
+  const projectLabel =
+    projectFilter === ALL_PROJECTS
+      ? allProjectsLabel
+      : (projects.find((p) => p.id === projectFilter)?.name ?? allProjectsLabel)
   const memberLabel =
     memberFilter.size === 0
-      ? 'All members'
+      ? t('calendar.allMembers')
       : memberFilter.size === 1
-        ? (workspaceMembers.find((m) => memberFilter.has(m.userId))?.name ?? '1 member')
-        : `${memberFilter.size} members`
+        ? (workspaceMembers.find((m) => memberFilter.has(m.userId))?.name ?? t('calendarFilter.members', { count: 1 }))
+        : t('calendarFilter.members', { count: memberFilter.size })
 
   function toggleMember(userId: string) {
     const next = new Set(memberFilter)
@@ -54,7 +61,7 @@ export function CalendarFilterBar({
         <DropdownMenuContent align="start" className="w-52">
           <DropdownMenuRadioGroup value={projectFilter} onValueChange={onProjectFilterChange}>
             <DropdownMenuRadioItem value={ALL_PROJECTS} className="px-2 py-1.5">
-              {ALL_PROJECTS}
+              {allProjectsLabel}
             </DropdownMenuRadioItem>
             {projects.map((project) => (
               <DropdownMenuRadioItem key={project.id} value={project.id} className="px-2 py-1.5">

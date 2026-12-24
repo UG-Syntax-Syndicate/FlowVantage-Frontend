@@ -7,6 +7,7 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu'
 import { useProjects } from '../../features/projects/hooks'
+import { useTranslation } from 'react-i18next'
 
 /** The sentinel for "no project filter". A real project id can never be this, since ids are UUIDs. */
 export const ALL_PROJECTS = 'all-projects'
@@ -28,10 +29,12 @@ interface ProjectFilterSelectProps {
 export function ProjectFilterSelect({
   value,
   onChange,
-  allLabel = 'All projects',
+  allLabel: allLabelProp,
   className,
 }: ProjectFilterSelectProps) {
+  const { t } = useTranslation()
   const { data: projects = [] } = useProjects()
+  const allLabel = allLabelProp ?? t('contacts.allProjects')
   const selectedName = projects.find((project) => project.id === value)?.name
 
   return (

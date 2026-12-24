@@ -11,6 +11,7 @@ import { Textarea } from '../ui/textarea'
 import { Label } from '../ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
 import { showToast } from '../../lib/toast'
+import { useTranslation } from 'react-i18next'
 
 /** Splits an ISO string into the `yyyy-mm-dd` and `hh:mm` the date/time inputs want, in local time. */
 function splitLocal(iso: string): { date: string; time: string } {
@@ -48,6 +49,7 @@ interface MeetingFormModalProps {
  * push still saves the event locally, so this form does not report on it.
  */
 export function MeetingFormModal({ meeting, defaultProjectId, onClose }: MeetingFormModalProps) {
+  const { t } = useTranslation()
   const createMeeting = useCreateMeeting()
   const updateMeeting = useUpdateMeeting()
   const { data: projects = [] } = useProjects()
@@ -117,14 +119,14 @@ export function MeetingFormModal({ meeting, defaultProjectId, onClose }: Meeting
     try {
       if (meeting) {
         await updateMeeting.mutateAsync({ meetingId: meeting.id, input })
-        showToast('success', 'Event updated')
+        showToast('success', t('eventForm.updated'))
       } else {
         await createMeeting.mutateAsync(input)
-        showToast('success', 'Event added')
+        showToast('success', t('eventForm.added'))
       }
       onClose()
     } catch {
-      showToast('error', meeting ? 'Could not save this event' : 'Could not add this event')
+      showToast('error', meeting ? t('eventForm.saveFailed') : t('eventForm.addFailed'))
     }
   })
 
@@ -132,40 +134,40 @@ export function MeetingFormModal({ meeting, defaultProjectId, onClose }: Meeting
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit event' : 'New event'}</DialogTitle>
+          <DialogTitle>{isEditing ? t('eventForm.editTitle') : t('eventForm.newTitle')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
-            <Label>Title</Label>
+            <Label>{t('taskForm.title')}</Label>
             <Input {...register('title')} className="mt-1" placeholder="e.g. Client kickoff call" />
-            {errors.title && <p className="mt-1 text-xs text-rose-600">{errors.title.message}</p>}
+            {errors.title && <p className="mt-1 text-xs text-rose-600">{t(errors.title.message ?? '')}</p>}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Starts</Label>
+              <Label>{t('eventForm.starts')}</Label>
               <div className="mt-1 flex gap-2">
                 <Input type="date" value={startDate} onChange={(event) => setStart(event.target.value, startTime)} />
                 <Input type="time" value={startTime} onChange={(event) => setStart(startDate, event.target.value)} />
               </div>
             </div>
             <div>
-              <Label>Ends</Label>
+              <Label>{t('eventForm.ends')}</Label>
               <div className="mt-1 flex gap-2">
                 <Input type="date" value={endDate} onChange={(event) => setEnd(event.target.value, endTime)} />
                 <Input type="time" value={endTime} onChange={(event) => setEnd(endDate, event.target.value)} />
               </div>
             </div>
           </div>
-          {errors.endTime && <p className="-mt-2 text-xs text-rose-600">{errors.endTime.message}</p>}
+          {errors.endTime && <p className="-mt-2 text-xs text-rose-600">{t(errors.endTime.message ?? '')}</p>}
 
           <div>
-            <Label>Location</Label>
+            <Label>{t('projectForm.location')}</Label>
             <Input {...register('location')} className="mt-1" placeholder="Room or address" />
           </div>
 
           <div>
-            <Label>Meeting link</Label>
+            <Label>{t('eventForm.link')}</Label>
             <Input
               {...register('joinUrl')}
               type="url"
@@ -174,21 +176,21 @@ export function MeetingFormModal({ meeting, defaultProjectId, onClose }: Meeting
             />
             {/* Its own field rather than part of Location, because this one
                 becomes the Join button. */}
-            {errors.joinUrl && <p className="mt-1 text-xs text-rose-600">{errors.joinUrl.message}</p>}
+            {errors.joinUrl && <p className="mt-1 text-xs text-rose-600">{t(errors.joinUrl.message ?? '')}</p>}
           </div>
 
           <div>
-            <Label>Description</Label>
+            <Label>{t('projectForm.description')}</Label>
             <Textarea
               {...register('description')}
               rows={3}
               className="mt-1 resize-none"
-              placeholder="Agenda, dial-in details, anything worth having to hand…"
+              placeholder={t('eventForm.descriptionPlaceholder')}
             />
           </div>
 
           <div>
-            <Label>Project</Label>
+            <Label>{t('taskDetail.project')}</Label>
             <Select
               value={selectedProjectId ?? 'none'}
               onValueChange={(value) => setValue('projectId', value === 'none' ? null : value, { shouldDirty: true })}
@@ -197,7 +199,7 @@ export function MeetingFormModal({ meeting, defaultProjectId, onClose }: Meeting
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="none">No project</SelectItem>
+                <SelectItem value="none">{t('inventoryForm.noProject')}</SelectItem>
                 {projects.map((project) => (
                   <SelectItem key={project.id} value={project.id}>
                     {project.name}
@@ -209,10 +211,10 @@ export function MeetingFormModal({ meeting, defaultProjectId, onClose }: Meeting
 
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" loading={isPending} disabled={isPending}>
-              {isPending ? 'Saving…' : isEditing ? 'Save Changes' : 'Add event'}
+              {isPending ? t('common.saving') : isEditing ? t('common.saveChanges') : t('calendar.addEvent')}
             </Button>
           </div>
         </form>
